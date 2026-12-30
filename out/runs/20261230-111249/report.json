@@ -1,0 +1,3736 @@
+{
+  "started": "2026-12-30T17:12:49.827655+00:00",
+  "candidates": 669,
+  "posts": [
+    {
+      "title": "Texas bill proposal would make employers keeping workers' tips a felony",
+      "source": "WFAA",
+      "kind": "rss",
+      "category": "politics",
+      "mode": "photo",
+      "writer": "template",
+      "score": 0.741,
+      "ok": true,
+      "publisher": "dryrun",
+      "post_id": null,
+      "post_url": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261230-111249/01-texas-bill-proposal-would-make-employers-keeping",
+      "detail": "written to disk (dry run)",
+      "scheduled_at": null,
+      "image": "out/runs/20261230-111249/01-texas-bill-proposal-would-make-employers-keeping/post.jpg"
+    }
+  ],
+  "skipped_by_writer": [
+    {
+      "title": "Tarrant County medical examiner identifies 29-year-old killed in Mansfield crash",
+      "reason": "daily cap for traffic reached",
+      "id": "f194e7b7641d0a90",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "url": "https://www.fox4news.com/news/tarrant-county-medical-examiner-identifies-29-year-old-pedestrian-killed-mansfield-crash",
+      "published": "2026-12-30T14:41:17+00:00"
+    },
+    {
+      "title": "William Shatner boldly goes to Arlington on heavy metal tour",
+      "reason": "tried at 09:42 (no picture of the subject that we may use): tried again after 2 hours",
+      "id": "a41d32f912c9ac48",
+      "source": "CultureMap Fort Worth",
+      "url": "https://fortworth.culturemap.com/news/entertainment/william-shatner-arlington-metal-tour/",
+      "published": "2026-12-30T15:41:16+00:00"
+    },
+    {
+      "title": "Marlon Wayans closes out 2026 at Addison Improv in North Texas",
+      "reason": "video share used (a few a day, one a run)",
+      "id": "ea21eb393d9b3139",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "url": "https://www.youtube.com/watch?v=apZZEpptHeM",
+      "published": "2026-12-30T15:46:30+00:00"
+    },
+    {
+      "title": "Mother of drowned Rowlett teen says justice system 'failed' her family, renews calls for homicide charges",
+      "reason": "daily cap for crime reached",
+      "id": "56dcc23b1e57a4ea",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "url": "https://www.fox4news.com/news/family-sachse-daniel-erving-who-drowned-lake-ray-hubbard-demands-justice",
+      "published": "2026-12-30T15:10:20+00:00"
+    },
+    {
+      "title": "DFW Weather update December 30",
+      "reason": "video share used (a few a day, one a run)",
+      "id": "d3c20ee5e0cba237",
+      "source": "WFAA",
+      "url": "https://www.youtube.com/watch?v=r91m20MvOrw",
+      "published": "2026-12-30T15:59:31+00:00"
+    },
+    {
+      "title": "New Year's Eve and New Year's Day look warm for North Texas",
+      "reason": "video share used (a few a day, one a run)",
+      "id": "30ef3de232c8e35f",
+      "source": "CBS Texas",
+      "url": "https://www.youtube.com/watch?v=HsUeb7TzDqI",
+      "published": "2026-12-30T13:04:20+00:00"
+    },
+    {
+      "title": "How a Texas private school network created its own accrediting agency",
+      "reason": "tried at 10:12 (no picture of the subject that we may use): tried again after 2 hours",
+      "id": "a6f5c6c095a802f8",
+      "source": "WFAA",
+      "url": "https://www.wfaa.com/article/news/education/private-schools-accreditation-conflicts-acton-academies/287-dcd528f0-d2ad-49f5-9234-b560cc6295f9",
+      "published": "2026-12-30T13:35:25+00:00"
+    },
+    {
+      "title": "How a Texas private school network created its own accrediting agency",
+      "reason": "tried at 10:12 (no picture of the subject that we may use): tried again after 2 hours",
+      "id": "eb4314db00bc7457",
+      "source": "The Texas Tribune",
+      "url": "https://feeds.texastribune.org/link/16799/17578692/private-schools-accreditation-conflicts-acton-academies",
+      "published": "2026-12-30T11:00:00+00:00"
+    },
+    {
+      "title": "Texas DPS is changing how Texans renew their driver's license. Here's when the new rules go into effect.",
+      "reason": "tried at 10:12 (no summary to post: the feed gave only a headline): tried again after 2 hours",
+      "id": "c53b5f34cd670f44",
+      "source": "KHOU 11 Houston",
+      "url": "https://www.khou.com/article/news/local/texas/texas-dps-is-changing-how-texans-renew-their-drivers-license-heres-when-the-new-rules-go-into-effect/287-fd9a11d1-7125-4612-b814-d0488a1d217f",
+      "published": "2026-12-30T13:57:49+00:00"
+    },
+    {
+      "title": "\"I'm hit multiple times\": 2 teens face charges for ambush shooting of Dallas officer",
+      "reason": "daily cap for crime reached",
+      "id": "ff474f162226cb0f",
+      "source": "CBS News Texas",
+      "url": "https://www.cbsnews.com/texas/news/2-teens-ambush-shooting-dallas-officer-12-29-26/",
+      "published": "2026-12-30T04:18:57+00:00"
+    },
+    {
+      "title": "Arrests made after Dallas police officer shot early Tuesday",
+      "reason": "daily cap for crime reached",
+      "id": "bf12c68ba3685ce6",
+      "source": "WFAA",
+      "url": "https://www.wfaa.com/article/news/local/dallas-county/dallas-officer-shot-near-white-rock-lake/287-8fe51f90-97ea-4698-8727-ac10479e73ff",
+      "published": "2026-12-30T02:21:20+00:00"
+    },
+    {
+      "title": "GATEWAY FIRST BANK TAPS WELLS FARGO VETERAN BRICE KING TO HELP LEAD GROWTH IN OKLAHOMA AND TEXAS",
+      "reason": "tried at 10:12 (no picture of the subject that we may use): tried again after 2 hours",
+      "id": "a879f931057e89b0",
+      "source": "Fort Worth Business Press",
+      "url": "https://fortworthbusiness.com/banking/gateway-first-bank-taps-wells-fargo-veteran-brice-king-to-help-lead-growth-in-oklahoma-and-texas/",
+      "published": "2026-12-30T07:15:46+00:00"
+    },
+    {
+      "title": "Murder suspect called family, hid phone after shooting 16-year-old Dallas teen, docs show",
+      "reason": "daily cap for crime reached",
+      "id": "cbb8ef3e02033fac",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "url": "https://www.fox4news.com/news/dallas-man-charged-murder-shooting-death-16-year-old",
+      "published": "2026-12-29T22:54:58+00:00"
+    },
+    {
+      "title": "1 killed, 4 injured in crash on North Texas highway, officials say",
+      "reason": "daily cap for traffic reached",
+      "id": "47c531f2d5027591",
+      "source": "WFAA",
+      "url": "https://www.wfaa.com/article/traffic/allen-121-crash-texas/287-323c33e6-6cfa-4778-bace-d3e6766c428e",
+      "published": "2026-12-29T17:40:24+00:00"
+    },
+    {
+      "title": "North Texas man arrested in connection to fatal shooting in apartment elevator, arrest affidavit states",
+      "reason": "daily cap for crime reached",
+      "id": "31a61740b9f802b5",
+      "source": "WFAA",
+      "url": "https://www.wfaa.com/article/news/local/dallas-county/1-killed-northwest-dallas-shooting-police/287-6de62f92-56cf-4681-bc10-c8591f94f985",
+      "published": "2026-12-29T18:43:19+00:00"
+    },
+    {
+      "title": "Man shot during Dallas robbery, police still searching for suspect",
+      "reason": "daily cap for crime reached",
+      "id": "aff8c1aa6fd8d9fd",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "url": "https://www.fox4news.com/news/man-shot-during-dallas-robbery-police-still-searching-suspect",
+      "published": "2026-12-29T16:27:10+00:00"
+    },
+    {
+      "title": "Suspects arrested after Dallas officer shot in ‘ambush'",
+      "reason": "daily cap for crime reached",
+      "id": "b503bcde362ed5b9",
+      "source": "NBC 5 DFW",
+      "url": "https://www.nbcdfw.com/news/local/dallas-police-officer-shot-overnight/4122561/",
+      "published": "2026-12-29T10:23:06+00:00"
+    },
+    {
+      "title": "16 states are raising their minimum wage in 2027, while Texas remains at $7.25 ... again",
+      "reason": "tried at 10:42 (no picture of the subject that we may use): tried again after 2 hours",
+      "id": "f611191b6c7d306c",
+      "source": "WFAA",
+      "url": "https://www.wfaa.com/article/money/texas-minimum-wage-2027/287-65a4831a-bda0-4eb3-a5c0-dc24493102c5",
+      "published": "2026-12-29T13:54:52+00:00"
+    },
+    {
+      "title": "Lina Sardar Khil vanished from a Texas playground in 2021. Reward for her safe return rises to $290,000",
+      "reason": "tried at 10:42 (no picture of the subject that we may use): tried again after 2 hours",
+      "id": "df583f7db8383ccd",
+      "source": "KHOU 11 Houston",
+      "url": "https://www.khou.com/article/news/local/texas-missing/lina-khil-missing-2021-reward-increase/285-5ca4cd5a-a590-4cdf-b628-f174f36ee486",
+      "published": "2026-12-29T14:08:41+00:00"
+    },
+    {
+      "title": "Warming trend pushes afternoon highs into the 70s ahead of weekend cold front and storm chances",
+      "reason": "a weather story already went out in the last six hours",
+      "id": "381bcd55779d797b",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "url": "https://www.fox4news.com/weather/warming-trend-pushes-afternoon-highs-70s-ahead-weekend-cold-front-storm-chances",
+      "published": "2026-12-30T12:43:01+00:00"
+    },
+    {
+      "title": "Texas would love to get ground game going; CFP quarterfinal looms against Deacs",
+      "reason": "DFW/Texas share used (per run or per day)",
+      "id": "8ad99d2e65a8d91a",
+      "source": "NBC 5 DFW",
+      "url": "https://www.nbcdfw.com/news/sports/ncaaf/texas-would-love-to-get-its-ground-game-going-as-cfp-quarterfinal-looms-against-wake-forest/4122961/",
+      "published": "2026-12-30T12:04:22+00:00"
+    },
+    {
+      "title": "Samantha Tapp disappeared from North Texas in 2004. Her sister has never stopped searching for answers",
+      "reason": "DFW/Texas share used (per run or per day)",
+      "id": "095b6191e500baa9",
+      "source": "KHOU 11 Houston",
+      "url": "https://www.khou.com/article/news/local/texas-missing/samantha-tapp-missing-burleson-2004/285-fa5980ed-7145-437f-9fb3-302761297be0",
+      "published": "2026-12-30T12:54:59+00:00"
+    },
+    {
+      "title": "Here comes the warmth. North Texas to see temperatures in the 70s New Year's Eve into the new year",
+      "reason": "a weather story already went out in the last six hours",
+      "id": "b6c4967d9ecb8c92",
+      "source": "CBS News Texas",
+      "url": "https://www.cbsnews.com/texas/news/dallas-texas-weather-today-new-years-eve-forecast-fort-worth-temperature-12-30-26/",
+      "published": "2026-12-30T12:18:37+00:00"
+    },
+    {
+      "title": "New Texas laws, rules taking effect in January 2027: License renewal, lottery tickets",
+      "reason": "DFW/Texas share used (per run or per day)",
+      "id": "c295ece3a0019d4f",
+      "source": "KHOU 11 Houston",
+      "url": "https://www.khou.com/article/news/politics/new-texas-laws-january-2027-lottery-id-renewal-taxes/287-adc08543-658e-40ea-9ff2-5444cfdf3e84",
+      "published": "2026-12-30T11:42:46+00:00"
+    },
+    {
+      "title": "Temperatures to warm across North Texas as 2026 ends; heavy rain likely by the weekend",
+      "reason": "a weather story already went out in the last six hours",
+      "id": "96d8f9402d13db41",
+      "source": "CBS News Texas",
+      "url": "https://www.cbsnews.com/texas/news/temperatures-to-warm-across-north-texas-as-2026-ends-heavy-rain-likely-by-the-weekend/",
+      "published": "2026-12-30T04:42:53+00:00"
+    },
+    {
+      "title": "Texas State Parks to host over 180 First Day Hike events",
+      "reason": "DFW/Texas share used (per run or per day)",
+      "id": "497566da11b52878",
+      "source": "KXAN Austin",
+      "url": "https://www.kxan.com/news/texas/texas-state-parks-to-host-over-180-first-day-hike-events/",
+      "published": "2026-12-30T11:43:58+00:00"
+    },
+    {
+      "title": "North Texas 12-year-old suffers fractured skull, traumatic brain injury in ski accident",
+      "reason": "DFW/Texas share used (per run or per day)",
+      "id": "610f88ca46d42bf8",
+      "source": "WFAA",
+      "url": "https://www.wfaa.com/article/news/local/north-texas-12-year-old-suffers-fractured-skull-traumatic-brain-injury-in-ski-accident/287-4429c861-c3d9-4c1e-8dc2-97b565b559f1",
+      "published": "2026-12-30T04:41:47+00:00"
+    },
+    {
+      "title": "CBS News Texas reporter Dawn White shares her deeply personal story of almost dying from postpartum preeclampsia",
+      "reason": "DFW/Texas share used (per run or per day)",
+      "id": "d52127bc1ead6535",
+      "source": "CBS News Texas",
+      "url": "https://www.cbsnews.com/texas/news/dawn-white-postpartum-preeclampsia-near-death-12-29-26/",
+      "published": "2026-12-30T04:23:52+00:00"
+    },
+    {
+      "title": "Cowboys legends Jason Witten, Darren Woodson named 2027 Pro Football Hall of Fame finalists",
+      "reason": "same news already posted: Cowboys legends Witten, Woodson advance in voting process fo",
+      "id": "c603799876ab7644",
+      "source": "WFAA Sports",
+      "url": "https://www.wfaa.com/article/sports/nfl/cowboys/cowboys-legends-jason-witten-darren-woodson-named-pro-football-hall-of-fame-finalists/287-48bc971b-6732-4089-a369-0bda24268288",
+      "published": "2026-12-29T21:05:15+00:00"
+    },
+    {
+      "title": "Sid Miller reflects on nearly 12 years as Texas agriculture commissioner in farewell letter",
+      "reason": "DFW/Texas share used (per run or per day)",
+      "id": "4cdc4d4dde2f65a5",
+      "source": "KVUE Austin",
+      "url": "https://www.kvue.com/article/news/local/sid-miller-reflects-on-nearly-12-years-as-texas-agriculture-commissioner-in-farewell-letter/500-56eb967d-cfc2-4b46-a79a-363390e44e1e",
+      "published": "2026-12-29T21:17:56+00:00"
+    }
+  ],
+  "dropped": [
+    {
+      "title": "USPS semi-truck ends up partially over I-35W railing in Fort Worth due to wet weather",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "2 minors killed, 3 others seriously injured after van crashes and catches fire in Fort Worth",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "UT Southwestern a step closer to opening of Radiation Oncology center",
+      "source": "Fort Worth Report",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Where to eat in Fort Worth: 5 tasty new restaurants to try",
+      "source": "CultureMap Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "A first look at Beverly's Downtown, Fort Worth's new underground Mexican restaurant",
+      "source": "PaperCity Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Horned Frogs get back on winning track with 20-10 win over Kansas State",
+      "source": "ABC News (AP)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Clear skies, chilly temps and the Leonid meteor shower peaks tonight over North Texas",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Fort Worth forecast for Tuesday, November 17",
+      "source": "FOX Weather",
+      "reason": "dated for a day that has passed"
+    },
+    {
+      "title": "Ty Myers: The Legal Tour 2026 at Dickies Arena",
+      "source": "Ticketmaster",
+      "reason": "already posted"
+    },
+    {
+      "title": "Women's Funkytown Showdown at Dickies Arena",
+      "source": "Ticketmaster",
+      "reason": "event listing without its own picture"
+    },
+    {
+      "title": "The 100 Most-Watched Primetime Telecasts of 2026: Football, World Cup, Oscars — Plus So Many ‘Tracker’ and ‘Marshals’ Episodes",
+      "source": "Variety",
+      "reason": "one outlet's oscars story: a national moment is one several national outlets carry"
+    },
+    {
+      "title": "French Box Office Bounces Back in 2026 With 18.9% Rise, Led by ‘Spider-Man: Brand New Day’",
+      "source": "Variety",
+      "reason": "industry trade news about box office, not the moment itself"
+    },
+    {
+      "title": "‘La Bola Negra’ Becomes the Second Highest-Grossing Spanish Movie of All Time in Spain",
+      "source": "Variety",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "‘Harry Potter’ Series Is Prioritizing ‘Kindness and Anti-Bullying’ Messages for ‘Obvious Reasons,’ Producer Says Amid J.K. Rowling Controversy",
+      "source": "Variety",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "‘Bloodhounds’ Star Rain Under Pressure to Scrap Myanmar New Year’s Eve Concert Over Organizer’s Alleged Military Ties",
+      "source": "Variety",
+      "reason": "national moment already covered: new year's eve"
+    },
+    {
+      "title": "Clint Eastwood’s Oldest Daughter, Who Was Adopted at Birth, Shares Photos After His Death: ‘Lucky to Be Loved by a Wonderful Father’",
+      "source": "Variety",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Snap to Pay up to $500 Million to Settle States’ Claims Regarding Children’s Use of Snapchat, Will Update App to Automatically Blur Out Nude Photos for Teen Users",
+      "source": "Variety",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Women Accounted for 12% of Directors Working on 2026’s 250 Top-Grossing Movies, Down 6% From 2022",
+      "source": "Variety",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Janet McTeer, Who Plays Professor McGonagall in ‘Harry Potter’ Series, Says She ‘Can’t Out-Maggie’ Maggie Smith, Who Played Her in Films",
+      "source": "Variety",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "‘Jumanji: Open World’ Tops U.K., Ireland Holiday Box Office",
+      "source": "Variety",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "‘Baywatch’ Review: Stephen Amell Leads a Sequel Splashy Enough to Stay Afloat, but Too Frothy to Leave an Impression",
+      "source": "The Hollywood Reporter",
+      "reason": "a column"
+    },
+    {
+      "title": "From Marlon Brando to Cliff Booth, Casa Vega Remains Hollywood’s Favorite Hideaway",
+      "source": "The Hollywood Reporter",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Dolly Parton, AI, Live Nation and the Music Stories That Defined 2026",
+      "source": "The Hollywood Reporter",
+      "reason": "a national outlet's magazine feature or explainer, not news"
+    },
+    {
+      "title": "Patti Smith Concert Doc ‘Year of Horses’ Lands at Magnolia",
+      "source": "The Hollywood Reporter",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Most Anticipated Concert Tours of 2027: Olivia Rodrigo, Harry Styles, Bruno Mars, Noah Kahan and More",
+      "source": "The Hollywood Reporter",
+      "reason": "a national outlet's magazine feature or explainer, not news"
+    },
+    {
+      "title": "‘Expedition Unknown’ Unveils Real-Life U.S. Treasure Hunt Worth $4 Million — and 80 Percent Is Still Out There",
+      "source": "The Hollywood Reporter",
+      "reason": "a national outlet's magazine feature or explainer, not news"
+    },
+    {
+      "title": "2026: The Year of the International Sex Pest",
+      "source": "The Hollywood Reporter",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "China’s Film Censors Grant ‘Dune: Part Three’ Last-Minute Reprieve Amid Dalai Lama Controversy",
+      "source": "The Hollywood Reporter",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "French Box Office Hits Post-Pandemic High in 2026",
+      "source": "The Hollywood Reporter",
+      "reason": "industry trade news about box office, not the moment itself"
+    },
+    {
+      "title": "Law Roach Reveals He Hasn’t Invoiced Zendaya in a Decade: “A True Partnership”",
+      "source": "The Hollywood Reporter",
+      "reason": "shopping guide, not news"
+    },
+    {
+      "title": "‘Avengers: Doomsday’ Sparks Madvillain’s ‘All Caps’ Debut on Hot R&B/Hip-Hop Songs Chart",
+      "source": "Billboard",
+      "reason": "another outlet's version of a avengers story the session skipped: Avengers: Doomsday Keeps Top Spot in Theaters at $1.5 Billio"
+    },
+    {
+      "title": "Becky G Talks Coachella, New Music & Her Favorite New Year’s Eve Memory",
+      "source": "Billboard",
+      "reason": "a national outlet's magazine feature or explainer, not news"
+    },
+    {
+      "title": "Bruno Mars’ ‘I Just Might’ Breaks No. 1 Record on Hot R&B Songs Chart",
+      "source": "Billboard",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Zach Bryan Reveals Wife Samantha Is Expecting Their First Baby: ‘Haven’t Stopped Smiling in Months’",
+      "source": "Billboard",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "The Defining Moments for Reparto Music in 2026",
+      "source": "Billboard",
+      "reason": "a national outlet's magazine feature or explainer, not news"
+    },
+    {
+      "title": "In the Studio with Jorge Drexler Ahead of the 2027 Grammys: ‘I’m Very Proud of the Awards, But That’s Not My Starting Point’",
+      "source": "Billboard",
+      "reason": "a national outlet's magazine feature or explainer, not news"
+    },
+    {
+      "title": "Baekhyun, Chen and Xiumin Will Split With EXO in Early 2027",
+      "source": "Billboard",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Olivia Rodrigo Finishes the Chart Year In Australia at No. 1",
+      "source": "Billboard",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "J.Lo’s NSFW Christmas Gift Is Not for the Easily Offended: Here’s Where to Buy the Naughty Socks Online",
+      "source": "Billboard",
+      "reason": "shopping guide, not news"
+    },
+    {
+      "title": "The Hottest Sneakers Designed by Musicians of 2026: Staff Picks",
+      "source": "Billboard",
+      "reason": "a national outlet's magazine feature or explainer, not news"
+    },
+    {
+      "title": "Resident Evil Has Ruled Horror Gaming for 30 Years by Always Being Ahead of the Curve",
+      "source": "IGN",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Streamer Stableronaldo Is Subjecting Himself to 72 Hours of White Room Torture",
+      "source": "IGN",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Hogwarts Legacy Map and Guide: Your Comprehensive Companion Tool",
+      "source": "IGN",
+      "reason": "a digest, not a story"
+    },
+    {
+      "title": "The Biggest TV Shows Coming to Every Streaming Service in 2027",
+      "source": "IGN",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Metro Author Hits Back as Russia Designates Developer 4A Games an 'Undesirable' Organization",
+      "source": "IGN",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "GTA 6 Fans Believe Rockstar Quietly Made It Harder to Maintain Relationship Level in a Recent Patch",
+      "source": "IGN",
+      "reason": "one outlet's gta 6 story: a national moment is one several national outlets carry"
+    },
+    {
+      "title": "The Warhammer 40,000 Community Is Pushing Back Against the Flood of AI-generated Animations",
+      "source": "IGN",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Everything We Know About Alex Garland's Elden Ring Movie — and Our Burning Questions",
+      "source": "IGN",
+      "reason": "a national outlet's magazine feature or explainer, not news"
+    },
+    {
+      "title": "GTA 6 Players Are Making Maps and Studying Cut Content to Predict Potential Single-Player DLC",
+      "source": "IGN",
+      "reason": "one outlet's gta 6 story: a national moment is one several national outlets carry"
+    },
+    {
+      "title": "Discover Everything New in Crimson Desert With Our Updated Interactive Map and Guide",
+      "source": "IGN",
+      "reason": "an outlet's note about its own data tool, newsletter or app (it sells the product, and 'our' on our page would claim it as ours), not news"
+    },
+    {
+      "title": "Michael C. Hall Had to Stop Watching Dexter: Original Sin Because It Was 'Weird' to See Someone Imitating Him",
+      "source": "IGN",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "GTA 6 Lawsuit Documents Reveal Rockstar Emails to Actor Suing Over Boobie Ike Likeness",
+      "source": "IGN",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Dave Filoni Insists Returning to Clone Wars and Rebels Characters Doesn't Mean Star Wars Is Playing It Safe",
+      "source": "IGN",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Marvel Is Encouraging Repeat Viewings of Avengers: Doomsday Thanks to New Director's Commentary",
+      "source": "IGN",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Zelda Ocarina of Time Remake Map and Guide Update: Have You Really Reached 100%?",
+      "source": "IGN",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Save 56% Off the Massive 2026 98\" TCL QM8L 4K TV With Super Quantum Dot Technology",
+      "source": "IGN",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Score $100 Off the Apple Watch Series 12 Ahead of the New Year",
+      "source": "IGN",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "The HyperX OMEN AMD Ryzen 9 8940HX RTX 5070 Gaming Laptop Drops to $1,450 After a $940 Discount",
+      "source": "IGN",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Lock in Fast Wireless Internet for Five Years With Xfinity’s Holiday Discounts",
+      "source": "IGN",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Planning a Trip for 2027? Maya Mobile’s Helpful eSIM Plans Now Can Cater to Single-Destination Trips",
+      "source": "IGN",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Snapchat will add a 90-minute time limit for teens as part of child safety settlement",
+      "source": "The Verge",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+      "source": "The Verge",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "SwitchBot’s new AI Art Frame made me rethink color E Ink",
+      "source": "The Verge",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+      "source": "The Verge",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "The year AI hacked it all",
+      "source": "The Verge",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Google pulls yet another Pixel AI feature that it hyped at launch",
+      "source": "The Verge",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Trump’s strikes on Cuba put key energy shipping routes at risk",
+      "source": "The Verge",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+      "source": "The Verge",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "The Beats Powerbeats Pro 2 are $80 off, marking a new low price",
+      "source": "The Verge",
+      "reason": "shopping guide, not news"
+    },
+    {
+      "title": "Wooting’s 100HE is its next full-size keyboard, coming in 2027",
+      "source": "The Verge",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "John Leguizamo To Receive American Cinematheque Retrospective",
+      "source": "Deadline",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Comedian Chris Spencer Signs With SMAC Entertainment",
+      "source": "Deadline",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "‘Insecure’ Alum Jean Elie Sets Vertical Mockumentary Series ‘Living Practical’",
+      "source": "Deadline",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "10 International TV Reboots & Remakes To Look Out For In 2027",
+      "source": "Deadline",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Paul Mescal, John Malkovich, Lesley Manville, Rosalind Eleazar, Hannah Waddingham & Lashana Lynch Among Stars Set To Hit The West End In 2027",
+      "source": "Deadline",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "‘Dune: Part Three’ Set For China Cinema Release After Dalai Lama Controversy",
+      "source": "Deadline",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "French Box Office Rebounds In 2026 As Admissions Hit 190M; ‘Spider-Man: Brand New Day’ & ‘The ‘Odyssey’ Top Chart",
+      "source": "Deadline",
+      "reason": "industry trade news about box office, not the moment itself"
+    },
+    {
+      "title": "Bomb Cyclone Forecast To Dump More Than Half A Year’s Worth Of Rain On L.A. In Just A Few Days",
+      "source": "Deadline",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "With NFL Playoff Field Nearly Set, Final Weekend Of Regular Season May Not Be Must-See TV",
+      "source": "Deadline",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Broadcast And Cable News Ratings Takeaways For 2026: Fox And ABC Come Out On Top, With Some Rivals Posting Notable Gains",
+      "source": "Deadline",
+      "reason": "a roundup column (winners and losers, takeaways), not news"
+    },
+    {
+      "title": "The Next Level: Video Game Adaptations Heading To Film & TV In 2027 And Beyond",
+      "source": "Deadline",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "‘Coyote Vs. Acme’: Read The Screenplay For Samy Burch’s Take On Looney Tunes Meets ‘The Insider’",
+      "source": "Deadline",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "27 ways to change your life in 2027",
+      "source": "NPR News",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Lawmakers question Cuba's drone threat. And, Trump's D.C. projects",
+      "source": "NPR News",
+      "reason": "blocklist: trump"
+    },
+    {
+      "title": "Trump promises a 'free Cuba' at meeting of Latin American allies",
+      "source": "NPR News",
+      "reason": "blocklist: trump"
+    },
+    {
+      "title": "In 2026, filmmaking turned to the artifice of storytelling",
+      "source": "NPR News",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Five moments that defined the U.S.-Cuba relationship",
+      "source": "NPR News",
+      "reason": "an outlet's look back at the year, not news"
+    },
+    {
+      "title": "How the social safety net has shrunk under Trump",
+      "source": "NPR News",
+      "reason": "a national outlet's magazine feature or explainer, not news"
+    },
+    {
+      "title": "Smoke shops seem to be popping up everywhere, as cities try to fight back",
+      "source": "NPR News",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Fish, post offices and DIY fertilizer are part of the solution in 2026",
+      "source": "NPR News",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "A Trump-friendly planning panel wants to greenlight his projects on New Year's Eve",
+      "source": "NPR News",
+      "reason": "blocklist: trump"
+    },
+    {
+      "title": "2026 was a roller-coaster year for fuel prices. What's next for 2027?",
+      "source": "NPR News",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "2026 NBA betting promos: Get almost $4,000 in bonuses for top online betting apps, sportsbooks on December 30",
+      "source": "CBS Sports",
+      "reason": "sports betting picks or promo, not news"
+    },
+    {
+      "title": "Week 17 NFL picks, best bets from proven model: This 5-leg parlay returns nearly 35-1",
+      "source": "CBS Sports",
+      "reason": "sports betting picks or promo, not news"
+    },
+    {
+      "title": "SportsLine Newsletter Wednesday, December 30, 2026",
+      "source": "CBS Sports",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Gianluigi Donnarumma open to leaving Manchester City with Inter expected to explore deal in 2027",
+      "source": "CBS Sports",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Where to watch Miami vs. Utah: TV channel, kickoff time, odds, prediction for Fiesta Bowl",
+      "source": "CBS Sports",
+      "reason": "sports betting picks or promo, not news"
+    },
+    {
+      "title": "Miami vs. Utah prediction, pick, odds, spread: Hurricanes, Utes clash in Fiesta Bowl CFP quarterfinal matchup",
+      "source": "CBS Sports",
+      "reason": "sports betting picks or promo, not news"
+    },
+    {
+      "title": "Dylan Raiola expected to enter transfer portal: Oregon QB to seek new home with Dante Moore returning",
+      "source": "CBS Sports",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Best of boxing in 2026: David Benavidez earns Fighter of the Year honors from CBS Sports",
+      "source": "CBS Sports",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Should Jets keep Aaron Glenn as coach in 2027? Pros, cons of sticking with second-year coach",
+      "source": "CBS Sports",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "College Football Playoff picks: Predictions against the spread, odds, betting lines for quarterfinal games",
+      "source": "CBS Sports",
+      "reason": "sports betting picks or promo, not news"
+    },
+    {
+      "title": "What's next for Warriors, Wizards after blockbuster Anthony Davis trade?",
+      "source": "CBS Sports",
+      "reason": "a sports analysis piece (what's next for a team, its offseason needs), not news"
+    },
+    {
+      "title": "Use Caesars promo code CBSSPORTSBR250 to get $250 bonus bets on Wednesday NBA player props, picks, predictions",
+      "source": "CBS Sports",
+      "reason": "sports betting picks or promo, not news"
+    },
+    {
+      "title": "Predicting full NFL playoff bracket heading into Week 17: Seahawks make improbable postseason run",
+      "source": "CBS Sports",
+      "reason": "a what-if sports piece (scenarios, projections), not news"
+    },
+    {
+      "title": "Aaron the Giant? New York move would give Rodgers the victory lap -- and final spotlight -- he's craved",
+      "source": "CBS Sports",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "NHL Power Rankings: New Year's resolution for each team as Hurricanes roll into 2027 at No. 1",
+      "source": "CBS Sports",
+      "reason": "a national rankings list with no local team in it"
+    },
+    {
+      "title": "Fantasy Football Week 17 Start 'Em & Sit 'Em Running Backs: Justice Hill overtakes Derrick Henry",
+      "source": "CBS Sports",
+      "reason": "sports betting picks or promo, not news"
+    },
+    {
+      "title": "NFL facing possible nightmare scenario in Week 17 that could kill all playoff drama",
+      "source": "CBS Sports",
+      "reason": "a what-if sports piece (scenarios, projections), not news"
+    },
+    {
+      "title": "NFL Week 17 picks, best bets: Bills cover monster spread en route to No. 1 seed, Bears edge Lions",
+      "source": "CBS Sports",
+      "reason": "sports betting picks or promo, not news"
+    },
+    {
+      "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Miami vs. Utah, College Football Playoff",
+      "source": "CBS Sports",
+      "reason": "sports betting picks or promo, not news"
+    },
+    {
+      "title": "Fantasy football rankings, projections, lineup advice, sleeper picks for Week 17 from proven model",
+      "source": "CBS Sports",
+      "reason": "sports betting picks or promo, not news"
+    },
+    {
+      "title": "Is Polymarket Legal in California? December 2026 Status",
+      "source": "CBS Sports",
+      "reason": "sports betting picks or promo, not news"
+    },
+    {
+      "title": "Micah Parsons on Aaron Rodgers-Steelers drama: 'If Aaron did it the right way, people would apologize more'",
+      "source": "CBS Sports",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Auburn vs. Louisville odds, prediction, time: 2026 Gator Bowl picks by proven model",
+      "source": "CBS Sports",
+      "reason": "sports betting picks or promo, not news"
+    },
+    {
+      "title": "College football betting promos: Get almost $4,000 in bonuses from betting apps, sportsbooks for December 30",
+      "source": "CBS Sports",
+      "reason": "sports betting picks or promo, not news"
+    },
+    {
+      "title": "Fantasy football Week 17 Start 'Em & Sit 'Em: Brock Purdy gets the nod as Justin Herbert sits",
+      "source": "CBS Sports",
+      "reason": "sports betting picks or promo, not news"
+    },
+    {
+      "title": "LeBron James vouches for Draymond Green after blockbuster trade, but will leave it up to 76ers' front office",
+      "source": "CBS Sports",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Use FanDuel promo code to get $150 bonus bets for Penn State-Kentucky, Miami-Utah in College Football Playoff",
+      "source": "CBS Sports",
+      "reason": "sports betting picks or promo, not news"
+    },
+    {
+      "title": "College football odds, picks, predictions for 2026-27 bowl season, playoffs: Computer likes Notre Dame, LSU",
+      "source": "CBS Sports",
+      "reason": "sports betting picks or promo, not news"
+    },
+    {
+      "title": "Darian Mensah was overlooked, Devon Dampier was underestimated -- now they're both undeniable",
+      "source": "CBS Sports",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "Use BetMGM bonus code CBSSPORTS to get $1,500 in bonus bets for Miami vs. Utah, College Football Playoff",
+      "source": "CBS Sports",
+      "reason": "sports betting picks or promo, not news"
+    },
+    {
+      "title": "Use DraftKings promo code to get $150 in bonus bets for Miami vs. Utah, College Football Playoff on Wednesday",
+      "source": "CBS Sports",
+      "reason": "sports betting picks or promo, not news"
+    },
+    {
+      "title": "Week 17 QB Power Rankings: Patrick Mahomes, Sam Darnold climb upwards as playoffs near",
+      "source": "CBS Sports",
+      "reason": "a national rankings list with no local team in it"
+    },
+    {
+      "title": "Upset alert for NFL Week 17: Can Jameis Winston propel Giants over Cowboys? Vikings vulnerable",
+      "source": "CBS Sports",
+      "reason": "sports betting picks or promo, not news"
+    },
+    {
+      "title": "College basketball rankings: Texas enters SEC play undefeated at 14-0 ahead of Saturday's showdown vs. Florida",
+      "source": "CBS Sports",
+      "reason": "a national rankings list with no local team in it"
+    },
+    {
+      "title": "Santos goalkeeper Diógenes dies at age 25 following boating accident in Brazil",
+      "source": "CBS Sports",
+      "reason": "national outlet, no watchlist or shared big-moment term"
+    },
+    {
+      "title": "College football score predictions for CFP and bowls in 2026-27: Model backs Oklahoma, Louisiana Tech",
+      "source": "CBS Sports",
+      "reason": "sports betting picks or promo, not news"
+    },
+    {
+      "title": "See the stories that mattered the most to Texas Tribune readers in 2026",
+      "source": "The Texas Tribune",
+      "reason": "an outlet's look back at the year, not news"
+    },
+    {
+      "title": "Exiting Chip Roy wants GOP to be the party of more than just tax cuts and business interests",
+      "source": "The Texas Tribune",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "James Talarico to serve on Senate committees addressing ICE, military and banking policy",
+      "source": "The Texas Tribune",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Read The Texas Tribune’s best data journalism of 2026",
+      "source": "The Texas Tribune",
+      "reason": "another outlet's version of a story the session skipped: A look at some of The Texas Tribune’s best reads of 2026"
+    },
+    {
+      "title": "Conservation groups ask Texas to open bidding on Boca Chica State Park as SpaceX seeks to buy it",
+      "source": "The Texas Tribune",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Legal groups sue over new immigration court deadlines they say are putting lives at risk",
+      "source": "The Texas Tribune",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Gina Hinojosa keeping Texas’ longtime disaster chief as she confronts risks from climate change",
+      "source": "The Texas Tribune",
+      "reason": "already posted"
+    },
+    {
+      "title": "After a historic year for Texas and the Tribune, we’re grateful for your support",
+      "source": "The Texas Tribune",
+      "reason": "an outlet's letter to its readers (it thanks them and asks for their support), not news"
+    },
+    {
+      "title": "A look at some of The Texas Tribune’s best reads of 2026",
+      "source": "The Texas Tribune",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "Former North Texas congressman Martin Frost, 84, dies",
+      "source": "The Texas Tribune",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Police use of force on students surges in Houston school district",
+      "source": "The Texas Tribune",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "A Texas teen’s heart stopped after years of drinking Monster. The company fought his lawsuit with research it sponsored.",
+      "source": "The Texas Tribune",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Hand recount of Texas House race finds Republican won by five votes",
+      "source": "The Texas Tribune",
+      "reason": "already posted"
+    },
+    {
+      "title": "Texas to get $127.5 million from Roblox, GM after settling privacy lawsuits",
+      "source": "The Texas Tribune",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Justice Department will seek Texas voters’ personal information as it launches probe into registration failure",
+      "source": "The Texas Tribune",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Texas farmers and ranchers relieved after Congress passes new farm bill",
+      "source": "The Texas Tribune",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "East Texas town rallies after tornado rips through homes ahead of holidays",
+      "source": "The Texas Tribune",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Texas environmental agency, employee retirement system restoring some services weeks after “cyber incidents”",
+      "source": "The Texas Tribune",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Feds release Austin man shot by ICE officer to Travis County prosecutors",
+      "source": "The Texas Tribune",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Roar of the Crowd: January 2027",
+      "source": "Texas Monthly",
+      "reason": "an opinion piece (the feed files it under Opinion), not news"
+    },
+    {
+      "title": "Abuelacore Is Off Social Media and in Your Favorite Mexican Restaurant",
+      "source": "Texas Monthly",
+      "reason": "a magazine's culture, food or travel feature, not news"
+    },
+    {
+      "title": "The Stories We Wish We’d Published This Year",
+      "source": "Texas Monthly",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "The Daily Crossword: December 30, 2026",
+      "source": "Texas Monthly",
+      "reason": "blocklist: crossword"
+    },
+    {
+      "title": "Word Wrangler: December 30, 2026",
+      "source": "Texas Monthly",
+      "reason": "blocklist: word wrangler"
+    },
+    {
+      "title": "Interview With a Screwworm",
+      "source": "Texas Monthly",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "The Fastest-Growing Little Boomtown in Texas",
+      "source": "Texas Monthly",
+      "reason": "a magazine's culture, food or travel feature, not news"
+    },
+    {
+      "title": "Texas Republicans Are Spending Their Last Weeks in Office Proving Their Anti-Corruption Critics Right",
+      "source": "Texas Monthly",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "The Daily Crossword: December 29, 2026",
+      "source": "Texas Monthly",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Word Wrangler: December 29, 2026",
+      "source": "Texas Monthly",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "The 2027 Bum Steer Awards Honor Jasmine Crockett, Elon Musk, Joe Rogan, and More!",
+      "source": "Texas Monthly",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Greg Abbott, Dan Patrick, and Ken Paxton Are Our Bum Steers of the Year!",
+      "source": "Texas Monthly",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "This Year’s Worst Moment in Texas Sports",
+      "source": "Texas Monthly",
+      "reason": "a magazine's culture, food or travel feature, not news"
+    },
+    {
+      "title": "The Texanist: Is Texas Still Texas if Liberals Are in Charge?",
+      "source": "Texas Monthly",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "The Daily Crossword: December 28, 2026",
+      "source": "Texas Monthly",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Word Wrangler: December 28, 2026",
+      "source": "Texas Monthly",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "The Daily Crossword: December 27, 2026",
+      "source": "Texas Monthly",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "The Crossword: Bum . . . Steer?",
+      "source": "Texas Monthly",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Word Wrangler: December 27, 2026",
+      "source": "Texas Monthly",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "The Daily Crossword: December 26, 2026",
+      "source": "Texas Monthly",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Word Wrangler: December 26, 2026",
+      "source": "Texas Monthly",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "The Daily Crossword: December 25, 2026",
+      "source": "Texas Monthly",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Word Wrangler: December 25, 2026",
+      "source": "Texas Monthly",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Meanwhile, in Texas: A Flamingo Gets a Leg Up in Tyler",
+      "source": "Texas Monthly",
+      "reason": "a magazine's culture, food or travel feature, not news"
+    },
+    {
+      "title": "11 Stories Texas Monthly Readers Loved in 2026",
+      "source": "Texas Monthly",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "All lanes of US-183 reopen after deadly crash near airport",
+      "source": "KXAN Austin",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "Renters face freezing nights after Austin apartment complex loses heat",
+      "source": "KXAN Austin",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "Rain or shine: Texas Longhorn fans prepare for rainy Rose Bowl 2027",
+      "source": "KXAN Austin",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "Warming up into 2027, rain chances this weekend",
+      "source": "KXAN Austin",
+      "reason": "another metro's forecast"
+    },
+    {
+      "title": "Flooding concern in California as Rose Bowl game nears",
+      "source": "KXAN Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Small-town Texas police stand to make millions locating migrant children for ICE",
+      "source": "KXAN Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Massive storm inflicts flooding in Bay Area as Southern California braces for heavy rain",
+      "source": "KXAN Austin",
+      "reason": "a station's national-news story with no Texas place in its headline"
+    },
+    {
+      "title": "Bevo makes the trip from Austin to California for Rose Bowl",
+      "source": "KXAN Austin",
+      "reason": "another metro's game: none of the teams we follow"
+    },
+    {
+      "title": "Austin police seek suspects using fake maintenance notices to steal copper cable",
+      "source": "KXAN Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Mother sentenced in connection with death of 14-year-old daughter",
+      "source": "KXAN Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "DC Studios hiring in Austin as new president expands presence in Texas",
+      "source": "KXAN Austin",
+      "reason": "another metro's local story"
+    },
+    {
+      "title": "Austin officials urge New Year's Eve safety as thousands prepare to ring in 2027",
+      "source": "KXAN Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Don Huffines suggests using billions of border reimbursement funds on self-deportation program",
+      "source": "KXAN Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Meet your ‘Coast-to-Coast Countdown 2027’ hosts",
+      "source": "KXAN Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "San Marcos City Council takes steps to oppose rocket testing at Texas State",
+      "source": "KXAN Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Welcome 2027! Here’s everything to know for Austin’s New Year celebrations",
+      "source": "KXAN Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Trumpet squirrel & mer-pigs: How a San Marcos man became a hidden legend",
+      "source": "KXAN Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Where to recycle your Christmas tree in Central Texas",
+      "source": "KXAN Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Texas comptroller asks Israel to buy back $215 million in state-owned bonds",
+      "source": "KXAN Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Modern-day Grinch? Suspect returns stolen packages on Christmas Eve, Ohio police say",
+      "source": "KXAN Austin",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "Lindsay Clancy back in court ahead of second murder trial",
+      "source": "KXAN Austin",
+      "reason": "a station's national-news story with no Texas place in its headline"
+    },
+    {
+      "title": "2 Taiwanese military jets catch fire after colliding on the ground at Tucson International Airport",
+      "source": "KXAN Austin",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "Body cam footage shows officer shoot armed suspect holding a woman hostage",
+      "source": "KXAN Austin",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "Russia hits Ukrainian military and energy sites ahead of POW swap and brief ceasefire",
+      "source": "KXAN Austin",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "Trump’s paid early access to Truth Social posts for Wall Street likely unconstitutional: Judge",
+      "source": "KXAN Austin",
+      "reason": "blocklist: trump"
+    },
+    {
+      "title": "Judge allows Elizabeth Holmes' bid to overturn conviction to move forward",
+      "source": "KXAN Austin",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "Houseboat washes up near runway at Boston’s Logan airport after nor’easter",
+      "source": "KXAN Austin",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "'Safety is our highest priority': Yosemite National Park closes as major storms take aim at California",
+      "source": "KXAN Austin",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "James Talarico to serve on Senate committees addressing ICE, military and banking policy",
+      "source": "KXAN Austin",
+      "reason": "older than 14h (The Texas Tribune ran this headline first)"
+    },
+    {
+      "title": "Expert: Cubans want change, but not necessarily U.S. military intervention",
+      "source": "KXAN Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Tolls are going up in the new year on three Houston-area roads",
+      "source": "KHOU 11 Houston",
+      "reason": "other-metro traffic, not statewide"
+    },
+    {
+      "title": "Investigators now know what sparked a Houston-area house fire that left 3 people dead",
+      "source": "KHOU 11 Houston",
+      "reason": "other-metro breaking, not statewide"
+    },
+    {
+      "title": "Attorney shares major update on man injured in Sugar Land softball assault",
+      "source": "KHOU 11 Houston",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "Houston's new short-term rental rules take effect Jan. 1. Here's what to know",
+      "source": "KHOU 11 Houston",
+      "reason": "another metro's local story"
+    },
+    {
+      "title": "Man dies after being hit by vehicle while lying in Houston roadway",
+      "source": "KHOU 11 Houston",
+      "reason": "other-metro traffic, not statewide"
+    },
+    {
+      "title": "'A sense of peace' | Houston Zoo giraffes offer unexpected comfort to ICU patient and his wife",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Police use of force on students surges in Houston ISD",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "90-year-old man kills his daughter-in-law before turning gun on himself, Brazoria County officials say",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Grandson banged on neighbor's door for help during deadly Houston house fire",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Police officers rescue elderly woman trapped inside burning Bay City apartment complex",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Endangered missing persons alert issued for teen last seen in north Houston",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "19-year-old charged after initial story in north Harris County motel shooting didn't hold up, investigators say",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Rider without helmet killed after SUV changes lanes on Barker Cypress Road, HCSO says",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Two Houston Heights families have a warning for drivers after their SUVs were stolen days before Christmas",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Mother accused of killing son in north Houston | What police say led to the shooting",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "New charges filed after violent assault at Sugar Land youth softball game",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Celebrations, protests unfold across Houston following U.S. airstrikes on Cuba",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "New year, new enforcement for Houston Airbnb and Vrbo rentals",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "HPD first blamed celebratory gunfire. Now a woman is charged with murder in a deadly Christmas shooting",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "What happened in court for the man accused of killing his wife's ex-husband in Cypress",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "City of Houston to open 20 drop-off sites for holiday tree recycling",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "21 families displaced after 2-alarm apartment fire in Greenspoint",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Train derails near Highway 146 in Baytown, railcars leaning over overpass",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Woman fires through glass door during 4 a.m. break-in, killing suspected burglar, police say",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Kristen Morris Smith disappeared in 1991. A new search with Texas EquuSearch brings renewed attention to her case",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Missing 12-year-old boy found, reunited with family, Tomball police say",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "‘Ultimate kindness’ | Atascocita teen with autism receives surprise Christmas gift from strangers",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Community rallies behind Montgomery County sergeant critically injured in hostage situation",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Memorial City Mall implements temporary rule for minors this weekend",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Houston apartment fire destroys eight units, displaces families on Christmas morning",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Man charged with murder after woman found shot to death along Grand Parkway on Christmas morning",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "LyondellBasell shuts down units at Channelview plant amid steam supply concerns",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "An invasive bug spreading across Texas could eventually impact your grocery bill",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Mother missing for 18 months makes it home for Christmas thanks to Houston police",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Body recovered from bayou in southwest Houston on Christmas morning",
+      "source": "KHOU 11 Houston",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Person in custody after early morning chase on I-35 near Downtown Austin",
+      "source": "KVUE Austin",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "'The People's Big Texas Concert' set for Auditorium Shores",
+      "source": "KVUE Austin",
+      "reason": "other-metro events, not statewide"
+    },
+    {
+      "title": "$400M data center expansion planned in Caldwell County",
+      "source": "KVUE Austin",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "1 dead after crash in southeast Austin",
+      "source": "KVUE Austin",
+      "reason": "not local enough (relevance 1 < 2)"
+    },
+    {
+      "title": "Forecast: Central Texas welcomes the new year with 70s and a Sunday storm chance",
+      "source": "KVUE Austin",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "Police seek help identifying suspects in southwest Austin copper cable theft",
+      "source": "KVUE Austin",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "New World screwworm: How to protect pets and livestock as Texas concerns grow",
+      "source": "KVUE Austin",
+      "reason": "another metro's local story"
+    },
+    {
+      "title": "Austin New Year's Eve: What to know about security measures, the clear bag policy and safety",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Democrats file bills to repeal state abortion ban, chip away at restrictions in upcoming legislative session",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Gov.-elect Hinojosa plans 'a party as big as Texas' for Inauguration Day",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "4 cows, 1 bull shot and killed in Bastrop County",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "City of Austin to open cold weather shelters again Tuesday with overnight temperatures expected in the 30s",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Gina Hinojosa keeping Texas’ longtime disaster chief as she confronts risks from climate change",
+      "source": "KVUE Austin",
+      "reason": "already posted from another outlet: Gina Hinojosa keeping Texas’ longtime disaster chief as she "
+    },
+    {
+      "title": "Austin protesters react to US airstrikes in Cuba as others celebrate military action",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Texas GOP redraw of congressional map falls far short of goal of 5 new Republican seats",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Is it AI? Texas megachurch catches mixed reviews after 'using animators' to tell story of Jesus' birth",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Here's where to recycle your Christmas tree for free in Central Texas",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Family sues Bexar County after deputies tase man with autism during mental-health crisis, alleging they mishandled the incident",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Central Texas man accused of stealing around $694K worth of cattle",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Crews extinguish abandoned structure fire in Del Valle",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "1 dead, 1 injured after crash on US 183 in northwest Austin",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "AI can speed up filmmaking | What could that mean for film crews' pay?",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "City of Plano and Dallas Stars haven’t talked since exclusive negotiating window closed in November",
+      "source": "KVUE Austin",
+      "reason": "already posted"
+    },
+    {
+      "title": "Austin first responders remain ready for emergencies while working on Christmas",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Hays County warming centers to open again Thursday night amid freezing temperatures",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "A mother's disappearance, a son in China and a Texas DNA lab: How investigators solved a decades-old mystery",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Austin man shot by ICE agent released",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Christmas stockings emptied in South Austin burglary, community steps up",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "City of Austin activates cold weather shelters Wednesday, Thursday nights",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "What will the future of the state's education savings account program look like in 2027?",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Austin resident claims $1M scratch ticket prize",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Links mentioned on KVUE News",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Indicted Austin police officer booked into custody, granted bond after October 2025 shooting",
+      "source": "KVUE Austin",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "3 travel trailer homes destroyed in southwest Bexar County fire, faulty extension cord blamed, fire marshal says",
+      "source": "KENS 5 San Antonio",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "TxDOT: Debris on roadway causes lane closure on southwest side",
+      "source": "KENS 5 San Antonio",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "Guard shoots robbery suspect who flees, crashes into two cars on west side, police say",
+      "source": "KENS 5 San Antonio",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "Holiday lights burned out? Turn those tangled strands into a little extra cash",
+      "source": "KENS 5 San Antonio",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "Man who reported machete injury taken into custody after vehicle hits fire hydrant",
+      "source": "KENS 5 San Antonio",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "Driver crashes into tree, runs from deputies during Christmas Eve pursuit, BCSO says",
+      "source": "KENS 5 San Antonio",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "Healthy SA: The natural decline of testosterone in men",
+      "source": "KENS 5 San Antonio",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "Highway dedication in Comfort honors fallen Kendall County officer Russell ‘Rusty’ Salazar",
+      "source": "KENS 5 San Antonio",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "Fire damages detached garage with living area on San Antonio’s south side",
+      "source": "KENS 5 San Antonio",
+      "reason": "other-metro breaking, not statewide"
+    },
+    {
+      "title": "Two hospitalized with cuts after altercation inside north San Antonio home",
+      "source": "KENS 5 San Antonio",
+      "reason": "another metro's local story"
+    },
+    {
+      "title": "Fetch your party animal! San Antonio Zoo plans a ‘Noon’ Year’s Eve celebration for dogs",
+      "source": "KENS 5 San Antonio",
+      "reason": "another metro's local story"
+    },
+    {
+      "title": "Man shot by ICE agent suffered stroke affecting his sight, attorney says",
+      "source": "KENS 5 San Antonio",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "Fireworks offered on social media lead deputies to stolen inventory, BCSO says",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "'Texas has lost a giant': Former Texas congressman Martin Frost dies at 84",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "More second chances: Kerr County rescue adoptions rise sharply as euthanasia declines",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Buying fireworks for New Year’s? Bexar County inspectors check more than 200 stands",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Little hands, big hearts: San Antonio preschoolers turn chore money into 5,361 food donations",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Cat dies in west side house fire; four people and dog escape",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "City of Natalia repairs water main, but boil water notice remains in effect",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Woman in wheelchair seriously injured in hit-and-run on Blanco Road, police say",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Need a little pick-me-up? 7 Brew’s Kindness Hotline serves compliments without the coffee",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Teenager injured in shooting at Bryan apartment complex",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Blue Santa offers holiday hope to San Antonio mom and four children after devastating fire",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Give your Christmas tree a second life: San Antonio recycling starts Jan. 2",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Balloon releases could bring fines up to $15,000 under proposed Texas bill",
+      "source": "KENS 5 San Antonio",
+      "reason": "same story already posted (another outlet or format): Balloon releases could bring fines up to $15,000 under propo"
+    },
+    {
+      "title": "SAFD: Apartment fire prompts arson investigation on northeast side",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Missing woman has been found, according to her family",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Help fill the bowl: Donate food or $30 for a chance at Alamo Bowl tickets Monday",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Man sentenced to life in prison after 2025 shooting that left security guard paralyzed",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Silver Alert discontinued for 69-year-old man last seen on west side",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "What San Antonio and Texas leaders are saying about US military strikes on Cuba",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Silver Alert issued for 85-year-old Richard Clune, last seen with his dog in George West",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "From Project Marvel to another possible tax rate hike, here are the San Antonio political stories we'll be following in 2027",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "SAPD officer hospitalized after rollover accident in southwest San Antonio",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Celebrate without gunfire: SAPD warns stray bullets can turn New Year’s deadly",
+      "source": "KENS 5 San Antonio",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Cowboys trail the Jaguars 20-17 at halftime",
+      "source": "WFAA Sports",
+      "reason": "an in-game score update: the final is the post"
+    },
+    {
+      "title": "Dallas Cowboys game plan vs. Jaguars not left behind at The Star, Schottenheimer says",
+      "source": "WFAA Sports",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "Cooper Flagg has 41 points, 15 assists as Mavericks rally past Suns 117-109",
+      "source": "WFAA Sports",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Cooper Flagg's 39 points, career-high 15 assists help Mavericks escape with 117-111 win over Kings",
+      "source": "WFAA Sports",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "The voice behind it: Brad Sham’s 1,000-game journey",
+      "source": "WFAA Sports",
+      "reason": "already posted"
+    },
+    {
+      "title": "What kind of weather should the traveling Longhorns fans expect at the 2027 Rose Bowl?",
+      "source": "WFAA Sports",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "No. 20 Oregon rolls past No. 16 Houston 38-16 in Alamo Bowl",
+      "source": "WFAA Sports",
+      "reason": "another metro's game: none of the teams we follow"
+    },
+    {
+      "title": "Jerry Jones says changes are coming for Cowboys, but still isn't getting more specific",
+      "source": "WFAA Sports",
+      "reason": "older than 14h: the feed re-dated a wire story (the AP's photo for it came in at 11:15 a.m. Tuesday, Dec 29)"
+    },
+    {
+      "title": "Pinto and Giroux lead the Senators past the Stars, 5-2",
+      "source": "WFAA Sports",
+      "reason": "same story already posted (another outlet or format): Pinto and Giroux lead the Senators past the Stars, 5-2"
+    },
+    {
+      "title": "Cooper Flagg's one-armed play secures 2nd triple-double as Mavs await word on biceps injury",
+      "source": "WFAA Sports",
+      "reason": "same story already posted (another outlet or format): Flagg scores 39 in 2nd triple-double; Mavs beat Heat after n"
+    },
+    {
+      "title": "Cooper Flagg scores 39 in 2nd triple-double as Mavs beat Heat 115-99 after nearly losing big lead",
+      "source": "WFAA Sports",
+      "reason": "same story already posted (another outlet or format): Flagg scores 39 in 2nd triple-double; Mavs beat Heat after n"
+    },
+    {
+      "title": "LeBron James poses with Bronny, calls out critics in family photo ahead of 42nd birthday",
+      "source": "WFAA Sports",
+      "reason": "a station's national-news story with no Texas place in its headline"
+    },
+    {
+      "title": "REPLAY: 'Ultimate Dallas Sports Show' streams daily on WFAA+ and KFAA",
+      "source": "WFAA Sports",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Anthony Davis going to Warriors and Draymond Green to Wizards in blockbuster trade, source says",
+      "source": "WFAA Sports",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "'Longhorn Legend' Annette Smith-Knight dies at 64",
+      "source": "WFAA Sports",
+      "reason": "same story already posted (another outlet or format): 'Longhorn Legend' Annette Smith-Knight dies at 64"
+    },
+    {
+      "title": "Rose Bowl matchup with Wake Forest a return to site of historic win for the Texas Longhorns",
+      "source": "WFAA Sports",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "Trevor Lawrence throws for 2 TDs in return as Jaguars hang on to beat Cowboys 30-24",
+      "source": "WFAA Sports",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Pickens has another multi-TD game and 1,000-yard season, along with an uncertain future with Cowboys",
+      "source": "WFAA Sports",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "Brian Schottenheimer's fate with Cowboys sounds sealed, but Jerry Jones isn't being specific",
+      "source": "WFAA Sports",
+      "reason": "another outlet's version of a story the session skipped: Brian Schottenheimer's fate with Cowboys sounds sealed, but "
+    },
+    {
+      "title": "No. 16 Texas Tech matches school record with 54th consecutive nonconference home win",
+      "source": "WFAA Sports",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "QB Gio Lopez has gone from struggles at North Carolina to starring for Rose Bowl-bound Wake Forest",
+      "source": "WFAA Sports",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Ana Gabriela, content creator and wife of World Cup star Julian Quiñones, has died",
+      "source": "WFAA Sports",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Couple on Christmas first date rescued on hike at Kentucky's Red River Gorge",
+      "source": "WFAA Sports",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Texas would love to get its ground game going as CFP quarterfinal looms against Wake Forest",
+      "source": "WFAA Sports",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "TCU hires former Alabama offensive coordinator Ryan Grubb and picks Spence Nowinsky to run defense",
+      "source": "WFAA Sports",
+      "reason": "the same headline as one the page posted or skipped this week: TCU hires former Alabama offensive coordinator Ryan Grubb, p"
+    },
+    {
+      "title": "Cowboys star CeeDee Lamb lets his frustation known over what he calls constant NFL fines",
+      "source": "WFAA Sports",
+      "reason": "another outlet's version of a story the session skipped: Cowboys star CeeDee Lamb lets his frustration known over wha"
+    },
+    {
+      "title": "Dallas deal for downtown Mavs arena will include millions in money sent from DART",
+      "source": "WFAA Sports",
+      "reason": "already posted"
+    },
+    {
+      "title": "Viral video helps San Antonio family find SMU tuba player who played for their son",
+      "source": "WFAA Sports",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "Luka Doncic exits Lakers game with injury",
+      "source": "WFAA Sports",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "No. 25 New Mexico beats Liberty 34-20 in Frisco Bowl for school-record 12th victory",
+      "source": "WFAA Sports",
+      "reason": "a game already posted: No. 25 New Mexico beats Liberty 34-20 in Frisco Bowl for sch"
+    },
+    {
+      "title": "Chef David Chang previews Netflix's Christmas Gameday lineup of NFL games",
+      "source": "WFAA Sports",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "How to watch all the Christmas week NFL games | Week 16",
+      "source": "WFAA Sports",
+      "reason": "a team's game notes, quotes sheet or schedule listing, not a story"
+    },
+    {
+      "title": "Nike terminates relationship with Rockets star Kevin Durant after nearly 20 years together",
+      "source": "WFAA Sports",
+      "reason": "another metro's team feature"
+    },
+    {
+      "title": "Durant attorney slams Nike's decision, saying shoe giant must explain why it terminated deal",
+      "source": "WFAA Sports",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Stars beat Flames 5-2 but lose top scorer Jason Robertson to injury",
+      "source": "WFAA Sports",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Stars scoring leader Jason Robertson leaves game vs. Calgary with lower-body injury",
+      "source": "WFAA Sports",
+      "reason": "already posted"
+    },
+    {
+      "title": "Cooper Flagg has 29 points to lead Mavericks past Warriors without Curry",
+      "source": "WFAA Sports",
+      "reason": "already posted"
+    },
+    {
+      "title": "Sports world figures we lost in 2026, from Olympic icons to pioneering champions",
+      "source": "WFAA Sports",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Rangers' Top 5 third basemen",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "a team's all-time list (the best to play for it), a history feature, not news"
+    },
+    {
+      "title": "20 exciting prospects set for professional debuts in 2027",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "FAQ on CBA negotiations between MLB and MLBPA",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Here are the breakout prospects of the year -- one for each team",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Solve today's Rangers trivia puzzle",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Best gift each team has ever received",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Rangers no-hitter history",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Rangers’ Top 5 second basemen",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "When the great Ted Williams managed Rangers in their inaugural season",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "2026 by the numbers: The Year in Prospects",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "The best Minor League promos of 2026 -- one from every organization",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Rangers' 5 best homegrown Draft picks",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Each franchise's best homegrown Draft pick",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "The youngest ranked pitching prospect in each farm system",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Rangers' all-time top 5 first basemen",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "a team's all-time list (the best to play for it), a history feature, not news"
+    },
+    {
+      "title": "Who will be the No. 1 prospect in each system one year from now?",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Rangers' first franchise no-hitter earned rookie pitcher a 33% raise on the spot",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "A history of the Rangers' home ballparks",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "Bochy's return to manage Rangers helped him earn unanimous HOF election",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "The youngest ranked hitting prospect in each farm system",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Top 5 debut seasons in Rangers history",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "a team's all-time list (the best to play for it), a history feature, not news"
+    },
+    {
+      "title": "Four-time World Series champ Bochy earns spot in Cooperstown",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Complete results of the 2026 Rule 5 Draft",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Hall call renders Baker, Bochy speechless — and grateful",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Legendary track record has Bochy set for just due in Cooperstown",
+      "source": "Texas Rangers (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Best Astros third basemen: McTaggart's take",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "another metro's team feature"
+    },
+    {
+      "title": "20 exciting prospects set for professional debuts in 2027",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "FAQ on CBA negotiations between MLB and MLBPA",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Here are the breakout prospects of the year -- one for each team",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Solve today's Astros trivia puzzle",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "another metro's team feature"
+    },
+    {
+      "title": "Best gift each team has ever received",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Revisit every Astros no-hitter",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "another metro's team feature"
+    },
+    {
+      "title": "Best second basemen in Astros history",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "another metro's team feature"
+    },
+    {
+      "title": "Astros postpone 2027 FanFest; Astros Caravan still planned",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "another metro's team feature"
+    },
+    {
+      "title": "2026 by the numbers: The Year in Prospects",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "The best Minor League promos of 2026 -- one from every organization",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Top 5 Draft picks in Astros history",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "another metro's team feature"
+    },
+    {
+      "title": "The youngest ranked pitching prospect in each farm system",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Best first basemen in Astros history: McTaggart's take",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "another metro's team feature"
+    },
+    {
+      "title": "Who will be the No. 1 prospect in each system one year from now?",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Ausmus' coaching staff for next season finalized",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "10 moments that defined Biggio's career",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "an outlet's look back at the year, not news"
+    },
+    {
+      "title": "How the Astros opened their American League era",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "another metro's team feature"
+    },
+    {
+      "title": "Cooperstown is getting a whole lot cooler thanks to Dusty, toothpicks and all",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Launch point: Best debut seasons for Astros",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "another metro's team feature"
+    },
+    {
+      "title": "Complete results of the 2026 Rule 5 Draft",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Infamous tombstone graphic gave Astros fuel for epic run to pennant in '05",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "another metro's team feature"
+    },
+    {
+      "title": "The youngest ranked hitting prospect in each farm system",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Hall call renders Baker, Bochy speechless — and grateful",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Baker, who won long-awaited championship with Astros, earns HOF selection",
+      "source": "Houston Astros (MLB.com)",
+      "reason": "another metro's team feature"
+    },
+    {
+      "title": "2026 in photos: The visuals that caught our eye",
+      "source": "Fort Worth Report",
+      "reason": "an outlet's look back at the year, not news"
+    },
+    {
+      "title": "Wedgwood Fort Worth shopping center eager to appear in Taylor Sheridan’s ‘Frisco King’",
+      "source": "Fort Worth Report",
+      "reason": "same story already posted (another outlet or format): Wedgwood Fort Worth shopping center eager to appear in Taylo"
+    },
+    {
+      "title": "Gabriel Perea Almaraz – July 19, 1954 – Dec. 28, 2026",
+      "source": "Fort Worth Report",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Will amendments to a 2025 law close concerning loopholes to gas well closures?",
+      "source": "Fort Worth Report",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Lawmakers file slew of data center bills. Two could drive fines, increase water usage transparency",
+      "source": "Fort Worth Report",
+      "reason": "same story already posted (another outlet or format): Lawmakers file slew of data center bills. Two could drive fi"
+    },
+    {
+      "title": "Leigh Van Natten Janis – Dec. 4, 1942 – Dec. 17, 2026",
+      "source": "Fort Worth Report",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Lewis McKinley Jr. – Sep 23, 1927 – Dec. 17, 2026",
+      "source": "Fort Worth Report",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Thanh Van Lam – Nov. 10, 1942 – Dec. 25, 2026",
+      "source": "Fort Worth Report",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Octavio Gallegos – May 17, 1937 – Dec. 22, 2026",
+      "source": "Fort Worth Report",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Mellow Mushroom pizzeria to close after 15 groovy years in Arlington",
+      "source": "CultureMap Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Fort Worth cheers as a top-10 Texas destination for New Year's Eve",
+      "source": "CultureMap Fort Worth",
+      "reason": "same story already posted (another outlet or format): Fort Worth cheers as a top-10 Texas destination for New Year"
+    },
+    {
+      "title": "Alice Walton, H Mart, and Convention Center top 2026 Fort Worth city news",
+      "source": "CultureMap Fort Worth",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "DFW boasts one of the 10 best job markets in Texas right now",
+      "source": "CultureMap Fort Worth",
+      "reason": "same story already posted (another outlet or format): DFW boasts one of the 10 best job markets in Texas right now"
+    },
+    {
+      "title": "These Fort Worth restaurants are serving brunch on New Year's Day 2027",
+      "source": "CultureMap Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Hill Country winery uncorks spot on list of World’s 50 Best Vineyards",
+      "source": "CultureMap Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "These are the 5 best food and drink events in Fort Worth this week",
+      "source": "CultureMap Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Best Fort Worth bars to take out-of-towners and more popular stories",
+      "source": "CultureMap Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Best Fort Worth restaurants for a New Year's Eve toast to 2026",
+      "source": "CultureMap Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "'Mr. Irrelevant' turns forgotten NFL draft pick into a big-screen hero",
+      "source": "CultureMap Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Taylor Sheridan & Ella Langley lead Fort Worth's 2026 entertainment stories",
+      "source": "CultureMap Fort Worth",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "9 big New Year's Eve celebrations around Fort Worth to ring in 2027",
+      "source": "CultureMap Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "All the best things to do in Fort Worth this Christmas weekend",
+      "source": "CultureMap Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Julianne Moore delivers Oscar-worthy performance in The Debut",
+      "source": "CultureMap Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "The 10 top Fort Worth arts stories that took center stage in 2026",
+      "source": "CultureMap Fort Worth",
+      "reason": "an outlet's look back at the year, not news"
+    },
+    {
+      "title": "Texas neuroscientist is designing high heels that put comfort first",
+      "source": "CultureMap Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Where to drink in Fort Worth right now: 6 best bars to take out-of-town guests",
+      "source": "CultureMap Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "'Jumanji: Open World' forgets what made the first 2 movies so much fun",
+      "source": "CultureMap Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Fort Worth Stockyards hotel adds new bar and patios in $10M renovation",
+      "source": "CultureMap Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Rewind",
+      "source": "Fort Worth Weekly",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Unaccounted For",
+      "source": "Fort Worth Weekly",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Ring in the New Year in Sundance Square",
+      "source": "Fort Worth Weekly",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Dirty Dozen",
+      "source": "Fort Worth Weekly",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Fort Worth agency will help one local nonprofit pursue up to $120,000 a year in free Google ads",
+      "source": "Fort Worth Business Press",
+      "reason": "a press release (its dateline carries the sender's full date, as a newsroom's does not), not news"
+    },
+    {
+      "title": "2027 Business Press Advocates for Healthcare",
+      "source": "Fort Worth Business Press",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "Casa Cabarets are a trip into magical times",
+      "source": "Fort Worth Business Press",
+      "reason": "a feature that introduces its reader to a place (\"did you know there's ...\"), not news"
+    },
+    {
+      "title": "Fort Worth’s First Fully Sober Private Club Opens 2027 With Broadway Singer Heather Petersen’s Debut",
+      "source": "Fort Worth Business Press",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Banana-Ize Your Business in 2027",
+      "source": "Fort Worth Business Press",
+      "reason": "a column's advice to the reader (the headline tells \"your business\" what to do), not news"
+    },
+    {
+      "title": "Midtex Services and Aguilar Concrete Services announce Dallas–Fort Worth partnership",
+      "source": "Fort Worth Business Press",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Evans Consulting & Construction: Building Trust, Moving Forward",
+      "source": "Fort Worth Business Press",
+      "reason": "a company's profile (its name and a slogan, filed under its own name): its ad, not news"
+    },
+    {
+      "title": "Fort Worth Zoo 2026 Wrapped",
+      "source": "Fort Worth Business Press",
+      "reason": "an outlet's look back at the year, not news"
+    },
+    {
+      "title": "How many data centers will actually be built in Texas? Grid officials are still trying to find out.",
+      "source": "Fort Worth Business Press",
+      "reason": "already posted"
+    },
+    {
+      "title": "18-wheeler hauling Pepsi strikes bridge on I-30 in downtown Dallas, injuring driver and slowing traffic",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "same story already posted (another outlet or format): 18-wheeler hauling Pepsi strikes bridge on I-30 in downtown "
+    },
+    {
+      "title": "Dallas couple watches burglary in their home while on vacation in Europe",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Dallas police hunt masked men after $10K Bishop Arts break-in",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Two juveniles arrested after Dallas police officer shot in overnight ambush",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "already posted"
+    },
+    {
+      "title": "New Year's Eve in Dallas: Fireworks, street closures and safety plans",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Cuban Americans in North Texas react with hope, concern after U.S. military strike",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Fight between brothers leads to late-night shooting at Grand Prairie apartment complex",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Affidavit details claims that Garland boxing coach exploited teens' trust to sexually abuse them",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "5 biggest Texas sports moments of 2026",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "an outlet's look back at the year, not news"
+    },
+    {
+      "title": "Bronze vases stolen from gravesites at east Fort Worth cemetery",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "same story already posted (another outlet or format): Bronze vases stolen from gravesites at east Fort Worth cemet"
+    },
+    {
+      "title": "Man walks into police station to confess after shooting family member on Christmas morning",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Driver killed while trying to push broken-down car off Sam Rayburn Tollway in Allen",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "same story already posted (another outlet or format): Driver killed while trying to push broken-down car off Sam R"
+    },
+    {
+      "title": "Feds indict 21 in $300M+ North Texas bank fraud, Spectra Bank bribery case",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "same story already posted (another outlet or format): Feds indict 21 in $300M+ North Texas bank fraud, Spectra Ban"
+    },
+    {
+      "title": "Colorado man killed in Plano Uber crash after pickup driver left earlier wreck, police say",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "already posted"
+    },
+    {
+      "title": "Carrollton man arrested, accused of wearing fake nose during armed robbery at Plano gold exchange",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Denton storage unit fire burns multiple buildings and cars",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Tire slashing spree in Little Elm: Woman caught on camera targeting Teslas, other cars",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Apparent human remains found near Denton Katy Trail",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Argyle teacher remains in ICU after being shot multiple times by boyfriend",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "North Texas traffic stop leads to arrest of armed man accused of soliciting 15-year-old on Snapchat",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "Family of teen found dead in Lake Ray Hubbard announces federal lawsuit",
+      "source": "NBC 5 DFW",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "‘It was pretty horrific' New details in suspected drunk driving fatality in Plano",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Trump likely violates Constitution with Truth Social posts fed first to Wall Street, judge says",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Dallas police unveil New Year's Eve safety plan after gunfire, traffic chaos",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Six Flags to demolish X2 coaster amid reports of injuries and deaths",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Car crashes into Fort Worth home a day after family gathered for Christmas",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Jerry: ‘There will be some changes', but Schotty's ‘passing those tests' despite lost season",
+      "source": "NBC 5 DFW",
+      "reason": "same story already posted (another outlet or format): Jerry: ‘There will be some changes', but Schotty's ‘passing "
+    },
+    {
+      "title": "How to watch NBC 5's Lone Star NYE 2027",
+      "source": "NBC 5 DFW",
+      "reason": "a team's game notes, quotes sheet or schedule listing, not a story"
+    },
+    {
+      "title": "Year in Review: A look back at North Texas moments you may have missed in 2026",
+      "source": "NBC 5 DFW",
+      "reason": "an outlet's look back at the year, not news"
+    },
+    {
+      "title": "Social media ban for children under 15 goes into effect in Greece on New Year's Day",
+      "source": "NBC 5 DFW",
+      "reason": "a station's national-news story with no Texas place in its headline"
+    },
+    {
+      "title": "61 restaurants open on New Year's Day because you probably won't feel like cooking",
+      "source": "NBC 5 DFW",
+      "reason": "a station's national-news story with no Texas place in its headline"
+    },
+    {
+      "title": "‘Dune: Part Three' set to hit Chinese cinemas despite backlash over Dalai Lama comment",
+      "source": "NBC 5 DFW",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "What is a ‘bumblebee tights moment,' and did you have one this Christmas?",
+      "source": "NBC 5 DFW",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "Can you legally shoot off fireworks in DFW? What to know ahead of New Year's Eve",
+      "source": "NBC 5 DFW",
+      "reason": "same story already posted (another outlet or format): Can you legally shoot off fireworks in DFW? What to know ahe"
+    },
+    {
+      "title": "Gucci faces backlash after executives say customers were ‘ripped off' and milked ‘like cows'",
+      "source": "NBC 5 DFW",
+      "reason": "a station's national-news story with no Texas place in its headline"
+    },
+    {
+      "title": "A 1968 rematch & Iowa's first Cotton Bowl; Notre Dame awaits in CFP quarterfinal",
+      "source": "NBC 5 DFW",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "Pentagon says China has advanced its military capabilities as concerns grow over Taiwan",
+      "source": "NBC 5 DFW",
+      "reason": "a station's national-news story with no Texas place in its headline"
+    },
+    {
+      "title": "Toolson's 14 points, Harding's double-double push TCU past Oral Roberts",
+      "source": "NBC 5 DFW",
+      "reason": "same story already posted (another outlet or format): Toolson's 14 points, Harding's double-double push TCU past O"
+    },
+    {
+      "title": "Flagg scores 39 in 2nd triple-double; Mavs beat Heat after nearly losing big lead",
+      "source": "NBC 5 DFW",
+      "reason": "same story already posted (another outlet or format): Flagg scores 39 in 2nd triple-double; Mavs beat Heat after n"
+    },
+    {
+      "title": "Flagg's one-armed play secures 2nd triple-double as Mavs await word on biceps injury",
+      "source": "NBC 5 DFW",
+      "reason": "same story already posted (another outlet or format): Flagg scores 39 in 2nd triple-double; Mavs beat Heat after n"
+    },
+    {
+      "title": "North Korean leader condemns U.S. over Cuba, says nuclear weapons expansion protects his country",
+      "source": "NBC 5 DFW",
+      "reason": "blocklist: trump"
+    },
+    {
+      "title": "Wyatt Johnston scores twice as Dallas Stars fall to Ottawa Senators",
+      "source": "NBC 5 DFW",
+      "reason": "same story already posted (another outlet or format): Pinto and Giroux lead the Senators past the Stars, 5-2"
+    },
+    {
+      "title": "Trump ‘did his duty' with Cuba strike, U.S. ambassador tells U.N.",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Hyundai and Kia settle with 50 states and D.C. over engine fire risk",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Beetles, spiders and flies, oh my! Scientists find 2,000 critter species sharing our homes",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Elizabeth Holmes' new court fight rests on ‘repackaged' failed arguments, prosecutor says",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "What happens to unused FSA money?",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Cuba strikes expose divisions among potential 2028 presidential candidates",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "IRS announces 2027 tax changes: What to know about mileage deductions, retirement savings and more",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Emilie Kiser says she was ‘blinded by rage' at husband after 3-year-old son drowned",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Starbucks planning new food items in a bid to boost afternoon sales",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Ana Gabriela Esparza Flores, wife of Mexican soccer star Julián Quiñones, dies",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Tech CEOs to testify in Democrats' first major AI hearing for new Congress",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Mexican actor Pablo Lyle now in ICE custody after release from prison",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "For first time in decades, South Korea's foreign adoptions are at zero",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Flagg plays Santa; surprises Dallas Mavericks teammates with late Christmas gift",
+      "source": "NBC 5 DFW",
+      "reason": "same story already posted (another outlet or format): Flagg plays Santa; surprises Dallas Mavericks teammates with"
+    },
+    {
+      "title": "Costco drops prices on popular products after receiving tariff refunds: Rib-eye steak, coffee and more",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Judge says Elizabeth Holmes' appeal to overturn fraud conviction can move forward",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Who is playing in NFL Week 17? Here's the full schedule",
+      "source": "NBC 5 DFW",
+      "reason": "a team's game notes, quotes sheet or schedule listing, not a story"
+    },
+    {
+      "title": "‘I'm more popular now': Trump shrugs off GOP concerns over Cuba strikes",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Holy chow! Pope Leo's new puppy is a rare exception to the Vatican's no-pets policy",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "SB 840 created a ‘new floor' for development in DFW, but law isn't set in stone",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "James Talarico made a promise to Texans. As a Washington star, can he keep it?",
+      "source": "NBC 5 DFW",
+      "reason": "a roundup column (winners and losers, takeaways), not news"
+    },
+    {
+      "title": "With Cuba strikes, Trump again seeks to assert dominance over the Western Hemisphere",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Woman shot by Oregon police officer in a parking lot was unarmed, investigators say",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Trump says Phase 1 of military strikes on Cuba ‘is not the end'",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Man, 75, charged in 1970 cold case killing of Colorado cheerleader",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Idaho investigator shares the ‘weird' thing Bryan Kohberger did during their 1st interrogation: ‘Not normal behavior'",
+      "source": "NBC 5 DFW",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Vehicle caught fire in JPS Hospital parking lot, Fort Worth Fire says",
+      "source": "WFAA",
+      "reason": "same story already posted (another outlet or format): Vehicle caught fire in JPS Hospital parking lot, Fort Worth "
+    },
+    {
+      "title": "Man killed Tuesday evening after being hit by moving car, Fort Worth police said",
+      "source": "WFAA",
+      "reason": "same story already posted (another outlet or format): Man killed Tuesday evening after being hit by moving car, Fo"
+    },
+    {
+      "title": "At 79, Plano's 'Marathon Man' has run more than 800 marathons — and isn't slowing down",
+      "source": "WFAA",
+      "reason": "another city's community feature"
+    },
+    {
+      "title": "North Texas man arrested in connection with arson investigation following police chase, officials say",
+      "source": "WFAA",
+      "reason": "same story already posted (another outlet or format): North Texas man arrested in connection with arson investigat"
+    },
+    {
+      "title": "Rowlett woman says girlfriend stranded in Cuba on her way home",
+      "source": "WFAA",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Forney ready for 2027 with its own New Year's Eve ball drop",
+      "source": "WFAA",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "James Talarico to serve on Senate committees addressing ICE, military and banking policy",
+      "source": "WFAA",
+      "reason": "older than 14h (The Texas Tribune ran this headline first)"
+    },
+    {
+      "title": "Fort Worth police urge New Year's revelers to avoid celebratory gunfire amid safety warnings",
+      "source": "WFAA",
+      "reason": "same story already posted (another outlet or format): Fort Worth police urge New Year's revelers to avoid celebrat"
+    },
+    {
+      "title": "Ground collision involving two F-16 jets reported in Arizona",
+      "source": "WFAA",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "ERCOT announces executive team changes for 2027",
+      "source": "WFAA",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Texas added more people than any state last year, still ranks 2nd most populous overall, Census Bureau says",
+      "source": "WFAA",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "‘Security and peace of mind’: Army specialist receives mortgage-free smart home in Marion",
+      "source": "WFAA",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "'A sad icky feeling' | Another Dallas business burglary caught on camera",
+      "source": "WFAA",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "Historian from UT-Arlington returned from Cuba days before strike",
+      "source": "WFAA",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Cuban Americans in North Texas celebrate after US air strike",
+      "source": "WFAA",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "'It is a miracle that we weren't home': Fire destroys historic 140-year-old Kaufman home",
+      "source": "WFAA",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Texas clears historic rape kit backlog, but delays persist",
+      "source": "WFAA",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "'We forgive them': Oak Cliff pastor's Christmas message after break-ins at her church",
+      "source": "WFAA",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Plano police: Pickup driver ran red light causing fatal crash after fleeing earlier hit-and-run",
+      "source": "WFAA",
+      "reason": "already posted"
+    },
+    {
+      "title": "Big Texas Lottery change goes into effect on Jan. 1, 2027",
+      "source": "WFAA",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Second person arrested in connection to fatal Dallas shooting, police say",
+      "source": "WFAA",
+      "reason": "already posted"
+    },
+    {
+      "title": "Multiple people hospitalized after 5-vehicle crash along North Stemmons Freeway, officials say",
+      "source": "WFAA",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Suspect turns himself in after possible road rage incident in Kaufman County, authorities say",
+      "source": "WFAA",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Family of Woman stabbed in forehead over delivery order recounts attack",
+      "source": "WFAA",
+      "reason": "already posted"
+    },
+    {
+      "title": "Snap to pay up to $500 million and revamp Snapchat for teens in social media settlement",
+      "source": "CBS News Texas",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "Cuba Live Updates: Trump says U.S. is having \"extremely good talks\" with Cuba after airstrikes",
+      "source": "CBS News Texas",
+      "reason": "an in-game score update: the final is the post"
+    },
+    {
+      "title": "Family files wrongful death lawsuit against city of Rowlett, Dallas, police detectives and DART in drowning of Daniel Erving",
+      "source": "CBS News Texas",
+      "reason": "same story already posted (another outlet or format): Family files wrongful death lawsuit against city of Rowlett,"
+    },
+    {
+      "title": "Man shot by ICE agent in San Antonio suffers stroke in hospital, lawyer says",
+      "source": "CBS News Texas",
+      "reason": "other-metro crime, not statewide"
+    },
+    {
+      "title": "New Year's Eve and New Year's Day look warm for North Texas",
+      "source": "CBS News Texas",
+      "reason": "a station's video page: a clip the page cannot show"
+    },
+    {
+      "title": "Newly elected North Texas officials to be sworn in to kick off 2027",
+      "source": "CBS News Texas",
+      "reason": "a station's video page: a clip the page cannot show"
+    },
+    {
+      "title": "Making Ends Meet: How to get ahead of filing your taxes",
+      "source": "CBS News Texas",
+      "reason": "a station's video page: a clip the page cannot show"
+    },
+    {
+      "title": "How to protect your skin this winter",
+      "source": "CBS News Texas",
+      "reason": "a station's video page: a clip the page cannot show"
+    },
+    {
+      "title": "Dallas Police Department preparing for New Year’s Eve patrols",
+      "source": "CBS News Texas",
+      "reason": "a station's video page: a clip the page cannot show"
+    },
+    {
+      "title": "DFW Airport to see thousands of travelers as holiday season wraps",
+      "source": "CBS News Texas",
+      "reason": "a station's video page: a clip the page cannot show"
+    },
+    {
+      "title": "President Trump says U.S. is having “extremely good talks” with Cuba after airstrikes",
+      "source": "CBS News Texas",
+      "reason": "a station's video page: a clip the page cannot show"
+    },
+    {
+      "title": "Netanyahu refusing to leave Israeli prime minister's residence, citing security at private home",
+      "source": "CBS News Texas",
+      "reason": "not local enough (relevance 0 < 2)"
+    },
+    {
+      "title": "Cooper Flagg drops 39-point triple-double as Mavs beat Heat 115-99",
+      "source": "CBS News Texas",
+      "reason": "same story already posted (another outlet or format): Flagg scores 39 in 2nd triple-double; Mavs beat Heat after n"
+    },
+    {
+      "title": "Video shows bird grab shrimp from inside refrigerated grocery case",
+      "source": "CBS News Texas",
+      "reason": "a station's video page: a clip the page cannot show"
+    },
+    {
+      "title": "North Texas woman stranded in Cuba after FAA halts flights​ following U.S. strike​​",
+      "source": "CBS News Texas",
+      "reason": "same story already posted (another outlet or format): A Burleson woman is stranded in Havana after a U.S. strike."
+    },
+    {
+      "title": "Rain chances return to DFW this weekend",
+      "source": "CBS News Texas",
+      "reason": "a station's video page: a clip the page cannot show"
+    },
+    {
+      "title": "North Texas woman stuck in Cuba with humanitarian group",
+      "source": "CBS News Texas",
+      "reason": "a station's video page: a clip the page cannot show"
+    },
+    {
+      "title": "Boy injured in ski accident coming home to Fort Worth",
+      "source": "CBS News Texas",
+      "reason": "a station's video page: a clip the page cannot show"
+    },
+    {
+      "title": "2 teens face charges for ambush shooting of Dallas officer: \"I'm hit multiple times\"",
+      "source": "CBS News Texas",
+      "reason": "a station's video page: a clip the page cannot show"
+    },
+    {
+      "title": "Trump likely violates Constitution by letting Wall Street pay for early Truth Social posts, judge says",
+      "source": "CBS News Texas",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Fidel Castro's daughter, living in exile, says Cuba's government needs to be \"pushed out\"",
+      "source": "CBS News Texas",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Nonprofit Heart House to close after serving children for 26 years",
+      "source": "CBS News Texas",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Hacker stole code from 2 of Google's Gemini AI models",
+      "source": "CBS News Texas",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Nissan recalls nearly 197,000 vehicles over rearview camera problem",
+      "source": "CBS News Texas",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "U.S. lawmakers warn Trump administration not to conduct military operation against Cuba",
+      "source": "CBS News Texas",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Odyssey beams back final Mars images after 25-year mission ends",
+      "source": "CBS News Texas",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Hello world!",
+      "source": "Crime Stoppers of Tarrant County",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Davidson Named Football General Manager; Support Staff Added",
+      "source": "TCU Athletics",
+      "reason": "same story already posted (another outlet or format): Davidson Named General Manager; Support Staff Added"
+    },
+    {
+      "title": "Eck Tabs Grubb, Nowinsky to Lead Offense and Defense",
+      "source": "TCU Athletics",
+      "reason": "already posted"
+    },
+    {
+      "title": "TCU Football Adds Big Ten Foe to Updated 2027 Schedule",
+      "source": "TCU Athletics",
+      "reason": "already posted"
+    },
+    {
+      "title": "Gary Patterson Inducted to College Football Hall of Fame Class of 2026",
+      "source": "TCU Athletics",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Five Horned Frogs Tabbed All-Texas Selections",
+      "source": "TCU Athletics",
+      "reason": "already posted"
+    },
+    {
+      "title": "Frogs Add 15 in Early Signing Period",
+      "source": "TCU Athletics",
+      "reason": "already posted"
+    },
+    {
+      "title": "Ten Horned Frogs Earn Big 12 Honors",
+      "source": "TCU Athletics",
+      "reason": "already posted"
+    },
+    {
+      "title": "Eck Introduction Set for Thursday, Dec. 10",
+      "source": "TCU Athletics",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Jason Eck Named TCU’s Head Football Coach",
+      "source": "TCU Athletics",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "TCU Defeated by No. 11 Texas Tech",
+      "source": "TCU Athletics",
+      "reason": "already posted"
+    },
+    {
+      "title": "Win Streak hits Seven with 78-67 win over Oral Roberts",
+      "source": "TCU Athletics (men's basketball)",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "Preview: Oral Roberts",
+      "source": "TCU Athletics (men's basketball)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Hot Shooting Leads to 99-79 Win over Huskies",
+      "source": "TCU Athletics (men's basketball)",
+      "reason": "already posted"
+    },
+    {
+      "title": "Preview: Houston Christian",
+      "source": "TCU Athletics (men's basketball)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "TCU Beats Holy Cross, 90-67",
+      "source": "TCU Athletics (men's basketball)",
+      "reason": "already posted"
+    },
+    {
+      "title": "Preview: Holy Cross",
+      "source": "TCU Athletics (men's basketball)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Big Second Half Leads to 69-53 Win over Tigers",
+      "source": "TCU Athletics (men's basketball)",
+      "reason": "already posted"
+    },
+    {
+      "title": "Preview: Clemson",
+      "source": "TCU Athletics (men's basketball)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Horned Frogs Roll Over Hornets, 88-51",
+      "source": "TCU Athletics (men's basketball)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Preview: Alabama State",
+      "source": "TCU Athletics (men's basketball)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Preview: at Iowa State",
+      "source": "TCU Athletics (women's basketball)",
+      "reason": "already posted"
+    },
+    {
+      "title": "TCU Holds off Cincinnati Behind Double-Double from Silva",
+      "source": "TCU Athletics (women's basketball)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Preview: Cincinnati",
+      "source": "TCU Athletics (women's basketball)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Campbell Notches 100th Career TCU Head Coaching Win",
+      "source": "TCU Athletics (women's basketball)",
+      "reason": "already posted"
+    },
+    {
+      "title": "Preview: Penn State",
+      "source": "TCU Athletics (women's basketball)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Somfai Scores Career-High 23 Points as No. 12 TCU Defeats UTSA",
+      "source": "TCU Athletics (women's basketball)",
+      "reason": "already posted"
+    },
+    {
+      "title": "Preview: UTSA",
+      "source": "TCU Athletics (women's basketball)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Horned Frogs Fall to No. 5 Texas at Ariat Arena",
+      "source": "TCU Athletics (women's basketball)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Preview: vs. No. 5 Texas",
+      "source": "TCU Athletics (women's basketball)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "No. 15 TCU Dials Up Defense, Defeats Memphis 69-50",
+      "source": "TCU Athletics (women's basketball)",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Homicide_Investigation_3300_Hatcher_St",
+      "source": "Fort Worth Police Department",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Homicide on 3700 block of Hardy Street",
+      "source": "Fort Worth Police Department",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Homicide Investigation on 3900 Block of E. Belknap St.",
+      "source": "Fort Worth Police Department",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "Homicide on 4200 block of Bridgestone Dr.",
+      "source": "Fort Worth Police Department",
+      "reason": "already posted"
+    },
+    {
+      "title": "Homicide Investigation - 600 Height Dr.",
+      "source": "Fort Worth Police Department",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Homicide Investigation - 1300 NE 38th St.",
+      "source": "Fort Worth Police Department",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Homicide Investigation 2600 Block of Swale Dr",
+      "source": "Fort Worth Police Department",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Homicide Investigation at 8300 block of N. Riverside Dr.",
+      "source": "Fort Worth Police Department",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Murder/Suicide at 2200 block of Whistler Creek Drive",
+      "source": "Fort Worth Police Department",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Homicide Investigation at 4300 block of Martin St.",
+      "source": "Fort Worth Police Department",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "City prepared to provide emergency overflow shelter in cold weather",
+      "source": "City of Fort Worth",
+      "reason": "already posted"
+    },
+    {
+      "title": "Fort Worth 311 now offers customer service in Spanish via text",
+      "source": "City of Fort Worth",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "Architects hired to design Fort Worth flagship library",
+      "source": "City of Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Love Shouldn’t Hurt: Officers make a difference beyond the badge",
+      "source": "City of Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Catalytic $63M project in Historic Southside breaks ground",
+      "source": "City of Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Plan and prepare: How Fort Worth readies streets for winter weather",
+      "source": "City of Fort Worth",
+      "reason": "already posted"
+    },
+    {
+      "title": "Fort Worth awarded bronze medal for health-related policies",
+      "source": "City of Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Silent Night: How to give a shelter pet a holiday getaway",
+      "source": "City of Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "Downtown traffic plan set for Convention Center construction",
+      "source": "City of Fort Worth",
+      "reason": "already posted"
+    },
+    {
+      "title": "NET Force demolishes two more nuisance properties in Fort Worth",
+      "source": "City of Fort Worth",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "See What's Inside Arlington's 150th Anniversary Time Capsule",
+      "source": "City of Arlington",
+      "reason": "same story already posted (another outlet or format): See What's Inside Arlington's 150th Anniversary Time Capsule"
+    },
+    {
+      "title": "Un Año para Recordar: Cinco Historias que Marcaron a Arlington en 2026",
+      "source": "City of Arlington",
+      "reason": "a Spanish-language notice: the page posts in English"
+    },
+    {
+      "title": "Volunteers Needed for Annual Fish Creek Cleanup Jan. 23, 2027",
+      "source": "City of Arlington",
+      "reason": "same story already posted (another outlet or format): Volunteers Needed for Annual Fish Creek Cleanup Jan. 23, 202"
+    },
+    {
+      "title": "Bring Back the Pollinators Series. Help Pollinators Survive the Winter",
+      "source": "City of Arlington",
+      "reason": "skipped by the reviewing session"
+    },
+    {
+      "title": "Report Illegal Fireworks Activity in Arlington Through City Webpage",
+      "source": "City of Arlington",
+      "reason": "already posted"
+    },
+    {
+      "title": "Cierres y Horarios para el Día de Año Nuevo 2027 en Arlington",
+      "source": "City of Arlington",
+      "reason": "a Spanish-language notice: the page posts in English"
+    },
+    {
+      "title": "Reporta el Uso Ilegal de Fuegos Artificiales en la Web de Arlington",
+      "source": "City of Arlington",
+      "reason": "a Spanish-language notice: the page posts in English"
+    },
+    {
+      "title": "Baches vs. Deterioro de las Calles: Conozca la diferencia",
+      "source": "City of Arlington",
+      "reason": "a Spanish-language notice: the page posts in English"
+    },
+    {
+      "title": "Arlington Overnight Emergency Cold Weather Shelters Open Dec. 23, 2026",
+      "source": "City of Arlington",
+      "reason": "older than 14h"
+    },
+    {
+      "title": "2027 New Year's Day Closings and Service Schedules in Arlington",
+      "source": "City of Arlington",
+      "reason": "already posted"
+    },
+    {
+      "title": "WANTED: Joshua Rodriguez",
+      "source": "Fort Worth Police Department",
+      "reason": "already posted"
+    },
+    {
+      "title": "WANTED: Kevin Hogan",
+      "source": "Fort Worth Police Department",
+      "reason": "already posted"
+    },
+    {
+      "title": "WANTED: Rafael Garcia",
+      "source": "Fort Worth Police Department",
+      "reason": "blocklist: sexual assault"
+    },
+    {
+      "title": "WANTED: Jose Sanchez Jimenez",
+      "source": "Fort Worth Police Department",
+      "reason": "blocklist: sexual assault"
+    },
+    {
+      "title": "WANTED: Kenneth Gaines",
+      "source": "Fort Worth Police Department",
+      "reason": "already posted"
+    },
+    {
+      "title": "WANTED: Bria Greer",
+      "source": "Fort Worth Police Department",
+      "reason": "already posted"
+    },
+    {
+      "title": "WANTED: Efren Hernandez-Montantes",
+      "source": "Fort Worth Police Department",
+      "reason": "already posted"
+    },
+    {
+      "title": "WANTED: Gerardo Coronado Hernandez",
+      "source": "Fort Worth Police Department",
+      "reason": "already posted"
+    },
+    {
+      "title": "WANTED: Elkin Daniel Hernandez",
+      "source": "Fort Worth Police Department",
+      "reason": "already posted"
+    },
+    {
+      "title": "WANTED: Dwight Sanders",
+      "source": "Fort Worth Police Department",
+      "reason": "already posted"
+    },
+    {
+      "title": "WANTED: Quimari Williams",
+      "source": "Arlington Police Department",
+      "reason": "already posted"
+    },
+    {
+      "title": "WANTED: Lou Ann Middleton",
+      "source": "Arlington Police Department",
+      "reason": "already posted"
+    },
+    {
+      "title": "WANTED: Amy Johnson",
+      "source": "Arlington Police Department",
+      "reason": "already posted"
+    },
+    {
+      "title": "WANTED: Edgar Castellanos",
+      "source": "Arlington Police Department",
+      "reason": "already posted"
+    },
+    {
+      "title": "WANTED: James Norris",
+      "source": "Arlington Police Department",
+      "reason": "already posted"
+    },
+    {
+      "title": "WANTED: Tina Branum",
+      "source": "Arlington Police Department",
+      "reason": "already posted"
+    },
+    {
+      "title": "WANTED: Ezequiel Montemayor",
+      "source": "Arlington Police Department",
+      "reason": "already posted"
+    },
+    {
+      "title": "WANTED: Sabrina Williams",
+      "source": "Arlington Police Department",
+      "reason": "already posted"
+    },
+    {
+      "title": "WANTED: Steven Brock",
+      "source": "Arlington Police Department",
+      "reason": "already posted"
+    },
+    {
+      "title": "WANTED: Keidasty Walton",
+      "source": "Arlington Police Department",
+      "reason": "already posted"
+    },
+    {
+      "title": "Fort Worth when it drops below 40 🥶",
+      "source": "Fort Worth Texas TV",
+      "reason": "already posted"
+    },
+    {
+      "title": "Stop Illegal Gunfire & Fireworks, featuring Mercy Mungwa | City of Fort Worth",
+      "source": "City of Fort Worth",
+      "reason": "an agency's public-service message video: a video is shared as a link, and this is not news"
+    },
+    {
+      "title": "Newly elected North Texas officials to be sworn in to kick off 2027",
+      "source": "CBS Texas",
+      "reason": "a video of a story already posted: Newly elected North Texas officials to be sworn in to kick o"
+    },
+    {
+      "title": "DFW Airport to see thousands of travelers as holiday season wraps",
+      "source": "CBS Texas",
+      "reason": "skipped by the reviewing session"
+    }
+  ],
+  "dropped_total": 637,
+  "waiting": [
+    {
+      "title": "Tarrant County medical examiner identifies 29-year-old killed in Mansfield crash",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "id": "f194e7b7641d0a90",
+      "category": "traffic",
+      "score": 1.0308,
+      "scope": "local",
+      "published": "2026-12-30T14:41:17+00:00"
+    },
+    {
+      "title": "William Shatner boldly goes to Arlington on heavy metal tour",
+      "source": "CultureMap Fort Worth",
+      "id": "a41d32f912c9ac48",
+      "category": "culture",
+      "score": 0.9432,
+      "scope": "local",
+      "published": "2026-12-30T15:41:16+00:00"
+    },
+    {
+      "title": "Marlon Wayans closes out 2026 at Addison Improv in North Texas",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "id": "ea21eb393d9b3139",
+      "category": "culture",
+      "score": 0.7779,
+      "scope": "dfw",
+      "published": "2026-12-30T15:46:30+00:00"
+    },
+    {
+      "title": "Mother of drowned Rowlett teen says justice system 'failed' her family, renews calls for homicide charges",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "id": "56dcc23b1e57a4ea",
+      "category": "crime",
+      "score": 0.7721,
+      "scope": "dfw",
+      "published": "2026-12-30T15:10:20+00:00"
+    },
+    {
+      "title": "DFW Weather update December 30",
+      "source": "WFAA",
+      "id": "d3c20ee5e0cba237",
+      "category": "weather",
+      "score": 0.7363,
+      "scope": "dfw",
+      "published": "2026-12-30T15:59:31+00:00"
+    },
+    {
+      "title": "Warming trend pushes afternoon highs into the 70s ahead of weekend cold front and storm chances",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "id": "381bcd55779d797b",
+      "category": "weather",
+      "score": 0.6067,
+      "scope": "dfw",
+      "published": "2026-12-30T12:43:01+00:00"
+    },
+    {
+      "title": "New Year's Eve and New Year's Day look warm for North Texas",
+      "source": "CBS Texas",
+      "id": "30ef3de232c8e35f",
+      "category": "weather",
+      "score": 0.6043,
+      "scope": "dfw",
+      "published": "2026-12-30T13:04:20+00:00"
+    },
+    {
+      "title": "Here comes the warmth. North Texas to see temperatures in the 70s New Year's Eve into the new year",
+      "source": "CBS News Texas",
+      "id": "b6c4967d9ecb8c92",
+      "category": "weather",
+      "score": 0.5825,
+      "scope": "dfw",
+      "published": "2026-12-30T12:18:37+00:00"
+    },
+    {
+      "title": "Texas would love to get ground game going; CFP quarterfinal looms against Deacs",
+      "source": "NBC 5 DFW",
+      "id": "8ad99d2e65a8d91a",
+      "category": "sports",
+      "score": 0.5218,
+      "scope": "texas",
+      "published": "2026-12-30T12:04:22+00:00"
+    },
+    {
+      "title": "How a Texas private school network created its own accrediting agency",
+      "source": "WFAA",
+      "id": "a6f5c6c095a802f8",
+      "category": "community",
+      "score": 0.4145,
+      "scope": "texas",
+      "published": "2026-12-30T13:35:25+00:00"
+    },
+    {
+      "title": "New Texas laws, rules taking effect in January 2027: License renewal, lottery tickets",
+      "source": "KHOU 11 Houston",
+      "id": "c295ece3a0019d4f",
+      "category": "politics",
+      "score": 0.3518,
+      "scope": "texas",
+      "published": "2026-12-30T11:42:46+00:00"
+    },
+    {
+      "title": "How a Texas private school network created its own accrediting agency",
+      "source": "The Texas Tribune",
+      "id": "eb4314db00bc7457",
+      "category": "community",
+      "score": 0.3319,
+      "scope": "texas",
+      "published": "2026-12-30T11:00:00+00:00"
+    },
+    {
+      "title": "Texas DPS is changing how Texans renew their driver's license. Here's when the new rules go into effect.",
+      "source": "KHOU 11 Houston",
+      "id": "c53b5f34cd670f44",
+      "category": "other",
+      "score": 0.3111,
+      "scope": "texas",
+      "published": "2026-12-30T13:57:49+00:00"
+    },
+    {
+      "title": "Samantha Tapp disappeared from North Texas in 2004. Her sister has never stopped searching for answers",
+      "source": "KHOU 11 Houston",
+      "id": "095b6191e500baa9",
+      "category": "other",
+      "score": 0.291,
+      "scope": "dfw",
+      "published": "2026-12-30T12:54:59+00:00"
+    },
+    {
+      "title": "Temperatures to warm across North Texas as 2026 ends; heavy rain likely by the weekend",
+      "source": "CBS News Texas",
+      "id": "96d8f9402d13db41",
+      "category": "weather",
+      "score": 0.2106,
+      "scope": "dfw",
+      "published": "2026-12-30T04:42:53+00:00"
+    },
+    {
+      "title": "Texas State Parks to host over 180 First Day Hike events",
+      "source": "KXAN Austin",
+      "id": "497566da11b52878",
+      "category": "other",
+      "score": 0.209,
+      "scope": "texas",
+      "published": "2026-12-30T11:43:58+00:00"
+    },
+    {
+      "title": "North Texas 12-year-old suffers fractured skull, traumatic brain injury in ski accident",
+      "source": "WFAA",
+      "id": "610f88ca46d42bf8",
+      "category": "other",
+      "score": 0.1726,
+      "scope": "dfw",
+      "published": "2026-12-30T04:41:47+00:00"
+    },
+    {
+      "title": "\"I'm hit multiple times\": 2 teens face charges for ambush shooting of Dallas officer",
+      "source": "CBS News Texas",
+      "id": "ff474f162226cb0f",
+      "category": "crime",
+      "score": 0.1676,
+      "scope": "dfw",
+      "published": "2026-12-30T04:18:57+00:00"
+    },
+    {
+      "title": "Arrests made after Dallas police officer shot early Tuesday",
+      "source": "WFAA",
+      "id": "bf12c68ba3685ce6",
+      "category": "crime",
+      "score": 0.1527,
+      "scope": "dfw",
+      "published": "2026-12-30T02:21:20+00:00"
+    },
+    {
+      "title": "GATEWAY FIRST BANK TAPS WELLS FARGO VETERAN BRICE KING TO HELP LEAD GROWTH IN OKLAHOMA AND TEXAS",
+      "source": "Fort Worth Business Press",
+      "id": "a879f931057e89b0",
+      "category": "business",
+      "score": 0.1425,
+      "scope": "local",
+      "published": "2026-12-30T07:15:46+00:00"
+    },
+    {
+      "title": "CBS News Texas reporter Dawn White shares her deeply personal story of almost dying from postpartum preeclampsia",
+      "source": "CBS News Texas",
+      "id": "d52127bc1ead6535",
+      "category": "other",
+      "score": 0.1202,
+      "scope": "texas",
+      "published": "2026-12-30T04:23:52+00:00"
+    },
+    {
+      "title": "Cowboys legends Jason Witten, Darren Woodson named 2027 Pro Football Hall of Fame finalists",
+      "source": "WFAA Sports",
+      "id": "c603799876ab7644",
+      "category": "sports",
+      "score": 0.1181,
+      "scope": "local",
+      "published": "2026-12-29T21:05:15+00:00"
+    },
+    {
+      "title": "Murder suspect called family, hid phone after shooting 16-year-old Dallas teen, docs show",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "id": "cbb8ef3e02033fac",
+      "category": "crime",
+      "score": 0.1027,
+      "scope": "dfw",
+      "published": "2026-12-29T22:54:58+00:00"
+    },
+    {
+      "title": "1 killed, 4 injured in crash on North Texas highway, officials say",
+      "source": "WFAA",
+      "id": "47c531f2d5027591",
+      "category": "traffic",
+      "score": 0.0741,
+      "scope": "dfw",
+      "published": "2026-12-29T17:40:24+00:00"
+    },
+    {
+      "title": "North Texas man arrested in connection to fatal shooting in apartment elevator, arrest affidavit states",
+      "source": "WFAA",
+      "id": "31a61740b9f802b5",
+      "category": "crime",
+      "score": 0.0632,
+      "scope": "dfw",
+      "published": "2026-12-29T18:43:19+00:00"
+    },
+    {
+      "title": "Man shot during Dallas robbery, police still searching for suspect",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "id": "aff8c1aa6fd8d9fd",
+      "category": "crime",
+      "score": 0.0487,
+      "scope": "dfw",
+      "published": "2026-12-29T16:27:10+00:00"
+    },
+    {
+      "title": "Sid Miller reflects on nearly 12 years as Texas agriculture commissioner in farewell letter",
+      "source": "KVUE Austin",
+      "id": "4cdc4d4dde2f65a5",
+      "category": "other",
+      "score": 0.0395,
+      "scope": "texas",
+      "published": "2026-12-29T21:17:56+00:00"
+    },
+    {
+      "title": "Are liquor stores open in Texas on New Year's Eve, New Year's Day?",
+      "source": "KHOU 11 Houston",
+      "id": "c4fa7667dda8efb7",
+      "category": "other",
+      "score": 0.0309,
+      "scope": "texas",
+      "published": "2026-12-29T17:58:24+00:00"
+    },
+    {
+      "title": "Suspects arrested after Dallas officer shot in ‘ambush'",
+      "source": "NBC 5 DFW",
+      "id": "b503bcde362ed5b9",
+      "category": "crime",
+      "score": 0.0241,
+      "scope": "dfw",
+      "published": "2026-12-29T10:23:06+00:00"
+    },
+    {
+      "title": "16 states are raising their minimum wage in 2027, while Texas remains at $7.25 ... again",
+      "source": "WFAA",
+      "id": "f611191b6c7d306c",
+      "category": "other",
+      "score": 0.0224,
+      "scope": "texas",
+      "published": "2026-12-29T13:54:52+00:00"
+    },
+    {
+      "title": "Lina Sardar Khil vanished from a Texas playground in 2021. Reward for her safe return rises to $290,000",
+      "source": "KHOU 11 Houston",
+      "id": "df583f7db8383ccd",
+      "category": "other",
+      "score": 0.0173,
+      "scope": "texas",
+      "published": "2026-12-29T14:08:41+00:00"
+    }
+  ],
+  "notes": [
+    "last post is scheduled ahead (12:41 local); new posts are spaced after it"
+  ]
+}
