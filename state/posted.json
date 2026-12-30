@@ -42,7 +42,7 @@
     "2026-12-27": 13,
     "2026-12-28": 16,
     "2026-12-29": 20,
-    "2026-12-30": 12
+    "2026-12-30": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -451,7 +451,7 @@
       "community": 1,
       "crime": 2,
       "events": 1,
-      "politics": 1,
+      "politics": 2,
       "sports": 3,
       "traffic": 2,
       "weather": 1
@@ -662,7 +662,7 @@
       "video": 2
     },
     "2026-12-30": {
-      "rss": 10,
+      "rss": 11,
       "video": 2
     }
   },
@@ -878,7 +878,7 @@
     },
     "2026-12-30": {
       "dfw": 7,
-      "local": 5
+      "local": 6
     }
   },
   "deferred": {
@@ -1064,7 +1064,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-30T11:26:00-06:00",
+  "last_post_at": "2026-12-30T11:51:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -9449,6 +9449,19 @@
       "title": "CFP rewards Wake Forest with No. 4 seed, bye over Texas; BYU gets home game",
       "url": "https://www.espn.com/college-football/story/_/id/50703619/wake-forest-gets-no-4-seed-texas-college-football-playoff"
     },
+    "e72051afb3528da0": {
+      "at": "2026-12-30T11:51:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "494313158",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5737771634328187285",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Lawmakers file slew of data center bills. Two could drive fines, increase water usage transparency",
+      "url": "https://fortworthreport.org/2026/12/29/lawmakers-file-slew-of-data-center-bills-two-could-drive-fines-increase-water-usage-transparency/"
+    },
     "e74d25a32fa210d2": {
       "at": "2026-12-14T18:58:00-06:00",
       "category": "other",
@@ -13607,7 +13620,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 732,
+  "total_posts": 733,
   "tried": {
     "095b6191e500baa9": {
       "at": "2026-12-30T15:07:17.954960+00:00",
@@ -13634,35 +13647,20 @@
       "reason": "no picture of the subject that we may use",
       "title": "Texas State Parks to host over 180 First Day Hike events"
     },
-    "586144f8e730e131": {
-      "at": "2026-12-29T15:12:33.249959+00:00",
+    "4cdc4d4dde2f65a5": {
+      "at": "2026-12-30T15:12:54.689900+00:00",
       "reason": "no picture of the subject that we may use",
-      "title": "SB 840 created a ‘new floor' for development in DFW, but law isn't set in stone"
+      "title": "Sid Miller reflects on nearly 12 years as Texas agriculture commissioner in farewell letter"
     },
     "5b6e7cc229ea4bae": {
       "at": "2026-12-30T14:12:49.824814+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Marvel Studios Is Developing a ‘Canon Map’ Database So That MCU Screenwriters Can ‘Pull Up, Access and Reference Anything’ in the Franchise"
     },
-    "628b961d13d70f02": {
-      "at": "2026-12-29T15:12:33.249959+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "No. 16 Texas Tech matches school record with 54th consecutive nonconference home win"
-    },
-    "6e97130aae4be5a6": {
-      "at": "2026-12-29T15:12:33.249959+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Texas comptroller asks Israel to buy back $215 million in state-owned bonds"
-    },
     "74e5e9e8aeaeb707": {
       "at": "2026-12-29T16:42:29.223870+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Cuban Americans in North Texas celebrate after US air strike"
-    },
-    "914b3f91e5e84723": {
-      "at": "2026-12-29T15:12:33.249959+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Six Flags Magic Mountain to Demolish X2 Coaster After Brain Injury Claims Forced Its Closure"
     },
     "a6f5c6c095a802f8": {
       "at": "2026-12-30T14:12:49.824814+00:00",
@@ -13688,6 +13686,11 @@
       "at": "2026-12-30T15:07:17.954960+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "New Texas laws, rules taking effect in January 2027: License renewal, lottery tickets"
+    },
+    "c4fa7667dda8efb7": {
+      "at": "2026-12-30T15:12:54.689900+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Are liquor stores open in Texas on New Year's Eve, New Year's Day?"
     },
     "c53b5f34cd670f44": {
       "at": "2026-12-30T14:12:49.824814+00:00",
