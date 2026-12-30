@@ -19516,3 +19516,49 @@ def test_render_1451_one_set_of_arrests_in_an_officers_shooting_three_outlets_is
                  publisher_name="dryrun")
     assert len(report.drafts) == 1, ([d.story.title for d in report.drafts], report.skipped)
     assert any(r == "same story as one already chosen this run" for _, r in report.skipped), report.skipped
+
+
+def test_render_1453_another_states_park_office_photographs_its_own_state(settings, monkeypatch):
+    """Dec 30, render 1453: KXAN's "Texas State Parks to host over 180 First Day Hike events" was drafted with Commons' "First
+    Day Hike 2026 Grayson Highlands", a ranger leading hikers over frosted balds in the Virginia mountains, credited "Virginia
+    State Parks"; caught at review and held for retry. The event's name matched, and nothing in the file's name said where.
+    A state's parks, roads, wildlife or tourism office photographs its own state: for a story set here, its file is that
+    state's picture unless the story names the state."""
+    from ftworthtv.images import providers
+    from ftworthtv.images.providers import PhotoCandidate, find_photo, other_state_land_photo
+
+    def cand(i, name, credit, alt="", places=""):
+        return PhotoCandidate(id=f"commons-{i}", url=f"https://upload.example/{name}", credit=credit, license="wikimedia-cc",
+                              provider="wikimedia", source_url=f"https://commons.wikimedia.org/wiki/File:{name}",
+                              width=4000, height=3000, alt=alt, title=name.rsplit(".", 1)[0].replace("_", " "), places=places)
+
+    title = "Texas State Parks to host over 180 First Day Hike events"
+    story = f"{title} The annual event is aimed at getting people outdoors to start the new year."
+    grayson = cand(182854999, "First_Day_Hike_2026_Grayson_Highlands.jpg",
+                   "Photo: Virginia State Parks via Wikimedia Commons (CC BY 4.0)")
+    assert other_state_land_photo(grayson, story) == "virginia"
+    for credit, state in (("Photo: Washington State Parks via Wikimedia Commons (CC BY 2.0)", "washington"),
+                          ("Photo: Oregon Department of Transportation via Wikimedia Commons (CC BY 2.0)", "oregon"),
+                          ("Photo: West Virginia Division of Natural Resources via Wikimedia Commons (CC BY 2.0)", "west virginia"),
+                          ("Photo: Kentucky State Parks via Wikimedia Commons (CC BY 2.0)", "kentucky"),
+                          ("Photo: WSDOT via Wikimedia Commons (CC BY 2.0)", "washington"),
+                          ("Photo: Missouri Department of Conservation via Wikimedia Commons (CC BY 2.0)", "missouri")):
+        assert other_state_land_photo(cand(1, "Trail.jpg", credit), story) == state, credit
+    # Texas's own offices, a person's credit, a university, a governor's office and a story that names the state keep the file
+    for credit in ("Photo: Texas Parks and Wildlife Department via Wikimedia Commons (CC BY 2.0)",
+                   "Photo: TxDOT via Wikimedia Commons (CC BY 2.0)", "Photo: Jane Doe via Wikimedia Commons (CC BY-SA 4.0)",
+                   "Photo: Virginia Tech via Wikimedia Commons (CC BY 2.0)",
+                   "Photo: Office of the Governor of Virginia via Wikimedia Commons (CC BY 2.0)"):
+        assert not other_state_land_photo(cand(2, "Trail.jpg", credit), story), credit
+    assert not other_state_land_photo(grayson, "Texas and Virginia state parks host First Day Hikes")
+    assert other_state_land_photo(cand(3, "Trail.jpg", "Photo: Virginia State Parks via Wikimedia Commons (CC BY 4.0)"),
+                                  "West Virginia state parks host First Day Hikes") == "virginia"
+    # the search refuses it for a story set here, and a national story keeps it
+    lake = cand(4, "First_Day_Hike_Lake_Mineral_Wells.jpg", "Photo: Jane Doe via Wikimedia Commons (CC BY-SA 4.0)")
+    query = [("First Day Hike", (), ("first day hike",))]
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[grayson, lake]]))
+    assert find_photo(query, settings, fallback=False, story_text=story, headline=title, home_story=True) is lake
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[grayson]]))
+    assert find_photo(query, settings, fallback=False, story_text=story, headline=title, home_story=True) is None
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[grayson]]))
+    assert find_photo(query, settings, fallback=False, story_text=story, headline=title, home_story=False) is grayson

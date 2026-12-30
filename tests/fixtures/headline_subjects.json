@@ -1906,5 +1906,19 @@
    "Mellow Mushroom Sign, Broadway, Nashville, TN (54384661175).jpg"
   ],
   "lesson": "Dec 29 (render 1433): CultureMap's story of the Arlington Mellow Mushroom closing was drafted with Commons' \"Mellow Mushroom Sign, Broadway, Nashville, TN\", the chain's sign in Nashville, because the rule that refuses another location's file only read openings; a store, restaurant or branch closing is one place too, and a file titled with somewhere the story never names is another location"
+ },
+ {
+  "title": "Texas State Parks to host over 180 First Day Hike events",
+  "body": "The annual event is aimed at getting people outdoors to start the new year.",
+  "category": "other",
+  "scope": "texas",
+  "mode": "search",
+  "search": [
+   "Texas State Parks"
+  ],
+  "rejected_credits": [
+   "Photo: Virginia State Parks via Wikimedia Commons (CC BY 4.0)"
+  ],
+  "lesson": "Dec 30 (render 1453): KXAN's story of Texas State Parks' First Day Hikes was drafted with Commons' \"First Day Hike 2026 Grayson Highlands\", credited Virginia State Parks, a hike in the Virginia mountains, because the event's name matched and nothing in the file's name said where; another state's parks, roads, wildlife or tourism office photographs its own state, so its file is refused for a story set here unless the story names that state"
  }
 ]

@@ -1368,6 +1368,44 @@ def facility_elsewhere(cand: "PhotoCandidate", story_text: str) -> bool:
     return foreign_place_photo(f"{cand.alt or ''} {cand.places or ''}", story_text)
 
 
+# Dec 30, render 1453: KXAN's "Texas State Parks to host over 180 First Day Hike events" drew Commons' "First Day Hike 2026
+# Grayson Highlands", a ranger leading hikers over frosted balds in the Virginia mountains, credited "Virginia State Parks": the
+# name of an event held in every state matched, and nothing in the file's name said where. A state's parks, roads, wildlife,
+# natural resources or tourism office photographs its own state's land: for a story set here, a file such an office of another
+# state made (its credit, title or description says so) is that state's picture, unless the story names that state. Offices
+# that photograph people (a governor's, the state police, the guard) stay out: a person is the same person in another state.
+_AGENCY_STATES = tuple(sorted(_US_STATES + ("virginia", "georgia", "washington", "indiana", "maine", "montana"), key=len, reverse=True))
+_LAND_AGENCY_RE = re.compile(
+    r"(?<![a-z])(" + "|".join(re.escape(s) for s in _AGENCY_STATES) + r")(?:\s+state)?\s+(?:"
+    r"parks?(?:\s+(?:and|&)\s+(?:recreation|wildlife|tourism))?(?:\s+(?:department|division|service|commission|system))?|"
+    r"(?:department|dept\.?|division|office|bureau)\s+of\s+(?:transportation|natural\s+resources|conservation|parks|forestry|"
+    r"tourism|wildlife|fish\s+(?:and|&)\s+(?:wildlife|game)|environmental\s+(?:quality|protection)|travel)|"
+    r"dot|(?:fish|game)\s+(?:and|&)\s+(?:wildlife|game|fish|parks)|wildlife\s+resources|natural\s+resources|forest\s+service|"
+    r"tourism)(?![a-z])", re.I)
+_LAND_AGENCY_SHORT = {"wsdot": "washington", "ncdot": "north carolina", "vdot": "virginia", "mndot": "minnesota",
+                      "penndot": "pennsylvania", "massdot": "massachusetts", "njdot": "new jersey", "nysdot": "new york",
+                      "caltrans": "california", "modot": "missouri", "indot": "indiana", "wisdot": "wisconsin", "wydot": "wyoming",
+                      "ladotd": "louisiana", "kytc": "kentucky", "nc state parks": "north carolina", "ny state parks": "new york"}
+_LAND_AGENCY_SHORT_RE = re.compile(r"(?<![a-z])(" + "|".join(re.escape(k) for k in _LAND_AGENCY_SHORT) + r")(?![a-z])", re.I)
+
+
+def other_state_land_photo(cand: "PhotoCandidate", story_text: str) -> str:
+    """The state whose parks, roads, wildlife, natural resources or tourism office made the file (its credit, title or
+    description says so), when that state is not Texas and the story never names it: "Virginia State Parks" for Texas State
+    Parks' First Day Hikes. Empty when the file is no such office's, or the story names that state."""
+    blob = re.sub(r"[_\s]+", " ", " ".join([cand.credit or "", cand.title or "", cand.alt or ""]))
+    states = [m.group(1).lower() for m in _LAND_AGENCY_RE.finditer(blob)]
+    states += [_LAND_AGENCY_SHORT[m.group(1).lower()] for m in _LAND_AGENCY_SHORT_RE.finditer(blob)]
+    story = re.sub(r"\s+", " ", fold(story_text or "")).lower()
+    for state in states:
+        if state == "virginia" and re.search(r"(?<![a-z])(?<!west )virginia(?![a-z])", story):
+            continue
+        if state != "virginia" and re.search(rf"(?<![a-z]){re.escape(state)}(?![a-z])", story):
+            continue
+        return state
+    return ""
+
+
 # Dec 8, render 662: "Bahnhof, Lärmschutzwand SO, Star Wars, 2026 Tárnok.jpg" (its description "noise barrier with murals by the
 # members of the TCH Art Association of Tárnok", its categories "Street art of Star Wars") went to Variety's story on Star Wars
 # Magic: The Gathering sets: a mural, graffiti or street art of a subject is a wall someone painted, not the subject, unless the
@@ -1476,6 +1514,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
                 continue                  # Dec 8, render 658: a Waymo test car in Munich for Waymo's Dallas service area
             if home_story and facility_elsewhere(cand, story_text):
                 continue                  # Dec 15, render 895: Lockheed Martin's Colorado campus for its Fort Worth office lease
+            if home_story and other_state_land_photo(cand, story_text):
+                continue                  # Dec 30, render 1453: Virginia State Parks' First Day Hike for Texas State Parks'
             if aircraft_from_road(cand, story_text):
                 continue                  # Dec 15, render 896: an American Airlines A320 "seen from I-395", a speck over a bridge
             if stand_in and placed_elsewhere(cand, story_text, home):
