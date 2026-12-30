@@ -19385,3 +19385,58 @@ def test_render_1441_one_citys_police_warning_told_twice_is_one_story(settings):
                  publisher_name="dryrun")
     assert len(report.drafts) == 1, ([d.story.title for d in report.drafts], report.skipped)
     assert any(r == "same story as one already chosen this run" for _, r in report.skipped), report.skipped
+
+
+def test_render_1446_a_region_headline_takes_the_tarrant_city_its_lead_names(settings):
+    """Dec 29, render 1446: WFAA's "North Texas man arrested in connection with arson investigation following police chase,
+    officials say" came with one sentence, "According to the Haltom City Police Department, officers recognized the suspect as a
+    resident of the home on fire in a car, and tried to pull them over.", scored 1 locally for Haltom City in its lead, and was
+    dropped as another city's police blotter. A headline that names the region where its city would go takes the Tarrant city
+    its lead names, and its arrest, read with the place that opens it, opens a caption that never says anyone was arrested."""
+    from ftworthtv.filters import filter_stories, lead_city_local_relevance
+    from ftworthtv.pipeline import run
+    from ftworthtv.sources.rss import parse_feed
+    from ftworthtv.state import State
+    from ftworthtv.writer import arrest_sentence
+    title = "North Texas man arrested in connection with arson investigation following police chase, officials say"
+    url = ("https://www.wfaa.com/article/news/crime/north-texas-man-arrested-in-connection-with-arson-investigation-following-"
+           "police-chase-officials-say/287-28c82973-cf37-4140-be9a-49b650905e1e")
+    dek = ("According to the Haltom City Police Department, officers recognized the suspect as a resident of the home on fire in "
+           "a car, and tried to pull them over.")
+    cfg = next(c for c in settings.sources["rss"] if "wfaa.com/feeds/syndication/rss/news/local" in c.get("url", ""))
+    now = datetime(2026, 12, 30, 12, 12, tzinfo=timezone.utc)
+
+    def item(headline: str, lead: str):
+        feed = f"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>WFAA</title>
+<item><title>{headline}</title><link>{url}</link><pubDate>Wed, 30 Dec 2026 01:43:24 GMT</pubDate>
+<description>{lead}</description></item></channel></rss>"""
+        [story] = parse_feed(cfg, feed, now)
+        return story
+
+    rel = settings.relevance
+    keywords = rel.get("keywords", [])
+    assert lead_city_local_relevance(item(title, dek), keywords) >= int(rel.get("min_relevance", 2))
+    kept, dropped = filter_stories([item(title, dek)], settings, State(settings.state_path), now)
+    assert [s.extra.get("scope") for s in kept] == ["local"], dropped
+    # a lead in another county, or one that names only the metro, keeps the story out of the local tier
+    dallas = item(title, "The man was booked into the Dallas County Jail after the chase ended in Dallas, police said.")
+    assert lead_city_local_relevance(dallas, keywords) == 0
+    metro = item(title, "The chase crossed the Dallas-Fort Worth area and ended near Dallas Fort Worth International Airport.")
+    assert lead_city_local_relevance(metro, keywords) == 0
+    # a headline that names its city is read as it always was
+    assert lead_city_local_relevance(item("Haltom City man arrested after police chase", dek), keywords) == 0
+    # the arrest, with the place that opens the headline, is the caption's first sentence
+    assert arrest_sentence(title) == ("A North Texas man has been arrested in connection with an arson investigation following a "
+                                      "police chase, officials say.")
+    assert arrest_sentence("2 Arlington men arrested after deadly stabbing") == ("Two Arlington men have been arrested after a "
+                                                                                  "deadly stabbing.")
+    assert arrest_sentence("Euless woman in custody after crash") == "A Euless woman is in custody after a crash."
+    assert arrest_sentence("Tarrant County teen arrested after high-speed chase") == ("A Tarrant County teen has been arrested "
+                                                                                      "after a high-speed chase.")
+    assert arrest_sentence("Teen driver arrested after crash") == ""          # a capitalized word that names no place
+    assert arrest_sentence("North Texas man arrested after argument") == ""   # no incident an arrest is news for
+    report = run(settings, now=now, stories=[item(title, dek)], publisher_name="dryrun")
+    [draft] = report.drafts
+    assert draft.copy.category == "crime" and draft.story.extra.get("scope") == "local", report.skipped
+    assert draft.copy.caption.startswith("A North Texas man has been arrested in connection with an arson investigation")
+    assert "Haltom City Police Department" in draft.copy.caption

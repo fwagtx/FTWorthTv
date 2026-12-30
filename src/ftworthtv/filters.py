@@ -8846,6 +8846,30 @@ def slug_local_relevance(story: Story, keywords: list[str]) -> int:
     return local_relevance(_dc.replace(story, title=f"{story.title} {slug}"), keywords)
 
 
+# Dec 29, render 1446: WFAA's "North Texas man arrested in connection with arson investigation following police chase, officials
+# say" (its one sentence: "According to the Haltom City Police Department, officers recognized the suspect as a resident of the
+# home on fire in a car, and tried to pull them over.") scored 1 locally, for Haltom City in its lead, and was dropped as another
+# city's police blotter, the rule for a Dallas break-in. A headline that names the region where its city would go ("North Texas
+# man arrested", "crash on North Texas highway") leaves the city to its story's opening, as the repeat check reads it (render
+# 1417), and a Tarrant city or county there makes the story this page's own. The metro's name ("Dallas-Fort Worth", the airport's
+# full name) is the region, never Fort Worth; a Dallas, Collin or Denton County opening keeps the story in the DFW tier
+_METRO_NAME_RE = re.compile(r"\b(?:dallas\s*(?:[-–—/]|\band\b)?\s*(?:fort|ft\.?)\s*worth|(?:fort|ft\.?)\s*worth\s*[-–—/]\s*dallas)\b"
+                            r"(?:\s+international\s+airport)?", re.I)
+
+
+def lead_city_local_relevance(story: Story, keywords: list[str]) -> int:
+    """The local score of a headline that names the region where its city would go ("North Texas man arrested ..."), with the
+    Tarrant city or county its story's opening names read as the headline's (render 1446). 0 for any other headline."""
+    if not _region_headline(story.title):
+        return 0
+    lead = _METRO_NAME_RE.sub(" ", (story.summary or "")[:400]).lower()
+    places = {kw.lower() for kw in keywords
+              if any(kw.lower() == p or kw.lower().startswith(p + " ") for p in _TARRANT_PLACES) and _place_hit(kw.lower(), lead)}
+    if not places:
+        return 0
+    return local_relevance(story, keywords) + len(places)       # each place the lead names counts as the headline's (1 point more)
+
+
 # Dec 14, render 867: Deadline's "Meg Cabot’s ‘Kissing Cowboys’ Series Adaptation In Works At Hulu With Erin & Sara Foster
 # Producing" reached the session as local sports news: the "cowboys" that scored it local was the book's title in quotes, so
 # the national gate never saw a Hulu development deal. A national outlet's headline is local for what it says, not for the
@@ -10965,6 +10989,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             # a station's headline that names no place or team is read with its link's slug, its second headline: NBC 5's
             # "Jerry: 'There will be some changes' ..." is filed under ".../cowboys-owner-gm-jerry-..." (render 1428)
             story.relevance = max(story.relevance, slug_local_relevance(story, keywords))
+        if not story.always_relevant and story.relevance < min_rel and story.source_kind == "rss" and \
+                not story.extra.get("national"):
+            # a headline that names the region where its city would go takes the Tarrant city its story opens with: WFAA's
+            # "North Texas man arrested ... following police chase" is Haltom City's, its lead says (render 1446)
+            story.relevance = max(story.relevance, lead_city_local_relevance(story, keywords))
         if not story.always_relevant and story.relevance < min_rel:
             preview = previewed_local_game(state, story, now)
             if preview:

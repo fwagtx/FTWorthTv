@@ -2911,15 +2911,46 @@ _ARREST_RE = re.compile(
     r"(?P<says>,\s*(?:police|officials|authorities|deputies|troopers|investigators)\s+says?)?\s*$", re.I)
 _ARREST_TOLD_RE = re.compile(r"\b(?:arrest(?:s|ed|ing)?|in custody|custody|booked|jailed|detained|charged|charges|"
                              r"turned (?:himself|herself|themselves) in|surrendered|apprehended|taken into)\b", re.I)
+# Dec 29, render 1446: WFAA's "North Texas man arrested in connection with arson investigation following police chase, officials
+# say" came with one sentence, "According to the Haltom City Police Department, officers recognized the suspect as a resident of
+# the home on fire in a car, and tried to pull them over.", which never says that anyone was arrested, nor for what, and the
+# caption was held as off its subject. A headline's arrest is read with the place that opens it ("North Texas man", "Fort Worth
+# woman", "Dallas County teen"), an arson or a chase is what an arrest can follow too, and a chase the headline tells bare
+# ("following police chase") takes its article
+_ARREST_PLACE_RE = re.compile(r"(?P<place>(?:(?:North|South|East|West|Central)(?:\s+Central)?\s+)?Texas|DFW|"
+                              r"(?:[A-Z][a-z]+\s+){1,2}County|(?:[A-Z][a-z]+\s+){0,2}[A-Z][a-z]+)\s+")
+_ARREST_REGIONS = ("texas", "north texas", "north central texas", "south texas", "east texas", "west texas", "central texas",
+                   "dfw")
+_BARE_EVENT_RE = re.compile(r"\b(following|after|during)\s+(?!(?:a|an|the|his|her|their|its)\s)"
+                            r"((?:police\s+|high-speed\s+)?(?:chase|pursuit|standoff|traffic stop)\b)", re.I)
+
+
+def _arrest_place(title: str) -> tuple[str, str]:
+    """('North Texas', 'man arrested ...') for 'North Texas man arrested ...': the place a headline's arrest opens with, and
+    the rest of it; ('', the headline) when it opens with no place."""
+    from .filters import _INCIDENT_CITIES
+    m = _ARREST_PLACE_RE.match(title)
+    if m:
+        low = m.group("place").lower()
+        if low in _ARREST_REGIONS or low.endswith(" county") or low in _INCIDENT_CITIES:
+            return m.group("place"), title[m.end():]
+    return "", title
 
 
 def arrest_sentence(title: str) -> str:
     """'Second person arrested in connection to fatal Dallas shooting, police say' -> 'A second person has been arrested in
     connection to a fatal Dallas shooting, police say.'; '' for a headline of any other shape."""
-    m = _ARREST_RE.match(collapse_ws(title or ""))
+    text = collapse_ws(title or "")
+    place, rest = _arrest_place(text)
+    counted = re.match(_COUNT + r"\s+", text, re.I) if not place else None
+    if counted:                                              # "2 Arlington men arrested ..." (render 1446)
+        place, after = _arrest_place(text[counted.end():])
+        rest = f"{counted.group(0)}{after}" if place else text
+    m = _ARREST_RE.match(rest)
     if not m or not (_CASUALTY_INCIDENT_RE.search(m.group("what"))
                      or re.search(r"\b(?:killings?|deaths?|murders?|homicides?|robber(?:y|ies)|assaults?|attacks?|"
-                                  r"thefts?|burglar(?:y|ies)|carjackings?|case)\b", m.group("what"), re.I)):
+                                  r"thefts?|burglar(?:y|ies)|carjackings?|case|arsons?|chases?|pursuits?)\b",
+                                  m.group("what"), re.I)):
         return ""
     who = m.group("who").lower()
     ordinal = _ARREST_ORDINALS.get((m.group("ord") or "").lower().replace("a ", "").strip(), "")
@@ -2931,19 +2962,24 @@ def arrest_sentence(title: str) -> str:
         many = n > 1
         singular = {v: k for k, v in _ARREST_NOUNS.items()}
         who = (_ARREST_NOUNS.get(who, who) if many else singular.get(who, who))
-        lead = f"{word.capitalize()} {who}" if not ordinal else f"A {ordinal} {who}"
-    elif ordinal == "another":
-        lead = f"Another {who}"
-    elif ordinal:
-        lead = f"A {ordinal} {who}"
-    elif many:
-        lead = who.capitalize()
+        named = f"{place} {who}" if place else who            # "two Fort Worth men" (render 1446)
+        lead = f"{word.capitalize()} {named}" if not ordinal else f"A {ordinal} {named}"
     else:
-        lead = f"{'An' if who[0] in 'aeiou' else 'A'} {who}"
+        named = f"{place} {who}" if place else who            # "a North Texas man" (render 1446)
+        if ordinal == "another":
+            lead = f"Another {named}"
+        elif ordinal:
+            lead = f"A {ordinal} {named}"
+        elif many:
+            lead = named[0].upper() + named[1:]
+        else:
+            vowel = named[0].lower() in "aeiou" and not named.lower().startswith(("eu", "u"))   # a Euless man, a University Park teen
+            lead = f"{'An' if vowel else 'A'} {named}"
     verb = m.group("verb").lower()
     out = f"{lead} {'have' if many else 'has'} been {verb}" if verb != "in custody" else f"{lead} {'are' if many else 'is'} in custody"
-    what = m.group("what").strip()
-    head = re.split(r"\s(?:in|on|at|near|along|outside|off|of|involving)\s", f" {what} ", maxsplit=1)[0].split()  # "killings of"
+    what = _BARE_EVENT_RE.sub(r"\1 a \2", m.group("what").strip())     # "following a police chase" (render 1446)
+    head = re.split(r"\s(?:in|on|at|near|along|outside|off|of|involving|following|after|during)\s", f" {what} ",
+                    maxsplit=1)[0].split()                                    # "killings of", "investigation following"
     if not (re.match(r"(?:a|an|the|his|her|their)\s", what, re.I) or "'s" in what or "’s" in what
             or (head and head[-1].lower().endswith("s") and not head[-1].lower().endswith("ss"))):
         what = ("an " if what[0].lower() in "aeiou" else "a ") + what
