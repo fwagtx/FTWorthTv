@@ -396,6 +396,15 @@ _BETTING_RE = re.compile(r"\b(best bets?|best picks|odds,? (?:and )?(?:picks?|pr
                          # sports text card: daily-fantasy advice is a betting column
                          r"dfs|daily fantasy|fantasy (?:picks|lineups?|rankings|sleepers|start|advice)|start[,']?\s*(?:'em|em),? sit|"
                          r"waiver wire|"
+                         # Dec 29, render 1440: CBS Sports' "Fantasy football Week 17 wide receiver preview: Malik Nabers could
+                         # break the slate vs. Dallas with Jameis" waited on the day's sports cap, and was kept for the next
+                         # day, as Cowboys news: a fantasy league's preview, rankings or projections are advice for its players,
+                         # as daily-fantasy picks are, whatever position or week they name
+                         r"fantasy (?:football|basketball|baseball|hockey)(?:\s+week \d+)?(?:\s+(?:wide receivers?|wrs?|running backs?|"
+                         r"rbs?|quarterbacks?|qbs?|tight ends?|tes?|kickers?|defenses?|d/st|idp|flex|position(?:al)?))?\s*"
+                         r"(?:previews?|rankings?|projections?|picks|sleepers|busts?|breakouts?|start|sit|advice|lineups?|outlook|"
+                         r"cheat sheets?|draft kits?|mock drafts?|waiver|streamers?|targets?|matchups?|tiers?|trade (?:values?|chart))\b|"
+                         r"^fantasy (?:football|basketball|baseball|hockey) week \d+\b|"
                          # Nov 29, render 367: CBS Sports' "College football conference championship odds: Georgia favored over Texas,
                          # Indiana a two-touchdown favorite" drafted as a sports text card: a betting line is the sportsbooks' story
                          r"(?:championship|title game|bowl|playoff|super bowl|week \d+|game|opening|futures) odds|"
@@ -425,7 +434,9 @@ _BETTING_RE = re.compile(r"\b(best bets?|best picks|odds,? (?:and )?(?:picks?|pr
                          r"(?:double-digit|heavy|big|slight|small) chalk)\b",
                          re.I)
 # a sports site's betting or prediction-market desk: CBS Sports files its Kalshi pieces under /prediction/
-_BETTING_PATHS = ("/prediction/", "/predictions/", "/betting/", "/sportsbook/", "/sportsbooks/")
+_BETTING_PATHS = ("/prediction/", "/predictions/", "/betting/", "/sportsbook/", "/sportsbooks/",
+                  # render 1440: a sports site's fantasy desk ("cbssports.com/fantasy/football/news/...") writes for its players
+                  "/fantasy/football/", "/fantasy/basketball/", "/fantasy/baseball/", "/fantasy/hockey/")
 # Dec 7, render 640: the same Seahawks-Cowboys piece named no odds in its headline; its address did ("/nfl/news/
 # seahawks-vs-cowboys-how-to-watch-odds-preview-prediction/"), and it was drafted for 9:20 p.m., two hours after the kickoff
 # it previewed. An address that names two of the betting desk's words is the betting desk's preview
@@ -1857,15 +1868,17 @@ def entertainment_interview(title: str, summary: str = "", url: str = "") -> boo
 # its 2026: the Buddhist monks' Walk for Peace, the 250th ...) was drafted for 4:50 with a firefighter before a 9/11 victims'
 # quilt and a caption that said "The Fort Worth Report was there to cover them with stories and visuals": an outlet's look back
 # at its year retells stories already told, and its picture is one of several of them. December brings many of these
+# Dec 29, render 1448: the City of Arlington's YouTube upload "City of Arlington's Top Videos of 2026" waited on the day's
+# video shares as Arlington community news: the year's top videos are the channel's look back, as its top stories or photos are
 _YEAR_LOOKBACK_TITLE_RE = re.compile(
-    r"\byear in (?:review|photos|pictures)\b|\b20\d\d in (?:review|photos|pictures|images)\b|"
-    r"\b(?:best|top|biggest|most[- ]read|defining|memorable|notable|noteworthy|unforgettable)\s+(?:local\s+)?"
-    r"(?:stories|photos|pictures|images|moments|events|headlines)\s+of\s+(?:the\s+year|20\d\d)\b|"
+    r"\byear in (?:review|photos|pictures|videos?)\b|\b20\d\d in (?:review|photos|pictures|images|videos?)\b|"
+    r"\b(?:best|top|biggest|most[- ](?:read|watched|viewed)|defining|memorable|notable|noteworthy|unforgettable)\s+(?:local\s+)?"
+    r"(?:stories|photos|pictures|images|videos|clips|moments|events|headlines)\s+of\s+(?:the\s+year|20\d\d)\b|"
     r"\blook(?:ing|s)? back (?:at|on) (?:the year|20\d\d)\b", re.I)
 _COUNTED_EVENTS_RE = re.compile(
     r"^\W*(?:the\s+)?(?:\d+|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty)\s+"
     r"(?:noteworthy|notable|memorable|biggest|defining|unforgettable|remarkable|historic|top)\s+"
-    r"(?:events|moments|stories|photos|pictures|images|headlines)\b", re.I)
+    r"(?:events|moments|stories|photos|pictures|images|videos|headlines)\b", re.I)
 _YEAR_SCOPE_RE = re.compile(r"\b(?:this year|throughout (?:the year|20\d\d)|(?:this |the )?past year|over the (?:past|last) (?:year|12 months))\b",
                             re.I)
 _COMING_UP_RE = re.compile(r"\b(?:this weekend|next week|to attend|happening|upcoming|coming up|to see|to catch|tonight)\b", re.I)
@@ -1879,7 +1892,7 @@ _COMING_UP_RE = re.compile(r"\b(?:this weekend|next week|to attend|happening|upc
 _RANKED_YEAR_LIST_RE = re.compile(
     r"^\W*(?:the\s+)?(?:(?:\d{1,2}|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|twenty-five|fifty)\s+)?"
     r"(?:top|best|biggest|most[- ](?:read|popular|viewed)|defining|memorable|notable|noteworthy|unforgettable)\s+(?:\d{1,2}\s+)?"
-    r"(?:[\w'’&.-]+\s+){0,4}?(?:stories|photos|pictures|images|moments|events|headlines)\b"
+    r"(?:[\w'’&.-]+\s+){0,4}?(?:stories|photos|pictures|images|videos|moments|events|headlines)\b"
     r"[^.:;!?]{0,60}?\b(?:of|in|from|during)\s+(?:the\s+year\b|20\d\d\b)", re.I)
 _FORWARD_LIST_RE = re.compile(r"\b(?:to watch|to expect|ahead|upcoming|coming|next year|preview|predictions?|will)\b", re.I)
 _LOOKBACK_LEAD_RE = re.compile(

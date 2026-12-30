@@ -3524,3 +3524,58 @@ def test_render_1443_a_stations_video_of_an_old_crash_and_this_weeks_holiday(set
                     extra={"scope": "local"}, published=now - timedelta(hours=1))
     kept, dropped = filter_stories([warning], settings, State(tmp_path / "warning.json"), now)
     assert not any("days ago" in r for _, r in dropped), dropped
+
+
+def test_render_1440_a_fantasy_league_preview_is_advice_not_news(settings, tmp_path):
+    """Dec 29, render 1440: CBS Sports' "Fantasy football Week 17 wide receiver preview: Malik Nabers could break the slate vs.
+    Dallas with Jameis" waited on the day's sports cap and was kept for the next day as Cowboys news. A fantasy league's preview,
+    rankings or projections, or anything filed under a sports site's fantasy desk, is advice for its players, as daily-fantasy
+    picks are; a story about a fantasy league (a fight, a lawsuit) and a team's own week preview stay news."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import betting_promo
+
+    title = "Fantasy football Week 17 wide receiver preview: Malik Nabers could break the slate vs. Dallas with Jameis"
+    for t in (title, "Fantasy Football Week 17 rankings: CeeDee Lamb a top-10 play", "Week 17 fantasy football running back rankings",
+              "Fantasy football Week 17: Five sleepers to start", "Fantasy football mock draft 2027: Cowboys receivers go early",
+              "Fantasy football Week 16 recap: Cowboys' offense carries managers"):
+        assert betting_promo(t), t
+    assert betting_promo("Cowboys' CeeDee Lamb: Expected to play Sunday", "",
+                         "https://www.cbssports.com/fantasy/football/news/cowboys-ceedee-lamb-expected-to-play-sunday/")
+    for t in ("Man charged after fight over fantasy football league turns violent, police say",
+              "DraftKings sued by California for offering daily fantasy sports contests",
+              "Cowboys Week 17 preview: What to watch against the Giants"):
+        assert not betting_promo(t), t
+    assert not betting_promo("Cowboys' CeeDee Lamb expected to play Sunday", "",
+                             "https://www.cbssports.com/nfl/news/cowboys-ceedee-lamb-expected-to-play-sunday/")
+
+    now = datetime(2026, 12, 30, 12, 12, tzinfo=timezone.utc)
+    cbs = Story(id="48d0dbc6d9b92830", source="CBS Sports", source_kind="rss", title=title,
+                summary="The Giants visit Dallas with a backup quarterback, and the wide receivers on both sides could feast.",
+                url="https://www.cbssports.com/fantasy/football/news/fantasy-football-week-17-wide-receiver-preview-malik-nabers-"
+                    "could-break-the-slate-vs-dallas-with-jameis/",
+                published=datetime(2026, 12, 29, 21, 35, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([cbs], settings, State(tmp_path / "state.json"), now)
+    assert not kept and [r for _, r in dropped] == ["sports betting picks or promo, not news"], dropped
+
+
+def test_render_1448_a_channels_top_videos_of_the_year_is_a_look_back(settings, tmp_path):
+    """Dec 29, render 1448: the City of Arlington's YouTube upload "City of Arlington's Top Videos of 2026" waited on the day's
+    video shares as Arlington community news. The year's top videos are the channel's look back at its year, as its top stories
+    and photos are; police releasing a video of a 2026 shooting, and videos to watch next year, are not."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import year_lookback
+
+    title = "City of Arlington's Top Videos of 2026"
+    for t in (title, "2026 in videos: Fort Worth's year", "Year in video", "Most-watched videos of the year",
+              "Our best videos of 2026"):
+        assert year_lookback(t), t
+    for t in ("Police release videos of 2026 shooting", "Top videos to watch before 2027", "Video shows crash on I-30",
+              "Arlington police release body camera videos from December shooting"):
+        assert not year_lookback(t), t
+
+    now = datetime(2026, 12, 30, 3, 13, tzinfo=timezone.utc)
+    video = Story(id="7c3281467d9a8e32", source="City of Arlington", source_kind="video", title=title, summary="",
+                  url="https://www.youtube.com/watch?v=pDSHTQVzQxY", published=datetime(2026, 12, 29, 17, 54, tzinfo=timezone.utc),
+                  official=True, always_relevant=True)
+    kept, dropped = filter_stories([video], settings, State(tmp_path / "state.json"), now)
+    assert not kept and [r for _, r in dropped] == ["an outlet's look back at the year, not news"], dropped
