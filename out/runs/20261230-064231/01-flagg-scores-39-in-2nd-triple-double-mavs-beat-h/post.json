@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261230-064231/01-flagg-scores-39-in-2nd-triple-double-mavs-beat-h/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261230-064231/01-flagg-scores-39-in-2nd-triple-double-mavs-beat-h/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Flagg scores 39 in 2nd triple-double; Mavs beat Heat after nearly losing big lead",
+    "caption": "Cooper Flagg’s one-armed play secures 2nd triple-double as Mavs await word on biceps injury. Cooper Flagg scored 39 points in his second career triple-double, and the Dallas Mavericks hung on for a 115-99 victory over the Miami Heat on Tuesday night after losing most of a 26-point lead in the second half.\n\nFlagg injured his right arm late in the fourth quarter, but didn’t leave the game immediately. As play continued, the reigning NBA Rookie of the Year ended up with the ball near midcourt and lost control dribbling with his left hand but managed to gather and make a pass to Naji Marshall.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/dallas-mavericks/cooper-flagg-scores-39-in-2nd-triple-double-as-mavs-beat-heat-after-nearly-losing-a-big-lead/4122939/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:American Airlines Center",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "2711df15baa971b1",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Flagg scores 39 in 2nd triple-double; Mavs beat Heat after nearly losing big lead",
+    "summary": "Cooper Flagg’s one-armed play secures 2nd triple-double as Mavs await word on biceps injury. Cooper Flagg scored 39 points in his second career triple-double, and the Dallas Mavericks hung on for a 115-99 victory over the Miami Heat on Tuesday night after losing most of a 26-point lead in the second half. Flagg injured his right arm late in the fourth quarter, but didn’t leave the game immediately. As play continued, the reigning NBA Rookie of the Year ended up with the ball near midcourt and lost control dribbling with his left hand but managed to gather and make a pass to Naji Marshall. Marshall hit a 3-pointer for a 112-97 lead with 2:53 remaining for Flagg’s 10th assist to go with 11 rebounds in Dallas’ fifth consecutive victory. Flagg, his arm hanging loosely at his side, finally came out of the game after Dallas called a timeout with 2:28 to go. He didn’t return. After the game…",
+    "url": "https://www.nbcdfw.com/news/sports/dallas-mavericks/cooper-flagg-scores-39-in-2nd-triple-double-as-mavs-beat-heat-after-nearly-losing-a-big-lead/4122939/",
+    "published": "2026-12-30T11:35:09+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/GettyImages-2312210117-e1798604747341.jpg?quality=85&strip=all&fit=4123,2323",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "dfw",
+      "page_published": "2026-12-30T05:35:09-06:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.9545
+  }
+}

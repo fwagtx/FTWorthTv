@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-30T13:32:31.128449+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261230-064231/03-texas-state-parks-to-host-over-180-first-day-hik/post.jpg",
+    "credit": "Photo: Virginia State Parks via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:First_Day_Hike_2026_Grayson_Highlands.jpg",
+    "photo_id": "commons-182854999",
+    "subject": "entity:first day hike"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261230-064231/03-texas-state-parks-to-host-over-180-first-day-hik/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Texas State Parks to host over 180 First Day Hike events",
+    "caption": "The annual event is aimed at getting people outdoors to start the new year.",
+    "first_comment": "Source: KXAN Austin https://www.kxan.com/news/texas/texas-state-parks-to-host-over-180-first-day-hike-events/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "497566da11b52878",
+    "source": "KXAN Austin",
+    "source_kind": "rss",
+    "title": "Texas State Parks to host over 180 First Day Hike events",
+    "summary": "The annual event is aimed at getting people outdoors to start the new year.",
+    "url": "https://www.kxan.com/news/texas/texas-state-parks-to-host-over-180-first-day-hike-events/",
+    "published": "2026-12-30T11:43:58+00:00",
+    "category_hint": null,
+    "image_url": "https://www.kxan.com/wp-content/uploads/sites/40/2023/11/McKinney-Falls-State-Park.png?w=900",
+    "image_credit": "Photo: KXAN Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KXAN Austin",
+      "national": false,
+      "feed_tags": [
+        "Texas",
+        "News",
+        "Top Stories"
+      ],
+      "scope": "texas"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.3518
+  }
+}
