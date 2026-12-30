@@ -1028,7 +1028,12 @@ _BETTING_NEWS_RE = re.compile(r"\b(?:sues|sued|suing|lawsuits?|indict(?:s|ed|men
                               r"arrest(?:s|ed)|bans?|banned|banning|legali[sz](?:e|es|ed|ing|ation)|illegal|unlawful|"
                               r"lawmakers|legislat(?:ure|ors?|ion|ive)|bills? (?:to|that|would)|files? (?:a )?bill|filed (?:a )?bill|"
                               r"regulators?|attorneys? general|judge|ruling|fined|settle(?:s|d|ment)|cease[- ]and[- ]desist)\b", re.I)
-_BETTING_PICKS_RE = re.compile(r"\b(?:best bets?|picks?|odds|parlays?|player props?|predictions?|against the spread)\b", re.I)
+# Dec 30, render 1469: The Verge's "Trump signs ban on prediction market gambling involving war and death" was dropped as
+# "sports betting picks or promo": "prediction" in "prediction market" read as a pundit's pick, so the ban was not news
+# about betting. A prediction market is the betting venue (Kalshi, Polymarket), as a sportsbook is, and a ban, suit or bill
+# about one is news; "Cowboys vs. Eagles prediction" is still the pundit's pick
+_BETTING_PICKS_RE = re.compile(r"\b(?:best bets?|picks?|odds|parlays?|player props?|predictions?(?![- ]markets?\b)|"
+                               r"against the spread)\b", re.I)
 _BETTING_PITCH_RE = re.compile(r"\b(?:promo codes?|bonus codes?|bonus bets?|sign[- ]?up bonus(?:es)?|in bonus(?:es)?|"
                                r"bonus of \$|\$\d[\d,]* (?:in )?bonus)", re.I)
 
@@ -1995,6 +2000,29 @@ _READERS_INTEREST_RE = re.compile(
     r"(?:interest|attention|imagination)\b", re.I)
 
 
+# Dec 30, render 1469: CultureMap's "Royalty and caviar bump Fort Worth's society scene over the top in 2026" ("Editor's note:
+# From glittering black-tie galas and foodie fetes to royal visitors and Hollywood stars, Fort Worth's 2026 social scene
+# delivered Instagram accounts full of memorable moments.") passed these rules, whose headline words never name the year's
+# stories, and reached the writer every run, whose caption check held it each time. Its address did name them
+# ("/news/society/most-popular-stories-2026-galas/"): an address that files a piece as a year's most popular, most read or
+# top stories is the outlet's year-end list, as the same words in a headline are. An address for the stories to watch in 2027
+# looks ahead and is not
+_YEAR_LIST_SLUG_RE = re.compile(r"(?:^|[-_])(?:most[-_](?:popular|read|viewed|shared|clicked)|top|best|biggest)[-_]"
+                                r"(?:stories|articles|reads|headlines|posts|news)(?:[-_]|$)")
+_SLUG_YEAR_RE = re.compile(r"(?:^|[-_])20\d\d(?:[-_]|$)")
+
+
+def year_list_address(url: str) -> bool:
+    """'https://fortworth.culturemap.com/news/society/most-popular-stories-2026-galas/': an address that names a year's most
+    popular or top stories (render 1469). '.../top-stories-to-watch-in-2027/' looks ahead and is not."""
+    path = urlsplit(url or "").path.lower()
+    slug = next((seg for seg in reversed(path.split("/")) if seg), "")
+    if not (_YEAR_LIST_SLUG_RE.search(slug) and _SLUG_YEAR_RE.search(slug)):
+        return False
+    words = re.sub(r"[-_]+", " ", slug)
+    return not (_FORWARD_LIST_RE.search(words) or _COMING_UP_RE.search(words))
+
+
 def year_close_look(title: str, summary: str = "") -> bool:
     """'As 2026 comes to a close, here's a look at Guinness World Records made in Texas throughout the year': a lead that
     closes the year and looks at what it held is a look back (render 1335). 'As 2026 winds down, here's a look at the new
@@ -2011,7 +2039,7 @@ def year_close_look(title: str, summary: str = "") -> bool:
     return bool(back) or bool(_PAST_YEAR_RE.search(f"{clause} {title or ''}"))   # "a look back at" is the year gone by
 
 
-def year_lookback(title: str, summary: str = "") -> bool:
+def year_lookback(title: str, summary: str = "", url: str = "") -> bool:
     """'Five noteworthy events through a Tarrant County lens', '2026 in photos', 'The top stories of the year': an outlet's look
     back at its year is a retrospective, not news. A counted list ('Five noteworthy events') counts when its lead speaks of the
     year gone by ('throughout 2026', 'this year'); a guide to what is coming ('5 notable events this weekend') and 'Five things
@@ -2020,8 +2048,11 @@ def year_lookback(title: str, summary: str = "") -> bool:
     2026') count too, and are dropped before they take a writer's slot (render 1193), as does a headline that names the
     year's stories ('Taylor Sheridan & Ella Langley lead Fort Worth's 2026 entertainment stories', render 1231), and an
     outlet's look at its best reads of the year ('A look at some of The Texas Tribune's best reads of 2026', or a lead that
-    offers 'the best stories we reported', render 1376)."""
+    offers 'the best stories we reported', render 1376). So does an address that files the piece as the year's most popular
+    stories ('.../most-popular-stories-2026-galas/', render 1469)."""
     t = title or ""
+    if year_list_address(url):
+        return True                         # "Royalty and caviar bump Fort Worth's society scene over the top in 2026" (1469)
     if _YEAR_LOOKBACK_TITLE_RE.search(t):
         return True
     if _RANKED_YEAR_LIST_RE.search(t) and not _COMING_UP_RE.search(t) and not _FORWARD_LIST_RE.search(t):
@@ -11179,7 +11210,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.source_kind in ("rss", "video") and contest_vote_call(story.title, story.summary or ""):
             dropped.append((story, "a call to vote in a contest, not news"))   # render 659
             continue
-        if story.source_kind in ("rss", "video") and year_lookback(story.title, story.summary or ""):
+        if story.source_kind in ("rss", "video") and year_lookback(story.title, story.summary or "", story.url or ""):
             dropped.append((story, "an outlet's look back at the year, not news"))   # render 597
             continue
         if story.source_kind in ("rss", "video") and look_back_feature(story.title):

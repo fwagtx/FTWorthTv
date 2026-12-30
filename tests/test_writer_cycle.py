@@ -20267,3 +20267,60 @@ def test_render_1466_one_wreck_told_twice_is_one_story(settings):
         state = State(settings.state_path)
         state.data["posted"], state.data["deferred"] = {}, {}
         state.save()
+
+
+def test_render_1469_an_address_that_files_the_years_most_popular_stories_is_a_look_back(settings):
+    """Dec 30, render 1469: CultureMap's "Royalty and caviar bump Fort Worth's society scene over the top in 2026" ("Editor's
+    note: From glittering black-tie galas and foodie fetes to royal visitors and Hollywood stars, Fort Worth's 2026 social scene
+    delivered Instagram accounts full of memorable moments.") passed the year-end rules, whose headline words never named the
+    year's stories, and reached the writer every run. Its address did ("/news/society/most-popular-stories-2026-galas/"): an
+    address that files a piece as a year's most popular or top stories is the outlet's year-end list."""
+    from ftworthtv.filters import filter_stories, year_list_address, year_lookback
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 30, 18, 43, tzinfo=timezone.utc)
+    title = "Royalty and caviar bump Fort Worth's society scene over the top in 2026"
+    lead = ("Editor's note: From glittering black-tie galas and foodie fetes to royal visitors and Hollywood stars, Fort Worth's "
+            "2026 social scene delivered Instagram accounts full of memorable moments.")
+    url = "https://fortworth.culturemap.com/news/society/most-popular-stories-2026-galas/"
+    assert year_list_address(url)
+    assert year_lookback(title, lead, url)
+    assert not year_lookback(title, lead)                    # the headline and lead alone never named the year's stories
+    for u in ("https://fortworth.culturemap.com/news/city-life/top-stories-of-2026/",
+              "https://example.com/news/most-read-articles-2026-fort-worth",
+              "https://example.com/sports/2026-biggest-headlines"):
+        assert year_list_address(u), u
+    # a look ahead, a list with no year, a year with no list and a top chef are not
+    for u in ("https://example.com/news/top-stories-to-watch-in-2027/",
+              "https://example.com/news/most-popular-stories/",
+              "https://fortworth.culturemap.com/news/society/2026-gala-season-opens/",
+              "https://example.com/food/top-chef-2026-winner-fort-worth",
+              ""):
+        assert not year_list_address(u), u
+    story = Story(id="28aa12fab538f137", source="CultureMap Fort Worth", source_kind="rss", title=title, summary=lead, url=url,
+                  published=now - timedelta(minutes=27), extra={"scope": "local"})
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "an outlet's look back at the year, not news", dropped
+
+
+def test_render_1469_a_ban_on_prediction_markets_is_news_about_betting_not_a_pick():
+    """Dec 30, render 1469: The Verge's "Trump signs ban on prediction market gambling involving war and death" was dropped as
+    "sports betting picks or promo, not news": "prediction" in "prediction market" read as a pundit's pick, so a ban was not
+    news about betting. A prediction market is the betting venue, as a sportsbook is; a ban, suit or bill about one is news."""
+    from ftworthtv.filters import betting_news, betting_promo
+    title = "Trump signs ban on prediction market gambling involving war and death"
+    lead = "The order bars prediction markets and sportsbooks from offering contracts on wars, attacks and deaths."
+    assert betting_news(title) and betting_news(title, lead)
+    assert not betting_promo(title, lead)
+    for t, s in (("Texas sues Kalshi over prediction market sports contracts",
+                  "The attorney general says the contracts work like an unlicensed sportsbook."),
+                 ("Texas lawmakers file bill to ban prediction markets", "Kalshi's customers in Texas could be cut off."),
+                 ("Judge blocks prediction-market contracts on college games", "")):
+        assert betting_news(t, s) and not betting_promo(t, s), t
+    # a pundit's prediction, a market's prices and a promo code are still the betting desk's
+    for t in ("Miami vs. Utah prediction, pick, odds, spread: Hurricanes, Utes clash in Fiesta Bowl CFP quarterfinal matchup",
+              "Cowboys vs. Eagles prediction, odds, picks",
+              "Prediction market odds put the Cowboys behind the Eagles",
+              "Where Cowboys playoff chances stand entering NFL Week 13, according to Kalshi"):
+        assert betting_promo(t), t
+    assert betting_promo("Texas lawmakers ban prediction markets", "Use promo code FW250 to get $250 in bonus bets.")
