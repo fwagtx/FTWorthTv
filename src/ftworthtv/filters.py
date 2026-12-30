@@ -6107,6 +6107,72 @@ def same_police_shooting(title: str, summary: str, posted_title: str) -> bool:
                 or _shot_words(_SHOT_SCENE_RE, told) & _shot_words(_SHOT_SCENE_RE, p))
 
 
+# Dec 29, render 1451: CBS News Texas's '"I'm hit multiple times": 2 teens face charges for ambush shooting of Dallas officer'
+# was held by the day's crime cap for the next morning next to WFAA's "Arrests made after Dallas police officer shot early
+# Tuesday" and NBC 5's "Suspects arrested after Dallas officer shot in 'ambush'", held the same way: one pair of arrests,
+# three outlets. same_story joined WFAA's and NBC 5's headlines but not CBS's, which shares three content words with each, so
+# the arrests would have gone out twice and taken both of the day's crime posts. Two headlines that each report arrests or
+# charges in the same kind of attack (shot, stabbed, struck) on the same kind of officer (police, deputy, trooper) in the same
+# city, within two days, are one story: the arrests are the news. A death on one side only, or a follow-up (a bond, a court
+# date, names, an indictment, a video), is a development of its own
+SAME_OFFICER_ARRESTS_HOURS = 48
+_OFFICER_ROLE = r"(?:police\s+|sheriff'?s?\s+|state\s+|patrol\s+)?(officers?|cops?|deput(?:y|ies)|troopers?|constables?)"
+_OFFICER_HARM_RES = (
+    re.compile(rf"\b{_OFFICER_ROLE}\s+(?:was\s+|were\s+|is\s+|are\s+|gets?\s+|got\s+|being\s+)?(shot(?:\s+at)?|ambushed|wounded|"
+               r"stabbed|run\s+over|struck|hit|dragged|rammed|attacked|assaulted|injured|hurt|killed|slain|gunned\s+down)\b", re.I),
+    re.compile(r"\b(shooting|ambush(?:ing)?|stabbing|killing|murder|slaying|attack|assault|wounding|death|dragging)\s+(?:of|on)\s+"
+               rf"(?:an?\s+|the\s+|two\s+|2\s+)?(?:[\w'’-]+\s+){{0,3}}?{_OFFICER_ROLE}\b", re.I),
+    re.compile(rf"\b(ambush(?:ed)?)\s+(?:on\s+)?(?:an?\s+|the\s+)?(?:[\w'’-]+\s+){{0,2}}?{_OFFICER_ROLE}\b", re.I),
+)
+_OFFICER_HARM_NORMAL = {"shot at": "shot", "shooting": "shot", "ambushed": "shot", "ambush": "shot", "ambushing": "shot",
+                        "gunned down": "killed", "stabbing": "stabbed", "run over": "struck", "hit": "struck", "dragged": "struck",
+                        "dragging": "struck", "rammed": "struck", "assaulted": "attacked", "assault": "attacked",
+                        "attack": "attacked", "wounding": "wounded", "injured": "hurt", "killing": "killed", "murder": "killed",
+                        "slaying": "killed", "slain": "killed", "death": "killed"}
+_OFFICER_ROLE_NORMAL = {"officers": "officer", "cop": "officer", "cops": "officer", "deputies": "deputy", "troopers": "trooper",
+                        "constables": "constable"}
+_ARREST_NEWS_RE = re.compile(r"\b(?:arrests?|arrested|charged|charges?|in custody|detained|apprehended|captured|booked|"
+                             r"surrender(?:s|ed)?|turn(?:s|ed)\s+(?:himself|herself|themselves)\s+in)\b", re.I)
+_ARREST_FOLLOWUP_RE = re.compile(r"\b(?:bonds?|bail|court|judge|arraign\w*|indict\w*|pleads?|plea|trial|sentenc\w*|convict\w*|"
+                                 r"guilty|verdict|identified|names?|named|mugshots?|booking photos?|video|body[- ]?cam\w*|"
+                                 r"footage|funerals?|vigils?|memorials?|honou?r\w*|returns?\s+home|released\s+from|"
+                                 r"discharged|upgraded)\b", re.I)
+_OFFICER_FATAL_RE = re.compile(r"\b(?:killed|dies|died|dead|death|slain|fatal\w*|murder\w*|gunned\s+down)\b", re.I)
+_ATTEMPTED_MURDER_RE = re.compile(r"\battempted\s+(?:capital\s+)?murder(?:ing)?\b", re.I)
+
+
+def _officer_harms(text: str) -> set[tuple[str, str]]:
+    """('officer', 'shot') for "Dallas police officer shot", "ambush shooting of Dallas officer", "officer shot in 'ambush'".
+    An attempted murder of an officer is an attack on him, not a killing."""
+    found = set()
+    text = _ATTEMPTED_MURDER_RE.sub("attack", text or "")
+    for rx in _OFFICER_HARM_RES:
+        for m in rx.finditer(text):
+            a, b = (x.lower() for x in m.groups())
+            role, harm = (a, b) if rx is _OFFICER_HARM_RES[0] else (b, a)
+            harm = re.sub(r"\s+", " ", harm)
+            found.add((_OFFICER_ROLE_NORMAL.get(role, role), _OFFICER_HARM_NORMAL.get(harm, harm)))
+    return found
+
+
+def same_officer_arrests(title: str, summary: str, posted_title: str) -> bool:
+    """One set of arrests in an attack on an officer, two outlets (render 1451): both headlines report arrests or charges, in
+    the same kind of attack on the same kind of officer, with a death on both sides or neither and no follow-up, and they share
+    the city (the new account's first sentences may supply it)."""
+    t, p = title or "", posted_title or ""
+    if not (_ARREST_NEWS_RE.search(t) and _ARREST_NEWS_RE.search(p)):
+        return False
+    if _ARREST_FOLLOWUP_RE.search(t) or _ARREST_FOLLOWUP_RE.search(p):
+        return False
+    if not _officer_harms(t) & _officer_harms(p):
+        return False
+    if bool(_OFFICER_FATAL_RE.search(_ATTEMPTED_MURDER_RE.sub(" ", t))) != \
+            bool(_OFFICER_FATAL_RE.search(_ATTEMPTED_MURDER_RE.sub(" ", p))):
+        return False
+    posted_cities, cities = _headline_cities(p), _headline_cities(t)
+    return bool(posted_cities and (cities & posted_cities if cities else _headline_cities((summary or "")[:400]) & posted_cities))
+
+
 # Dec 26, render 1331: NBC 5's "Five years after deadly Garland shooting, a mother still waits for justice" and WFAA's "Five
 # years later, Garland triple homicide suspect still at large" (both held by the day's crime cap, so due the next morning) are
 # one story: the fifth anniversary of a Garland store killing whose suspect is still sought. They share two content words,
@@ -10866,6 +10932,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         twin = state.recent_title_like(story.title, now, hours=SAME_POLICE_SHOOTING_HOURS,
                                        match=lambda x, y: same_police_shooting(x, story.summary or "", y))   # render 1326
+        if twin:
+            dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))
+            continue
+        twin = state.recent_title_like(story.title, now, hours=SAME_OFFICER_ARRESTS_HOURS,
+                                       match=lambda x, y: same_officer_arrests(x, story.summary or "", y))   # render 1451
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))
             continue

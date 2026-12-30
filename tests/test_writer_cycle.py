@@ -19440,3 +19440,79 @@ def test_render_1446_a_region_headline_takes_the_tarrant_city_its_lead_names(set
     assert draft.copy.category == "crime" and draft.story.extra.get("scope") == "local", report.skipped
     assert draft.copy.caption.startswith("A North Texas man has been arrested in connection with an arson investigation")
     assert "Haltom City Police Department" in draft.copy.caption
+
+
+def test_render_1451_one_set_of_arrests_in_an_officers_shooting_three_outlets_is_one_story(settings):
+    """Dec 29, render 1451: CBS News Texas's '"I'm hit multiple times": 2 teens face charges for ambush shooting of Dallas
+    officer' was held by the day's crime cap for the next morning next to WFAA's "Arrests made after Dallas police officer shot
+    early Tuesday" and NBC 5's "Suspects arrested after Dallas officer shot in 'ambush'", held the same way. same_story joined
+    WFAA's and NBC 5's headlines but not CBS's, so the same two arrests would have gone out twice. Another attack, another city,
+    another kind of officer, a death on one side, a follow-up (a court date, names, a video), the ambush itself without the
+    arrests, or a manhunt is another story."""
+    from ftworthtv.filters import filter_stories, same_officer_arrests, same_story
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    wfaa = "Arrests made after Dallas police officer shot early Tuesday"
+    wfaa_lead = "Police said both suspects were arrested during a traffic stop Tuesday afternoon."
+    nbc = "Suspects arrested after Dallas officer shot in ‘ambush'"
+    nbc_lead = ("A Dallas police officer was shot three times early Tuesday morning in what the Dallas police chief described as "
+                "an “ambush” in northeast Dallas. According to a Dallas Police Department statement, the Fugitive Task Force "
+                "arrested two suspects during a traffic stop around 2 p.m. Tuesday at a Dairy Queen near First Street and Miller "
+                "Road in Garland.")
+    cbs = "\"I'm hit multiple times\": 2 teens face charges for ambush shooting of Dallas officer"
+    cbs_lead = ("The urgency in the Dallas police officer's voice left little room for interpretation after being shot multiple "
+                "times early Tuesday morning.")
+    fox = "Dallas police officer ambushed, shot 3 times while responding to gunfire call near White Rock Lake"   # 7:41 am post
+    assert same_story(wfaa, nbc) and not same_story(cbs, wfaa) and not same_story(cbs, nbc)
+    for new, lead, posted in ((cbs, cbs_lead, wfaa), (cbs, cbs_lead, nbc), (wfaa, wfaa_lead, cbs), (nbc, nbc_lead, cbs),
+                              ("Teen charged with attempted capital murder in ambush of Dallas officer", "", wfaa),
+                              ("2 suspects in custody after officer shot in \"ambush\", Dallas police say", "", cbs),
+                              ("Police: 2 teens arrested after officer shot",
+                               "Two teens were arrested Tuesday after a Dallas police officer was shot.", nbc)):
+        assert same_officer_arrests(new, lead, posted), (new, posted)
+    for new, lead, posted in ((cbs, cbs_lead, fox), (wfaa, wfaa_lead, fox), (nbc, nbc_lead, fox),       # the arrests are news
+                              ("Man arrested after Dallas officer dragged by car during traffic stop", "", cbs),
+                              ("Arrest made after Fort Worth officer shot during traffic stop", "", cbs),
+                              ("2 teens charged in ambush shooting of Dallas officer appear in court", "", wfaa),
+                              ("Teens charged in shooting of Dallas officer identified", "", wfaa),
+                              ("Man charged after Dallas officer dies in shooting", "", wfaa),
+                              ("Bodycam video shows arrest of suspects in Dallas officer shooting", "", wfaa),
+                              ("Dallas deputy shot; 2 arrested", "", cbs),
+                              ("Off-duty Dallas officer arrested on assault charge", "", wfaa),
+                              ("Fort Worth police arrest 2 after off-duty officer assaulted", "", wfaa),
+                              ("Suspect arrested after Dallas police officer shot", "",
+                               "Dallas police officer shot during traffic stop, suspect at large")):
+        assert not same_officer_arrests(new, lead, posted), (new, posted)
+
+    stories = {
+        "wfaa": Story(id="bf12c68ba3685ce6", source="WFAA", source_kind="rss", title=wfaa, summary=wfaa_lead,
+                      url=("https://www.wfaa.com/article/news/local/dallas-county/dallas-officer-shot-near-white-rock-lake/"
+                           "287-8fe51f90-97ea-4698-8727-ac10479e73ff"),
+                      published=datetime(2026, 12, 30, 2, 21, 20, tzinfo=timezone.utc)),
+        "cbs": Story(id="ff474f162226cb0f", source="CBS News Texas", source_kind="rss", title=cbs, summary=cbs_lead,
+                     url="https://www.cbsnews.com/texas/news/2-teens-ambush-shooting-dallas-officer-12-29-26/",
+                     published=datetime(2026, 12, 30, 4, 18, 57, tzinfo=timezone.utc)),
+    }
+    # NBC 5's account went out first the next morning: the other two are that story
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["b503bcde362ed5b9"] = {"at": "2026-12-30T06:26:00-06:00", "category": "crime", "scope": "dfw",
+                                                "kind": "rss", "source": "NBC 5 DFW", "title": nbc}
+    for s in stories.values():
+        state.defer(s.id, s.title, "daily cap for crime reached", datetime(2026, 12, 30, 4, 44, tzinfo=timezone.utc))
+    state.save()
+    kept, dropped = filter_stories(list(stories.values()), settings, State(settings.state_path),
+                                   datetime(2026, 12, 30, 12, 45, tzinfo=timezone.utc))
+    assert not kept, [s.title for s in kept]
+    assert sorted(x.id for x, _ in dropped) == sorted(s.id for s in stories.values()), dropped
+    assert all(r.startswith("same story already posted (another outlet or format): Suspects arrested after Dallas")
+               for _, r in dropped), dropped
+    # ... and CBS's and WFAA's accounts in one run are one draft
+    state = State(settings.state_path)
+    state.data["posted"], state.data["deferred"] = {}, {}
+    state.save()
+    settings.max_posts = 3
+    report = run(settings, now=datetime(2026, 12, 30, 12, 15, tzinfo=timezone.utc), stories=list(stories.values()),
+                 publisher_name="dryrun")
+    assert len(report.drafts) == 1, ([d.story.title for d in report.drafts], report.skipped)
+    assert any(r == "same story as one already chosen this run" for _, r in report.skipped), report.skipped
