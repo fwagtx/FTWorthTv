@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=jcPPoDbkmgA",
+  "scheduled_at": "2026-12-30T14:32:37.796945+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "DFW Airport to see thousands of travelers as holiday season wraps",
+    "caption": "WATCH: DFW Airport to see thousands of travelers as holiday season wraps\n\nDFW International Airport said it expects over 259,000 passengers to fly for New Year’s weekend.\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=jcPPoDbkmgA\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "df7d6f85f4b8d16e",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "DFW Airport to see thousands of travelers as holiday season wraps",
+    "summary": "DFW International Airport said it expects over 259,000 passengers to fly for New Year’s weekend.",
+    "url": "https://www.youtube.com/watch?v=jcPPoDbkmgA",
+    "published": "2026-12-30T12:42:25+00:00",
+    "category_hint": null,
+    "image_url": "https://i3.ytimg.com/vi/jcPPoDbkmgA/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "jcPPoDbkmgA",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 6,
+      "feed_title": "CBS Texas",
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.6662
+  }
+}
