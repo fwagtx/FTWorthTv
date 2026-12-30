@@ -20069,3 +20069,84 @@ def test_render_1463_fire_guns_in_the_caption_names_the_headlines_gunfire():
     assert off_subject("Brandon Montour and Jordan Eberle scored for Seattle (12-11-2).",
                        "Wyatt Johnston has a hat trick to lead the Stars to a 4-2 win over the Kraken")
     assert off_subject("The department said the new schedule takes effect next month.", headline)
+
+
+def test_render_1465_a_familys_lawsuit_over_a_death_told_again_is_one_story(settings):
+    """Dec 30, render 1465: FOX 4's "Mother of drowned Rowlett teen says justice system 'failed' her family, renews calls for
+    homicide charges" reached the writer that afternoon and was held only by the day's crime cap, so it was deferred to the
+    next morning, five hours after CBS News Texas's "Family files wrongful death lawsuit against city of Rowlett, Dallas,
+    police detectives and DART in drowning of ..." went out. Both tell the family's news conference on its lawsuit over the
+    teen's drowning; the headlines share only the city and the drowning. A lawsuit over a death told again within two days
+    is one story; another kind of death, another city, a ruling or a charge in the case, the death itself without the
+    lawsuit, or another lawsuit with no death in it is not. (The teen's name here is made up.)"""
+    from ftworthtv.filters import filter_stories, same_lawsuit_news, same_story
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    cbs = ("Family files wrongful death lawsuit against city of Rowlett, Dallas, police detectives and DART in drowning of "
+           "Jordan Mercer")
+    cbs_lead = ("The family of an 18-year-old who drowned in Lake Ray Hubbard is filing a wrongful death lawsuit against the "
+                "city of Rowlett, Dallas, DART, the detectives involved in the case and the teens accused of evidence "
+                "tampering.")
+    fox = "Mother of drowned Rowlett teen says justice system 'failed' her family, renews calls for homicide charges"
+    fox_lead = ("The mother of 18-year-old Rowlett High School senior Jordan Mercer spoke out Wednesday after filing a federal "
+                "lawsuit, saying the justice system failed her family and renewing calls for homicide charges.")
+    nbc = "Family of teen found dead in Lake Ray Hubbard announces federal lawsuit"
+    nbc_lead = "The family of Jordan Mercer, the Rowlett teen found dead in Lake Ray Hubbard in April, filed a federal lawsuit."
+    assert not same_story(fox, cbs)
+    for new, lead, posted, posted_lead in ((fox, fox_lead, cbs, ""), (nbc, nbc_lead, cbs, ""), (nbc, nbc_lead, fox, fox_lead),
+                                           (cbs, cbs_lead, fox, fox_lead),
+                                           ("Rowlett family sues city, DART over teen's drowning in Lake Ray Hubbard", "", cbs, ""),
+                                           ("Lawsuit: Detectives ignored leads in Rowlett teen's drowning", "", cbs, "")):
+        assert same_lawsuit_news(new, lead, posted, posted_lead), (new, posted)
+    for new, lead, posted in ((fox, fox_lead, "Family files wrongful death lawsuit against Fort Worth in police shooting of "
+                                              "Casey Doe"),
+                              ("Rowlett family sues trucking company over fatal crash on I-30", "", cbs),
+                              ("Family sues Garland over drowning at city pool", "", cbs),
+                              ("Rowlett teen drowned in Lake Ray Hubbard, police say", "", cbs),           # no lawsuit in it
+                              (fox, "", cbs),                                                  # the lawsuit is not told
+                              ("Judge dismisses lawsuit over drowning of Rowlett teen", "", cbs),
+                              ("Rowlett detective charged in drowning of teen", "", cbs),
+                              ("Family sues Dallas County over inmate death in jail", "", cbs),
+                              ("Attorney general sues Fort Worth ISD over curriculum", "",
+                               "Attorney general sues Dallas ISD over curriculum")):
+        assert not same_lawsuit_news(new, lead, posted), (new, posted)
+
+    stories = {
+        "cbs": Story(id="cbs-rowlett-lawsuit", source="CBS News Texas", source_kind="rss", title=cbs, summary=cbs_lead,
+                     url="https://www.cbsnews.com/texas/news/jordan-mercer-drowning-death-rowlett-lake-ray-hubbard-lawsuit/",
+                     published=datetime(2026, 12, 30, 14, 22, 1, tzinfo=timezone.utc),
+                     extra={"feed_tags": ["Local News", "Syndicated Local"]}),
+        "fox": Story(id="fox4-rowlett-mother", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=fox, summary=fox_lead,
+                     url="https://www.fox4news.com/news/family-jordan-mercer-who-drowned-lake-ray-hubbard-demands-justice",
+                     published=datetime(2026, 12, 30, 15, 10, 20, tzinfo=timezone.utc)),
+    }
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    held = datetime(2026, 12, 30, 17, 15, tzinfo=timezone.utc)
+    next_morning = datetime(2026, 12, 31, 12, 45, tzinfo=timezone.utc)
+    # alone, FOX 4's account is news, held for the next morning
+    state = State(settings.state_path)
+    state.defer("fox4-rowlett-mother", fox, "daily cap for crime reached", held)
+    state.save()
+    kept, dropped = filter_stories([stories["fox"]], settings, State(settings.state_path), next_morning)
+    assert len(kept) == 1 and kept[0].category == "crime", dropped
+    # ... but CBS's account of the same lawsuit went out at 9:46 that morning
+    state = State(settings.state_path)
+    state.data["posted"]["b73eb3f093cfe006"] = {"at": "2026-12-30T09:46:00-06:00", "category": "crime", "scope": "dfw",
+                                                "kind": "rss", "source": "CBS News Texas", "title": cbs}
+    state.save()
+    kept, dropped = filter_stories([stories["fox"]], settings, State(settings.state_path), next_morning)
+    assert not kept and dropped[0][1].startswith("same story already posted (another outlet or format): Family files "
+                                                 "wrongful death lawsuit"), dropped
+    # ... and the two accounts in one run are one draft, whichever comes first
+    state = State(settings.state_path)
+    state.data["posted"], state.data["deferred"] = {}, {}
+    state.save()
+    settings.max_posts = 3
+    for order in (("cbs", "fox"), ("fox", "cbs")):
+        report = run(settings, now=datetime(2026, 12, 30, 15, 30, tzinfo=timezone.utc), stories=[stories[k] for k in order],
+                     publisher_name="dryrun")
+        assert len(report.drafts) == 1, (order, [d.story.title for d in report.drafts], report.skipped)
+        assert any(r == "same story as one already chosen this run" for _, r in report.skipped), (order, report.skipped)
+        state = State(settings.state_path)
+        state.data["posted"], state.data["deferred"] = {}, {}
+        state.save()

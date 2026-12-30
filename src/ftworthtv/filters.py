@@ -6341,6 +6341,54 @@ def same_anniversary(title: str, summary: str, posted_title: str) -> bool:
     return bool(ct and cp and ct & cp)
 
 
+# Dec 30, render 1465: FOX 4's "Mother of drowned Rowlett teen says justice system 'failed' her family, renews calls for
+# homicide charges" reached the writer that afternoon, held only by the day's crime cap and so deferred to the next morning,
+# five hours after CBS News Texas's "Family files wrongful death lawsuit against city of Rowlett, Dallas, police detectives
+# and DART in drowning of ..." went out. Both tell one news conference: the family's federal lawsuit over the teen's April
+# drowning (FOX 4's first sentence has the mother speaking "after filing a federal lawsuit"). The headlines share only the
+# city and the drowning, under same_story's bar, and no other matcher reads a lawsuit. A family's lawsuit over a death, told
+# again within two days, is one story: a lawsuit on both sides (the new account's first sentences may tell it), a death in
+# both headlines, the same kind of death where both say, and the same person named in full or the same city. A ruling, a
+# settlement, a trial or a charge in the case on one side only is news of its own
+SAME_LAWSUIT_HOURS = 48
+_LAWSUIT_RE = re.compile(r"\b(?:law\s?suits?|sues|sued|suing|wrongful[- ]death|(?:civil|federal|class[- ]action)\s+suits?|"
+                         r"file[sd]?\s+(?:a\s+)?suit)\b", re.I)
+_LAWSUIT_DEATH_RE = re.compile(r"\b(?:deaths?|died|dies|dead|killed|killing|drown\w*|fatal\w*|slain|homicides?)\b", re.I)
+_LAWSUIT_KINDS = (("drowning", re.compile(r"\b(?:drown\w*|found\s+dead\s+in\s+(?:a\s+|the\s+)?(?:lake|river|creek|pond|pool))\b",
+                                          re.I)),
+                  ("custody", re.compile(r"\b(?:in[- ]custody|jails?|inmates?|detention)\b", re.I)),
+                  *_ANNIVERSARY_KINDS)
+_LAWSUIT_FOLLOWUP_RE = re.compile(r"\b(?:settle\w*|dismiss\w*|rul(?:es|ed|ing)|judge|jury|jurors?|verdict|trial|appeal\w*|"
+                                  r"awarded|charged|indicted|arrested)\b", re.I)
+
+
+def _lawsuit_kinds(text: str) -> set[str]:
+    return {k for k, rx in _LAWSUIT_KINDS if rx.search(text or "")}
+
+
+def same_lawsuit_news(title: str, summary: str, posted_title: str, posted_lead: str = "") -> bool:
+    """One family's lawsuit over one death, told again (render 1465): a lawsuit in the posted headline (or its kept lead) and
+    in the new headline (or its first sentences), a death in both headlines, the same kind of death where both say, no city
+    apart, and the same person named in full, or the same city and the same kind of death. A ruling, a settlement, a trial or
+    a charge on one side only is news of its own."""
+    t, p, lead = title or "", posted_title or "", (summary or "")[:400]
+    if not ((_LAWSUIT_RE.search(p) or _LAWSUIT_RE.search(posted_lead or "")) and _LAWSUIT_DEATH_RE.search(p)):
+        return False
+    if not ((_LAWSUIT_RE.search(t) or _LAWSUIT_RE.search(lead)) and _LAWSUIT_DEATH_RE.search(t)):
+        return False
+    if bool(_LAWSUIT_FOLLOWUP_RE.search(t)) != bool(_LAWSUIT_FOLLOWUP_RE.search(p)):
+        return False                          # the case's ruling, settlement or charge is news of its own
+    kt, kp = _lawsuit_kinds(t) or _lawsuit_kinds(lead), _lawsuit_kinds(p) or _lawsuit_kinds(posted_lead)
+    if kt and kp and not kt & kp:
+        return False                          # a drowning's lawsuit, a crash's lawsuit: two cases
+    ct, cp = _headline_cities(t) or _headline_cities(lead), _headline_cities(p) or _headline_cities(posted_lead or "")
+    if ct and cp and not ct & cp:
+        return False
+    if full_names(f"{t} {lead}") & full_names(f"{p} {posted_lead or ''}"):
+        return True
+    return bool(ct & cp and kt & kp)
+
+
 _PERSONNEL_RE = re.compile(r"\b(?:fires|fired|firing|relieved of|dismiss(?:es|ed|al)?|part(?:s|ed)? ways|parting ways|"
                            r"change in leadership|leadership change|coaching change|out as|ousts?|ousted|let go|"
                            r"resign(?:s|ed|ation)?|steps? down|stepping down)\b", re.I)
@@ -11160,6 +11208,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         twin = state.recent_title_like(story.title, now, hours=SAME_ANNIVERSARY_HOURS,
                                        match=lambda x, y: same_anniversary(x, story.summary or "", y))   # render 1331
+        if twin:
+            dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))
+            continue
+        twin = state.recent_post(now, hours=SAME_LAWSUIT_HOURS, match=lambda info: same_lawsuit_news(
+            story.title, story.summary or "", info.get("title", ""), info.get("lead", "") or info.get("summary", "")))  # 1465
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))
             continue
