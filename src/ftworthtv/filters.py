@@ -126,6 +126,10 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                  # Dec 27, render 1358: WFAA's "Former Texas congressman Martin Frost dies at 84" named no politics word but
                  # "congressman", which "congress" does not match as a word: a member of Congress is the politics desk's
                  "congressman", "congresswoman", "congressmember", "congressmen", "congresswomen",
+                 # Dec 29, render 1442: CBS News Texas's "Here's when James Talarico will be sworn in as a U.S. Senator" named no
+                 # politics word ("senate" does not match "senator") and was filed as other. A senator, the state's or the
+                 # country's, is the politics desk's; the plural stays out, for the Ottawa Senators are the Stars' opponent
+                 "senator", "senator-elect", "sen.-elect",
                  # Dec 3, render 479: KHOU's "Supreme Court weighs AR-15 bans. Here's how a Texas group is responding" was filed as
                  # crime for "gun violence" in its lead: a case before the justices is the law being made, not a crime
                  "supreme court", "justices", "second amendment", "constitutionality", "oral arguments", "heard arguments",

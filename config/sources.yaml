@@ -638,6 +638,12 @@ relevance:
   # statewide: teams, the capitol, the brands and places every Texan follows (two keyword hits keep a story at a lower weight)
   texas_keywords: [texas, texans, austin, houston, "san antonio", "el paso", lubbock, waco, galveston, "corpus christi", "college station",
                    "texas bill", "bill filed", lawmakers, legislature, governor, "lt. gov", abbott, "texas senate", "texas house", "state rep", "state sen",
+                   # the state's two US senators, by name as the governor is (Dec 29, render 1442: the Texas Tribune's "James Talarico to
+                   # serve on Senate committees addressing ICE, military and banking policy", carried by KXAN and WFAA, and CBS News
+                   # Texas's "Here's when James Talarico will be sworn in as a U.S. Senator" scored "not local enough": the headline
+                   # names the senator-elect and no Texas word, the teaser one "Texas" or none). The senior, the outgoing and the
+                   # incoming one; a national outlet's story about them still needs a Texas place in its headline
+                   "ted cruz", cornyn, talarico,
                    "h-e-b", "buc-ee", whataburger, "texas lottery", ercot, "texas dps", "state fair", sxsw, spacex, starbase, tesla,
                    astros, rockets, spurs, "houston texans", "c.j. stroud",
                    # the schools: UT system campuses, Texas A&M, Texas Tech, Baylor, SMU, UNT, Texas State, Houston (TCU and UTA are local)

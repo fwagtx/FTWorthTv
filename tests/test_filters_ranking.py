@@ -3354,3 +3354,80 @@ def test_render_1411_a_theft_the_holiday_dates_and_another_metros_protest_in_a_n
     assert not kept, kept
     assert reasons == {"khou": "other-metro crime, not statewide", "kvue": "another metro's local story",
                        "kvue2": "a station's national-news story with no Texas place in its headline"}, reasons
+
+
+def test_render_1442_the_states_us_senators_are_texas_news_by_name(settings, tmp_path):
+    """Dec 29, render 1442: the Texas Tribune's "James Talarico to serve on Senate committees addressing ICE, military and
+    banking policy" (carried by KXAN and WFAA) and CBS News Texas's "Here's when James Talarico will be sworn in as a U.S.
+    Senator" were dropped as "not local enough (relevance 0 < 2)": the headline names the state's senator-elect and no Texas
+    word, and the teaser says "The Texas Democrat" (one point of the two the Texas tier asks) or names no place at all. The
+    state's US senators are Texas news by name, as its governor is; a national outlet's story about one still needs a Texas
+    place in its headline, and another state's senator is no keyword's. The CBS headline named no politics word either
+    ("senate" is not "senator") and was filed as other: a senator is the politics desk's, the Ottawa Senators the sports desk's."""
+    from datetime import datetime, timezone
+    now = datetime(2026, 12, 30, 0, 12, tzinfo=timezone.utc)
+    committees = "James Talarico to serve on Senate committees addressing ICE, military and banking policy"
+    dek = ("The Texas Democrat could have roles in addressing border security, immigration enforcement and the federal "
+           "interrogation of Jensen Huang and chip export policy.")
+
+    def story(sid, source, title, summary, url, extra):
+        return Story(id=sid, source=source, source_kind="rss", title=title, summary=summary, url=url,
+                     published=datetime(2026, 12, 29, 23, 39, tzinfo=timezone.utc), weight=0.6, extra=dict(extra))
+
+    def stories():
+        return [
+            story("tt", "The Texas Tribune", committees, dek,
+                  "https://feeds.texastribune.org/link/16799/17578511/texas-james-talarico-senate-committee-assignments",
+                  {"feed_tags": ["Congress", "Politics", "State Government", "James Talarico"]}),
+            story("kxan", "KXAN Austin", committees, dek,
+                  "https://www.kxan.com/news/texas/james-talarico-to-serve-on-senate-committees-addressing-ice-military-and-"
+                  "banking-policy/", {"feed_tags": ["Texas", "Local", "National News", "News", "Top Stories"]}),
+            story("wfaa", "WFAA", committees, dek,
+                  "https://www.wfaa.com/article/news/politics/national-politics/james-talarico-serve-senate-committees-"
+                  "addressing-ice-military-banking-policy/287-a146a90d-c26e-4112-b3aa-8e9a43c0ec98",
+                  {"feed_tags": ["national-politics", "news", "politics", "texas", "local", "texas-news", "state"]}),
+            story("cbs", "CBS News Texas", "Here's when James Talarico will be sworn in as a U.S. Senator",
+                  "The Democratic former educator flipped a seat that had long been held by Republicans.",
+                  "https://www.cbsnews.com/texas/news/james-talarico-senator-swearing-in-12-29-2026/",
+                  {"feed_tags": ["Local News", "Politics"]}),
+        ]
+
+    for s in stories():
+        kept, dropped = filter_stories([s], settings, State(tmp_path / f"{s.id}.json"), now)
+        assert [(k.extra.get("scope"), k.category) for k in kept] == [("texas", "politics")], (s.id, dropped)
+    # the cause: without the senators' names the Texas tier reads one "Texas" in a teaser, or none
+    texas = settings.relevance["texas_keywords"]
+    assert {"ted cruz", "cornyn", "talarico"} <= set(texas)
+    settings.relevance["texas_keywords"] = [k for k in texas if k not in ("ted cruz", "cornyn", "talarico")]
+    try:
+        for s in stories():
+            kept, dropped = filter_stories([s], settings, State(tmp_path / f"without-{s.id}.json"), now)
+            assert not kept and [r for _, r in dropped] == ["not local enough (relevance 0 < 2)"], (s.id, dropped)
+    finally:
+        settings.relevance["texas_keywords"] = texas
+    # the senior senator and the outgoing one are the state's news by name too
+    for title in ("Ted Cruz files bill to block federal rules on gas stoves",
+                  "Cornyn delivers farewell speech on the Senate floor after 24 years",
+                  "Sen.-elect Talarico names his chief of staff"):
+        assert relevance_score(_story(title), texas) >= 2, title
+    # a name's other bearers and another state's senator are no keyword's
+    for title in ("Penélope Cruz joins the cast of a new thriller", "Cruz Azul wins the Liga MX final",
+                  "Santa Cruz County beaches close after storm", "Raphael Warnock to serve on Senate committees on banking"):
+        assert relevance_score(_story(title), texas) < 2, title
+    warnock = story("kxan2", "KXAN Austin", "Raphael Warnock to serve on Senate committees addressing banking policy",
+                    "The Georgia Democrat could have a role in addressing chip export policy.",
+                    "https://www.kxan.com/news/politics/raphael-warnock-senate-committees/", {"feed_tags": ["Politics"]})
+    kept, dropped = filter_stories([warnock], settings, State(tmp_path / "warnock.json"), now)
+    assert not kept and [r for _, r in dropped] == ["not local enough (relevance 0 < 2)"], dropped
+    # a national outlet's story about the state's senator still needs a Texas place in its headline
+    verge = story("verge", "The Verge", "Ted Cruz's AI moratorium is back in the Senate's must-pass bill",
+                  "The senator wants to stop states from regulating artificial intelligence for a decade.",
+                  "https://www.theverge.com/policy/ted-cruz-ai-moratorium-senate-bill", {"national": True})
+    kept, dropped = filter_stories([verge], settings, State(tmp_path / "verge.json"), now)
+    assert not kept and [r for _, r in dropped] == ["national outlet, no watchlist or shared big-moment term"], dropped
+    # a senator is the politics desk's; the Ottawa Senators stay the sports desk's
+    assert infer_category(_story("Here's when James Talarico will be sworn in as a U.S. Senator")) == "politics"
+    assert infer_category(_story("Former state senator dies at 80", "He served Tarrant County for two decades.")) == "politics"
+    assert infer_category(_story("Stars host Senators in Ottawa on Tuesday night",
+                                 "Dallas looks to extend its win streak against Ottawa.")) == "sports"
+    assert infer_category(_story("Senators rally late to beat Stars 4-3 in overtime")) == "sports"
