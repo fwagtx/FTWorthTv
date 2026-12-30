@@ -877,11 +877,6 @@
     }
   },
   "deferred": {
-    "1d3337fbef04a735": {
-      "at": "2026-12-28T13:33:47.322894+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Family remembers Irving man fatally shot by police during mental health call"
-    },
     "23e5116906facd82": {
       "at": "2026-12-30T04:54:22.372496+00:00",
       "reason": "daily cap for sports reached",
@@ -13163,6 +13158,11 @@
       "reason": "repeat: the Dec 4 post 'Applications for Texas' school voucher program open Dec. 8' already told this window; CBS's opening-day 'opens appli",
       "title": "Texas school choice program opens applications with new priorities for families seeking funding"
     },
+    "df7d6f85f4b8d16e": {
+      "at": "2026-12-30T13:58:27.526649+00:00",
+      "reason": "same story already posted: WFAA's Dec 29 8:31 am DFW travel-season video (the airport's holiday crowds told again, another day's count)",
+      "title": "DFW Airport to see thousands of travelers as holiday season wraps"
+    },
     "df9f6f15c69c1d67": {
       "at": "2026-12-26T18:22:33.165464+00:00",
       "reason": "same news already posted: NBC 5's Future of Flock cameras in North Texas could become clearer in 2027 (Dec 25, 8:29 pm) led with this extens",
@@ -13505,11 +13505,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "SB 840 created a ‘new floor' for development in DFW, but law isn't set in stone"
     },
-    "5a49b8043bb08f49": {
-      "at": "2026-12-29T13:45:55.344789+00:00",
-      "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
-      "title": "Schottenheimer knows talk of change is 'real' as Cowboys stumble to finish line"
-    },
     "628b961d13d70f02": {
       "at": "2026-12-29T15:12:33.249959+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -13539,11 +13534,6 @@
       "at": "2026-12-29T15:42:44.664674+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Historian from UT-Arlington returned from Cuba days before strike"
-    },
-    "c1033f3c49c616f1": {
-      "at": "2026-12-29T13:45:55.344789+00:00",
-      "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
-      "title": "Texas A&M hiring UConn athletic director Benedict as new AD"
     },
     "c295ece3a0019d4f": {
       "at": "2026-12-30T12:42:31.128449+00:00",
