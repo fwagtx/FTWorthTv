@@ -42,7 +42,7 @@
     "2026-12-27": 13,
     "2026-12-28": 16,
     "2026-12-29": 20,
-    "2026-12-30": 6
+    "2026-12-30": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -447,6 +447,8 @@
       "weather": 2
     },
     "2026-12-30": {
+      "crime": 1,
+      "politics": 1,
       "sports": 3,
       "traffic": 2,
       "weather": 1
@@ -657,8 +659,8 @@
       "video": 2
     },
     "2026-12-30": {
-      "rss": 5,
-      "video": 1
+      "rss": 6,
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -872,8 +874,8 @@
       "texas": 2
     },
     "2026-12-30": {
-      "dfw": 4,
-      "local": 2
+      "dfw": 5,
+      "local": 3
     }
   },
   "deferred": {
@@ -931,6 +933,11 @@
       "at": "2026-12-28T22:45:19.144407+00:00",
       "reason": "daily cap for crime reached",
       "title": "18 people charged in Dallas-based bank takeover scheme"
+    },
+    "88849f0c6de491c6": {
+      "at": "2026-12-30T14:35:02.497743+00:00",
+      "reason": "daily cap for traffic reached",
+      "title": "DFW Traffic: Incident on I-30 involving soda bottles shuts down lanes near downtown"
     },
     "890d9a51cac699b0": {
       "at": "2026-12-29T23:56:51.843917+00:00",
@@ -1037,6 +1044,11 @@
       "reason": "daily cap for other reached",
       "title": "Lawmakers file slew of data center bills. Two could drive fines, increase water usage transparency"
     },
+    "f194e7b7641d0a90": {
+      "at": "2026-12-30T14:35:02.497723+00:00",
+      "reason": "daily cap for traffic reached",
+      "title": "Tarrant County medical examiner identifies 29-year-old pedestrian killed in Mansfield crash"
+    },
     "f611191b6c7d306c": {
       "at": "2026-12-29T17:40:48.148091+00:00",
       "reason": "daily cap for other reached",
@@ -1049,7 +1061,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-30T08:56:00-06:00",
+  "last_post_at": "2026-12-30T10:11:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1800,6 +1812,20 @@
       "title": "Frida Kahlo ballet leaps into North Texas in spring 2028",
       "url": "https://fortworthreport.org/2026/12/15/frida-kahlo-ballet-leaps-into-north-texas-in-spring-2028/"
     },
+    "15f61c8fa668eab5": {
+      "at": "2026-12-30T09:21:00-06:00",
+      "category": "politics",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "494237648",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6333224530173016601",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS Texas",
+      "summary": "County leaders and judges will hold a midnight swearing-in ceremony. The new Tarrant County judge, Alisa Simmons, is among those being sworn in.",
+      "title": "Newly elected North Texas officials to be sworn in to kick off 2027",
+      "url": "https://www.youtube.com/watch?v=W4DyUGwBb-k"
+    },
     "174549a94769336c": {
       "at": "2026-11-25T19:49:00-06:00",
       "category": "politics",
@@ -2097,6 +2123,20 @@
       "source": "ESPN College Football",
       "title": "Baylor QB Lagway to enter transfer portal; OC Spavital to Arkansas, sources say",
       "url": "https://www.espn.com/college-football/story/_/id/50742166/baylor-dj-lagway-enter-transfer-portal-miss-bowl-game"
+    },
+    "2312662884ab249a": {
+      "at": "2026-12-30T10:11:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "lead": "A North Texas man has been arrested in connection with an arson investigation following a police chase, officials say.",
+      "mode": "photo",
+      "post_id": "494237688",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5872468459638274117",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "North Texas man arrested in connection with arson investigation following police chase, officials say",
+      "url": "https://www.wfaa.com/article/news/crime/north-texas-man-arrested-in-connection-with-arson-investigation-following-police-chase-officials-say/287-28c82973-cf37-4140-be9a-49b650905e1e"
     },
     "23ad3f9bb52a7712": {
       "at": "2026-12-26T14:25:00-06:00",
@@ -13509,7 +13549,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 726,
+  "total_posts": 728,
   "tried": {
     "1f6fc0568f6c21c6": {
       "at": "2026-12-30T12:42:31.128449+00:00",
