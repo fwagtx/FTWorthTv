@@ -1382,9 +1382,9 @@ _NON_TARRANT_PLACES = ("dallas", "fair park", "plano", "frisco", "garland", "irv
                        "coppell", "flower mound", "rockwall", "little elm", "sachse", "farmers branch", "balch springs", "waxahachie",
                        # and since render 1242, the suburbs south and east of Dallas and in Collin County
                        "forney", "glenn heights", "seagoville", "midlothian", "wylie", "royse city", "celina",
-                       # and since render 1315, Decatur, the Wise County seat in Fort Worth's metro division, and since render
-                       # 1394 Cleburne, the Johnson County seat
-                       "decatur", "cleburne")
+                       # and since render 1315, Decatur, the Wise County seat in Fort Worth's metro division, since render
+                       # 1394 Cleburne, the Johnson County seat, and since render 1473 Aubrey, in Denton County
+                       "decatur", "cleburne", "aubrey")
 # Dec 20, render 1077: NBC 5's "West Oak Cliff community left shaken after young parents killed days apart" (two parents, both
 # 21, shot dead days apart at a west Oak Cliff apartment complex; "Dallas police haven't announced any arrests") was dropped as
 # "not local enough (relevance 0 < 2)": the DFW tier read "Dallas" in a headline but not the city's neighborhoods, so the Dallas
@@ -9084,8 +9084,8 @@ AMBIGUOUS_PLACES = ("austin", "tyler", "irving", "allen", "sherman", "temple", "
                     # the singer Celina and Celina, Ohio (render 1242)
                     "lancaster", "desoto", "addison", "celina",
                     # Stephen Decatur's name on streets (Fort Worth's North Side has a Decatur Avenue) and the Decaturs of
-                    # Georgia, Illinois and Alabama (render 1315)
-                    "decatur")
+                    # Georgia, Illinois and Alabama (render 1315); Aubrey, a first name (render 1473)
+                    "decatur", "aubrey")
 # Dec 24, render 1242: "20-year-old Lancaster woman shot, killed by 20-year-old man" and "Lancaster man charged with murder after
 # girlfriend killed" named the town only as where the people live, and a high school by its town ("Allen HS football coach"):
 # "<town> man", "<town> woman" and "<town> HS" are the town (a home, a family or a student may be a surname's or a university's)
@@ -9189,6 +9189,9 @@ _PLACE_NAMESAKES = {
                             r"m[eé]xico|america|white water|qiddiya|wild safari|kentucky kingdom|dubai|"
                             r"hurricane harbor\s+(?:splashtown|los angeles|concord|phoenix|oklahoma city|chicago|rockford|"
                             r"jackson|new jersey|oaxtepec|san antonio))\b", re.I),
+    # (render 1473) the Aubreys whose first name is the Denton County town's: the actress, the singer and Drake, born Aubrey
+    # Graham ("the return of Aubrey O'Day" is no town's news)
+    "aubrey": re.compile(r"\baubrey\s+(?:plaza|o['’]day|graham|drake)\b", re.I),
     "johnson county": re.compile(r"\bjohnson county(?:\s+community college\b|,?\s+(?:kan\.|ks\b|ia\b|ind\.|mo\.|wyo\.|tenn\.|ky\.|"
                                  r"ga\.|ark\.|ill\.|neb\.|n\.\s?c\.))|"
                                  r"\bjohnson county\b[^.;!?]*?\b(?:kansas|iowa|indiana|missouri|wyoming|tennessee|kentucky|georgia|"

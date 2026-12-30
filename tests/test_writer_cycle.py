@@ -20506,3 +20506,41 @@ def test_render_1471_the_medical_examiners_county_does_not_place_a_death(setting
                       url="https://www.fox4news.com/news/medical-examiner-identifies-pedestrian-killed-mansfield-crash", published=pub)
     kept, dropped = filter_stories([mansfield], settings, State(settings.state_path), now)
     assert kept and kept[0].extra.get("scope", "local") == "local", dropped
+
+
+def test_render_1473_aubrey_is_a_denton_county_town(settings):
+    """Dec 30, render 1473: WFAA's "Aubrey High School junior dies in Tuesday car crash, officials say" ("Texas Department of
+    Public Safety officials said the crash happened at an intersection in unincorporated Denton County") was dropped as "not
+    local enough (relevance 0 < 2)": no DFW keyword named Aubrey, and the county in the teaser scores one. Aubrey is a Denton
+    County town, DFW news as Celina's or Little Elm's is; and a first name, so it counts only where it reads as the town."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import _place_hit, filter_stories
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    for town in ("aubrey high school junior dies in tuesday car crash", "aubrey city council approves new water tower",
+                 "crash near aubrey leaves one dead", "aubrey police arrest man", "an aubrey, texas, family"):
+        assert _place_hit("aubrey", town), town
+    for name in ("aubrey plaza on her new comedy", "the return of aubrey o'day", "drake, born aubrey graham, announces tour"):
+        assert not _place_hit("aubrey", name), name
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    now = datetime(2026, 12, 30, 20, 42, tzinfo=timezone.utc)
+    pub = datetime(2026, 12, 30, 20, 36, tzinfo=timezone.utc)
+    crash = Story(id="wfaa", source="WFAA", source_kind="rss",
+                  title="Aubrey High School junior dies in Tuesday car crash, officials say",
+                  summary="Texas Department of Public Safety officials said the crash happened at an intersection in unincorporated "
+                          "Denton County.",
+                  url="https://www.wfaa.com/article/news/local/aubrey-high-school-junior-dies-car-crash-denton-county/287-a765803d",
+                  published=pub)
+    kept, dropped = filter_stories([crash], settings, State(settings.state_path), now)
+    assert kept and kept[0].extra.get("scope") == "dfw" and kept[0].category == "traffic", dropped
+    council = Story(id="nbc", source="NBC 5 DFW", source_kind="rss", title="Aubrey city council approves new water tower",
+                    summary="The Aubrey City Council voted Tuesday to build a new water tower.",
+                    url="https://www.nbcdfw.com/news/local/aubrey-water-tower/1/", published=pub)
+    kept, dropped = filter_stories([council], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "another city's government", dropped
+    actress = Story(id="nbc-e", source="NBC 5 DFW", source_kind="rss",
+                    title="Aubrey Plaza on her new comedy and the return of Aubrey O'Day",
+                    summary="The actress talks about her new film.", url="https://www.nbcdfw.com/entertainment/aubrey-plaza/2/",
+                    published=pub)
+    kept, dropped = filter_stories([actress], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1].startswith("not local enough"), dropped
