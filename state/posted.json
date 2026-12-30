@@ -42,7 +42,7 @@
     "2026-12-27": 13,
     "2026-12-28": 16,
     "2026-12-29": 20,
-    "2026-12-30": 16
+    "2026-12-30": 17
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -450,7 +450,7 @@
       "breaking": 1,
       "community": 1,
       "crime": 3,
-      "culture": 1,
+      "culture": 2,
       "events": 1,
       "politics": 3,
       "sports": 3,
@@ -663,7 +663,7 @@
       "video": 2
     },
     "2026-12-30": {
-      "rss": 14,
+      "rss": 15,
       "video": 2
     }
   },
@@ -879,7 +879,7 @@
     },
     "2026-12-30": {
       "dfw": 7,
-      "local": 8,
+      "local": 9,
       "texas": 1
     }
   },
@@ -1061,7 +1061,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-30T13:06:00-06:00",
+  "last_post_at": "2026-12-30T13:31:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -6876,6 +6876,20 @@
       "source": "Fort Worth Police Department",
       "title": "WANTED: Gerardo Coronado Hernandez",
       "url": "https://police.fortworthtexas.gov/Crime-Public-Info/most-wanted"
+    },
+    "a41d32f912c9ac48": {
+      "at": "2026-12-30T13:31:00-06:00",
+      "category": "culture",
+      "kind": "rss",
+      "lead": "It may sound like a holodeck fantasy, but 95-year-old veteran actor William Shatner is kicking off a metal tour.",
+      "mode": "photo",
+      "post_id": "494643931",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7919956905322199106",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CultureMap Fort Worth",
+      "title": "William Shatner boldly goes to Arlington on heavy metal tour",
+      "url": "https://fortworth.culturemap.com/news/entertainment/william-shatner-arlington-metal-tour/"
     },
     "a42362cd96ad25ba": {
       "at": "2026-12-08T08:07:00-06:00",
@@ -13662,7 +13676,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 736,
+  "total_posts": 737,
   "tried": {
     "095b6191e500baa9": {
       "at": "2026-12-30T15:07:17.954960+00:00",
@@ -13756,7 +13770,6 @@
     }
   },
   "used_photos": [
-    "commons-163262459",
     "sunshine-lib-downtown-fort-worth-jpg",
     "lib-dell-city-isd-school-bus-jpg",
     "commons-200065247",
@@ -13835,7 +13848,8 @@
     "lib-inclusivegamelab-ps5-controller-cc-by-sa-02-jpg",
     "lib-tctx-fireworks-condensed-png",
     "lib-tctx-fireworks-condensed-png",
-    "lib-2026-05-26-texas-state-capitol-09-jpg"
+    "lib-2026-05-26-texas-state-capitol-09-jpg",
+    "commons-180685495"
   ],
   "version": 1
 }
