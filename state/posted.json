@@ -868,11 +868,6 @@
       "reason": "daily cap for crime reached",
       "title": "Plano police arrest suspect in armed robbery of business involving cash, gold and jewelry"
     },
-    "128343390e09aae8": {
-      "at": "2026-12-28T00:49:44.962115+00:00",
-      "reason": "daily cap for weather reached",
-      "title": "DFW Weather: Possible freeze for parts of North Texas Monday, Tuesday in 7 day forecast"
-    },
     "1d3337fbef04a735": {
       "at": "2026-12-28T13:33:47.322894+00:00",
       "reason": "daily cap for crime reached",
@@ -892,11 +887,6 @@
       "at": "2026-12-28T18:30:04.221042+00:00",
       "reason": "daily cap for traffic reached",
       "title": "18-wheeler driver airlifted after crash with train in Cleburne"
-    },
-    "46e57a255cde89ef": {
-      "at": "2026-12-28T00:45:18.936748+00:00",
-      "reason": "daily cap for weather reached",
-      "title": "Sunny and cool Sunday in store for North Texas"
     },
     "47c531f2d5027591": {
       "at": "2026-12-29T23:15:18.518529+00:00",
@@ -922,6 +912,11 @@
       "at": "2026-12-28T15:47:31.935115+00:00",
       "reason": "daily cap for crime reached",
       "title": "Irving DUI suspect shot, killed by officers after police chase, standoff and exchange of gunfire in Dallas, officials say"
+    },
+    "707dee41954dd7e0": {
+      "at": "2026-12-30T00:52:20.692436+00:00",
+      "reason": "daily cap for traffic reached",
+      "title": "Fort Worth firefighters respond to about 145 crashes into structures this year | NBC DFW"
     },
     "74e5e9e8aeaeb707": {
       "at": "2026-12-29T17:40:48.148097+00:00",
@@ -957,6 +952,11 @@
       "at": "2026-12-28T18:26:03.769281+00:00",
       "reason": "daily cap for crime reached",
       "title": "Driver charged in crash that killed Uber passenger while fleeing earlier wreck, Plano police say"
+    },
+    "aa084cc522d14b12": {
+      "at": "2026-12-30T00:52:20.692440+00:00",
+      "reason": "daily cap for traffic reached",
+      "title": "Car crashes into Fort Worth home day after Christmas | NBC DFW"
     },
     "aff8c1aa6fd8d9fd": {
       "at": "2026-12-29T16:50:14.720384+00:00",
@@ -1032,11 +1032,6 @@
       "at": "2026-12-29T17:40:48.148091+00:00",
       "reason": "daily cap for other reached",
       "title": "16 states are raising their minimum wage in 2027, while Texas remains at $7.25 ... again"
-    },
-    "fec0dc760ab46817": {
-      "at": "2026-12-28T00:45:18.936725+00:00",
-      "reason": "daily cap for weather reached",
-      "title": "Sunny and slightly cooler in North Texas for Sunday"
     }
   },
   "flags": {},
