@@ -19919,3 +19919,70 @@ def test_render_1458_an_announcement_at_the_head_of_a_caption_takes_the_sentence
     assert not _names_dropped_act("The announcement came Tuesday at a work session.", gone, [], "City announces library closures")
     assert not _names_dropped_act("The announcement came Tuesday at a work session.", gone, ["The city has 17 libraries."], "")
     assert not _names_dropped_act("The announcement came Tuesday at a work session.", [], [], "")
+
+
+def test_render_1459_a_caption_that_looks_ahead_to_a_time_today_goes_out_before_it(settings, tmp_path):
+    """Dec 30, render 1459: CBS News Texas's "Family files wrongful death lawsuit against city of Rowlett, Dallas, police
+    detectives and DART ..." (out at 8:22 am: "The announcement is being made at a planned news conference on Wednesday, Dec.
+    30 at 10 a.m.") was queued for 11:01, behind NBC 5's fireworks explainer, though 9:46 was free between the 9:21 and 10:11
+    posts. A caption that looks ahead to a time later in the day takes the first free slot before it; with none left, the
+    spent sentence goes."""
+    from ftworthtv.session import build_manifest
+    from ftworthtv.state import State
+    from ftworthtv.writer import clock_ahead, drop_passed_clock, first_clock_ahead
+
+    tz = settings.tz
+    lead = ("The family of an 18-year-old who drowned in Lake Ray Hubbard earlier this year is filing a wrongful death lawsuit "
+            "against the city of Rowlett, Dallas, DART, the detectives involved in the case and the teens accused of evidence "
+            "tampering.")
+    announce = "The announcement is being made at a planned news conference on Wednesday, Dec. 30 at 10 a.m."
+    tail = "The teen's mother has been critical of how the case has been handled."
+    caption = f"{lead} {announce}\n\n{tail}"
+    day = datetime(2026, 12, 30, 9, 0, tzinfo=tz)
+    out = datetime(2026, 12, 30, 8, 22, tzinfo=tz)
+    ten = day.replace(hour=10)
+    assert clock_ahead(caption, day, out) == [(announce, ten)] and first_clock_ahead(caption, day, out) == ten
+    assert drop_passed_clock(caption, day.replace(hour=11, minute=1), out) == f"{lead}\n\n{tail}"
+    assert drop_passed_clock(caption, day.replace(minute=46), out) == caption          # before 10 a.m. it stays
+
+    # what looks ahead: a planned time on the post's day, named or (in a story out that day) not named
+    two = "Police will hold a news conference at 2 p.m."
+    assert first_clock_ahead(two, day, out) == day.replace(hour=14)
+    assert first_clock_ahead("The mayor is expected to speak at noon today.", day, out) == day.replace(hour=12)
+    assert first_clock_ahead("Fireworks will begin at 9 p.m. tonight.", day, out) == day.replace(hour=21)
+    assert drop_passed_clock(two, day.replace(hour=15), out) == ""                      # nothing left: the queue flags it
+    # ... and what does not: what happened, what became of a plan, another day, a time written after it passed
+    for s in ("Police said the crash happened at 10 a.m. Wednesday.", "The rally, planned for 6 p.m., was canceled.",
+              "A vigil is planned for 6 p.m. Thursday.", "The parade is scheduled to begin at 10 a.m. Dec. 31.",
+              "The council will meet at 6 p.m. tomorrow.", "Crews were scheduled to reopen the road at 9 a.m."):
+        assert clock_ahead(s, day, out) == [], s
+    assert clock_ahead(two, day, None) == [] and clock_ahead(two, day, out - timedelta(days=1)) == []
+    assert clock_ahead("Police will hold a news conference at 8 a.m.", day, out) == []
+
+    # posts at 8:56, 9:21 and 10:11; at 8:58 the lawsuit takes 9:46, the explainer queues behind 10:11
+    state = State(settings.state_path)
+    for i, (h, m) in enumerate(((8, 56), (9, 21), (10, 11))):
+        state.data.setdefault("posted", {})[f"p{i}"] = {"at": datetime(2026, 12, 30, h, m, tzinfo=tz).isoformat(), "title": f"Post {i}"}
+    state.save()
+    run_dir = tmp_path / "out" / "runs" / "20261230-084928"
+    fw = "Can you legally shoot off fireworks in DFW? What to know ahead of New Year's Eve"
+    fw_lead = "Fireworks are prohibited in most North Texas cities, but some residents can legally set them off in unincorporated areas."
+    _session_draft(run_dir, "01-can-you-legally-shoot-off-fireworks", {"id": "368cafe330dd7ed4", "source": "NBC 5 DFW",
+                   "title": fw, "summary": fw_lead, "category": "events", "published": "2026-12-30T13:00:00+00:00",
+                   "extra": {"scope": "dfw"}, "url": "https://www.nbcdfw.com/holidays/fireworks/4123002/"},
+                   {"category": "events", "headline": fw, "caption": fw_lead})
+    suit = "Family files wrongful death lawsuit against city of Rowlett, Dallas, police detectives and DART in drowning of teen"
+    _session_draft(run_dir, "02-family-files-wrongful-death-lawsuit", {"id": "b73eb3f093cfe006", "source": "CBS News Texas",
+                   "title": suit, "summary": f"{lead} {announce} {tail}", "category": "crime", "published": "2026-12-30T14:22:01+00:00",
+                   "extra": {"scope": "dfw"}, "url": "https://www.cbsnews.com/texas/news/drowning-lawsuit-12-30-26/"},
+                   {"category": "crime", "headline": suit, "caption": caption})
+    rows = {r["story_id"]: r for r in build_manifest(run_dir, settings, branch="renders/t", repo="me/repo",
+                                                     start=datetime(2026, 12, 30, 14, 58, tzinfo=timezone.utc))}
+    early = rows["b73eb3f093cfe006"]
+    assert early["at"] == "2026-12-30T09:46:00-06:00" and announce in early["caption"] and not early["problems"]
+    assert rows["368cafe330dd7ed4"]["at"] == "2026-12-30T10:36:00-06:00"
+    # at 9:50 no slot before 10 a.m. is left: the lawsuit queues behind the explainer and the spent sentence goes
+    rows = {r["story_id"]: r for r in build_manifest(run_dir, settings, branch="renders/t", repo="me/repo",
+                                                     start=datetime(2026, 12, 30, 15, 50, tzinfo=timezone.utc))}
+    late = rows["b73eb3f093cfe006"]
+    assert late["at"] == "2026-12-30T11:01:00-06:00" and late["caption"].startswith(f"{lead}\n\n{tail}") and not late["problems"]

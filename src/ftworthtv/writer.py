@@ -4486,6 +4486,87 @@ def passed_window(caption: str, now_local: datetime, published_local: datetime |
     return ""
 
 
+# Dec 30, render 1459: CBS News Texas's "Family files wrongful death lawsuit against city of Rowlett, Dallas, police detectives
+# and DART ..." (out at 8:22 am: "The announcement is being made at a planned news conference on Wednesday, Dec. 30 at 10
+# a.m.") was queued for 11:01, behind the fireworks explainer, though 9:46 was free. A sentence that looks ahead to a clock
+# time on the day the post goes out is spent once that time has passed: the queue takes a free slot before it when there is
+# one (session.build_manifest), and drops the sentence when there is none
+_AT_CLOCK_RE = re.compile(r"\b(?:at|for|by|from)\s+(?:(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)|(noon))", re.I)
+_PLANNED_RE = re.compile(r"\b(?:will|planned|plans?\s+to|scheduled|set\s+to|expected\s+to|is\s+to|are\s+to|upcoming|"
+                         r"later\s+today|is\s+being\s+(?:made|held)|are\s+being\s+held)\b", re.I)
+_REPORTED_PAST_RE = re.compile(r"\b(?:was|were|had|canceled|cancelled|postponed|called off)\b", re.I)
+_OTHER_DAY_RE = re.compile(r"\b(?:tomorrow|yesterday|next\s+week|last\s+week|last\s+night)\b", re.I)
+_CLOCK_DATE_RE = re.compile(r"\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|"
+                           r"sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+(\d{1,2})\b", re.I)
+_MONTHS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
+
+
+def _names_day(sentence: str, day: datetime) -> bool | None:
+    """True when the sentence names `day` (today, this morning, tonight, its weekday or its date), False when it names
+    another day, None when it names none."""
+    low = sentence.lower()
+    weekday = day.strftime("%A").lower()
+    if _OTHER_DAY_RE.search(low) or any(re.search(rf"\b{d}\b", low) for d in _WEEKDAYS if d != weekday):
+        return False
+    dated = _CLOCK_DATE_RE.findall(low)
+    if any(m[:3] != _MONTHS[day.month - 1] or int(d) != day.day for m, d in dated):
+        return False
+    if dated or re.search(rf"\b(?:today|this\s+(?:morning|afternoon|evening)|tonight|{weekday})\b", low):
+        return True
+    return None
+
+
+def clock_ahead(caption: str, day_local: datetime, published_local: datetime | None = None) -> list[tuple[str, datetime]]:
+    """(sentence, time) for each sentence of the caption that looks ahead to a clock time on `day_local`'s day: "The
+    announcement is being made at a planned news conference on Wednesday, Dec. 30 at 10 a.m.", or "Police will hold a news
+    conference at 2 p.m." in a story out that morning (a sentence that names no day means the day it was written). A sentence
+    that names another day, or tells what was planned and what became of it ("The rally, planned for 6 p.m., was canceled"),
+    looks ahead to nothing."""
+    out = []
+    for para in (caption or "").split("\n\n"):
+        for s in _split_sentences(para):
+            m = _AT_CLOCK_RE.search(s)
+            if not m or not _PLANNED_RE.search(s[:m.start()]) or _REPORTED_PAST_RE.search(s):
+                continue
+            named = _names_day(s, day_local)
+            if named is False:
+                continue
+            if named is None and (published_local is None
+                                  or published_local.astimezone(day_local.tzinfo).date() != day_local.date()):
+                continue
+            hour, minute = (12, 0) if m.group(4) else \
+                (int(m.group(1)) % 12 + (12 if m.group(3).lower().startswith("p") else 0), int(m.group(2) or 0))
+            if hour > 23 or minute > 59:
+                continue
+            t = day_local.replace(hour=hour, minute=minute, second=0, microsecond=0)
+            if named is None and t <= published_local:
+                continue                          # "at 2 p.m." written at 3 pm is not today's 2 pm
+            out.append((s, t))
+    return out
+
+
+def first_clock_ahead(caption: str, day_local: datetime, published_local: datetime | None = None) -> datetime | None:
+    """The earliest clock time on `day_local`'s day that the caption looks ahead to (clock_ahead), or None."""
+    times = [t for _, t in clock_ahead(caption, day_local, published_local)]
+    return min(times) if times else None
+
+
+def drop_passed_clock(caption: str, at_local: datetime, published_local: datetime | None = None) -> str:
+    """The caption without its sentences that look ahead to a clock time that has passed by `at_local` (clock_ahead): "The
+    announcement is being made at a planned news conference on Wednesday, Dec. 30 at 10 a.m." going out at 11:01. Returns ""
+    when nothing would be left."""
+    spent = {s for s, t in clock_ahead(caption, at_local, published_local) if t <= at_local}
+    if not spent:
+        return caption or ""
+    paras = []
+    for para in (caption or "").split("\n\n"):
+        sentences = _split_sentences(para)
+        keep = [s for s in sentences if s not in spent]
+        if keep:
+            paras.append(para if len(keep) == len(sentences) else " ".join(keep))
+    return "\n\n".join(paras)
+
+
 def video_title(title: str) -> str:
     """A station's video title ends with its channel tag or show name: Nov 25, "First look inside Fort Worth's Sandman
     Signature Hotel ahead of reopening after explosion | NBC DFW". The caption names the channel on its own line."""

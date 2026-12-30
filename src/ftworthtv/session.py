@@ -225,6 +225,15 @@ def build_manifest(run_dir: Path, settings: Settings, *, branch: str, repo: str,
         if not draft.story.is_urgent:
             when = in_posting_window(when, posting)
         slot = free_slot(taken, soonest, when, spacing, posting) if fresh_hard_news(draft, ref) else None
+        if slot is None:
+            # Dec 30, render 1459: CBS News Texas's Rowlett lawsuit ("The announcement is being made at a planned news
+            # conference on Wednesday, Dec. 30 at 10 a.m.") was queued for 11:01 behind the fireworks explainer, though 9:46
+            # was free: a caption that looks ahead to a time later in the day takes the first free slot before that time
+            from .writer import first_clock_ahead
+            published = draft.story.published.astimezone(tz) if draft.story.published else None
+            ahead = first_clock_ahead(draft.copy.caption or "", soonest, published)
+            if ahead is not None and soonest < ahead <= when:
+                slot = free_slot(taken, soonest, ahead, spacing, posting)
         at = (slot or when).astimezone(tz)
         card = next((folder / n for n in ("post.jpg", "card.jpg", "photo.jpg", "quote.jpg") if (folder / n).exists()), None)
         story_img = folder / "story.jpg" if (folder / "story.jpg").exists() else None
@@ -258,6 +267,15 @@ def build_manifest(run_dir: Path, settings: Settings, *, branch: str, repo: str,
                 draft.copy = draft.copy.model_copy(update={"caption": fresh})
             else:
                 problems.append(f"its only sentence looks ahead to a commute that is over by {at:%H:%M}")
+        # Dec 30, render 1459: with no free slot before it, a sentence that looks ahead to a time of day that has passed by
+        # the time the post goes out ("... at a planned news conference on Wednesday, Dec. 30 at 10 a.m." at 11:01) goes
+        from .writer import drop_passed_clock
+        timely = drop_passed_clock(draft.copy.caption or "", at, published_local)
+        if timely != (draft.copy.caption or ""):
+            if timely.strip():
+                draft.copy = draft.copy.model_copy(update={"caption": timely})
+            else:
+                problems.append(f"its only sentence looks ahead to a time of day that has passed by {at:%H:%M}")
         # Dec 9, render 700: a morning forecast's "By this afternoon, highs will warm ..." queued for 5:21 pm
         stale = passed_daypart(draft.copy.caption or "", at)
         if stale:
