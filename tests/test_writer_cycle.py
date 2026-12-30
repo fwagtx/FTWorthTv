@@ -20017,3 +20017,55 @@ def test_render_1462_fans_getting_ready_for_the_weather_at_a_game_elsewhere_is_t
     kept, dropped = filter_stories([story], settings, State(tmp_path / "state.json"), now)
     assert not kept, kept
     assert dropped[0][1] == "another region's weather: the forecast for a game played elsewhere", dropped
+
+
+def test_render_1463_a_teaser_on_the_rain_makes_no_forecast_of_a_cfp_preview():
+    """Dec 30, render 1463: NBC 5's (the AP's) "Texas would love to get ground game going; CFP quarterfinal looms against Deacs"
+    was "other" all morning (NBC 5's feed carries no desk tag, and "CFP" was no sports word), then weather once the feed gave
+    it a teaser on the Rose Bowl's rain ("... is going on as planned despite heavy rain expected in the area."), and waited
+    for the weather gap to draft it as a forecast. The College Football Playoff is "CFP" in every headline that names it, and a
+    story the outlet filed under sports whose headline names no weather is the sports desk's, whatever its teaser says."""
+    from ftworthtv.filters import infer_category
+    url = ("https://www.nbcdfw.com/news/sports/ncaaf/texas-would-love-to-get-its-ground-game-going-as-cfp-quarterfinal-looms-"
+           "against-wake-forest/4122961/")
+    teaser = ("The Rose Bowl matchup between the University of Texas and Wake Forest is going on as planned despite heavy rain "
+              "expected in the area.")
+    when = datetime(2026, 12, 30, 12, 4, 22, tzinfo=timezone.utc)
+
+    def story(title, summary="", link=url):
+        return Story(id="r1463-nbc", source="NBC 5 DFW", source_kind="rss", title=title, summary=summary, url=link,
+                     published=when, extra={"feed_tags": ["post"]})
+    preview = "Texas would love to get ground game going; CFP quarterfinal looms against Deacs"
+    assert infer_category(story(preview, teaser)) == "sports"
+    assert infer_category(story(preview)) == "sports"                  # the morning's feed, before the teaser
+    assert infer_category(story("Manning shakes off the scrutiny and has Texas in the CFP quarterfinals vs. Deacs")) == "sports"
+    # the sports desk's teaser alone names the rain; a sports-desk headline on the rain itself is still the weather's
+    assert infer_category(story("Heavy rain and flooding expected in Pasadena on New Year's Day", teaser)) == "weather"
+    # and the weather desk keeps a forecast that names the game
+    assert infer_category(story("Rose Bowl forecast: heavy rain expected for Texas-Wake Forest CFP quarterfinal", teaser,
+                                "https://www.nbcdfw.com/weather/rose-bowl-forecast-heavy-rain/4122962/")) == "weather"
+    # a CFP who plans people's money is no playoff
+    planner = story("How to set your money goals for 2027, according to a certified financial planner (CFP)",
+                    "A certified financial planner (CFP) explains how to build a budget, pay down debt and save for retirement.",
+                    "https://www.nbcdfw.com/news/business/consumer/money-goals-2027/4122963/")
+    assert infer_category(planner) != "sports"
+
+
+def test_render_1463_fire_guns_in_the_caption_names_the_headlines_gunfire():
+    """Dec 30, render 1463: WFAA's "Fort Worth police urge New Year's revelers to avoid celebratory gunfire amid safety
+    warnings", captioned with its own dek ("Fort Worth police chief Eddie Garcia said people who fire guns irresponsibly will be
+    held accountable."), was held all morning as a caption that never names what the headline is about: "fire guns" is the
+    headline's "gunfire" the other way round, with "guns" in its plural."""
+    from ftworthtv.checks import off_subject
+    headline = "Fort Worth police urge New Year's revelers to avoid celebratory gunfire amid safety warnings"
+    assert off_subject("Fort Worth police chief Eddie Garcia said people who fire guns irresponsibly will be held accountable.",
+                       headline) == ""
+    assert off_subject("Neighbors said they heard guns fired into the air just after midnight.",
+                       "Celebratory gunfire reported in east Fort Worth") == ""
+    assert off_subject("Firing guns into the air is illegal inside city limits, police said.",
+                       "Police warn against celebratory gunfire") == ""
+    assert off_subject("Crews worked through the night on the fire works display.", "Fireworks show returns to Panther Island") == ""
+    # a caption that tells another part of the story is still off its subject (render 465)
+    assert off_subject("Brandon Montour and Jordan Eberle scored for Seattle (12-11-2).",
+                       "Wyatt Johnston has a hat trick to lead the Stars to a 4-2 win over the Kraken")
+    assert off_subject("The department said the new schedule takes effect next month.", headline)

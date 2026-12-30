@@ -251,8 +251,39 @@ def off_subject(caption: str, headline: str) -> str:
             return ""                                   # "This Buddhist nun ..." / "Nun Ñāņikā Mi helped ..." (render 1310)
         if title & {_lemma(a + b) for a, b in zip(raw, raw[1:])}:
             return ""
+        if title & _compounds(raw):
+            return ""                                   # "fire guns" / "gunfire" (render 1463)
         return "the caption never names what the headline is about"
     return ""
+
+
+# Dec 30, render 1463: WFAA's "Fort Worth police urge New Year's revelers to avoid celebratory gunfire amid safety warnings",
+# captioned with its own dek ("Fort Worth police chief Eddie Garcia said people who fire guns irresponsibly will be held
+# accountable."), was held as off its subject all morning: the two words that make "gunfire" come the other way round, and
+# "guns" keeps its plural to a stemmer that cuts no word below four letters. Two neighboring words that make one of the
+# headline's, either way round and in their base forms ("fire guns", "guns fired", "firing guns"), name it
+def _bases(w: str) -> set[str]:
+    """A word and its base forms for a compound: 'guns' -> 'gun', 'fired' and 'firing' -> 'fire'."""
+    forms = {w}
+    if w.endswith("s") and len(w) > 3:
+        forms.add(w[:-1])
+    if w.endswith("ed") and len(w) > 4:
+        forms |= {w[:-2], w[:-1]}
+    if w.endswith("ing") and len(w) > 5:
+        forms |= {w[:-3], w[:-3] + "e"}
+    return forms
+
+
+def _compounds(raw: list[str]) -> set[str]:
+    """The words two neighbors make, either way round, in their base forms ('fire guns' -> 'gunfire')."""
+    out: set[str] = set()
+    for a, b in zip(raw, raw[1:]):
+        if len(a) < 3 or len(b) < 3:
+            continue
+        for x in _bases(a):
+            for y in _bases(b):
+                out |= {_lemma(x + y), _lemma(y + x)}
+    return out
 
 
 # Dec 24, render 1234: the Fort Worth Report's "Commissioners court attendees hope to see criminal charges dismissed under new

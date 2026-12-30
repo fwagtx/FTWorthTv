@@ -69,7 +69,12 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                # Dec 1, render 454: CBS News Texas's "Sheriff Shota: Left-hander Imanaga begins his Texas Rangers introduction
                # with 'Howdy, y'all'" tied "sheriff" with "rangers" and was held back by the crime cap: a pitcher's handedness
                # is only ever baseball
-               "left-hander", "right-hander", "left-handed pitcher", "right-handed pitcher", "southpaw"],
+               "left-hander", "right-hander", "left-handed pitcher", "right-handed pitcher", "southpaw",
+               # Dec 30, render 1463: NBC 5's (the AP's) "Texas would love to get ground game going; CFP quarterfinal looms
+               # against Deacs" was "other" all morning and weather once the feed gave it a teaser on the rain at the Rose
+               # Bowl, and "Manning shakes off the scrutiny and has Texas in the CFP quarterfinals vs. Deacs" was "other" too:
+               # NBC 5's feed carries no desk tag, and the College Football Playoff is "CFP" in every headline that names it
+               "cfp"],
     "food": ["restaurant", "barbecue", "bbq", "brisket", "taco", "brewery", "bar ", "cafe", "coffee", "bakery", "food hall",
              "menu", "chef", "opens its", "grand opening", "margarita", "tex-mex", "burger", "pizza"],
     "events": ["concert", "festival", "tour", "live at", "dickies arena", "billy bob", "bass hall", "will rogers", "fair",
@@ -9455,7 +9460,10 @@ _NOT_SPORTS_RE = re.compile(r"\b(?:mighty morphin(?: power)?|power|park|state pa
                             r"supernovae|supernovas)\b|"
                             r"\b(?:galaxies|planets|nebulas|nebulae|black holes|exoplanets|comets|moons|asteroids|supernovae|"
                             r"supernovas),? (?:and |or )(?:[\w-]+ ){0,2}stars\b|"
-                            r"\bstars (?:in|across|over|of|filling|light(?:ing)? up) the (?:[\w-]+ )?sky\b|\bunder the stars\b", re.I)
+                            r"\bstars (?:in|across|over|of|filling|light(?:ing)? up) the (?:[\w-]+ )?sky\b|\bunder the stars\b|"
+                            # a CFP who plans people's money is no playoff (render 1463)
+                            r"\bcertified financial planners?\b(?:\s*\(\s*cfps?\s*®?\s*\))?|\bcfps?\s*®|"
+                            r"\bcfp (?:board|professionals?|certifications?|certificants?|designations?|exams?|marks?)\b", re.I)
 _NOT_WEATHER_RE = re.compile(r"\bflood(?:plain|way)s?\b|\bflood (?:mitigation|control|insurance|plains?|prevention|protection|"
                              r"risk reduction|infrastructure|bonds?|stud(?:y|ies)|maps?|projects?|channels?)\b"
                              # Nov 26, render 261: the Fort Worth Report's state-bird story ("Others hail the mockingbird") was
@@ -10502,8 +10510,10 @@ def infer_category(story: Story) -> str:
         best = "other"                      # a launch the weather may hold up is the rocket's story (render 1112)
     if best == "weather" and travel_title(story.title):
         best = "community"                  # the airport's crowds, whatever may slow them (render 1187)
-    if best == "weather" and scores.get("sports") and sports_desk(story):
-        best = "sports"                     # a coach's game-week story the rain only frames (render 1404)
+    if best == "weather" and sports_desk(story) and \
+            (scores.get("sports") or not any(_has_word(w, title) for w in CATEGORY_KEYWORDS["weather"])):
+        best = "sports"                     # a coach's game-week story the rain only frames (render 1404), and a game
+                                            # preview whose teaser alone names the rain at the stadium (render 1463)
     if best == "sports" and team_named_in_business(story, text):
         best = "business"                   # a team that is only a party to a deal or a lawsuit the outlet filed under business (render 837)
     elif best == "sports" and team_named_in_transit(story, text):
