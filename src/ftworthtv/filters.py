@@ -2400,7 +2400,25 @@ def roundup_column_link(url: str) -> bool:
 def roundup_column(title: str, url: str = "") -> bool:
     """'NFL Week 11 winners and losers: Cowboys offense makes history ...', '3 takeaways from ...': a writer's verdict on
     games the page has already reported, not news (Nov 22, CBS Sports), in the headline or, when given, the link's own words."""
-    return bool(_COLUMN_ROUNDUP_RE.search(title or "")) or (bool(url) and roundup_column_link(url))
+    return bool(_COLUMN_ROUNDUP_RE.search(title or "")) or events_listing(title) or (bool(url) and roundup_column_link(url))
+
+
+# Dec 30, render 1471: the City of Arlington's "Free & Fun Events in Arlington: December 31, 2026 - January 6, 2027" and its
+# YouTube edition "Free & Fun in Arlington | December 31, 2026 - January 6, 2027" were kept as Arlington community news once the
+# obituary check stopped reading the week as life dates: the listings rule (render 692) knew "December 10 - 16", not a week
+# that runs into the new year with both years written, nor the video's bar. A week's list of free events, on the city's site or
+# its channel, is a listings page whatever separates its name from its dates; one event on one date ("Fort Worth announces
+# events for MLK Day: Jan. 19") is not a list
+_LISTING_MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
+_EVENTS_LISTING_RE = re.compile(r"\b(?:events|things to do|free (?:&|and) fun)\b[^:|]{0,40}[:|]\s*" + _LISTING_MONTH +
+                                r"\s+\d{1,2}(?:,?\s+(?:19|20)\d{2})?\s*(?:-|–|—|to|through)\s*(?:" + _LISTING_MONTH +
+                                r"\s+)?\d{1,2}\b", re.I)
+
+
+def events_listing(title: str) -> bool:
+    """'Free & Fun Events in Arlington: December 31, 2026 - January 6, 2027' or 'Free & Fun in Arlington | December 31, 2026 -
+    January 6, 2027': a week's list of events, a listings page (renders 692, 1471)."""
+    return bool(_EVENTS_LISTING_RE.search(title or ""))
 
 
 # Dec 21, render 1118: CultureMap's "Fort Worth restaurant news brims over with cheery breakfast bounty" ("This Christmas-week
@@ -3668,6 +3686,38 @@ _CITY_OPENS_SERVICE_FMT = (r"\b(?:city of\s+)?(?:{places})(?:'s|’s)?\s+(?:(?:c
                            r"(?:opens?|opened|opening|activates?|activated|activating|reopens?|reopened|closes?|closed|closing|"
                            r"adds?|added|adding)\s+(?:(?:an?|the|its|their)\s+)?" + _CITY_SERVICE + r"\b")
 
+# Dec 30, render 1471: CBS News Texas's "Dallas Police discuss New Year's Eve safety efforts, guidance for citizens" waited as DFW
+# crime, one gap fill from a text card, while NBC 5's "Dallas officials discuss New Year's Eve safety plan: What to know" (the
+# city manager's press conference on crowds and traffic around the Trinity River bridges) was dropped as another city's traffic:
+# one city hall's plan for its own holiday crowds, read two ways. Where another DFW city's police, firefighters or leaders will
+# be, which of its streets close and what it asks of its residents on a holiday or at a big event is that city's government, as
+# its cold-weather shelter is (render 1238). Fort Worth's own appeal ("Fort Worth police urge New Year's revelers to avoid
+# celebratory gunfire", posted at 12:41 pm) and the region's ("North Texas police ...") stay, and so does a crime on the night
+_CITY_SAFETY_BODY = (r"(?:city\s+)?(?:police(?:\s+department)?|pd|police chief|officials|city officials|leaders|city leaders|"
+                     r"fire(?:\s+department)?|fire[- ]rescue|firefighters|city manager|emergency management|marshals?)")
+_CITY_SAFETY_VERB = (r"(?:discuss(?:es|ed|ing)?|outlin(?:e|es|ed|ing)|unveil(?:s|ed|ing)?|announc(?:e|es|ed|ing)|detail(?:s|ed|ing)?|"
+                     r"lay(?:s|ing)? out|laid out|shar(?:e|es|ed|ing)|talk(?:s|ed|ing)?|prepar(?:e|es|ed|ing)|plan(?:s|ned|ning)?|"
+                     r"gear(?:s|ed|ing)? up|ready(?:ing)?|read(?:ies|ied)|boost(?:s|ed|ing)?|ramp(?:s|ed|ing)? up|"
+                     r"step(?:s|ped|ping)? up|increas(?:e|es|ed|ing)|bolster(?:s|ed|ing)?|urg(?:e|es|ed|ing)|warn(?:s|ed|ing)?|"
+                     r"remind(?:s|ed|ing)?)")
+_CITY_SAFETY_PLAN_FMT = (r"\b(?:city of\s+)?(?:{places})(?:'s|’s)?\s+" + _CITY_SAFETY_BODY +
+                         r"\s+(?:(?:to|will|are|is|says?)\s+)?" + _CITY_SAFETY_VERB + r"\b")
+_SAFETY_OCCASION_RE = re.compile(r"\b(?:new year(?:'|’)?s(?: eve| day)?|nye|fourth of july|july (?:4|4th|fourth)|independence day|"
+                                 r"halloween|christmas|thanksgiving|memorial day|labor day|super bowl|state fair|parades?|"
+                                 r"festivals?|fireworks|celebrations?|holidays?|marathons?|concerts?|game days?)\b", re.I)
+_SAFETY_PLAN_RE = re.compile(r"\b(?:safety|security|patrols?|staffing|traffic|closures?|guidance|plans?|measures|efforts|"
+                             r"precautions|warnings?|tips|gunfire)\b", re.I)
+
+
+def another_citys_safety_plan(title: str, places) -> bool:
+    """'Dallas Police discuss New Year's Eve safety efforts, guidance for citizens': another DFW city's police or leaders and
+    their plan for a holiday's or an event's crowds (render 1471)."""
+    low = (title or "").lower()
+    if not (_SAFETY_OCCASION_RE.search(low) and _SAFETY_PLAN_RE.search(low)):
+        return False
+    return bool(re.search(_CITY_SAFETY_PLAN_FMT.format(places="|".join(re.escape(p) for p in sorted(places))), low))
+
+
 def another_dfw_citys_government(title: str, metroplex_only: bool = False) -> bool:
     """A headline about another DFW city's officials, votes or ballot. `metroplex_only` limits it to the Metroplex cities, for
     a story scored as Texas news: the other metros' governments have their own check there, which spares statewide news."""
@@ -3685,6 +3735,8 @@ def another_dfw_citys_government(title: str, metroplex_only: bool = False) -> bo
         return True                       # "Dallas could sell undeveloped Red Bird property" is the city as a landowner (render 971)
     if re.search(_CITY_OPENS_SERVICE_FMT.format(places="|".join(re.escape(p) for p in sorted(places))), low):
         return True                       # "City of Dallas opens inclement weather shelter" is Dallas's service (render 1238)
+    if another_citys_safety_plan(low, places):
+        return True                       # "Dallas Police discuss New Year's Eve safety efforts" is Dallas's plan (render 1471)
     if re.search(_OTHER_DISTRICT_FMT.format(places="|".join(re.escape(p) for p in sorted(places))), low) \
             and _DISTRICT_ACTION_RE.search(low) \
             and not any(re.search(r"\b" + re.escape(w) + r"\b", low) for w in _TARRANT_PLACES):
@@ -9345,11 +9397,36 @@ def local_relevance(story: Story, keywords: list[str]) -> int:
     # local score reads the story the same way now (the lawmen, a park's, a high school's and the Power Rangers taken out), so a
     # police shooting elsewhere in Texas is that city's crime and the ballclub's own stories stay local
     linked = f"{story.title} {story.summary or ''} {story.url or ''}"
-    title = without_other_rangers(title, linked)
+    title = without_examiners_county(without_other_rangers(title, linked))
     summary = without_other_rangers(story.summary or "", linked)
     if title != story.title or summary != (story.summary or ""):
         return relevance_score(_dc.replace(story, title=title, summary=summary), keywords)
     return relevance_score(story, keywords)
+
+
+# Dec 30, render 1471: FOX 4's "Tarrant County medical examiner identifies 29-year-old killed in Midlothian crash" (a Waxahachie
+# man whose pickup struck an 18-wheeler on U.S. 67 in Midlothian, in Ellis County) scored local on "Tarrant County" and was
+# carried to tomorrow as Fort Worth traffic: the county in the headline is the office that named the dead, and the crash is
+# where the headline puts it. A medical examiner's county before a death the headline places in another DFW city or metro
+# scores nothing; the city scores as itself (a fatal Midlothian crash is regional news). A death the headline places in one
+# of ours ("... pedestrian killed in Mansfield crash") or nowhere keeps the county
+_EXAMINER_COUNTY_RE = re.compile(r"\btarrant county(?:'s|’s)?\s+(?=(?:chief\s+)?medical examiner|m\.?e\.?(?:'s|’s)?\s+office\b)",
+                                 re.I)
+
+
+def without_examiners_county(title: str) -> str:
+    """The headline without "Tarrant County" before "medical examiner" when the death it reports is placed in another DFW city
+    or metro and in none of ours (render 1471)."""
+    m = _EXAMINER_COUNTY_RE.search(title or "")
+    if not m:
+        return title
+    rest = _plain(title[:m.start()] + " " + title[m.end():])
+    if any(re.search(r"\b" + re.escape(w) + r"\b", rest) for w in _TARRANT_PLACES):
+        return title                      # "... killed in Mansfield crash": the death is ours
+    others = sorted(set(_NON_TARRANT_PLACES) | set(OTHER_METROS), key=len, reverse=True)
+    if not re.search(r"\b(?:in|near|outside)\s+(?:" + "|".join(re.escape(p) for p in others) + r")\b", rest):
+        return title                      # the headline places the death nowhere else
+    return title[:m.start()] + title[m.end():]
 
 
 # Dec 7, render 632: NBC 5's "Dallas County reports second pediatric flu death of 2026-2027 season" was dropped as an obituary:
@@ -9359,14 +9436,46 @@ def local_relevance(story: Story, keywords: list[str]) -> int:
 # the death date ("Aug. 17, 1942 – Nov. 28, 2026"), or a bare lifetime ("1932-2026"); a span of a few years is a season, a school
 # year, a budget or a plan.
 _LIFE_DATES_RE = re.compile(r"\b((?:19|20)\d{2})\s*[–—-]\s*((?:[A-Z][a-z]{2,8}\.?\s+\d{1,2},?\s+)?)((?:19|20)\d{2})\b")
+# Dec 30, render 1471: the City of Arlington's "Free & Fun Events in Arlington: December 31, 2026 - January 6, 2027" (its weekly
+# list of free events, on its site and its YouTube channel) was dropped as an obituary: a week's two dates, each with a month and
+# a day, read as a birth and a death. A life ends on or before the day it is written about, and lasts longer than a season: a
+# span whose last day comes after the story was published, or two full dates less than three months apart, is a schedule (a
+# week of events, a run of shows, an exhibit). The Arlington list meets the roundup rule again, as its Dec 16-23 edition did
+_SPAN_START_RE = re.compile(r"\b([A-Z][a-z]{2,8})\.?\s+(\d{1,2}),?\s+$")
+_SPAN_END_RE = re.compile(r"([A-Z][a-z]{2,8})\.?\s+(\d{1,2})")
+_MONTH_ABBRS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
 
 
-def life_dates_title(title: str) -> bool:
-    """"Jane Doe – June 29, 1932 – Nov. 8, 2026" or "Jane Doe (1932-2026)": a birth year, a dash, then the death date or year."""
-    for m in _LIFE_DATES_RE.finditer(title or ""):
+def _span_day(month: str, day: str, year: str):
+    """The date a headline's "Nov. 28, 2026" names, or None when the word is no month."""
+    from datetime import date as _date
+    abbr = (month or "")[:3].lower()
+    if abbr not in _MONTH_ABBRS:
+        return None
+    try:
+        return _date(int(year), _MONTH_ABBRS.index(abbr) + 1, int(day))
+    except ValueError:
+        return None
+
+
+def life_dates_title(title: str, published: datetime | None = None) -> bool:
+    """"Jane Doe – June 29, 1932 – Nov. 8, 2026" or "Jane Doe (1932-2026)": a birth year, a dash, then the death date or year.
+    A span that ends after `published`, or whose two full dates are under three months apart, is a schedule (render 1471)."""
+    text = title or ""
+    for m in _LIFE_DATES_RE.finditer(text):
         born, died = int(m.group(1)), int(m.group(3))
-        if died >= born and (m.group(2) or died - born >= 10):
-            return True
+        if not (died >= born and (m.group(2) or died - born >= 10)):
+            continue
+        if m.group(2):
+            em = _SPAN_END_RE.match(m.group(2))
+            end = _span_day(em.group(1), em.group(2), m.group(3)) if em else None
+            sm = _SPAN_START_RE.search(text[:m.start(1)])
+            start = _span_day(sm.group(1), sm.group(2), m.group(1)) if sm else None
+            if end and published and end > (published + timedelta(days=1)).date():
+                continue                  # a last day still to come: a week of events, not a death
+            if end and start and 0 <= (end - start).days < 92:
+                continue                  # "December 31, 2026 - January 6, 2027" is a week's calendar
+        return True
     return False
 
 
@@ -9446,7 +9555,7 @@ def blocked(story: Story, blocklist: list[str]) -> str | None:
             seen = _PLAY_EXECUTION_RE.sub(" ", text)
         if blocklist_hit(term, seen):
             return term
-    if life_dates_title(story.title) and len(story.title) < 90:
+    if life_dates_title(story.title, story.published) and len(story.title) < 90:
         return "obituary (name + life dates)"
     if re.search(r"/obit", story.url or "", re.I) or re.search(r"\b(passed away|in loving memory|funeral services?)\b", text):
         return "obituary"
@@ -11240,6 +11349,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and entertainment_interview(story.title, story.summary or "", story.url or ""):
             dropped.append((story, "a celebrity's interview with the AP (an entertainment feature), not news"))   # render 733
+            continue
+        if story.source_kind in ("rss", "video") and events_listing(story.title):
+            dropped.append((story, "a week's list of events (a listings page), not news"))   # renders 692, 1471
             continue
         if story.source_kind == "rss" and roundup_column(story.title):
             dropped.append((story, "a roundup column (winners and losers, takeaways), not news"))

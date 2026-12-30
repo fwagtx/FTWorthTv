@@ -20396,3 +20396,113 @@ def test_render_1470_a_team_channels_press_conference_is_the_teams_news(settings
     # a channel that is not the team's gets no such reading: the league's upload of the same press conference is not local
     kept, dropped = filter_stories([video("NFL", "nfl1")], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1].startswith("not local enough"), dropped
+
+
+def test_render_1471_a_weeks_dates_are_a_listing_not_life_dates(settings):
+    """Dec 30, render 1471: the City of Arlington's "Free & Fun Events in Arlington: December 31, 2026 - January 6, 2027" and its
+    YouTube edition were dropped as obituaries: a week's two full dates read as a birth and a death. A life ends on or before the
+    day it is written about and lasts longer than a season; the week is the city's listings page, as its Dec 10-16 edition was."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import events_listing, filter_stories, life_dates_title
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    pub = datetime(2026, 12, 30, 18, 30, tzinfo=timezone.utc)
+    week = "Free & Fun Events in Arlington: December 31, 2026 - January 6, 2027"
+    assert not life_dates_title(week, pub) and not life_dates_title(week)
+    for obit in ("Jane Doe – June 29, 1932 – Dec. 30, 2026", "John Roe — March 3, 1950 — December 20, 2026", "Jane Doe (1932-2026)"):
+        assert life_dates_title(obit, pub), obit
+    for listing in (week, "Free & Fun in Arlington | December 31, 2026 - January 6, 2027",
+                    "Free & Fun Events in Arlington: December 10 - 16, 2026", "Things to do in Fort Worth: Dec. 12 - 14"):
+        assert events_listing(listing), listing
+    for news in ("Fort Worth announces events for MLK Day: Jan. 19", "Arlington cancels holiday events after storm damage",
+                 "Free & Fun Fest returns to Arlington's Levitt Pavilion"):
+        assert not events_listing(news), news
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    now = datetime(2026, 12, 30, 19, 42, tzinfo=timezone.utc)
+    web = Story(id="arl-web", source="City of Arlington", source_kind="rss", category_hint="community", title=week,
+                summary="Looking for something to do? Here are free and fun events happening around Arlington this week.",
+                url="https://www.arlingtontx.gov/News-Events/All-News/free-fun-events", published=pub)
+    video = Story(id="arl-yt", source="City of Arlington", source_kind="video", category_hint="community", always_relevant=True,
+                  title="Free & Fun in Arlington | December 31, 2026 - January 6, 2027",
+                  summary="Check out these free and fun events happening in Arlington this week.",
+                  url="https://www.youtube.com/watch?v=arl", published=pub,
+                  extra={"video_id": "arl", "channel": "City of Arlington", "handle": "@CityofArlington"})
+    for story in (web, video):
+        kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+        assert not kept and dropped[0][1] == "a week's list of events (a listings page), not news", (story.id, dropped)
+
+
+def test_render_1471_another_citys_holiday_safety_plan_is_its_government(settings):
+    """Dec 30, render 1471: CBS News Texas's "Dallas Police discuss New Year's Eve safety efforts, guidance for citizens" waited
+    as DFW crime while NBC 5's "Dallas officials discuss New Year's Eve safety plan: What to know" was dropped as another city's
+    traffic: one city hall's plan for its own holiday crowds is that city's government, as its shelter is (render 1238)."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import another_dfw_citys_government, filter_stories
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    for plan in ("Dallas Police discuss New Year's Eve safety efforts, guidance for citizens",
+                 "Dallas officials discuss New Year's Eve safety plan: What to know",
+                 "Dallas Police Department preparing for New Year's Eve patrols",
+                 "Plano police ramp up patrols for Fourth of July fireworks"):
+        assert another_dfw_citys_government(plan), plan
+    for ours in ("Fort Worth police urge New Year's revelers to avoid celebratory gunfire amid safety warnings",
+                 "North Texas police agencies prepare for New Year's Eve no-refusal weekend",
+                 "Dallas police arrest man in New Year's Eve shooting",
+                 "Dallas Cowboys prepare for New Year's Eve game against the Giants"):
+        assert not another_dfw_citys_government(ours), ours
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    now = datetime(2026, 12, 30, 19, 42, tzinfo=timezone.utc)
+    cbs = Story(id="cbs", source="CBS News Texas", source_kind="rss",
+                title="Dallas Police discuss New Year's Eve safety efforts, guidance for citizens",
+                summary="The discussion comes roughly a year after a pair of men were caught on video firing rifles off of a Dallas "
+                        "bridge while celebrating.",
+                url="https://www.cbsnews.com/texas/news/new-years-eve-safety-dallas-12-30-2026/",
+                published=datetime(2026, 12, 30, 19, 30, tzinfo=timezone.utc))
+    nbc = Story(id="nbc", source="NBC 5 DFW", source_kind="rss", title="Dallas officials discuss New Year's Eve safety plan: What to know",
+                summary="Dallas city leaders will be providing new details on expanded public safety planning for New Year's Eve. The "
+                        "press conference is expected to cover public safety measures, traffic details, and additional tips for people "
+                        "hoping to celebrate in Dallas.",
+                url="https://www.nbcdfw.com/news/local/dallas-officials-discuss-new-years-eve-safety-plan-what-to-know/4123122/",
+                published=datetime(2026, 12, 30, 19, 12, tzinfo=timezone.utc))
+    for story in (cbs, nbc):
+        kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+        assert not kept and dropped[0][1] == "another city's government", (story.id, dropped)
+    fw = Story(id="fw", source="WFAA", source_kind="rss",
+               title="Fort Worth police urge New Year's revelers to avoid celebratory gunfire amid safety warnings",
+               summary="Fort Worth police are reminding residents that celebratory gunfire is dangerous and illegal.",
+               url="https://www.wfaa.com/article/news/local/fort-worth-police-celebratory-gunfire/287-x",
+               published=datetime(2026, 12, 30, 18, 0, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([fw], settings, State(settings.state_path), now)
+    assert kept and kept[0].extra.get("scope", "local") == "local", dropped
+
+
+def test_render_1471_the_medical_examiners_county_does_not_place_a_death(settings):
+    """Dec 30, render 1471: FOX 4's "Tarrant County medical examiner identifies 29-year-old killed in Midlothian crash" (a pickup
+    into an 18-wheeler on U.S. 67 in Midlothian, Ellis County) scored local on "Tarrant County" and was carried to tomorrow as
+    Fort Worth traffic: the county is the office that named the dead, and the crash is where the headline puts it."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import filter_stories, without_examiners_county
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    title = "Tarrant County medical examiner identifies 29-year-old killed in Midlothian crash"
+    assert without_examiners_county(title) == "medical examiner identifies 29-year-old killed in Midlothian crash"
+    for ours in ("Tarrant County medical examiner identifies 29-year-old pedestrian killed in Mansfield crash",
+                 "Tarrant County medical examiner identifies man killed in crash",
+                 "Tarrant County medical examiner identifies woman found dead in Fort Worth creek"):
+        assert without_examiners_county(ours) == ours, ours
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    now = datetime(2026, 12, 30, 19, 42, tzinfo=timezone.utc)
+    pub = datetime(2026, 12, 30, 14, 41, tzinfo=timezone.utc)
+    midlothian = Story(id="fox4", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=title,
+                       summary="A 29-year-old Waxahachie man died after his pickup struck the rear of an 18-wheeler on southbound "
+                               "U.S. 67 at Wyatt Road in Midlothian on Tuesday morning.",
+                       url="https://www.fox4news.com/news/medical-examiner-identifies-man-killed-midlothian-crash", published=pub)
+    kept, dropped = filter_stories([midlothian], settings, State(settings.state_path), now)
+    assert kept and kept[0].extra.get("scope") == "dfw" and kept[0].category == "traffic", dropped
+    mansfield = Story(id="fox4-m", source="FOX 4 Dallas-Fort Worth", source_kind="rss",
+                      title="Tarrant County medical examiner identifies 29-year-old pedestrian killed in Mansfield crash",
+                      summary="The medical examiner's office identified the pedestrian who was killed on U.S. 287 in Mansfield on "
+                              "Monday night.",
+                      url="https://www.fox4news.com/news/medical-examiner-identifies-pedestrian-killed-mansfield-crash", published=pub)
+    kept, dropped = filter_stories([mansfield], settings, State(settings.state_path), now)
+    assert kept and kept[0].extra.get("scope", "local") == "local", dropped
