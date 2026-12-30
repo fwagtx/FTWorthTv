@@ -10000,9 +10000,22 @@ _RACE_DEED_RE = re.compile(r"\b(?:runs?|running|ran|runners?|finish(?:es|ed|ing)
                            r"raced|racing|medals?|record)\b", re.I)
 
 
+# Dec 29, render 1449: WFAA's "At 79, Plano's 'Marathon Man' has run more than 800 marathons — and isn't slowing down" (a
+# profile of a Plano runner: "has since completed marathons in all 50 states") was filed as sports for its marathons and held
+# by the day's sports cap for the next morning, where it would have gone out as a sports text card. The count of races someone
+# has run over the years is a profile of the runner, not a race anyone ran today: it is a community feature, and another
+# city's feature is that city's
+_RACE_TALLY_RE = re.compile(r"\b(?:has|have|had|['’]s)\s+(?:now\s+)?(?:run|completed|finished|raced)\s+(?:more than |over |nearly |"
+                            r"almost |about |some |at least |close to )?[\d,]+\+?\s+(?:(?:half[- ]|ultra[- ]?)?marathons?|"
+                            r"triathlons?|ironmans?|races)\b|"
+                            r"\b[\d,]+\+?\s+(?:(?:half[- ]|ultra[- ]?)?marathons?|triathlons?|races)\s+(?:and counting|later)\b", re.I)
+
+
 def race_title(title: str | None) -> bool:
-    """A race someone runs, finishes or wins: "cousins finish Antarctic Ice Marathon", "runners fill the Cowtown Marathon"."""
-    return bool(title and _RACE_TITLE_RE.search(title) and _RACE_DEED_RE.search(_RACE_TITLE_RE.sub(" ", title)))
+    """A race someone runs, finishes or wins: "cousins finish Antarctic Ice Marathon", "runners fill the Cowtown Marathon".
+    A runner's tally of races over the years ("has run more than 800 marathons") is the runner's profile (render 1449)."""
+    return bool(title and _RACE_TITLE_RE.search(title) and _RACE_DEED_RE.search(_RACE_TITLE_RE.sub(" ", title))
+                and not _RACE_TALLY_RE.search(title))
 
 
 # Dec 21, render 1126: CBS Texas's "North Texas Muslim leaders call for action over threats, vandalism, anti-Muslim rhetoric"

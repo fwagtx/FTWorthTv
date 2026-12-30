@@ -3579,3 +3579,33 @@ def test_render_1448_a_channels_top_videos_of_the_year_is_a_look_back(settings, 
                   official=True, always_relevant=True)
     kept, dropped = filter_stories([video], settings, State(tmp_path / "state.json"), now)
     assert not kept and [r for _, r in dropped] == ["an outlet's look back at the year, not news"], dropped
+
+
+def test_render_1449_a_runners_tally_of_marathons_is_a_profile_not_a_race(settings, tmp_path):
+    """Dec 29, render 1449: WFAA's "At 79, Plano's 'Marathon Man' has run more than 800 marathons — and isn't slowing down" (a
+    profile of a Plano runner who "has since completed marathons in all 50 states") was filed as sports for its marathons and
+    held by the day's sports cap for the next morning, where it would have gone out as a sports text card. The count of races
+    someone has run over the years is the runner's profile, not a race anyone ran: another city's community feature. A race
+    someone finishes or wins, and a race's crowd, stay sports."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import infer_category, race_title
+
+    title = "At 79, Plano's 'Marathon Man' has run more than 800 marathons — and isn't slowing down"
+    for t in (title, "Arlington runner has run 50 half marathons in 50 states", "Mansfield man, 500 marathons and counting",
+              "Keller grandmother who's completed 100 triathlons shares her secret"):
+        assert not race_title(t), t
+    for t in ("Southlake cousins finish as fastest American men at Antarctic Ice Marathon, tied for 7th",
+              "Runners fill downtown for the Cowtown Marathon", "Fort Worth woman, 70, finishes her 100th marathon at Cowtown",
+              "Keller teen wins Cowtown Marathon 5K"):
+        assert race_title(t), t
+
+    now = datetime(2026, 12, 30, 3, 44, tzinfo=timezone.utc)
+    story = Story(id="e185d74dc5f95e3a", source="WFAA", source_kind="rss", title=title,
+                  summary=("The man who once struggled to run around the block has since completed marathons in all 50 states "
+                           "— 10 times — and on every continent three times."),
+                  url=("https://www.wfaa.com/article/news/local/collin-county/at-79-plano-marathon-man-has-run-more-than-800-"
+                       "marathons-isnt-slowing-down/287-e87f016d-3025-4fc7-b552-f16b67bef9ca"),
+                  published=datetime(2026, 12, 30, 3, 16, 12, tzinfo=timezone.utc))
+    assert infer_category(story) != "sports"
+    kept, dropped = filter_stories([story], settings, State(tmp_path / "state.json"), now)
+    assert not kept and [r for _, r in dropped] == ["another city's community feature"], dropped
