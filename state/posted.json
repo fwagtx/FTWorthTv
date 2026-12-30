@@ -42,7 +42,7 @@
     "2026-12-27": 13,
     "2026-12-28": 16,
     "2026-12-29": 20,
-    "2026-12-30": 18
+    "2026-12-30": 19
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -453,7 +453,7 @@
       "culture": 2,
       "events": 1,
       "politics": 3,
-      "sports": 4,
+      "sports": 5,
       "traffic": 2,
       "weather": 1
     }
@@ -663,7 +663,7 @@
       "video": 2
     },
     "2026-12-30": {
-      "rss": 16,
+      "rss": 17,
       "video": 2
     }
   },
@@ -879,7 +879,7 @@
     },
     "2026-12-30": {
       "dfw": 7,
-      "local": 10,
+      "local": 11,
       "texas": 1
     }
   },
@@ -1046,7 +1046,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-30T14:26:00-06:00",
+  "last_post_at": "2026-12-30T15:26:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4168,6 +4168,19 @@
       "source": "City of Arlington",
       "title": "$3.7 Million Asphalt Reclamation in Colonial Estates Neighborhood",
       "url": "https://www.arlingtontx.gov/News-Articles/2026/December/3.7-Million-Asphalt-Reclamation-in-Colonial-Estates-Neighborhood"
+    },
+    "5d56616738ee2443": {
+      "at": "2026-12-30T15:26:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "494974468",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-188057425168412777",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "TCU Athletics",
+      "title": "Assistant Coaches Announced for 2027 TCU Football Staff",
+      "url": "https://gofrogs.com/news/2026/12/30/assistant-coaches-announced-for-2027-tcu-football-staff"
     },
     "5df797296e5c00c5": {
       "at": "2026-12-20T16:27:00-06:00",
@@ -13674,7 +13687,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 738,
+  "total_posts": 739,
   "tried": {
     "095b6191e500baa9": {
       "at": "2026-12-30T15:07:17.954960+00:00",
