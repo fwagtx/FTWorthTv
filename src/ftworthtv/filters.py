@@ -4710,17 +4710,19 @@ _HANDED_LOSS = (r"(?:sends?|sent|sending|hands?|handed|handing|deals?|dealt|deal
                 r"(?:(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|\d{1,2}(?:st|nd|rd|th))"
                 r"(?:[ -](?:straight|consecutive|successive|road|home|overtime|OT|conference|division(?:al)?|league))*"
                 r"|\d{1,3}-\d{1,3}(?: (?:road|home|overtime|OT))?) (?:loss(?:es)?|defeats?|setbacks?)")
+# Dec 30, render 1454: NBC 5 DFW's "Toolson's 14 points, Harding's double-double push TCU past Oral Roberts" (out at 6:26) read
+# as no result, so TCU Athletics' "Win Streak hits Seven with 78-67 win over Oral Roberts" was drafted as news of its own two hours
+# later. Players, a run or a shot that push, lift, carry, power, propel, lead or send a named team past or over a named opponent
+# tell its win; a bill that pushes the state "over the limit" names no opponent. Render 1455: WFAA Sports' "Pinto and Giroux lead
+# the Senators past the Stars, 5-2" put "the" before the opponent, and the form read no result
+_PUSHED_PAST = (r"(?:push(?:es|ed)?|lift(?:s|ed)?|propel(?:s|led)?|carr(?:y|ies|ied)|power(?:s|ed)?|leads?|led|"
+                r"sends?|sent)\s+(?:the\s+)?(?-i:(?:No\. \d+ |#\d+ )?[A-Z])[\w'’.&-]*(?:\s+(?-i:[A-Z])[\w'’.&-]*){0,3}"
+                r"\s+(?:past|over)\s+(?:the\s+)?(?-i:(?:No\. \d+ |#\d+ )?[A-Z])\w*")
+PUSHED_PAST_RE = re.compile(r"\b" + _PUSHED_PAST, re.I)
 _RESULT_RE = re.compile(r"\b(?:falls? to|fell to|tops?|topped|beats?|edges?|edged|routs?|routed|blows? out|blew out|wins? over|"
                         r"loss to|loses to|lost to|comes? up short|came up short|seals?|sealed|holds? on|held on|knocks? off|"
                         r"outduels?|takes? down|dominates?|dominated|crush(?:es|ed)?|cruises? past|rolls? past|rall(?:y|ies|ied) past|"
-                        # Dec 30, render 1454: NBC 5 DFW's "Toolson's 14 points, Harding's double-double push TCU past Oral
-                        # Roberts" (out at 6:26) read as no result, so TCU Athletics' "Win Streak hits Seven with 78-67 win over
-                        # Oral Roberts" was drafted as news of its own two hours later. Players, a run or a shot that push, lift,
-                        # carry, power, propel, lead or send a named team past or over a named opponent tell its win; a bill that
-                        # pushes the state "over the limit" names no opponent
-                        r"(?:push(?:es|ed)?|lift(?:s|ed)?|propel(?:s|led)?|carr(?:y|ies|ied)|power(?:s|ed)?|leads?|led|"
-                        r"sends?|sent)\s+(?:the\s+)?(?-i:(?:No\. \d+ |#\d+ )?[A-Z])[\w'’.&-]*(?:\s+(?-i:[A-Z])[\w'’.&-]*){0,3}"
-                        r"\s+(?:past|over)\s+(?-i:(?:No\. \d+ |#\d+ )?[A-Z])\w*|"
+                        + _PUSHED_PAST + r"|"
                         # Dec 19, render 1052: ESPN's "Texas rolls over Boise State, setting up quarterfinal date vs. Wake in Rose
                         # Bowl" went out at 7:51 as no result ("rolls past" was one, "rolls over" was not), so NBC 5 DFW's "Manning
                         # and Wingo power No. 5 Texas over No. 12 Boise State 44-18 in CFP first round" was another game and waited
@@ -7619,6 +7621,35 @@ def vehicle_hit(title: str) -> bool:
     return bool(VEHICLE_HIT_RE.search(title or ""))
 
 
+# Dec 30, render 1455: FOX 4's "18-wheeler hauling Pepsi strikes bridge on I-30 in downtown Dallas, injuring driver and slowing
+# traffic" was no happening ("crash" is not in it, and vehicle_hit wants a person struck), so it was drafted with Commons'
+# Pepsi-Cola sign in Long Island City, New York, for the truck's load. A vehicle that strikes, hits or rams a bridge, a pole, a
+# building or another vehicle, or that slams, plows, careens or barrels into something, is a crash however the headline puts it.
+# "Drivers hit the road", "truck maker strikes a deal" and "trucks hit the stores' shelves" strike nothing a crash does
+_STRUCK_THINGS = (r"(?:bridges?|overpass(?:es)?|underpass(?:es)?|(?:utility |power |light |telephone |traffic )?poles?|trees?|"
+                  r"walls?|barriers?|guardrails?|railings?|medians?|signs?|overhead signs?|buildings?|homes?|houses?|"
+                  r"apartments?|fences?|(?:fire )?hydrants?|gas pumps?|cars?|vehicles?|trucks?|pickups?|SUVs?|buses|bus|trains?|"
+                  r"semis?|18-wheelers?|tractor-trailers?|(?:patrol|squad|police) cars?|cruisers?|ambulances?|fire trucks?|"
+                  r"motorcycles?|bicycles?|cyclists?)")
+_STRIKING_VEHICLES = (r"(?:cars?|vehicles?|trucks?|pickups?|pickup trucks?|SUVs?|vans?|bus(?:es)?|trains?|18-wheelers?|semis?|"
+                      r"semi-trucks?|semi-trailers?|tractor-trailers?|big rigs?|tankers?|(?:dump|box|garbage|delivery|tow|cement|"
+                      r"fuel|tanker|moving|work|utility) trucks?)")
+VEHICLE_STRIKE_RE = re.compile(
+    r"\b" + _STRIKING_VEHICLES + r"\b(?:\s+(?!(?:convictions?|rulings?|verdicts?|sentences?|bans?|rules?|laws?|orders?|"
+    r"decisions?|cases?|charges?|licen[cs]es?|permits?|contracts?|sales|prices|ridership|thefts?)\b)[\w'’&.-]+){0,4}?\s+"
+    r"(?:(?:hits?|strikes?|struck|rams?|rammed|clips?|clipped|sideswipes?|sideswiped)\s+(?:an?\s+|the\s+)?"
+    r"(?:[\w'’-]+\s+){0,2}?" + _STRUCK_THINGS + r"|"
+    r"(?:slam(?:s|med)?|plow(?:s|ed)?|smash(?:es|ed)?|careen(?:s|ed)?|barrel(?:s|ed|led)?|plunge[sd]?|tumble[sd]?|"
+    r"crash(?:es|ed)?|veer(?:s|ed)?)\s+(?:into|through|off)|overturn(?:s|ed)?|flip(?:s|ped)? over|jackknif(?:es|ed))\b",
+    re.I)
+
+
+def vehicle_strike(title: str) -> bool:
+    """'18-wheeler hauling Pepsi strikes bridge on I-30': a vehicle that strikes or slams into something is a crash, a happening
+    whose picture is of it or none (render 1455)."""
+    return bool(VEHICLE_STRIKE_RE.search(title or ""))
+
+
 # Dec 13, render 815: FOX 4's "Teen charged with murder of 17-year-old girl after opening fire on vehicle in Fort Worth" was a
 # fire to the incident kinds and no shooting: opening or returning fire is a shooting, and a fire only when nobody did
 # Dec 20, render 1087: NBC 5's "Argument between two men ends in fatal Fort Worth shooting" was drafted 40 minutes after FOX 4's
@@ -9876,6 +9907,27 @@ def travel_title(title: str) -> bool:
     return bool(_TRAVEL_CROWD_RE.search(head)) and not names_weather
 
 
+# Dec 30, render 1455: CBS Texas's YouTube "DFW Airport to see thousands of travelers as holiday season wraps" (the airport
+# "expects over 259,000 passengers to fly for New Year's weekend") was drafted for 9:21 am, a day after WFAA's "The busy travel
+# season continues, with hundreds of thousands traveling through DFW" went out (8:31 am Dec 29), the page's fourth story on the
+# airport's holiday crowds in eleven days: the crowds told again, by another outlet, with another day's count. Two headlines about
+# the crowds through DFW Airport within two days are one story, unless one of them tells what slowed them (delays, cancellations,
+# a ground stop, an outage, storms): those are news of their own ("Over 500 delays, 21 cancellations hit DFW Airport")
+_DFW_AIRPORT_RE = re.compile(r"\bdfw (?:international )?airport\b|\bdallas[- ]fort worth international\b|"
+                             r"\b(?:through|at|into|out of|from|via) dfw\b(?![- ](?:area|region|metro|metroplex|cities|suburbs?))",
+                             re.I)
+_TRAVEL_SLOWED_RE = re.compile(r"\b(?:delay(?:s|ed)?|cancel(?:s|led|ed|lations?)|ground stops?|outages?|shortages?|storms?|"
+                               r"weather|ice|icy|snow|fog|diver(?:t|ted|sions?)|stranded|meltdown|glitch(?:es)?|shutdown|"
+                               r"strikes?|closures?|closed|evacuat\w*|scare|lost luggage|long lines|chaos)\b", re.I)
+
+
+def same_travel_crowd(title: str, posted_title: str) -> bool:
+    """Two headlines about the crowds travelling through DFW Airport, neither telling what slowed them (render 1455)."""
+    def crowd(t: str) -> bool:
+        return bool(_DFW_AIRPORT_RE.search(t or "")) and travel_title(t) and not _TRAVEL_SLOWED_RE.search(t or "")
+    return crowd(title) and crowd(posted_title)
+
+
 # Dec 14, render 865: CBS Texas's follow-up "Left in a cooler in the freezing cold, 9 newborn North Texas puppies are now getting
 # a second chance" named the cold in its headline, so it stayed weather and was drafted for 2:25 pm with the frost beat's picture
 # (frosted trees over a pond in Hannover). What the animals were left in or lived through ("in the freezing cold", "survive
@@ -11005,7 +11057,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                                        or same_stranded_traveler(x, story.summary or "", y)   # render 1425
                                        or same_ruling(x, y)                  # one court ruling, two outlets (render 1020)
                                        or same_hours_guide(x, y)             # two outlets' Christmas Eve guides (render 1204)
-                                       or same_safety_appeal(x, y))          # one police warning, article and video (render 1441)
+                                       or same_safety_appeal(x, y)           # one police warning, article and video (render 1441)
+                                       or same_travel_crowd(x, y))           # the airport's crowds, another day's count (render 1455)
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))   # WFAA's article after WFAA's video of the same reopening
             continue

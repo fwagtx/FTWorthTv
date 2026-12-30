@@ -1920,5 +1920,29 @@
    "Photo: Virginia State Parks via Wikimedia Commons (CC BY 4.0)"
   ],
   "lesson": "Dec 30 (render 1453): KXAN's story of Texas State Parks' First Day Hikes was drafted with Commons' \"First Day Hike 2026 Grayson Highlands\", credited Virginia State Parks, a hike in the Virginia mountains, because the event's name matched and nothing in the file's name said where; another state's parks, roads, wildlife or tourism office photographs its own state, so its file is refused for a story set here unless the story names that state"
+ },
+ {
+  "title": "18-wheeler hauling Pepsi strikes bridge on I-30 in downtown Dallas, injuring driver and slowing traffic",
+  "body": "An 18-wheeler struck a bridge on westbound I-30 near Lamar Street in downtown Dallas early Wednesday, seriously injuring the driver and slowing morning traffic toward I-35E.",
+  "category": "traffic",
+  "scope": "dfw",
+  "mode": "beat",
+  "not_search": [
+   "Pepsi"
+  ],
+  "happened": true,
+  "lesson": "Dec 30 (render 1455): FOX 4's I-30 bridge strike was drafted with Commons' \"Pepsi-Cola sign SWW\", the Pepsi-Cola sign in Long Island City, New York, because the headline's crash was no happening (\"crash\" is not in it, and a vehicle striking a person was the only strike read) and the truck's load was searched as its subject; a vehicle that strikes or slams into something is a crash, a picture of it or none, and what a vehicle hauls or carries is its load, never the story's subject"
+ },
+ {
+  "title": "Pinto and Giroux lead the Senators past the Stars, 5-2",
+  "body": "Shane Pinto and Claude Giroux each had a goal and an assist and the Ottawa Senators beat the Dallas Stars 5-2 on Tuesday night.",
+  "category": "sports",
+  "scope": "dfw",
+  "mode": "search",
+  "search": [
+   "Stars"
+  ],
+  "happened": true,
+  "lesson": "Dec 30 (render 1455): WFAA Sports' recap of the Stars' 5-2 loss in Ottawa was drafted with Commons' \"Dallas Stars warmups\", the team at American Airlines Center on another night, because \"lead the Senators past the Stars\" put \"the\" before the opponent and read no result, and a headline with two teams and a score was not read as a game; players who lead a team past another, or two named teams and a score, are a game's result: a picture of that game or none"
  }
 ]

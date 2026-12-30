@@ -1607,7 +1607,8 @@ def is_venue(name: str) -> bool:
     return any(w in low.split() or low.endswith(" " + w) for w in VENUE_WORDS)
 
 
-HAPPENED_WORDS = ("carted off", "carted", "injured", "injury", "hurt in", "scores ", "scored", " beat ", " beats ", " wins ", " won ", " loses ",
+HAPPENED_WORDS = ("carted off", "carted", "injured", "injury", " injuring ", " injures ", "hurt in", "scores ", "scored", " beat ",
+                  " beats ", " wins ", " won ", " loses ",
                   " lost ", "defeats", "defeated", "rallies", "rallied", "clinches", "clinched", "stuns", "stunned", "upsets", "suffers", "tears ",
                   " tore ", "ruled out", "ejected", "hospitalized", "sets record", "snaps ", " rout", "blowout", "comeback", "walk-off",
                   "overtime", "final:", "recap", "takeaways", "highlights", "crash", "collision", "wreck", " shot ", "shooting", "stabbed",
@@ -1776,7 +1777,18 @@ def happened(title: str, kind: str = "rss") -> bool:
     events, the calendar, viewer clips) bring their own pictures and are not affected."""
     if kind not in ("rss", "video"):
         return False
-    from ..filters import break_in, charged, fire_incident, handed_loss, space_launch_title, vehicle_hit, wedding
+    from ..filters import (PUSHED_PAST_RE, _final_scores, _named_teams, break_in, charged, fire_incident, handed_loss,
+                           space_launch_title, vehicle_hit, vehicle_strike, wedding)
+    if vehicle_strike(title):
+        return True                       # Dec 30, render 1455: "18-wheeler hauling Pepsi strikes bridge on I-30" drew Commons'
+                                          # Pepsi-Cola sign in New York: a vehicle that strikes or slams into something is a
+                                          # crash, a picture of it or none, never the brand it hauls
+    teams = _named_teams(title) if title else set()
+    if teams and PUSHED_PAST_RE.search(title or "") or len(teams) >= 2 and _final_scores(title):
+        return True                       # Dec 30, render 1455: "Pinto and Giroux lead the Senators past the Stars, 5-2" drew a
+                                          # Stars warmup at American Airlines Center from another night: players who lead a
+                                          # team past another, or two teams and a score, are a game's result, a picture of that
+                                          # game or none
     if _STABS_RE.search(title or ""):
         return True                       # Dec 29, render 1423: FOX 4's "Woman pretending to be DoorDash driver stabs Fort Worth
                                           # employee in the forehead, police say" drew "Jail cells at the former police
@@ -2346,6 +2358,23 @@ def market_country(entity: str, title: str) -> bool:
 _SETTING_PREP_RE = re.compile(r"\b(?:in|inside)\s+(?:the\s+)?$", re.I)
 
 
+# a vehicle's load: "18-wheeler hauling Pepsi", "train carrying Toyota pickups", "truck loaded with Shiner Bock" (render 1455)
+_CARGO_RE = re.compile(r"\b(?:cars?|vehicles?|trucks?|pickups?|vans?|trailers?|18-wheelers?|semis?|semi-trucks?|tractor-trailers?|"
+                       r"big rigs?|tankers?|trains?|freight trains?|planes?|jets?|cargo planes?|ships?|barges?|boats?|flights?)\b"
+                       r"(?:\s+[\w'’-]+){0,2}?\s+"
+                       r"(?:haul(?:s|ed|ing)?|carr(?:y|ies|ied|ying)|loaded with|transport(?:s|ed|ing)|full of|filled with|"
+                       r"packed with|stacked with|delivering|with a load of)\s+(?:an?\s+|the\s+|its\s+)?"
+                       r"(?:(?:loads?|cases|pallets|cans|bottles|boxes|shipments?|crates|cargo|tons)\s+of\s+)?$", re.I)
+
+
+def cargo_name(entity: str, title: str) -> bool:
+    """A name the headline gives only as what a vehicle hauls or carries ("18-wheeler hauling Pepsi strikes bridge"): the
+    load, not the subject (render 1455)."""
+    t = title or ""
+    found = list(re.finditer(r"(?<![\w'’])" + re.escape((entity or "").strip()) + r"(?!\w)", t, re.I))
+    return bool(found) and all(_CARGO_RE.search(t[:m.start()]) for m in found)
+
+
 def setting_country(entity: str, title: str) -> bool:
     """A country the headline names only after "in" is where the story happens, not what it is about."""
     if not is_country(entity):
@@ -2472,6 +2501,18 @@ def plan_subject(title: str, body: str = "", category: str = "") -> "SubjectPlan
             plan.primary = next((e for e in plan.entities if not _is_place(e)), None)    # never "Mexico" or "North Texas"
         if plan.mode == "search" and not plan.search_names:
             plan.mode = "institution"
+    cargo = [e for e in plan.entities if not _is_place(e) and cargo_name(e, title)]
+    if cargo:
+        # Dec 30, render 1455: FOX 4's "18-wheeler hauling Pepsi strikes bridge on I-30 in downtown Dallas, injuring driver and
+        # slowing traffic" searched "Pepsi" and drew Commons' Pepsi-Cola sign in Long Island City, New York: what a truck, a
+        # train or a plane carries is its load, never the picture of what happened to it
+        lows = {c.lower() for c in cargo}
+        plan.entities = [e for e in plan.entities if e not in cargo]
+        plan.entity_topics = [t for t in plan.entity_topics if t.replace("-", " ") not in lows]
+        if plan.primary in cargo:
+            plan.primary = next((e for e in plan.entities if not _is_place(e)), None)
+        if plan.mode in ("search", "entity") and not plan.search_names and not plan.entity_topics:
+            plan.mode = "beat"
     if category in ("crime", "breaking"):
         tools = [e for e in plan.entities if online_tool(e)]
         if tools:

@@ -19633,3 +19633,81 @@ def test_render_1454_a_video_id_names_no_sport_and_a_station_is_no_team(settings
                   extra={"video_id": "W4DyUGwBb-k", "channel": "CBS Texas", "handle": "@CBSTexas", "scope": "dfw"})
     copy, _ = write_copy(video, settings, now, force_template=True)
     assert "Video: CBS Texas on YouTube" in copy.caption and "basketball" not in copy.caption, copy.caption
+
+
+def test_render_1455_a_vehicle_that_strikes_a_bridge_is_a_crash_and_its_load_no_subject():
+    """Dec 30, render 1455: FOX 4's "18-wheeler hauling Pepsi strikes bridge on I-30 in downtown Dallas, injuring driver and
+    slowing traffic" was no happening ("crash" is not in it, and a vehicle hitting a person was the only strike read), so it was
+    drafted with Commons' Pepsi-Cola sign in Long Island City, New York, searched for the truck's load. A vehicle that strikes
+    or slams into something is a crash, a picture of it or none; what it hauls is its load, never its subject."""
+    from ftworthtv.filters import vehicle_strike
+    from ftworthtv.images.subject import cargo_name, happened, plan_subject
+    title = "18-wheeler hauling Pepsi strikes bridge on I-30 in downtown Dallas, injuring driver and slowing traffic"
+    assert vehicle_strike(title) and happened(title)
+    assert cargo_name("Pepsi", title)
+    plan = plan_subject(title, "An 18-wheeler struck a bridge on westbound I-30 near Lamar Street in downtown Dallas early "
+                               "Wednesday, seriously injuring the driver.", "traffic")
+    assert "Pepsi" not in plan.search_names and plan.mode == "beat", (plan.mode, plan.search_names)
+    for crash in ("Truck slams into Fort Worth home", "Pickup truck crashes into tree, catches fire in Arlington",
+                  "Semi overturns on I-35W near Alliance", "Car plows into Bedford business", "Train strikes car in Haltom City",
+                  "Box truck hits overpass on Loop 820, closing lanes", "Dump truck rams patrol car on Hulen Street"):
+        assert vehicle_strike(crash) and happened(crash), crash
+    for other in ("Drivers hit the road for New Year's", "Truck maker strikes deal with union", "Car sales hit record in Texas",
+                  "Bus driver's conviction overturned", "Trucks hit the stores' shelves before Christmas",
+                  "Trinity Metro buses hit ridership milestone"):
+        assert not vehicle_strike(other), other
+    assert cargo_name("Toyota", "Train carrying Toyota pickups derails in Fort Worth")
+    assert not cargo_name("Pepsi", "Pepsi recalls drinks sold in Texas")
+    assert not cargo_name("Pepsi", "Pepsi truck strikes bridge on I-30")        # the company's own truck: no load phrase
+
+
+def test_render_1455_players_who_lead_a_team_past_another_are_a_game_result():
+    """Dec 30, render 1455: WFAA Sports' "Pinto and Giroux lead the Senators past the Stars, 5-2" was no happening and drew
+    "Dallas Stars warmups" at American Airlines Center, another night's team photo, for the game's result. Players who lead,
+    push or lift a team past another, or a headline naming two teams and a score, tell a game: a picture of it or none."""
+    from ftworthtv.filters import _RESULT_RE
+    from ftworthtv.images.subject import happened
+    title = "Pinto and Giroux lead the Senators past the Stars, 5-2"
+    assert happened(title) and _RESULT_RE.search(title)
+    for game in ("Oettinger's 30 saves lift the Stars past the Jets", "Cooper Flagg leads Mavericks past Bucks 119-104",
+                 "Robertson and Rantanen each score twice as the Stars beat the Mammoth 7-4",
+                 "Capitals surge to a fifth straight win, beating the Stars 3-1 behind Protas and Ovechkin"):
+        assert happened(game), game
+    for other in ("Strong Sales Push Apple Past Microsoft", "Rain pushes Lake Worth over capacity",
+                  "Stars sign Johnston to an eight-year extension", "Cowboys 2027 schedule: 5-2 start in reach"):
+        assert not happened(other), other
+
+
+def test_render_1455_the_airports_crowds_told_again_are_the_posted_story(settings):
+    """Dec 30, render 1455: CBS Texas's YouTube "DFW Airport to see thousands of travelers as holiday season wraps" (over
+    259,000 passengers for New Year's weekend) was drafted for 9:21 am, a day after WFAA's "The busy travel season continues,
+    with hundreds of thousands traveling through DFW" went out: the airport's crowds told again with another day's count. Two
+    headlines about the crowds through DFW Airport within two days are one story, unless one tells what slowed them."""
+    from ftworthtv.filters import filter_stories, same_travel_crowd
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    from ftworthtv.state import State
+    posted = "The busy travel season continues, with hundreds of thousands traveling through DFW"
+    again = "DFW Airport to see thousands of travelers as holiday season wraps"
+    assert same_travel_crowd(again, posted)
+    assert not same_travel_crowd(again, "Over 500 delays, 21 cancellations hit DFW Airport")
+    assert not same_travel_crowd("Storms delay holiday travelers at DFW Airport", posted)
+    assert not same_travel_crowd(again, "DFW gas prices drop below $3 ahead of Thanksgiving travel rush")   # no airport
+    assert not same_travel_crowd(again, "Love Field expects record crowds for New Year's")
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    first = Story(id="785c1ba0bb069ef6", source="WFAA", source_kind="video", title=posted, summary="",
+                  url="https://www.youtube.com/watch?v=Xb1travel01", category_hint="community",
+                  published=datetime(2026, 12, 29, 13, 5, tzinfo=timezone.utc),
+                  extra={"video_id": "Xb1travel01", "channel": "WFAA", "scope": "local"})
+    state.record(PostDraft(story=first, copy=PostCopy(category="community", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="493500001"), datetime(2026, 12, 29, 14, 31, tzinfo=timezone.utc),
+                 "2026-12-29")
+    video = Story(id="df7d6f85f4b8d16e", source="CBS Texas", source_kind="video", title=again,
+                  summary="DFW International Airport said it expects over 259,000 passengers to fly for New Year's weekend.",
+                  url="https://www.youtube.com/watch?v=jcPPoDbkmgA", category_hint="community",
+                  published=datetime(2026, 12, 30, 12, 42, tzinfo=timezone.utc),
+                  extra={"video_id": "jcPPoDbkmgA", "channel": "CBS Texas", "handle": "@CBSTexas", "scope": "local"})
+    kept, dropped = filter_stories([video], settings, state, datetime(2026, 12, 30, 13, 42, tzinfo=timezone.utc))
+    assert not kept and dropped[0][1].startswith("same story already posted") and "busy travel season" in dropped[0][1], dropped
