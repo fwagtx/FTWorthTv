@@ -42,7 +42,7 @@
     "2026-12-27": 13,
     "2026-12-28": 16,
     "2026-12-29": 20,
-    "2026-12-30": 2
+    "2026-12-30": 3
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -447,7 +447,7 @@
       "weather": 2
     },
     "2026-12-30": {
-      "sports": 1,
+      "sports": 2,
       "weather": 1
     }
   },
@@ -656,7 +656,7 @@
       "video": 2
     },
     "2026-12-30": {
-      "rss": 1,
+      "rss": 2,
       "video": 1
     }
   },
@@ -871,7 +871,7 @@
       "texas": 2
     },
     "2026-12-30": {
-      "dfw": 1,
+      "dfw": 2,
       "local": 1
     }
   },
@@ -1058,7 +1058,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-30T06:51:00-06:00",
+  "last_post_at": "2026-12-30T07:16:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2211,6 +2211,20 @@
       "source": "WFAA",
       "title": "Fort Worth woman convicted of running dark web methamphetamine operation gets 200 months in prison",
       "url": "https://www.wfaa.com/article/news/local/tarrant-county/fort-worth-woman-convicted-of-running-dark-web-methamphetamine-operation-gets-200-months-in-prison/287-d5389917-e0bf-4cc9-832a-02929beb94be"
+    },
+    "2711df15baa971b1": {
+      "at": "2026-12-30T07:16:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "lead": "Cooper Flagg’s one-armed play secures 2nd triple-double as Mavs await word on biceps injury.",
+      "mode": "photo",
+      "post_id": "494055871",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8192427419813589621",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "Flagg scores 39 in 2nd triple-double; Mavs beat Heat after nearly losing big lead",
+      "url": "https://www.nbcdfw.com/news/sports/dallas-mavericks/cooper-flagg-scores-39-in-2nd-triple-double-as-mavs-beat-heat-after-nearly-losing-a-big-lead/4122939/"
     },
     "27aac0f2e66c5bb1": {
       "at": "2026-12-24T07:16:00-06:00",
@@ -13454,12 +13468,22 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 722,
+  "total_posts": 723,
   "tried": {
+    "1f6fc0568f6c21c6": {
+      "at": "2026-12-30T12:42:31.128449+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "See the stories that mattered the most to Texas Tribune readers in 2026"
+    },
     "376de8d62d1badf2": {
       "at": "2026-12-29T22:13:01.342723+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Mellow Mushroom pizzeria to close after 15 groovy years in Arlington"
+    },
+    "497566da11b52878": {
+      "at": "2026-12-30T12:42:31.128449+00:00",
+      "reason": "retry: the photo is a First Day Hike in a Virginia state park (Grayson Highlands, credited Virginia State Parks), not a Texas state park",
+      "title": "Texas State Parks to host over 180 First Day Hike events"
     },
     "586144f8e730e131": {
       "at": "2026-12-29T15:12:33.249959+00:00",
@@ -13507,7 +13531,7 @@
       "title": "Texas A&M hiring UConn athletic director Benedict as new AD"
     },
     "c295ece3a0019d4f": {
-      "at": "2026-12-29T16:12:39.438396+00:00",
+      "at": "2026-12-30T12:42:31.128449+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "New Texas laws, rules taking effect in January 2027: License renewal, lottery tickets"
     },
