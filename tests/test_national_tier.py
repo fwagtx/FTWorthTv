@@ -858,3 +858,58 @@ def test_render_1223_a_songs_music_video_is_the_labels_release(settings, now):
                   published=now - timedelta(hours=1), extra={"national": True})
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept and dict((s.id, r) for s, r in dropped)["bb"] == "a song's music video: the label's release, not news"
+
+
+def test_render_1445_a_players_draft_decision_is_not_the_draft(settings):
+    """Dec 29, render 1445: CBS Sports' "Darian Mensah calls NFL Draft vs. Miami decision 'added stress' as Hurricanes push for
+    QB's return" waited for the morning as a national moment on "nfl draft", four months before the draft, because ESPN's own
+    Mensah story made a second outlet. A college player choosing between the draft and another season is the school's news;
+    the picks are the draft. And ESPN's "Bears' Johnson 'not happy with what I saw' ..." was dropped as the writer's first
+    person, when the "I" is the coach's, in quotation marks."""
+    from ftworthtv.filters import draft_decision, first_person_headline
+    for t in ("Darian Mensah calls NFL Draft vs. Miami decision 'added stress' as Hurricanes push for QB's return",
+              "Miami QB Mensah, a projected top-10 pick, weighing a 5th season vs. NFL draft",
+              "RB Parker leaving Utah to enter next year's NFL draft",
+              "Tennessee DT Gilliam, a projected 1st-round pick, to declare for NFL draft",
+              "Duke star declares for NBA draft", "Kentucky guard withdraws from NBA draft, returns to school",
+              "Alabama WR returning for senior season, skipping NFL draft", "LSU QB announces NFL draft decision"):
+        assert draft_decision(t), t
+    for t in ("Cowboys select Ohio State WR in first round of NFL draft", "NFL draft 2027: Titans take QB No. 1 overall",
+              "Reid's 2027 NFL draft prospect rankings: Reports on the top 50 players in the class",
+              "NFL draft order: Titans clinch No. 1 pick", "Goodell: NFL draft returns to Green Bay in 2029",
+              "NBA draft lottery: Wizards win top pick", "NFL draft heads to Washington in 2027"):
+        assert not draft_decision(t), t
+
+    now = datetime(2026, 12, 30, 1, 43, tzinfo=timezone.utc)
+
+    def mk(i, source, title, when, summary=""):
+        return Story(id=i, source=source, source_kind="rss", title=title, summary=summary, url=f"https://example.com/{i}",
+                     published=when - timedelta(hours=1), category_hint="sports", extra={"national": True})
+    stories = [mk("cbs", "CBS Sports", "Darian Mensah calls NFL Draft vs. Miami decision 'added stress' as Hurricanes push for "
+                                        "QB's return", now),
+               mk("espn", "ESPN Top Headlines", "Miami QB Mensah, a projected top-10 pick, weighing a 5th season vs. NFL draft",
+                  now),
+               mk("tcu", "ESPN College Football", "TCU QB declares for NFL draft after three seasons as starter", now,
+                  "The TCU quarterback announced Monday he will enter the NFL draft."),
+               mk("bears", "ESPN Top Headlines", "Bears' Johnson 'not happy with what I saw' on Franklin play that injured "
+                                                 "Monangai", now)]
+    kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
+    reasons = {s.id: r for s, r in dropped}
+    assert reasons["cbs"] == "a player's draft decision: the school's news, not the draft itself", reasons
+    assert "espn" in reasons
+    assert [s.id for s in kept] == ["tcu"] and kept[0].extra["scope"] == "local"       # a local player's choice is ours
+    assert reasons["bears"] == "national outlet, no watchlist or shared big-moment term", reasons
+
+    april = datetime(2027, 4, 24, 1, 30, tzinfo=timezone.utc)                         # the picks are the draft
+    pick = mk("pick", "ESPN Top Headlines", "Titans take Miami QB Mensah No. 1 overall in NFL draft", april)
+    kept, dropped = filter_stories([pick], settings, State(settings.state_path), april)
+    assert [s.id for s in kept] == ["pick"] and kept[0].extra["national_term"] == "nfl draft", dropped
+
+    assert not first_person_headline("Bears' Johnson 'not happy with what I saw' on Franklin play that injured Monangai")
+    assert not first_person_headline("'Here's what I saw': witness recounts crash")
+    assert not first_person_headline("Coach: “That's not what I saw” on the replay")
+    assert not first_person_headline("'They decided to run me over': Joe Burrow recalls seeing stars")
+    assert not first_person_headline("I-35W closed after crash")
+    for t in ("I requested Flock photos of my car", "My favorite albums of 2026", "My 'favorite' albums of 2026",
+              "Here's what I learned covering the Legislature"):
+        assert first_person_headline(t), t

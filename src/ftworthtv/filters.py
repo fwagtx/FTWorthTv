@@ -3256,11 +3256,21 @@ def fate_reading(title: str) -> bool:
     return bool(_FATE_READING_RE.search(t)) and not _QUOTE_ATTRIBUTED_RE.search(t)
 
 
+# Dec 29, render 1445: ESPN's "Bears' Johnson 'not happy with what I saw' on Franklin play that injured Monangai" was dropped as
+# the writer's first person: the "I" is the coach's, inside his quoted words. A quoted span (curly or straight quotes; an
+# apostrophe inside a word, as in "didn't" or "Bears'", is not a quote mark) is somebody else's voice
+_QUOTED_WORDS_RE = re.compile(r"“[^”]{1,200}”|\"[^\"]{1,200}\"|‘(?:[^’]|(?<=\w)’(?=\w)){1,160}’(?!\w)|"
+                              r"(?:(?<=\s)|^|(?<=[(\[]))'(?=\w)(?:[^'\n]|(?<=\w)'(?=\w)){1,160}?(?<=[\w.!?,])'(?=[\s,.:;!?)\]]|$)")
+
+
 def first_person_headline(title: str) -> bool:
     """'I requested Flock photos of my car ...', 'My favorite albums of 2026': the writer's own first person, which the page's
-    card would make the page's. An attributed quote ('I was terrified,' mother says) is somebody's words, not the writer's."""
+    card would make the page's. An attributed quote ('I was terrified,' mother says) is somebody's words, not the writer's,
+    and so is a quoted span inside the headline (Bears' Johnson 'not happy with what I saw')."""
     t = (title or "").strip()
-    return bool(_FIRST_PERSON_HEADLINE_RE.search(t)) and not _QUOTE_ATTRIBUTED_RE.search(t)
+    if _QUOTE_ATTRIBUTED_RE.search(t):
+        return False
+    return bool(_FIRST_PERSON_HEADLINE_RE.search(_QUOTED_WORDS_RE.sub(" ", t).strip()))
 
 
 # Dec 16, render 932: Texas Monthly's "Texas’s Right-Wing Billionaire Bully Now Wants to Play Nice With Dems" was drafted as Texas
@@ -5014,6 +5024,31 @@ def event_epithet(title: str, term: str) -> bool:
     t = re.sub(r"\s+", " ", unicodedata.normalize("NFKC", title or "")).replace("’", "'")
     name = r"(?i:\b" + r"[\s-]+".join(re.escape(w) for w in term.split()) + r")"
     return bool(re.search(_EPITHET_BEFORE + name, t) or re.search(name + _EPITHET_AFTER, t))
+
+
+# Dec 29, render 1445: CBS Sports' "Darian Mensah calls NFL Draft vs. Miami decision 'added stress' as Hurricanes push for QB's
+# return" waited in the pool for the morning as a national moment on "nfl draft", four months before the draft, because ESPN's
+# "Miami QB Mensah, a projected top-10 pick, weighing a 5th season vs. NFL draft" made a second outlet. A college player choosing
+# between the draft and another season (declaring, entering, turning pro, returning, withdrawing) is the school's news; dozens
+# do it every winter. The draft itself is the picks: "Titans take QB No. 1 overall", "Cowboys select Ohio State WR". A local
+# player's choice ("TCU QB declares for NFL draft") reaches the page through the local tier, never through this one
+DRAFT_TERMS = {"nfl draft", "nba draft"}
+_DRAFT_LEAGUE = r"(?:nfl|nba|wnba)\s+draft"
+_DRAFT_DECISION_RE = re.compile(
+    rf"\bdeclar(?:e|es|ed|ing)\s+(?:early\s+)?for\s+(?:the\s+)?(?:(?:19|20)\d\d\s+)?{_DRAFT_LEAGUE}|"
+    rf"\b(?:enter(?:s|ed|ing)?|withdraw(?:s|n|ing)?\s+from|stay(?:s|ed|ing)?\s+in|skip(?:s|ped|ping)?|bypass(?:es|ed|ing)?|"
+    rf"forgo(?:es|ing|ne)?)\s+(?:the\s+|next\s+year'?s\s+|this\s+year'?s\s+|(?:19|20)\d\d\s+)?{_DRAFT_LEAGUE}|"
+    rf"\b{_DRAFT_LEAGUE}\s+(?:decision|vs\.?|or)(?![a-z])|\bvs\.?\s+(?:the\s+)?{_DRAFT_LEAGUE}|"
+    r"\b(?:return(?:s|ed|ing)?\s+for|weigh(?:s|ed|ing)?|mull(?:s|ed|ing)?|decid(?:es|ed|ing)\s+on)\s+(?:a\s+|his\s+|her\s+|another\s+)?"
+    r"(?:\d(?:st|nd|rd|th)|fourth|fifth|sixth|senior|final|last|extra)\s+(?:season|year)\b|"
+    r"\bturn(?:s|ed|ing)?\s+pro\b|\bstay(?:s|ed|ing)?\s+in\s+school\b|\breturn(?:s|ed|ing)?\s+to\s+school\b", re.I)
+
+
+def draft_decision(title: str) -> bool:
+    """A player's choice about the draft, months before it: "Tennessee DT Gilliam ... to declare for NFL draft", "RB Parker
+    leaving Utah to enter next year's NFL draft", "... weighing a 5th season vs. NFL draft". The picks are the draft."""
+    t = re.sub(r"\s+", " ", unicodedata.normalize("NFKC", title or "")).replace("’", "'")
+    return bool(_DRAFT_DECISION_RE.search(t))
 
 
 # Dec 29, render 1420: "recall" is the consumer-alert term (a product off the shelves or the road), and Billboard's "Frankie
@@ -10969,6 +11004,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                     hit = None                    # "building a World Series contender?": a feature that names the event, not the event
                 if hit and event_epithet(story.title, hit):
                     hit = None                    # "Heisman Trophy winner Weinke returning to FSU": the man's title (render 699)
+                if hit in DRAFT_TERMS and draft_decision(story.title):
+                    dropped.append((story, "a player's draft decision: the school's news, not the draft itself"))   # render 1445
+                    continue
                 lone = None
                 # a big game is a moment from one wire only in its own months; out of season it is any other watchlist subject
                 off_season = bool(hit) and hit in SPORTS_EVENT_TERMS and not sports_event_in_season(hit, now.astimezone(settings.tz))
