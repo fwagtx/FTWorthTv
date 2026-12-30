@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=W4DyUGwBb-k",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Newly elected North Texas officials to be sworn in to kick off 2027",
+    "caption": "WATCH: Newly elected North Texas officials to be sworn in to kick off 2027\n\nCounty leaders and judges will hold a midnight swearing-in ceremony. The new Tarrant County judge, Alisa Simmons, is among those being sworn in.\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=W4DyUGwBb-k\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "15f61c8fa668eab5",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "Newly elected North Texas officials to be sworn in to kick off 2027",
+    "summary": "County leaders and judges will hold a midnight swearing-in ceremony. The new Tarrant County judge, Alisa Simmons, is among those being sworn in.",
+    "url": "https://www.youtube.com/watch?v=W4DyUGwBb-k",
+    "published": "2026-12-30T12:54:34+00:00",
+    "category_hint": null,
+    "image_url": "https://i4.ytimg.com/vi/W4DyUGwBb-k/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "W4DyUGwBb-k",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 35,
+      "feed_title": "CBS Texas",
+      "scope": "dfw"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.7422
+  }
+}
