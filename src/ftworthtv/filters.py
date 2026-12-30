@@ -8795,6 +8795,26 @@ def tagged_counties(story) -> str:
     return "; ".join(names)
 
 
+# Dec 29, render 1447: NBC 5's "Six Flags to demolish X2 coaster amid reports of injuries and deaths" (filed under
+# national-international; its lead: "Six Flags Magic Mountain in California will scrap its notorious X2 roller coaster ...", a
+# story that "originally appeared on NBCLosAngeles.com") waited as Arlington community news for "Six Flags" in its headline:
+# the rule for another park (render 1421) reads a headline that names the park, and this one names only the company. A
+# headline that names the company is about the park its lead names: when the lead names another park and the story never names
+# Arlington's, the headline's "Six Flags" is that other park
+_COMPANY_KEYWORDS = ("six flags",)
+_ARLINGTON_PARK_RE = re.compile(r"\bsix flags['’]?\s+(?:over texas|hurricane harbor\s+arlington)\b|\barlington\b", re.I)
+
+
+def headline_company_is_another_park(kw: str, title: str, summary: str) -> bool:
+    """Is the company a headline names ("Six Flags to demolish X2 coaster ...") the other park its lead names ("Six Flags Magic
+    Mountain in California will scrap ...") in a story that never names Arlington's park (render 1447)?"""
+    if kw not in _COMPANY_KEYWORDS or not summary:
+        return False
+    other = _PLACE_NAMESAKES[kw]
+    return not other.search(title) and bool(other.search(summary[:400])) \
+        and not _ARLINGTON_PARK_RE.search(title) and not _ARLINGTON_PARK_RE.search(summary)
+
+
 def relevance_score(story: Story, keywords: list[str]) -> int:
     title = story.title.lower()
     summary = story.summary.lower()
@@ -8805,6 +8825,8 @@ def relevance_score(story: Story, keywords: list[str]) -> int:
     for kw in keywords:
         kw = kw.lower()
         names = (kw,) + PLACE_ALIASES.get(kw, ())          # a Dallas neighborhood counts as "dallas" (render 1077)
+        if headline_company_is_another_park(kw, title, summary):
+            continue                                        # another park's story names its owner, not Arlington (render 1447)
         if any(_place_hit(n, title) for n in names) or (tagged and any(_place_hit(n, tagged) for n in names)) \
                 or (dateline and dateline in names):
             score += 2

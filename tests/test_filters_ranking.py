@@ -2905,6 +2905,41 @@ def test_render_1421_another_six_flags_park_is_not_six_flags_over_texas(settings
     assert not kept and [r for _, r in dropped] == ["national outlet, no watchlist or shared big-moment term"], dropped
 
 
+def test_render_1447_a_headline_naming_the_company_is_the_park_its_lead_names(settings, tmp_path):
+    """Dec 29, render 1447: NBC 5's "Six Flags to demolish X2 coaster amid reports of injuries and deaths" (filed under
+    national-international, from NBCLosAngeles.com) waited as Arlington community news: its headline names only the company,
+    and its lead names the park, Six Flags Magic Mountain in California. A headline that names the company is about the park its
+    lead names; a lead that names Arlington's park, or names no park, leaves the headline local as it was."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import headline_company_is_another_park
+
+    kws = settings.relevance["keywords"]
+    title = "Six Flags to demolish X2 coaster amid reports of injuries and deaths"
+    lead = ("Six Flags Magic Mountain in California will scrap its notorious X2 roller coaster as a result of multiple brain "
+            "injury and death claims linked to the attraction, according to multiple news reports Tuesday. The Valencia theme "
+            "park closed the coaster over the summer.")
+    assert headline_company_is_another_park("six flags", title.lower(), lead.lower())
+    assert relevance_score(_story(title, lead), kws) == 0
+    # the company quoted later in the story is still the other park's owner
+    assert relevance_score(_story(title, lead + " Six Flags said the ride will be removed this winter."), kws) == 0
+    # Arlington's park in the story, or no park named at all, keeps the headline's "Six Flags" Arlington's
+    assert relevance_score(_story("Six Flags to add new coaster in 2027", "Six Flags Over Texas in Arlington will add a new "
+                                  "coaster next spring, the park said."), kws) >= 2
+    assert relevance_score(_story("Six Flags to demolish X2 coaster", lead + " Six Flags Over Texas in Arlington has no plans "
+                                  "to retire its rides."), kws) >= 2
+    assert relevance_score(_story("Six Flags to raise season pass prices", "The theme park company said prices rise in March."),
+                           kws) >= 2
+    assert relevance_score(_story("Six Flags to close park early for the season"), kws) >= 2
+
+    now = datetime(2026, 12, 30, 12, 12, tzinfo=timezone.utc)
+    nbc = Story(id="a8d6a51840776ea6", source="NBC 5 DFW", source_kind="rss", title=title, summary=lead,
+                url="https://www.nbcdfw.com/news/national-international/six-flags-to-demolish-x2-coaster-amid-reports-of-"
+                    "injuries-and-deaths/4122898/",
+                published=datetime(2026, 12, 30, 1, 14, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([nbc], settings, State(tmp_path / "state.json"), now)
+    assert not kept and dropped and dropped[0][0] is nbc, dropped
+
+
 def test_render_1318_a_coach_named_by_his_dfw_suburb_is_that_suburb(settings, tmp_path):
     """Dec 26, render 1318: FOX 4's "Affidavit details claims that Garland boxing coach exploited teens' trust to sexually abuse
     them" was dropped as "not local enough (relevance 0 < 2)": Garland is also Merrick Garland and a Christmas garland, so it
