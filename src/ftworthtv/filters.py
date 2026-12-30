@@ -4437,6 +4437,52 @@ def other_metro_person(title: str) -> bool:
     return bool(_OTHER_METRO_PERSON_RE.search(low))
 
 
+# Dec 30, render 1452: the Texas Tribune's "Exiting Chip Roy wants GOP to be the party of more than just tax cuts and business
+# interests" ("WASHINGTON — In December of 2025, Rep. Chip Roy, R-Austin, offered an amendment to a bill ...": an exit interview
+# about an Austin-area congressman's record in the House, opening on another state's member's federal bill) passed as Texas
+# politics and was drafted with his portrait: the Texas tier read the outlet and the lead, and the headline names the member
+# alone. A story filed from Washington about one House member whose party tag puts his home outside our metro ("R-Austin",
+# "D-Houston", "R-Georgia") is that district's news, and his record in Congress is national politics, which the page leaves to
+# others. Ours stay ours (Veasey, D-Fort Worth; any member from the Metroplex), and so do a statewide race or office the
+# headline names (a Senate bid, an attorney general primary), the state's delegation as a whole ("Texas Republicans ...") and a
+# tag that names no district ("R-Texas"). A state legislator's tag ("Rep. Joe Moody, D-El Paso") comes in a story filed from
+# Austin, never from Washington
+_WASHINGTON_DATELINE_RE = re.compile(r"^\s*WASHINGTON(?:,?\s+D\.\s?C\.)?(?:\s*\((?:AP|Reuters|AFP)\))?\s*[—–-]{1,2}\s")
+_HOUSE_MEMBER_TAG_RE = re.compile(
+    r"\b(?:U\.\s?S\.\s+)?(?:Rep\.|Representative|Congressman|Congresswoman)\s+((?:[A-Z][\w'’.-]*\s+){0,3}[A-Z][\w'’-]+)\s*,\s*"
+    r"[RDI]-([A-Z][A-Za-z.'’ -]*?[a-z.])(?=\s*[,;)]|\s+(?:and|who|said|says|has|had|is|was)\b)")
+_STATEWIDE_RACE_RE = re.compile(r"\b(?:senate|senators?|sen\.|governor'?s?|gubernatorial|lt\. gov\.?|lieutenant governor|"
+                                r"attorney general|comptroller|land commissioner|agriculture commissioner|"
+                                r"railroad commission(?:er)?|statewide|primary|primaries|runoff|campaign|candidacy|race|"
+                                r"election|ballot|delegation|abbott|paxton|patrick|cornyn|cruz|talarico)\b", re.I)
+# members' home towns in the Metroplex that the incident and civic lists leave out (Gooden, R-Terrell; Fallon, R-Sherman)
+_METROPLEX_MEMBER_HOMES = ("terrell", "sherman", "denison", "anna", "lancaster", "addison", "wylie", "rockwall", "heath",
+                           "prosper", "melissa", "frisco", "plano", "dfw", "north texas")
+_NAME_SUFFIXES = ("Jr", "Sr", "II", "III", "IV")
+
+
+def other_regions_house_member(title: str, summary: str) -> str:
+    """'Exiting Chip Roy wants GOP to be ...' (WASHINGTON — 'Rep. Chip Roy, R-Austin, ...'): the member of the House from
+    outside our metro whom a story filed from Washington is about (the headline names them), or ''. Never one of ours, a tag
+    that names no district, or a headline with our places, the state or a statewide race or office in it (render 1452)."""
+    lead = (summary or "")[:600]
+    if not _WASHINGTON_DATELINE_RE.match(lead):
+        return ""
+    low = (title or "").lower()
+    if any(w in low for w in _OUR_TITLE_PLACES + ("texas", "texan")) or _STATEWIDE_RACE_RE.search(title or ""):
+        return ""
+    ours = set(_TARRANT_PLACES + _NON_TARRANT_PLACES + _INCIDENT_CITIES + _METROPLEX_MEMBER_HOMES)
+    subject = ""
+    for m in _HOUSE_MEMBER_TAG_RE.finditer(lead):
+        home = m.group(2).strip().lower()
+        if home in ours or home in ("texas", "tex.", "tx"):
+            return ""                       # one of ours is in it, or a tag that places no one
+        names = [t for t in m.group(1).split() if t.rstrip(".") not in _NAME_SUFFIXES]
+        if names and not subject and re.search(r"\b" + re.escape(names[-1]) + r"\b", title or ""):
+            subject = " ".join(names)
+    return subject
+
+
 _METRO_EVENT_RE = re.compile(r"\b(?:rodeo|livestock show|stock show|state fair|county fair|festival|parade|concert series|"
                              r"lineup|line-up|performers|headliners?)\b", re.I)
 
@@ -11255,6 +11301,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 continue
             if tier[0] == "texas" and cat == "politics" and other_metro_person(story.title) and not statewide(story):
                 dropped.append((story, "another metro's local story: one person from there, whatever the beat"))   # render 1118
+                continue
+            if tier[0] == "texas" and other_regions_house_member(story.title, story.summary or "") and not statewide(story):
+                dropped.append((story, "another region's member of Congress: a Washington story about their record is "
+                                       "national politics, not Fort Worth or regional news"))   # render 1452
                 continue
             if tier[0] == "texas" and cat == "sports" and other_metro_game(story.title) and not statewide(story):
                 dropped.append((story, "another metro's game: none of the teams we follow"))   # the USWNT in Austin (render 621)

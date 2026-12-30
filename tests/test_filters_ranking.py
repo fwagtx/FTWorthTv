@@ -3609,3 +3609,66 @@ def test_render_1449_a_runners_tally_of_marathons_is_a_profile_not_a_race(settin
     assert infer_category(story) != "sports"
     kept, dropped = filter_stories([story], settings, State(tmp_path / "state.json"), now)
     assert not kept and [r for _, r in dropped] == ["another city's community feature"], dropped
+
+
+def test_render_1452_a_washington_story_about_another_regions_congressman_is_national_politics(settings, tmp_path):
+    """Dec 30, render 1452: the Texas Tribune's "Exiting Chip Roy wants GOP to be the party of more than just tax cuts and
+    business interests" (filed from Washington: "Rep. Chip Roy, R-Austin, offered an amendment ...", an exit interview about an
+    Austin-area congressman's record in the House) passed as Texas politics and was drafted with his portrait. A Washington
+    story about one House member whose home is outside our metro is that district's news and national politics. Ours stay
+    ours, and so do a statewide race the headline names, the delegation as a whole, a tag that names no district and a state
+    legislator's story filed from Austin."""
+    from ftworthtv.filters import other_regions_house_member
+
+    title = "Exiting Chip Roy wants GOP to be the party of more than just tax cuts and business interests"
+    lead = ("WASHINGTON — In December of 2025, Rep. Chip Roy , R-Austin, offered an amendment to a bill knowing it would become "
+            "an issue in his Texas attorney general primary. Rep. Marjorie Taylor Greene, R-Georgia, had offered a bill to make "
+            "providing gender-affirming care to minors a federal crime that was coming up to a vote.")
+    assert other_regions_house_member(title, lead) == "Chip Roy"
+    assert other_regions_house_member("Alma Quintero wants Democrats to talk about rent",
+                                      "WASHINGTON, D.C. — Rep. Alma Quintero, D-Houston, said Monday ...") == "Alma Quintero"
+    assert other_regions_house_member("John Bucy III files rail bill",
+                                      "WASHINGTON — Rep. John H. Bucy III, D-Austin, filed a bill.") == "John H. Bucy"
+    for t, lede in (
+            # ours, by headline or by tag
+            ("Drawn out of his seat, Fort Worth’s Marc Veasey leaves Congress calling for fair maps in all 50 states",
+             "WASHINGTON — U.S. Rep. Marc Veasey, D-Fort Worth, is leaving Congress."),
+            ("Marc Veasey leaves Congress calling for fair maps", "WASHINGTON — Rep. Marc Veasey, D-Fort Worth, is leaving."),
+            ("Brandon Gill files bill to rename a post office", "WASHINGTON — Rep. Brandon Gill, R-Flower Mound, filed a bill."),
+            ("Lance Gooden files bill on border wall", "WASHINGTON — Rep. Lance Gooden, R-Terrell, filed a bill."),
+            ("Roy and Veasey team up on maps bill",
+             "WASHINGTON — Rep. Chip Roy, R-Austin, and Rep. Marc Veasey, D-Fort Worth, filed a bill."),
+            # a statewide race, the delegation, a tag that places no one, a story filed from Austin
+            ("Chip Roy concedes attorney general primary to Mayes Middleton", "WASHINGTON — Rep. Chip Roy, R-Austin, conceded."),
+            ("Texas Republicans in Congress split over spending deal", "WASHINGTON — Rep. Chip Roy, R-Austin, voted no."),
+            ("Chip Roy wants a vote on spending cuts", "WASHINGTON (AP) — Rep. Chip Roy, R-Texas, said Tuesday he wants a vote."),
+            ("Joe Moody files bill to end the death penalty", "AUSTIN — Rep. Joe Moody, D-El Paso, filed a bill."),
+            ("Chip Roy wants GOP to be more than the party of tax cuts", "Rep. Chip Roy, R-Austin, said in an interview ...")):
+        assert other_regions_house_member(t, lede) == "", t
+
+    now = datetime(2026, 12, 30, 12, 12, tzinfo=timezone.utc)
+    full = (lead + " Roy, though a supporter of limiting youth transitions, was concerned about the constitutionality of the "
+            "bill. A broad opponent of creating new federal laws and in expanding the use of the Commerce Clause, he offered an "
+            "amendment that would narrow the bill’s scope to only target clinics that take federal funding. Ultimately, Roy "
+            "withdrew his amendment in service of Republican unity on the issue, and voted for the bill, which passed the House "
+            "but never became law. But he was attacked relentlessly over the issue in his primary, which he ultimately lost to "
+            "state Sen. Mayes…")
+    roy = Story(id="00f465e27df60920", source="The Texas Tribune", source_kind="rss", title=title, summary=full,
+                url="https://feeds.texastribune.org/link/16799/17578691/texas-chip-roy-congress-exit-legacy",
+                published=datetime(2026, 12, 30, 11, 0, tzinfo=timezone.utc), weight=0.56,
+                extra={"feed_tags": ["Congress", "Politics", "Chip Roy", "Democrats", "John Cornyn", "Ken Paxton",
+                                     "Mayes Middleton", "Republicans", "Ted Cruz"]})
+    assert infer_category(roy) == "politics"
+    kept, dropped = filter_stories([roy], settings, State(tmp_path / "roy.json"), now)
+    assert not kept and [r for _, r in dropped] == [
+        "another region's member of Congress: a Washington story about their record is national politics, "
+        "not Fort Worth or regional news"], dropped
+    veasey = Story(id="v", source="The Texas Tribune", source_kind="rss",
+                   title="Drawn out of his seat, Fort Worth’s Marc Veasey leaves Congress calling for fair maps in all 50 states",
+                   summary=("WASHINGTON — U.S. Rep. Marc Veasey, D-Fort Worth, is leaving Congress after redistricting drew him "
+                            "out of his seat. Veasey calls the federal money he brought to Fort Worth his greatest achievement."),
+                   url="https://feeds.texastribune.org/link/16799/1/texas-marc-veasey-congress-exit",
+                   published=datetime(2026, 12, 30, 11, 0, tzinfo=timezone.utc), weight=0.56,
+                   extra={"feed_tags": ["Congress", "Politics", "Marc Veasey"]})
+    kept, dropped = filter_stories([veasey], settings, State(tmp_path / "veasey.json"), now)
+    assert [(k.extra.get("scope"), k.category) for k in kept] == [("local", "politics")], dropped
