@@ -42,7 +42,7 @@
     "2026-12-27": 13,
     "2026-12-28": 16,
     "2026-12-29": 20,
-    "2026-12-30": 13
+    "2026-12-30": 15
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -449,7 +449,8 @@
     "2026-12-30": {
       "breaking": 1,
       "community": 1,
-      "crime": 2,
+      "crime": 3,
+      "culture": 1,
       "events": 1,
       "politics": 2,
       "sports": 3,
@@ -662,7 +663,7 @@
       "video": 2
     },
     "2026-12-30": {
-      "rss": 11,
+      "rss": 13,
       "video": 2
     }
   },
@@ -878,7 +879,7 @@
     },
     "2026-12-30": {
       "dfw": 7,
-      "local": 6
+      "local": 8
     }
   },
   "deferred": {
@@ -1054,7 +1055,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-30T11:51:00-06:00",
+  "last_post_at": "2026-12-30T12:41:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1831,6 +1832,19 @@
       "source": "City of Fort Worth",
       "title": "Work session, special called meeting scheduled Dec. 1",
       "url": "https://www.fortworthtexas.gov/news/2026/11/Work-session-special-called-meeting-scheduled-Dec-1"
+    },
+    "176093bc5300b57d": {
+      "at": "2026-12-30T12:16:00-06:00",
+      "category": "culture",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "494492412",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7033876314729563077",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Wedgwood Fort Worth shopping center eager to appear in Taylor Sheridan’s ‘Frisco King’",
+      "url": "https://fortworthreport.org/2026/12/30/wedgwood-fort-worth-shopping-center-eager-to-appear-in-taylor-sheridans-frisco-king/"
     },
     "1760e1af8fa7e418": {
       "at": "2026-12-01T16:34:00-06:00",
@@ -5789,6 +5803,20 @@
       "source": "WFAA Sports",
       "title": "Legendary North Texas football coach Reginald Samples announces retirement",
       "url": "https://www.wfaa.com/article/sports/high-school/hs-football/duncanville-reginald-samples-retirement/287-84ce4189-4867-469b-89f1-528a6a3018c1"
+    },
+    "890d9a51cac699b0": {
+      "at": "2026-12-30T12:41:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "lead": "Fort Worth police chief Eddie Garcia said people who fire guns irresponsibly will be held accountable.",
+      "mode": "photo",
+      "post_id": "494492512",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8320092464714134809",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Fort Worth police urge New Year's revelers to avoid celebratory gunfire amid safety warnings",
+      "url": "https://www.wfaa.com/article/news/local/fort-worth-police-urge-new-years-revelers-avoid-celebratory-gunfire-amid-safety-warnings/287-00426b18-739e-47ea-a521-d431aee66e22"
     },
     "8a4e79c88d52f027": {
       "at": "2026-12-06T08:13:00-06:00",
@@ -13615,7 +13643,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 733,
+  "total_posts": 735,
   "tried": {
     "095b6191e500baa9": {
       "at": "2026-12-30T15:07:17.954960+00:00",
@@ -13651,11 +13679,6 @@
       "at": "2026-12-30T14:12:49.824814+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Marvel Studios Is Developing a ‘Canon Map’ Database So That MCU Screenwriters Can ‘Pull Up, Access and Reference Anything’ in the Franchise"
-    },
-    "74e5e9e8aeaeb707": {
-      "at": "2026-12-29T16:42:29.223870+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Cuban Americans in North Texas celebrate after US air strike"
     },
     "a41d32f912c9ac48": {
       "at": "2026-12-30T15:42:30.622157+00:00",
@@ -13698,14 +13721,9 @@
       "title": "Man reports machete injury, is taken into custody after vehicle hits fire hydrant"
     },
     "df583f7db8383ccd": {
-      "at": "2026-12-29T16:42:29.223870+00:00",
+      "at": "2026-12-30T16:42:44.918591+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Lina Sardar Khil vanished from a Texas playground in 2021. Reward for her safe return rises to $290,000"
-    },
-    "e2a508c6fba94fa4": {
-      "at": "2026-12-29T16:42:29.223870+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Cuban Americans in North Texas share mixed reactions to U.S. military strike on Cuba"
     },
     "eb4314db00bc7457": {
       "at": "2026-12-30T16:12:27.975991+00:00",
@@ -13713,7 +13731,7 @@
       "title": "How a Texas private school network created its own accrediting agency"
     },
     "f611191b6c7d306c": {
-      "at": "2026-12-29T16:42:29.223870+00:00",
+      "at": "2026-12-30T16:42:44.918591+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "16 states are raising their minimum wage in 2027, while Texas remains at $7.25 ... again"
     }
