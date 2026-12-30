@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261230-141233/01-brian-schottenheimer-identifies-biggest-problem/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261230-141233/01-brian-schottenheimer-identifies-biggest-problem/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Brian Schottenheimer identifies biggest problem behind Cowboys' disappointing season",
+    "caption": "Brian Schottenheimer says turnovers and a lack of takeaways have hurt the Cowboys, calling self-inflicted mistakes a major reason Dallas hasn't finished games.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/nfl/cowboys/dallas-cowboys-brian-schottenheimer-press-conference/287-32bb3732-0401-43e5-a00e-667cbc14c936\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "3bb0b55bee59de93",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Brian Schottenheimer identifies biggest problem behind Cowboys' disappointing season",
+    "summary": "Brian Schottenheimer says turnovers and a lack of takeaways have hurt the Cowboys, calling self-inflicted mistakes a major reason Dallas hasn't finished games.",
+    "url": "https://www.wfaa.com/article/sports/nfl/cowboys/dallas-cowboys-brian-schottenheimer-press-conference/287-32bb3732-0401-43e5-a00e-667cbc14c936",
+    "published": "2026-12-30T20:06:59+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/be1fc33c-4845-41c1-9d43-64fdd0a93dee/20261230T194650/be1fc33c-4845-41c1-9d43-64fdd0a93dee_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "cowboys",
+        "sports",
+        "nfl"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.1946
+  }
+}
