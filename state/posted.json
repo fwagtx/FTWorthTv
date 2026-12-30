@@ -1018,6 +1018,11 @@
       "reason": "daily cap for crime reached",
       "title": "Suspect killed in officer-involved shooting in Dallas after police chase from Irving"
     },
+    "e185d74dc5f95e3a": {
+      "at": "2026-12-30T03:51:31.284195+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "At 79, Plano's 'Marathon Man' has run more than 800 marathons — and isn't slowing down"
+    },
     "e2a508c6fba94fa4": {
       "at": "2026-12-29T17:40:48.148098+00:00",
       "reason": "daily cap for other reached",
@@ -13452,11 +13457,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Historian from UT-Arlington returned from Cuba days before strike"
     },
-    "b468f557a616490c": {
-      "at": "2026-12-29T03:44:19.773007+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Cuban Americans in North Texas react with hope, concern after U.S. military strike"
-    },
     "c1033f3c49c616f1": {
       "at": "2026-12-29T13:45:55.344789+00:00",
       "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
@@ -13476,11 +13476,6 @@
       "at": "2026-12-29T16:42:29.223870+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Cuban Americans in North Texas share mixed reactions to U.S. military strike on Cuba"
-    },
-    "f4331df2c48f8436": {
-      "at": "2026-12-29T03:44:19.773007+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Hope and uncertainty for North Texas Cuban Americans after military strike"
     },
     "f611191b6c7d306c": {
       "at": "2026-12-29T16:42:29.223870+00:00",
