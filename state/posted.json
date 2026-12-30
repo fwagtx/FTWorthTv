@@ -42,7 +42,7 @@
     "2026-12-27": 13,
     "2026-12-28": 16,
     "2026-12-29": 20,
-    "2026-12-30": 4
+    "2026-12-30": 6
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -447,8 +447,8 @@
       "weather": 2
     },
     "2026-12-30": {
-      "sports": 2,
-      "traffic": 1,
+      "sports": 3,
+      "traffic": 2,
       "weather": 1
     }
   },
@@ -657,7 +657,7 @@
       "video": 2
     },
     "2026-12-30": {
-      "rss": 3,
+      "rss": 5,
       "video": 1
     }
   },
@@ -872,7 +872,7 @@
       "texas": 2
     },
     "2026-12-30": {
-      "dfw": 2,
+      "dfw": 4,
       "local": 2
     }
   },
@@ -1049,7 +1049,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-30T08:06:00-06:00",
+  "last_post_at": "2026-12-30T08:56:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2752,6 +2752,19 @@
       "source": "Fort Worth Report",
       "title": "More counties look to Tarrant agency for water as North Texas growth drives demand",
       "url": "https://fortworthreport.org/2026/11/22/more-counties-look-to-tarrant-agency-for-water-as-north-texas-growth-drives-demand/"
+    },
+    "368558666f73ba2e": {
+      "at": "2026-12-30T08:56:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "494181987",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=773635730507450279",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "Pinto and Giroux lead the Senators past the Stars, 5-2",
+      "url": "https://www.wfaa.com/article/sports/nhl/stars/pinto-and-giroux-lead-the-senators-past-the-stars-5-2/616-50e90bdf-e482-463c-903c-45f33f98a155"
     },
     "36f4a4afc71c20b9": {
       "at": "2026-12-26T06:26:00-06:00",
@@ -8341,6 +8354,19 @@
       "title": "Jerry: ‘There will be some changes', but Schotty's ‘passing those tests' despite lost season",
       "url": "https://www.nbcdfw.com/news/sports/blue-star/cowboys-owner-gm-jerry-there-will-be-some-changes-but-schottys-passing-those-tests-amid-disappointing-season/4122682/"
     },
+    "cdf822143541d91c": {
+      "at": "2026-12-30T08:31:00-06:00",
+      "category": "traffic",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "494181550",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-991718382504622909",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "18-wheeler hauling Pepsi strikes bridge on I-30 in downtown Dallas, injuring driver and slowing traffic",
+      "url": "https://www.fox4news.com/news/18-wheeler-hauling-pepsi-strikes-bridge-i-30-downtown-dallas-injuring-driver-slowing-traffic"
+    },
     "ceaeb8fe29582112": {
       "at": "2026-11-28T08:35:00-06:00",
       "category": "sports",
@@ -13483,7 +13509,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 724,
+  "total_posts": 726,
   "tried": {
     "1f6fc0568f6c21c6": {
       "at": "2026-12-30T12:42:31.128449+00:00",
@@ -13494,6 +13520,11 @@
       "at": "2026-12-29T22:13:01.342723+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Mellow Mushroom pizzeria to close after 15 groovy years in Arlington"
+    },
+    "3b0fefb6984f1a36": {
+      "at": "2026-12-30T14:01:04.923881+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Casa Cabarets are a trip into magical times"
     },
     "497566da11b52878": {
       "at": "2026-12-30T12:42:31.128449+00:00",
