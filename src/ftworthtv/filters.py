@@ -985,6 +985,13 @@ def story_league(source: str = "", url: str = "", text: str = "") -> str:
     return "nhl" if _HOCKEY_RE.search(text or "") else ""
 
 
+# Dec 29, render 1450: NBC 5's "Wyatt Johnston scores twice as Dallas Stars fall to Ottawa Senators" (the AP recap) ended "Up
+# next Stars: Host New York Rangers on Thursday night" and was dropped as the New York Rangers' story. A story that names
+# another of our teams in full is that team's, whoever it plays next; so is TCU's game against the Oklahoma State Cowboys
+_OUR_FULL_TEAM_RE = re.compile(r"\b(?:dallas (?:stars|mavericks|mavs|cowboys|wings)|texas rangers|fc dallas|tcu|horned frogs|"
+                               r"smu mustangs|north texas mean green|uta mavericks)\b", re.I)
+
+
 def other_teams_nickname(text: str, source: str = "", url: str = "") -> str:
     """Another team named like one of ours, with nothing in the story about ours: the other team's marker, or ''."""
     low = f" {(text or '').lower()} "
@@ -992,7 +999,8 @@ def other_teams_nickname(text: str, source: str = "", url: str = "") -> str:
         if not re.search(rf"\b{nick}\b", low):
             continue
         hit = next((o for o in others if o in low), "")
-        if hit and not any(re.search(rf"\b{re.escape(m)}\b", low) for m in _OUR_TEAM_MARKERS[nick]):
+        if hit and not any(re.search(rf"\b{re.escape(m)}\b", low) for m in _OUR_TEAM_MARKERS[nick]) and \
+                not _OUR_FULL_TEAM_RE.search(low):
             return hit
     league = story_league(source, url, low)
     for nick, twins in _LEAGUE_TWINS.items():

@@ -468,6 +468,32 @@ def test_another_team_with_our_teams_nickname_is_not_ours():
     assert not any("dallas cowboys" in lab for _, lab in pairs)
 
 
+def test_render_1450_our_team_named_in_full_is_ours_whoever_it_plays_next(settings, tmp_path):
+    """Dec 29, render 1450: NBC 5's "Wyatt Johnston scores twice as Dallas Stars fall to Ottawa Senators" (the AP recap)
+    ended "Up next Stars: Host New York Rangers on Thursday night" and was dropped as the New York Rangers' story."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import filter_stories, infer_category, other_teams_nickname
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    title = "Wyatt Johnston scores twice as Dallas Stars fall to Ottawa Senators"
+    summary = ("Shane Pinto and Claude Giroux each had a goal and an assist and the Ottawa Senators beat the Dallas Stars 5-2 on "
+               "Tuesday night. Wyatt Johnston scored twice for the Stars (22-13-3). Jake Oettinger turned aside 20 shots. Up next "
+               "Stars: Host New York Rangers on Thursday night. Senators: Host Pittsburgh on Thursday.")
+    url = ("https://www.nbcdfw.com/news/sports/dallas-mavericks/wyatt-johnston-scores-twice-as-dallas-stars-fall-to-ottawa-"
+           "senators/4122910/")
+    assert other_teams_nickname(f"{title} {summary}", "NBC 5 DFW", url) == ""
+    assert other_teams_nickname("TCU beats the Oklahoma State Cowboys 31-24 in Stillwater") == ""     # TCU's game
+    assert other_teams_nickname("Rangers beat Islanders at Madison Square Garden") == "madison square garden"
+    assert other_teams_nickname("Stars great's son signs with the New York Rangers") == "new york rangers"   # no team in full
+    stars = Story(id="5a0c7e1b2d3f4a69", source="NBC 5 DFW", source_kind="rss", title=title, summary=summary, url=url,
+                  published=datetime(2026, 12, 30, 3, 21, 9, tzinfo=timezone.utc))
+    assert infer_category(stars) == "sports"
+    kept, dropped = filter_stories([stars], settings, State(tmp_path / "state.json"),
+                                   datetime(2026, 12, 30, 4, 13, tzinfo=timezone.utc))
+    assert [k.id for k in kept] == [stars.id] and not dropped, dropped
+    assert kept[0].extra.get("scope") == "dfw"
+
+
 def test_a_recipe_feature_and_a_menu_reveal_are_not_text_card_news(settings, now):
     """Nov 25: Fort Worth Weekly's "Ate Days of Thanksgiving Leftovers" (a salsa brand's recipes) and NBC 5's "Annual Dallas
     Cowboys Thanksgiving Day game menu revealed" (a concessionaire's menu, drafted as a sports text card)."""
