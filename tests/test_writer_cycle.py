@@ -19711,3 +19711,143 @@ def test_render_1455_the_airports_crowds_told_again_are_the_posted_story(setting
                   extra={"video_id": "jcPPoDbkmgA", "channel": "CBS Texas", "handle": "@CBSTexas", "scope": "local"})
     kept, dropped = filter_stories([video], settings, state, datetime(2026, 12, 30, 13, 42, tzinfo=timezone.utc))
     assert not kept and dropped[0][1].startswith("same story already posted") and "busy travel season" in dropped[0][1], dropped
+
+
+def test_render_1457_a_video_whose_lead_never_names_the_county_takes_the_sentence_that_does(settings):
+    """Dec 30, render 1457: CBS Texas's "Newly elected North Texas officials to be sworn in to kick off 2027" ("County leaders
+    and judges will hold a midnight swearing-in ceremony. The new Tarrant County judge, Alisa Simmons, is among those being
+    sworn in.") was drafted as a link post whose caption took the first sentence alone: nothing in it said the county was ours.
+    When neither the headline nor the lead names a Tarrant city or the county, the first of the next few sentences that names
+    one follows the lead."""
+    from ftworthtv.writer import local_place_sentence
+    now = datetime(2026, 12, 30, 14, 12, tzinfo=timezone.utc)
+    title = "Newly elected North Texas officials to be sworn in to kick off 2027"
+    lead = "County leaders and judges will hold a midnight swearing-in ceremony."
+    local = "The new Tarrant County judge, Alisa Simmons, is among those being sworn in."
+
+    def video(summary: str, headline: str = title, **extra):
+        return Story(id="cbs1457", source="CBS Texas", source_kind="video", title=headline, summary=summary,
+                     url="https://www.youtube.com/watch?v=W4DyUGwBb-k", published=now - timedelta(hours=1),
+                     extra={"video_id": "W4DyUGwBb-k", "channel": "CBS Texas", "handle": "@CBSTexas", "scope": "dfw", **extra})
+
+    copy = template_copy(video(f"{lead} {local}"), settings, now)
+    assert f"{lead} {local}" in copy.caption and copy.caption.startswith("WATCH: "), copy.caption
+    assert copy.caption.count("Alisa Simmons") == 1
+    # a text card (the day's link shares spent) carries the same two sentences
+    card = template_copy(video(f"{lead} {local}", text_card=True), settings, now)
+    assert f"{lead} {local}" in card.caption and "WATCH" not in card.caption, card.caption
+    # a headline or a lead that already names the county or a Tarrant city needs nothing more
+    assert local_place_sentence([lead], f"{lead} {local}", "Tarrant County officials to be sworn in at midnight") == ""
+    assert local_place_sentence(["Fort Worth leaders will hold a midnight swearing-in ceremony."],
+                                f"Fort Worth leaders will hold a midnight swearing-in ceremony. {local}", title) == ""
+    # the metro's name, Arlington, Virginia, and a story that never names a place of ours add nothing
+    for later in ("Dallas-Fort Worth leaders are among those being sworn in.",
+                  "The ceremony follows one held at Arlington National Cemetery.",
+                  "Judges from three counties are among those being sworn in."):
+        assert local_place_sentence([lead], f"{lead} {later}", title) == "", later
+        assert later not in template_copy(video(f"{lead} {later}"), settings, now).caption
+    # a sentence past the first few, or one that sends viewers to a link, is not read
+    far = f"{lead} One. Two is here. Three is here too. Four is the last one. {local}"
+    assert local_place_sentence([lead], far, title) == ""
+    assert local_place_sentence([lead], f"{lead} Watch the Tarrant County ceremony live at https://example.com/live.", title) == ""
+    assert local_place_sentence([], f"{lead} {local}", title) == ""                  # no lead, nothing to follow
+
+
+def test_render_1457_a_link_that_tells_another_story_is_not_read_with_the_headline(settings):
+    """Dec 30, render 1457: KENS 5's "Man reports machete injury, is taken into custody after vehicle hits fire hydrant" (a San
+    Antonio-area arrest) came with the link of the station's Fair Oaks Ranch police-shooting story, whose slug ends in "texas
+    rangers investigation", and the slug's "texas rangers" scored it local: it went to the writer as Fort Worth news. A slug is
+    the headline's second headline only when it tells the same story, and a slug's "texas rangers investigation" is the state
+    police's investigators."""
+    from ftworthtv.filters import filter_stories, slug_local_relevance, slug_tells_headline
+    from ftworthtv.sources.rss import parse_feed
+    from ftworthtv.state import State
+    cfg = next(c for c in settings.sources["rss"] if "kens5.com" in c.get("url", ""))
+    now = datetime(2026, 12, 30, 14, 12, tzinfo=timezone.utc)
+    title = "Man reports machete injury, is taken into custody after vehicle hits fire hydrant"
+    url = ("https://www.kens5.com/article/news/local/fair-oaks-ranch-officer-shoots-man-advanced-pickaxe-sapd-preakness-lane-"
+           "texas-rangers-investigation/273-b3c9676c-2d1f-49b3-a1f3-bc7e769f5f8f")
+    dek = ("The 44-year-old was taken into custody for violating a protective order after reportedly visiting a location where "
+           "he was prohibited from being.")
+
+    def item(headline: str, link: str, summary: str = dek):
+        feed = f"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>KENS 5</title>
+<item><title>{headline}</title><link>{link}</link><pubDate>Wed, 30 Dec 2026 13:15:00 GMT</pubDate>
+<description>{summary}</description><category>local</category><category>crime</category></item></channel></rss>"""
+        [story] = parse_feed(cfg, feed, now)
+        return story
+
+    keywords = settings.relevance.get("keywords", [])
+    min_rel = int(settings.relevance.get("min_relevance", 2))
+    story = item(title, url)
+    assert not slug_tells_headline(title, "fair oaks ranch officer shoots man advanced pickaxe sapd preakness lane texas "
+                                          "rangers investigation")
+    assert slug_local_relevance(story, keywords) == 0
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    kept, dropped = filter_stories([item(title, url)], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1].startswith("not local enough"), (kept, dropped)
+    # the same story's slug: the Rangers who investigate are no ballclub
+    jail = item("Woman dies after medical emergency at county jail",
+                "https://www.kens5.com/article/news/local/woman-dies-medical-emergency-county-jail-texas-rangers-investigation/"
+                "273-0f0e0d0c", "The woman was found unresponsive in her cell, the sheriff's office said.")
+    assert slug_tells_headline(jail.title, "woman dies medical emergency county jail texas rangers investigation")
+    assert slug_local_relevance(jail, keywords) < min_rel
+    # the ballclub's own slug still reads as local, as NBC 5's Cowboys slug did (render 1428)
+    club = item("Ace agrees to two-year deal, pitcher says",
+                "https://www.kens5.com/article/sports/mlb/texas-rangers-ace-agrees-two-year-deal-pitcher/273-1a2b3c4d",
+                "The pitcher said the deal keeps him in Arlington through the 2028 season.")
+    assert slug_local_relevance(club, keywords) >= min_rel
+
+
+def test_render_1457_the_stories_that_mattered_most_to_an_outlets_readers_are_a_look_back(settings):
+    """Dec 30, render 1457: The Texas Tribune's "See the stories that mattered the most to Texas Tribune readers in 2026"
+    ("Historic elections, immigration crackdown, education politics and cannabis captured the interest of Texas Tribune
+    readers.") went to the writer as Texas culture news and was retried every two hours for a picture: an outlet's most-read
+    list of the year is a look back, not news."""
+    from ftworthtv.filters import filter_stories, year_lookback
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 30, 14, 12, tzinfo=timezone.utc)
+    title = "See the stories that mattered the most to Texas Tribune readers in 2026"
+    lead = ("Historic elections, immigration crackdown, education politics and cannabis captured the interest of Texas Tribune "
+            "readers.")
+    assert year_lookback(title) and year_lookback(title, lead)
+    assert year_lookback("Our year in Texas politics", lead + " Here they are, from January to December 2026.")
+    for t in ("The stories that resonated most with Fort Worth Report readers this year",
+              "Articles that meant the most to our readers in 2026"):
+        assert year_lookback(t), t
+    # books young readers loved, a library's readers and a lead with no year are not an outlet's year
+    for t, s in (("Library's top checkouts: the stories that mattered most to young readers", "The list comes out Friday."),
+                 ("Fort Worth library card drive draws new readers", "The drive captured the interest of readers of all ages."),
+                 ("Newsroom wins award", "Its coverage captured the interest of readers.")):
+        assert not year_lookback(t, s), t
+    story = Story(id="tt1457", source="The Texas Tribune", source_kind="rss", title=title, summary=lead,
+                  url="https://feeds.texastribune.org/link/16799/17578690/texas-tribune-popular-stories-blue-wave-immigration",
+                  published=now - timedelta(hours=8), extra={"scope": "texas"})
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "an outlet's look back at the year, not news", dropped
+
+
+def test_render_1457_a_lead_that_asks_if_you_know_a_place_is_there_is_a_feature(settings):
+    """Dec 30, render 1457: the Business Press's "Casa Cabarets are a trip into magical times" ("Casa Manana has a sterling
+    reputation ... But did you know there's a more cozy venue right next to the renowned dome ... It's the Reid [...]") went to
+    the writer as local culture news and was retried for a picture: a lead that asks its reader whether they know a place is
+    there introduces it, as a feature does, and tells no news."""
+    from ftworthtv.filters import filter_stories, introduces_a_place
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 30, 14, 12, tzinfo=timezone.utc)
+    lead = ("Casa Manana has a sterling reputation over many years of presenting some of the best shows to be found in the "
+            "world of theatre. But did you know there\u2019s a more cozy venue right next to the renowned dome that has become "
+            "one of the most recognizable landmarks in Fort Worth. It\u2019s the Reid [\u2026]")
+    assert introduces_a_place(lead)
+    assert introduces_a_place("Did you know there is a free museum day every month in Fort Worth?")
+    for s in ("Did you know the rates went up? The city council voted Tuesday to raise water rates.",
+              "Fort Worth will hold its tree recycling drop-off through Jan. 15.", ""):
+        assert not introduces_a_place(s), s
+    story = Story(id="fwbp1457", source="Fort Worth Business Press", source_kind="rss",
+                  title="Casa Cabarets are a trip into magical times", summary=lead,
+                  url="https://fortworthbusiness.com/featured/casa-cabarets-are-a-trip-into-magical-times/",
+                  published=now - timedelta(hours=7), extra={"scope": "local", "feed_tags": ["Culture", "Featured"]})
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1].startswith("a feature that introduces its reader to a place"), dropped

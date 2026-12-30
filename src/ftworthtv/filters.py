@@ -1974,6 +1974,21 @@ _READERS_EVERYTHING_RE = re.compile(
     r"\breaders\s+(?:[\w'’-]+\s+){0,2}?(?:followed|tuned\s+in(?:\s+to)?|read|clicked(?:\s+on)?|flocked\s+to|devoured|"
     r"couldn['’]t\s+get\s+enough\s+of|kept\s+up\s+with)\b[^.!?]{0,40}?\beverything\s+from\b", re.I)
 
+# Dec 30, render 1457: The Texas Tribune's "See the stories that mattered the most to Texas Tribune readers in 2026" ("Historic
+# elections, immigration crackdown, education politics and cannabis captured the interest of Texas Tribune readers.") passed
+# these rules and went to the writer as Texas culture news, retried every two hours for a picture: the stories that mattered
+# most to an outlet's readers in a year are its most-read list, and so is a lead that tells what captured its readers' interest
+# in a year's setting. Books young readers loved and a library's readers are not an outlet's year
+_READERS_MOST_RE = re.compile(
+    r"\b(?:stories|articles|reads|reporting|headlines|pieces|coverage)\s+(?:(?:that|which)\s+)?"
+    r"(?:mattered|resonated|meant|stood\s+out|connected|landed)\s+(?:the\s+)?most\s+(?:to|with)\s+"
+    r"(?:[\w'’.&-]+\s+){0,4}?readers\b", re.I)
+_READERS_INTEREST_RE = re.compile(
+    r"\b(?:captured|caught|grabbed|held|drew|piqued|commanded)\s+(?:the\s+)?(?:interest|attention|imagination)\s+of\s+"
+    r"(?:[\w'’.&-]+\s+){0,4}?readers\b|"
+    r"\b(?:captured|caught|grabbed|held|drew|piqued|commanded)\s+(?:[\w'’.&-]+\s+){0,3}?readers['’]\s+"
+    r"(?:interest|attention|imagination)\b", re.I)
+
 
 def year_close_look(title: str, summary: str = "") -> bool:
     """'As 2026 comes to a close, here's a look at Guinness World Records made in Texas throughout the year': a lead that
@@ -2021,6 +2036,8 @@ def year_lookback(title: str, summary: str = "") -> bool:
         return True                         # "Alice Walton, H Mart, and Convention Center top 2026 Fort Worth city news" (1423)
     if _READERS_EVERYTHING_RE.search(lead) and _YEAR_WORD_RE.search(f"{t} {lead}"):
         return True                         # "Readers followed news about everything from the long-awaited H Mart ..." (1423)
+    if (_READERS_MOST_RE.search(t) or _READERS_INTEREST_RE.search(lead)) and _YEAR_WORD_RE.search(f"{t} {lead}"):
+        return True                         # "See the stories that mattered the most to Texas Tribune readers in 2026" (1457)
     from .writer import year_roundup
     if year_roundup(t):
         return True
@@ -2542,6 +2559,20 @@ _HISTORY_OF_RE = re.compile(r"^\W*an?\s+(?:(?:brief|short|quick|complete|full|vi
                             re.I)
 _HISTORY_NEWS_VERB_RE = re.compile(r"\b(?:has|have|had|is|are|was|were|leads?|led|prompts?|prompted|haunts?|haunted|raises?|"
                                    r"raised|sparks?|sparked|fuels?|fueled|puts?|drives?|drove|follows?|followed)\b", re.I)
+
+
+# Dec 30, render 1457: the Business Press's "Casa Cabarets are a trip into magical times" ("Casa Manana has a sterling
+# reputation over many years of presenting some of the best shows to be found in the world of theatre. But did you know there's
+# a more cozy venue right next to the renowned dome ... It's the Reid [...]") went to the writer as local culture news and was
+# retried for a picture: a lead that asks its reader whether they know a place is there introduces it, as a feature does, and
+# tells no news. "Did you know the rates went up?" asks about something that happened, and stays
+_DID_YOU_KNOW_THERE_RE = re.compile(r"\bdid\s+you\s+know\s+(?:that\s+)?there(?:['’]s|\s+is|\s+are|\s+was|\s+were)\b", re.I)
+
+
+def introduces_a_place(summary: str) -> bool:
+    """'But did you know there's a more cozy venue right next to the renowned dome ...': a lead that asks its reader whether
+    they know a place is there is a feature's introduction, not news (render 1457)."""
+    return bool(_DID_YOU_KNOW_THERE_RE.search((summary or "")[:400]))
 
 
 def evergreen_explainer(title: str) -> bool:
@@ -9031,11 +9062,37 @@ def headline_names_no_place(story: Story, rel: dict) -> bool:
     return not any(w in _plain(story.title) for w in PLACE_WORDS)
 
 
+# Dec 30, render 1457: KENS 5's "Man reports machete injury, is taken into custody after vehicle hits fire hydrant" (a San
+# Antonio-area arrest for violating a protective order) came with the link of the station's Fair Oaks Ranch police-shooting
+# story (".../fair-oaks-ranch-officer-shoots-man-advanced-pickaxe-sapd-...-texas-rangers-investigation/273-..."), and the slug's
+# "texas rangers" scored it local: it went to the writer as Fort Worth news and was retried for a picture. A slug is the
+# headline's second headline only when it tells the same story, two words of it in common past the small ones ("man", "the");
+# the station that reuses a link files another story under it. And a slug's "texas rangers investigation" is the state police's
+# investigators, as the story's own sentences say it (render 1355), unless the story is about baseball
+_SLUG_SMALL_WORDS = frozenset("""the and for with from that this into after over about are was were has have had its his her but
+not who what when where will would can could new man woman men women boy girl says said""".split())
+_SLUG_LAWMEN_RE = re.compile(r"\btexas\s+rangers?(?=\s+(?:investigat\w*|reviews?|reviewing|reviewed|probes?|probing|division)\b)",
+                             re.I)
+
+
+def _slug_content_words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]{3,}", re.sub(r"['’]", "", (text or "").lower())) if w not in _SLUG_SMALL_WORDS}
+
+
+def slug_tells_headline(title: str, slug: str) -> bool:
+    """Does the link's slug tell the headline's story: two words in common, past the small ones (render 1457)?"""
+    return len(_slug_content_words(title) & _slug_content_words(slug)) >= 2
+
+
 def slug_local_relevance(story: Story, keywords: list[str]) -> int:
-    """The local score with the link's article slug read as a second headline (render 1428)."""
+    """The local score with the link's article slug read as a second headline (render 1428), when the slug tells the
+    headline's story and without the Rangers who investigate (render 1457)."""
     slug = _link_slug_words(story.url or "")
-    if not slug:
+    if not slug or not slug_tells_headline(story.title, slug):
         return 0
+    from .images.subject import _BASEBALL_RE
+    if not _BASEBALL_RE.search(f"{story.title} {story.summary or ''} {slug}"):
+        slug = _SLUG_LAWMEN_RE.sub(" ", slug)
     import dataclasses as _dc
     return local_relevance(_dc.replace(story, title=f"{story.title} {slug}"), keywords)
 
@@ -10993,6 +11050,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind in ("rss", "video") and evergreen_explainer(story.title):
             dropped.append((story, "an evergreen explainer (the history of a tradition), not news"))
+            continue
+        if story.source_kind in ("rss", "video") and not story.official and introduces_a_place(story.summary or ""):
+            dropped.append((story, "a feature that introduces its reader to a place (\"did you know there's ...\"), "
+                                   "not news"))                                                            # render 1457
             continue
         if story.source_kind in ("rss", "video") and advice_series(story.title, story.summary or ""):
             dropped.append((story, "an installment of an advice series (a how-to column: what to do, nothing that happened), "

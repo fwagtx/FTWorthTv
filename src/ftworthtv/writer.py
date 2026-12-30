@@ -2738,6 +2738,42 @@ def headline_person_sentence(kept: list[str], text: str, title: str) -> str:
     return ""
 
 
+# Dec 30, render 1457: CBS Texas's "Newly elected North Texas officials to be sworn in to kick off 2027" ("County leaders and
+# judges will hold a midnight swearing-in ceremony. The new Tarrant County judge, Alisa Simmons, is among those being sworn
+# in.") was drafted as a link post whose caption took the first sentence alone: nothing in it said the county was ours, and the
+# video is on the page for Tarrant County's new judge. When neither the headline nor the caption's lead names a Tarrant city or
+# the county, the first of the next few sentences that names one follows the lead, whole, as the lead is kept
+LOCAL_SENTENCE_READ = 4
+_NOT_OUR_ARLINGTON_RE = re.compile(r"\barlington\s+(?:national|cemetery|heights|county)\b|\barlington,?\s+(?:va|virginia|mass)\b",
+                                   re.I)
+
+
+def _names_tarrant_place(text: str) -> bool:
+    from .filters import _METRO_NAME_RE, _TARRANT_PLACES
+    low = _NOT_OUR_ARLINGTON_RE.sub(" ", _METRO_NAME_RE.sub(" ", text or "")).lower()   # "Dallas-Fort Worth" is the region
+    return any(re.search(rf"\b{re.escape(p)}\b", low) for p in _TARRANT_PLACES)
+
+
+def local_place_sentence(kept: list[str], text: str, title: str, limit: int = 200) -> str:
+    """The first of the description's next few sentences that names a Tarrant city or the county, when neither the headline
+    nor a sentence in `kept` does; "" otherwise. "The new Tarrant County judge, Alisa Simmons, is among those being sworn in."
+    after "County leaders and judges will hold a midnight swearing-in ceremony." (render 1457). The metro's name ("Dallas-Fort
+    Worth") is no Tarrant place, nor is Arlington, Virginia; the sentence comes in whole, as the caption's own are kept
+    (`_sentences`), or not at all."""
+    if not kept or not text or _names_tarrant_place(title) or any(_names_tarrant_place(k) for k in kept):
+        return ""
+    for raw in _split_sentences(collapse_ws(text))[:LOCAL_SENTENCE_READ]:
+        if not _names_tarrant_place(raw):
+            continue
+        got = _sentences(raw, max_n=1, limit=limit)
+        s = got[0] if got else ""
+        if (s and _names_tarrant_place(s) and s.endswith(".") and s not in kept and not tip_line(s) and not _similar(title, s)
+                and "http" not in s.lower() and not is_boilerplate(s)):
+            return s
+        return ""                                     # the first sentence that names the place is no sentence we can post
+    return ""
+
+
 # Dec 22, render 1135: WFAA's "Plano man faces attempted capital murder charge after allegedly beating, choking, and tackling
 # a neighbor" (published that morning) said in its third sentence that "Tony Imedi Dila, 52, was arrested Sept. 29, 2026"; the
 # 350-character lede ahead of it filled the lead window, and the caption, the dek alone, told a twelve-week-old arrest as if it
@@ -3006,13 +3042,15 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
         channel = x.get("channel") or story.source
         lead = station_voice(_first_sentence(story.summary or "", 200), channel)     # "our crews" are WFAA's (render 1255)
         title = video_title(full_video_title(story.title, story.summary or ""))      # a title the feed cut (render 1111)
+        # a lead that never says the county is ours takes the next sentence that does (render 1457)
+        local = station_voice(local_place_sentence([lead] if lead else [], story.summary or "", title), channel)
         if x.get("text_card"):
             # a video whose link share is spent goes out as a text card (render 1041): the card carries the headline and
             # there is nothing to watch, so no WATCH line and no "Video:" credit; the station is credited in the first comment
-            return [lead or _tidy(title)]
+            return [" ".join([lead, local]) if lead and local else lead or _tidy(title)]
         parts = [f"WATCH: {truncate(title, 140, '')}"]
         if lead and not _similar(title, lead):
-            parts.append(lead)
+            parts.append(" ".join([lead, local]) if local else lead)
         parts.append(f"Video: {channel} on YouTube")
         return parts
     if kind == "nws_alert":
@@ -3325,9 +3363,12 @@ def template_copy(story: Story, settings: Settings, now: datetime) -> PostCopy:
         channel = story.extra.get("channel") or story.source
         lead = station_voice(_first_sentence(story.summary or "", 200), channel)     # "our crews" are WFAA's (render 1255)
         title = video_title(full_video_title(story.title, story.summary or ""))      # a title the feed cut (render 1111)
-        lines = [f"WATCH: {truncate(title, 140, '')}"] + ([lead] if lead and not _similar(title, lead) else []) + [f"Video: {channel} on YouTube"]
+        said = [lead] if lead and not _similar(title, lead) else []
+        local = station_voice(local_place_sentence(said, story.summary or "", title), channel)   # Tarrant County's (render 1457)
+        said = [" ".join([*said, local])] if said and local else said
+        lines = [f"WATCH: {truncate(title, 140, '')}"] + said + [f"Video: {channel} on YouTube"]
         if story.extra.get("text_card"):
-            lines = [lead or _tidy(title)]      # a text card has nothing to watch (render 1041)
+            lines = [" ".join([lead, local]) if lead and local else lead or _tidy(title)]   # nothing to watch (render 1041)
         headline = truncate(title, 110, "")
         first_comment = f"Source: {channel} on YouTube {story.url}"
     elif kind == "reddit":
