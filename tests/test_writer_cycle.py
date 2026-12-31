@@ -20994,3 +20994,33 @@ def test_render_1481_a_feature_another_stations_link_files_under_its_city(settin
     why = {s.id: r for s, r in dropped}
     assert not kept and why.get("851b019903eeb095") == ("another city's event or feature: the station's link files it under "
                                                         "San Antonio, not Fort Worth or regional news"), why
+
+
+def test_render_1482_a_teams_all_time_single_season_team_is_a_history_list(settings):
+    """Dec 31, render 1482: MLB.com's "The Rangers' all-time single-season team" ("MLB.com has been compiling each club's best
+    position player and pitching seasons. And now, here's the Rangers' all-time team based on single-season performances.") went
+    to a sports text card captioned with the list's first entry: a word or two between "all-time" and "team" is the history
+    feature of render 587, and so is the series' own lead. A team record set today is news and stays."""
+    from ftworthtv.filters import all_time_list, filter_stories
+    from ftworthtv.state import State
+
+    lead = ("MLB.com has been compiling each club's best position player and pitching seasons. And now, here's the Rangers' "
+            "all-time team based on single-season performances. Catcher: a 1999 season with 35 home runs.")
+    for t in ("The Rangers' all-time single-season team", "Rangers' all-time homegrown roster", "The Cowboys' all-time team",
+              "Mavericks' all-time starting five"):
+        assert all_time_list(t), t
+    assert all_time_list("The best single seasons by a Ranger", lead)
+    for t in ("Stars set all-time team record for wins", "TCU sets all-time team high in attendance",
+              "White Castle sells 210,000 sliders in first week, setting all-time company sales record",
+              "Mavericks' all-time leading scorer leads team toy drive", "Rangers name new pitching coach"):
+        assert not all_time_list(t), t
+
+    now = datetime(2026, 12, 31, 15, 13, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    story = Story(id="52ed96df3e730ff6", source="Texas Rangers (MLB.com)", source_kind="rss",
+                  title="The Rangers' all-time single-season team", summary=lead,
+                  url="https://www.mlb.com/rangers/news/rangers-all-time-single-season-team", category_hint="sports",
+                  extra={"scope": "dfw"}, published=datetime(2026, 12, 31, 14, 46, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept
+    assert [r for _, r in dropped] == ["a team's all-time list (the best to play for it), a history feature, not news"], dropped

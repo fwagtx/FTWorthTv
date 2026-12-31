@@ -2813,7 +2813,12 @@ _ALL_TIME_LIST_RE = re.compile(
     r"(?:all[- ]time\s+)?(?:top\s+\d+|\d+\s+(?:best|greatest))\s+[\w'’ .&-]{2,40}?\s+"
     r"(?:of all[- ]time|in (?:[\w'’ .&-]{0,30}\s)?history|ever)\b|"
     r",\s*by (?:jersey|uniform|uni) number\s*$|"
-    r"\ball[- ]time (?:team|roster|lineup|starting (?:five|lineup|rotation))\b|\b[\w.]+['’]s?\s+mount rushmore\b|\bmount rushmore of\b",
+    # Dec 31, render 1482: MLB.com's "The Rangers' all-time single-season team" (its lead: "MLB.com has been compiling each
+    # club's best position player and pitching seasons") went to a sports text card: a word or two between "all-time" and
+    # "team" ("all-time single-season team", "all-time homegrown roster") is the same feature
+    r"\ball[- ]time (?:[\w'’-]+\s+){0,2}?(?:team|roster|lineup|starting (?:five|lineup|rotation))\b"
+    r"(?!\s+(?:records?|marks?|highs?|lows?|bests?)\b)|"     # "Stars set all-time team record for wins" is news
+    r"\b[\w.]+['’]s?\s+mount rushmore\b|\bmount rushmore of\b",
     re.I)
 
 
@@ -2828,7 +2833,8 @@ _POSITION_LIST_RE = re.compile(
     r"designated hitters|dhs|managers|quarterbacks|qbs|receivers|running backs|tight ends|linebackers|cornerbacks|safeties|"
     r"linemen|guards|forwards|centers|goalies|goaltenders|defensemen|coaches)\s*$", re.I)
 _FUN_RANKING_RE = re.compile(r"\b(?:these rankings are for fun|for fun and debate purposes|rank the top (?:five|\d+) players by "
-                             r"position in the history)\b", re.I)
+                             r"position in the history|compiling each (?:club|team)['’]s best (?:position player|seasons?|"
+                             r"players?)|all[- ]time team based on)\b", re.I)
 
 
 # Dec 21, render 1112: KXAN's "Q&A: How KXAN investigations could shape Texas' 2027 legislative session" waited on a picture
