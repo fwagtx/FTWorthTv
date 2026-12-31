@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-152435/01-arlington-mayor-fined-1k-by-ethics-commission-he/post.jpg",
+    "credit": "Photo: IDontHaveSkype via Wikimedia Commons (CC0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Yang_He_2024-08-21.jpg",
+    "photo_id": "commons-156448897",
+    "subject": "entity:he"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-152435/01-arlington-mayor-fined-1k-by-ethics-commission-he/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Arlington mayor fined $1k by ethics commission. He says it's part of campaign “nastiness”",
+    "caption": "The Texas Ethics Commission fined Arlington Mayor Jim Ross $1,000 in a Dec. 15 order. The original four-part complaint was filed.\n\nOn Oct. 20, Mayor Ross signed the order, acknowledging the findings. In May, Ross won a third term over real estate developer Steve Cavender and two other candidates, Hunter Crow and Shaun Mallory.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/arlington-mayor-fined-ethics-commission-campaign-nastiness/4123474/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "8559d663f0ef74fd",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Arlington mayor fined $1k by ethics commission. He says it's part of campaign “nastiness”",
+    "summary": "The Texas Ethics Commission fined Arlington Mayor Jim Ross $1,000 over campaign content that involved city resources. See what happened. The Texas Ethics Commission fined Arlington Mayor Jim Ross $1,000 in a Dec. 15 order . The original four-part complaint was filed. On Oct. 20, Mayor Ross signed the order, acknowledging the findings. In May, Ross won a third term over real estate developer Steve Cavender and two other candidates, Hunter Crow and Shaun Mallory. The election was extremely close and hard-fought. Out of 26,600 votes, Mayor Ross won with 50.04% in the four-way race. \"This was part of the nastiness, to file everything, I mean, this complaint was like 200 pages long,\" said Ross in a phone interview about the fine. His critics accused Ross of using city employees, staff, and property to create media for his reelection bid. A city employee took pictures at a spring event…",
+    "url": "https://www.nbcdfw.com/news/local/arlington-mayor-fined-ethics-commission-campaign-nastiness/4123474/",
+    "published": "2026-12-31T20:22:24+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2021/06/arlington-mayor-elect-jim-ross.jpg?quality=85&strip=all&fit=1920,1080",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local",
+      "page_published": "2026-12-31T14:22:24-06:00"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.9758
+  }
+}
