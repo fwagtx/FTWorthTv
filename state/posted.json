@@ -43,7 +43,7 @@
     "2026-12-28": 16,
     "2026-12-29": 20,
     "2026-12-30": 19,
-    "2026-12-31": 11
+    "2026-12-31": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -460,7 +460,7 @@
     },
     "2026-12-31": {
       "breaking": 1,
-      "crime": 3,
+      "crime": 4,
       "events": 2,
       "sports": 3,
       "traffic": 1,
@@ -679,7 +679,7 @@
       "culture": 1,
       "rss": 7,
       "video": 2,
-      "wanted": 1
+      "wanted": 2
     }
   },
   "daily_by_scope": {
@@ -899,7 +899,7 @@
     },
     "2026-12-31": {
       "dfw": 6,
-      "local": 4,
+      "local": 5,
       "texas": 1
     }
   },
@@ -1041,7 +1041,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-31T11:47:00-06:00",
+  "last_post_at": "2026-12-31T13:26:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1908,6 +1908,20 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "DFW Airport prepares for 3.1 million travelers during Thanksgiving rush",
       "url": "https://www.fox4news.com/news/dfw-airport-prepares-3-1-million-travelers-during-thanksgiving-rush"
+    },
+    "17f3ea83093f7e1b": {
+      "at": "2026-12-31T13:26:00-06:00",
+      "category": "crime",
+      "kind": "wanted",
+      "lead": "Arlington police are looking for Anas Al-Homsi, wanted for burglary.",
+      "mode": "photo",
+      "post_id": "496702089",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-1426178370163159791",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Arlington Police Department",
+      "title": "WANTED: Anas Al-Homsi",
+      "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
     },
     "18b81cfc760f13cc": {
       "at": "2026-12-12T18:25:00-06:00",
@@ -13879,7 +13893,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 750,
+  "total_posts": 751,
   "tried": {
     "0e11ced2e1d8b8a7": {
       "at": "2026-12-31T13:42:51.598127+00:00",
@@ -13902,7 +13916,7 @@
       "title": "First Command Named a Military Times Best for Vets: Employer for 10th Consecutive Year"
     },
     "374349519ccc5c74": {
-      "at": "2026-12-31T17:12:34.718924+00:00",
+      "at": "2026-12-31T19:12:38.852174+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas property tax cap set to expire, potentially leading to higher appraisals in 2027"
     },
@@ -13967,7 +13981,7 @@
       "title": "Arlington mayor hit with campaign finance, ethics violations"
     },
     "fd2982cbeaf34d05": {
-      "at": "2026-12-31T17:12:34.718924+00:00",
+      "at": "2026-12-31T19:12:38.852174+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "For one North Texas ad writer, the best scripts still start on a typewriter"
     }
