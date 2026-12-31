@@ -43,7 +43,7 @@
     "2026-12-28": 16,
     "2026-12-29": 20,
     "2026-12-30": 19,
-    "2026-12-31": 14
+    "2026-12-31": 16
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -459,11 +459,11 @@
       "weather": 1
     },
     "2026-12-31": {
-      "breaking": 1,
+      "breaking": 2,
       "crime": 4,
       "events": 2,
       "other": 1,
-      "sports": 4,
+      "sports": 5,
       "traffic": 1,
       "weather": 1
     }
@@ -678,7 +678,7 @@
     },
     "2026-12-31": {
       "culture": 1,
-      "rss": 9,
+      "rss": 11,
       "video": 2,
       "wanted": 2
     }
@@ -900,7 +900,7 @@
     },
     "2026-12-31": {
       "dfw": 6,
-      "local": 6,
+      "local": 8,
       "texas": 2
     }
   },
@@ -1037,7 +1037,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-31T15:16:00-06:00",
+  "last_post_at": "2026-12-31T16:33:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2233,6 +2233,20 @@
       "source": "CultureMap Fort Worth",
       "title": "These are the 14 best things to do in Fort Worth this weekend",
       "url": "https://fortworth.culturemap.com/news/entertainment/weekend-events-11-19-26/"
+    },
+    "25421b96602cc259": {
+      "at": "2026-12-31T16:08:00-06:00",
+      "category": "breaking",
+      "kind": "rss",
+      "lead": "Fort Worth firefighters are battling a three-alarm fire at a pool supply company on the city's southwest side, Thursday afternoon.",
+      "mode": "photo",
+      "post_id": "496905435",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3902042607065121174",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS News Texas",
+      "title": "Fort Worth firefighters are battling a three-alarm fire at a pool supply company, officials say",
+      "url": "https://www.cbsnews.com/texas/news/fort-worth-firefighters-battling-two-alarm-fire-pool-supply-company-southwest-boulevard-benbrook-smoke/"
     },
     "262f9d8ad467e2a6": {
       "at": "2026-12-06T07:23:00-06:00",
@@ -3940,6 +3954,19 @@
       "source": "WFAA Sports",
       "title": "Kyrie Irving scores 25, Cooper Flagg 22 as the Mavericks top the Clippers 110-100",
       "url": "https://www.wfaa.com/article/syndication/kyrie-irving-scores-25-cooper-flagg-22-as-the-mavericks-top-the-clippers-110-100/616-330158e8-ea40-4da0-b0f2-aa9ae7468b4f"
+    },
+    "55b91b1ca1470936": {
+      "at": "2026-12-31T16:33:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "496905467",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1137629054872144468",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "TCU Athletics (men's basketball)",
+      "title": "Preview: at No. 3 Houston",
+      "url": "https://gofrogs.com/news/2026/12/31/mens-basketball-preview-at-no-3-houston"
     },
     "55f2b892e2bf5c19": {
       "at": "2026-12-05T16:56:00-06:00",
@@ -13926,7 +13953,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 753,
+  "total_posts": 755,
   "tried": {
     "0e11ced2e1d8b8a7": {
       "at": "2026-12-31T13:42:51.598127+00:00",
