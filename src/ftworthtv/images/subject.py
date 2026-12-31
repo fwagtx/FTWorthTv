@@ -1273,11 +1273,24 @@ def _plan_subject(title: str, body: str, category: str) -> SubjectPlan:
 WEATHER_KINDS = ("nws_alert", "nws_forecast")
 
 
-def subject_fits(title: str, body: str, category: str, subject: str | None, kind: str = "") -> tuple[bool, str]:
-    """The pre-publish check: the subject a photo was chosen for must still be what the headline is about."""
+def subject_fits(title: str, body: str, category: str, subject: str | None, kind: str = "",
+                 moment_query: str = "") -> tuple[bool, str]:
+    """The pre-publish check: the subject a photo was chosen for must still be what the headline is about. A calendar moment
+    with photo words (moment_query: its own search phrase) is read the way the planner reads it (images.plan_image)."""
     if not subject:
         return False, "no subject was recorded for the photo"
     plan = plan_subject(title, body, category)
+    moment_topics: list[str] = []
+    if kind == "culture" and moment_query and plan.mode == "search":
+        # Dec 31, render 1484: the calendar's "Happy New Year Fort Worth 🎆", planned since render 1482 as its own beat (the
+        # library's fireworks, held to its photo words), was held at the queue by this check, which still read the greeting's
+        # capitals as a named subject, "New Year Fort Worth": "a beat photo (fireworks) cannot stand in for 'New Year Fort
+        # Worth'". The check reads the moment as the planner does: a beat that its own search phrase ("Fort Worth skyline
+        # fireworks") or its text calls for, and no other
+        from .library import topics_for
+        for scope in ("local", "texas"):
+            for text, head in ((moment_query, moment_query), (f"{title} {body}", title)):
+                moment_topics += [t for t in topics_for(text.lower(), category, scope, title=head) if t not in moment_topics]
     if kind in WEATHER_KINDS or category == "weather" and plan.mode == "beat":
         plan.mode = "beat"                       # weather pictures follow the conditions (images/subject.py: weather_topics)
         low = subject.lower()
@@ -1314,6 +1327,9 @@ def subject_fits(title: str, body: str, category: str, subject: str | None, kind
             from .library import STAGE_TOPICS, topics_for
             ok = value in STAGE_TOPICS and value in topics_for(f"{title} {body}".lower(), category, "local", title=title)
         return ok, "" if ok else f"topic {value!r} does not depict {plan.primary!r}"
+    if kind == "beat" and moment_topics:
+        ok = value in moment_topics
+        return ok, "" if ok else f"a beat photo ({value}) is not one the moment calls for ({moment_query!r})"
     if kind == "beat":
         ok = plan.mode == "beat" or value in plan.fallback_topics
         if ok and value in ("school-bus", "schools"):

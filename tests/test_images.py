@@ -563,6 +563,40 @@ def test_render_1482_a_greetings_capitals_name_no_one_its_moment_takes_its_beat(
     assert stockyards is None or stockyards.provider in ("card", "placeholder"), stockyards
 
 
+def test_render_1484_the_pre_publish_check_reads_a_greetings_moment_as_the_planner_does(settings):
+    """Dec 31, render 1484: the New Year moment came out of the render with the library's fireworks (render 1482's rule), and
+    the queue held it: "photo does not show the subject: a beat photo (fireworks) cannot stand in for 'New Year Fort Worth'".
+    The pre-publish check still read the greeting's capitals as a named subject. A moment with photo words is checked against
+    the beats its own search phrase calls for, and only those; a news story with the same words is still held."""
+    from datetime import datetime, timezone
+    from pathlib import Path
+    from ftworthtv.checks import photo_subject_problem
+    from ftworthtv.models import ImageAsset, PostCopy, PostDraft, Story
+    from ftworthtv.sources.calendar import load_moments, moment_story
+
+    now = datetime(2026, 12, 31, 16, 13, tzinfo=timezone.utc)
+    moments = {m["slug"]: m for m in load_moments(settings)}
+    story = moment_story(moments["nye"], now.date(), 0, now, "Fort Worth")
+    assert story.source_kind == "culture" and story.extra.get("photo_words") and story.extra.get("image_query")
+
+    def draft(story, subject, category="events"):
+        return PostDraft(story=story, copy=PostCopy(headline=story.title, caption=story.title, category=category),
+                         writer="template", image=ImageAsset(path=Path("post.jpg"), credit="Photo: x via Wikimedia Commons "
+                                                             "(CC BY 4.0)", license="cc-by-4.0", provider="library",
+                                                             subject=subject))
+
+    assert photo_subject_problem(draft(story, "beat:fireworks")) is None
+    assert photo_subject_problem(draft(story, "beat:skyline")) is None          # its search phrase names the skyline too
+    held = photo_subject_problem(draft(story, "beat:rodeo"))
+    assert held and "moment calls for" in held, held                         # a beat the moment never asks for is held
+    news = Story(id="nye-news", source="Example News", source_kind="rss", title=story.title, summary=story.summary,
+                 url="https://example.com/nye")
+    assert photo_subject_problem(draft(news, "beat:fireworks"))              # outside the calendar the old reading stands
+    plain = Story(id="m", source=story.source, source_kind="culture", title=story.title, summary=story.summary,
+                  url=story.url, extra={k: v for k, v in story.extra.items() if k != "photo_words"})
+    assert photo_subject_problem(draft(plain, "beat:fireworks"))             # a moment without photo words is unchanged
+
+
 def test_an_immigration_story_takes_no_web_photo(settings, now, tmp_path, monkeypatch):
     """Dec 1, render 431: KVUE's "Dallas County Sheriff signs controversial agreement with ICE" drew a Flickr photo of deputies
     at a traffic stop beside a man and a towed car."""

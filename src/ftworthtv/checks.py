@@ -495,8 +495,11 @@ def photo_subject_problem(draft: PostDraft) -> str | None:
     if draft.mode != "photo" or not draft.image or draft.image.provider in OWN_PHOTO_PROVIDERS:
         return None
     from .images.subject import subject_fits
+    extra = draft.story.extra or {}
+    # a calendar moment with photo words is planned as its beat (render 1482) and checked the same way (render 1484)
+    moment_query = str(extra.get("image_query") or "") if draft.story.source_kind == "culture" and extra.get("photo_words") else ""
     ok, why = subject_fits(draft.story.title, draft.story.summary or "", draft.copy.category, draft.image.subject,
-                           kind=draft.story.source_kind)        # as written: the planner reads names from capitals
+                           kind=draft.story.source_kind, moment_query=moment_query)   # as written: names come from capitals
     return None if ok else f"photo does not show the subject: {why}"
 
 
