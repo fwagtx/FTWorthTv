@@ -43,7 +43,7 @@
     "2026-12-28": 16,
     "2026-12-29": 20,
     "2026-12-30": 19,
-    "2026-12-31": 9
+    "2026-12-31": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -462,7 +462,7 @@
       "breaking": 1,
       "crime": 3,
       "events": 2,
-      "sports": 1,
+      "sports": 2,
       "traffic": 1,
       "weather": 1
     }
@@ -677,7 +677,7 @@
     },
     "2026-12-31": {
       "culture": 1,
-      "rss": 5,
+      "rss": 6,
       "video": 2,
       "wanted": 1
     }
@@ -898,7 +898,7 @@
       "texas": 1
     },
     "2026-12-31": {
-      "dfw": 5,
+      "dfw": 6,
       "local": 4
     }
   },
@@ -1075,7 +1075,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-31T10:30:00-06:00",
+  "last_post_at": "2026-12-31T11:22:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -7601,6 +7601,19 @@
       "title": "‘It just thrills my heart’: Fort Worth volunteers pack winter break meals for 600 kids",
       "url": "https://fortworthreport.org/2026/12/10/it-just-thrills-my-heart-fort-worth-volunteers-pack-winter-break-meals-for-600-kids/"
     },
+    "b5d117a3d18ddae3": {
+      "at": "2026-12-31T11:22:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "496470015",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6597087202263088982",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "ESPN NFL",
+      "title": "Prescott ends speculation about future in Dallas: 'I'm a Cowboy'",
+      "url": "https://www.espn.com/nfl/story/_/id/50925593/cowboy"
+    },
     "b6ba629f237eee80": {
       "at": "2026-12-14T17:22:00-06:00",
       "category": "events",
@@ -11432,6 +11445,11 @@
       "reason": "City of Arlington's \"Make a Long-Lasting Impact This Holiday Season by Recycling\": a tips public-service piece, not news, and an old page: i",
       "title": "Make a Long-Lasting Impact This Holiday Season by Recycling"
     },
+    "310183e0075a52c4": {
+      "at": "2026-12-31T16:46:45.285177+00:00",
+      "reason": "a history feature (the CFP quarterfinal sites' past games: Texas' Rose Bowl, Notre Dame's Cotton Bowl wins), not news",
+      "title": "Texas' Rose Bowl magic, Notre Dame's Cotton Bowl wins: CFP quarterfinal history at sites"
+    },
     "3161d327526fe95d": {
       "at": "2026-12-30T15:48:02.803054+00:00",
       "reason": "another region's weather: KXAN Austin's fan feature on rain at the Rose Bowl in Pasadena (\"Longhorns headed to Southern California will need",
@@ -13871,7 +13889,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 748,
+  "total_posts": 749,
   "tried": {
     "0e11ced2e1d8b8a7": {
       "at": "2026-12-31T13:42:51.598127+00:00",
@@ -13934,19 +13952,9 @@
       "title": "One Texas Senator wants to change the limit for what counts as drunk driving"
     },
     "d88e7adf77054af6": {
-      "at": "2026-12-31T12:30:31.806877+00:00",
+      "at": "2026-12-31T16:43:52.440284+00:00",
       "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
       "title": "Cowboys WR Pickens fined $100K for violating NFL's media policy"
-    },
-    "df583f7db8383ccd": {
-      "at": "2026-12-30T16:42:44.918591+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Lina Sardar Khil vanished from a Texas playground in 2021. Reward for her safe return rises to $290,000"
-    },
-    "f611191b6c7d306c": {
-      "at": "2026-12-30T16:42:44.918591+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "16 states are raising their minimum wage in 2027, while Texas remains at $7.25 ... again"
     },
     "fd1a2c933ee4cb18": {
       "at": "2026-12-31T13:13:04.046117+00:00",
