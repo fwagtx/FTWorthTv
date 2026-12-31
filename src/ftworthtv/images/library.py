@@ -1102,8 +1102,38 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         # Dec 6, render 595: WFAA's "UNT will face Buffalo in the 2026 Frisco Football Classic" (a bowl game) went out with UNT's
         # Avenue C dorms: the library has no UNT football photo, and the campus stayed behind its sports variant as a fallback.
         # A sports story takes its school's team or stadium, or a sports card; the campus is never the picture of a game
-        out = list(dict.fromkeys(SPORTS_VARIANTS.get(t, t) for t in out))
+        # Dec 31, render 1494: and the stadium only for a game there, as every other venue (venue_fits): TCU Athletics' "Preview:
+        # at No. 3 Houston" (a basketball game in Houston) reached Amon G. Carter Stadium through the school's name alone
+        out = list(dict.fromkeys(SPORTS_VARIANTS.get(t, t) for t in out
+                                 if t not in SPORTS_VARIANTS or venue_fits(SPORTS_VARIANTS[t], whole, title)))
     return out
+
+
+# Dec 31, render 1494: TCU Athletics' "Preview: at No. 3 Houston" (men's basketball: TCU opens Big 12 play at No. 3 Houston on
+# Saturday) was drafted with an empty Amon G. Carter Stadium, TCU's football stadium. The library's school stadiums are all
+# football grounds (Amon G. Carter, Kyle Field, Jones AT&T, McLane, Ford), and a story of another sport never takes one, whichever
+# way it was reached: the sport is named in the story's text or by the team's own feed ("TCU Athletics (men's basketball)",
+# gofrogs.com/news/.../mens-basketball-...), which a preview's text may never name. A headline that names the stadium keeps it
+FOOTBALL_STADIUM_TOPICS = {"tcu-football", "unt-football", "ut-football", "smu-football", "texas-am", "texas-tech", "baylor", "smu"}
+_OTHER_SPORT_RE = re.compile(r"\b(?:basketball|hoops|baseball|softball|volleyball|soccer|golf|tennis|track and field|cross country|"
+                             r"swimming|swim and dive|wrestling|gymnastics|rowing|equestrian|bowling|rifle|lacrosse|hockey|"
+                             r"(?-i:MBB|WBB))\b", re.I)
+_FOOTBALL_RE = re.compile(r"\bfootball\b", re.I)
+
+
+def another_sport(text: str, sport: str = "") -> bool:
+    """The story is about a sport other than football: the feed's own sport when it names one, else the text's."""
+    if sport:
+        return not _FOOTBALL_RE.search(sport)
+    return bool(_OTHER_SPORT_RE.search(text or "")) and not _FOOTBALL_RE.search(text or "")
+
+
+def drop_stadiums_of_another_sport(topics: list[str], text: str, sport: str = "", title: str | None = None) -> list[str]:
+    """No football stadium for a basketball, baseball or volleyball story (render 1494), unless its headline names the stadium."""
+    if not another_sport(text, sport):
+        return topics
+    head = (title or "").lower()
+    return [t for t in topics if t not in FOOTBALL_STADIUM_TOPICS or any(n in head for n in VENUE_NAMES.get(t, ()))]
 
 
 # a team's stadium stands for its games, never for a blood drive, a toy drive or a job fair held there: Nov 23, "Dallas Cowboys

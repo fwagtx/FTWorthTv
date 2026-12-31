@@ -60,6 +60,29 @@ def test_sports_story_about_a_school_wants_its_stadium():
     assert campus[0] == "tcu" and "tcu-football" not in campus
 
 
+def test_a_basketball_preview_never_takes_the_football_stadium():
+    """Dec 31, render 1494: TCU Athletics' "Preview: at No. 3 Houston" (men's basketball, a game in Houston) was drafted with an
+    empty Amon G. Carter Stadium: the school's name reached its football stadium with no check that a game is played there."""
+    from ftworthtv.images.library import another_sport, drop_stadiums_of_another_sport, topics_for
+    title = "Preview: at No. 3 Houston"
+    body = ("FORT WORTH – TCU (12-2) will open its 15th season of Big 12 Conference play at No. 3 Houston (13-1) on Saturday at "
+            "7 p.m. on ESPN2.")
+    got = topics_for(f"{title} {body}", "sports", "local", title=title)
+    assert "tcu-football" not in got and "tcu" not in got           # a road game: not the home stadium, and never the campus
+    # the library's school stadiums are football grounds: never a picture of another sport, however they were reached; the
+    # team's own feed names the sport a preview's text may not
+    assert another_sport(body, "men's basketball") and not another_sport(body, "") and not another_sport(body, "football")
+    assert drop_stadiums_of_another_sport(["tcu-football", "skyline"], f"{title} {body}", "men's basketball", title=title) == ["skyline"]
+    tech = "Texas Tech baseball opens its season at home against Kansas"
+    assert drop_stadiums_of_another_sport(["texas-tech"], tech, title=tech) == []
+    assert drop_stadiums_of_another_sport(["baylor"], "Baylor volleyball sweeps Kansas State", title="Baylor volleyball sweeps") == []
+    # football keeps its stadium, and a headline that names the stadium keeps it for any sport
+    assert drop_stadiums_of_another_sport(["tcu-football"], "TCU hosts Baylor", "football", title="TCU hosts Baylor") == ["tcu-football"]
+    assert drop_stadiums_of_another_sport(["texas-tech"], "Texas Tech football hosts Kansas", title="Texas Tech football hosts Kansas") == ["texas-tech"]
+    outdoor = "TCU basketball to play an outdoor game at Amon G. Carter Stadium"
+    assert drop_stadiums_of_another_sport(["tcu-football"], outdoor, "men's basketball", title=outdoor) == ["tcu-football"]
+
+
 def test_a_venue_named_only_in_the_body_is_not_the_picture():
     from ftworthtv.images.library import topics_for
     body = ("Richard Reinaldo Garcia, 53, was found guilty in a $6 million fraud scheme. Prosecutors said he met victims at a church "

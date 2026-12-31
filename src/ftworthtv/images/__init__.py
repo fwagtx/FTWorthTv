@@ -652,8 +652,12 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
         if "courthouse" in lib_topics and court_elsewhere(f"{story.title} {story.summary or ''}"):
             # Dec 22, render 1137: a suit filed in California is not Tarrant County's case, whichever mode reached the courthouse
             lib_topics = [t for t in lib_topics if t != "courthouse"]
-        from .library import STAGE_TOPICS, drop_stadiums_off_the_field
+        from .library import STAGE_TOPICS, drop_stadiums_of_another_sport, drop_stadiums_off_the_field
         lib_topics = drop_stadiums_off_the_field(lib_topics, f"{story.title} {story.summary or ''}")
+        from .subject import story_sport as _story_sport
+        # Dec 31, render 1494: a basketball preview took TCU's football stadium; the feed names the sport its text may not
+        lib_topics = drop_stadiums_of_another_sport(lib_topics, f"{story.title} {story.summary or ''}",
+                                                    _story_sport(story.source, story.url), title=story.title)
         from .subject import death_story
         if sp.mode == "beat" and death_story(story.title):
             lib_topics = []          # Dec 15, render 910: a death is the one who died, never the library's stand-in (subject.death_story)

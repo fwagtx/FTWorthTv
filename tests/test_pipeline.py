@@ -188,6 +188,21 @@ def test_a_play_that_happened_never_takes_the_stadium_as_a_stand_in(settings, no
     assert any(n.startswith("text card") for n in report.notes)          # and the run says so
 
 
+def test_a_teams_basketball_preview_is_a_text_card_not_its_football_stadium(settings, now):
+    """Dec 31, render 1494: TCU Athletics' men's basketball "Preview: at No. 3 Houston" was drafted with Amon G. Carter Stadium."""
+    from datetime import timedelta
+    from ftworthtv.models import Story
+    story = Story(id="mbb", source="TCU Athletics (men's basketball)", source_kind="rss", title="Preview: at No. 3 Houston",
+                  summary="FORT WORTH – TCU (12-2) will open its 15th season of Big 12 Conference play at No. 3 Houston (13-1) on "
+                          "Saturday at 7 p.m. on ESPN2.",
+                  url="https://gofrogs.com/news/2026/11/19/mens-basketball-preview-at-no-3-houston", published=now - timedelta(hours=1),
+                  category_hint="sports", extra={"scope": "local", "feed_tags": ["Men's Basketball"]})
+    settings.max_posts = 1
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert report.drafts and report.drafts[0].image.provider == "card", (report.drafts and report.drafts[0].image.subject, report.skipped)
+    assert "tcu-football" not in str(report.drafts[0].image.subject or "")
+
+
 def test_a_cap_held_draft_is_remembered_for_tomorrow(settings, now):
     import json as _json
     from datetime import datetime as _dt, timedelta, timezone as _tz
