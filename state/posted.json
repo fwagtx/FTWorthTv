@@ -43,7 +43,7 @@
     "2026-12-28": 16,
     "2026-12-29": 20,
     "2026-12-30": 19,
-    "2026-12-31": 5
+    "2026-12-31": 6
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -463,6 +463,7 @@
       "crime": 1,
       "events": 1,
       "sports": 1,
+      "traffic": 1,
       "weather": 1
     }
   },
@@ -675,7 +676,7 @@
       "video": 2
     },
     "2026-12-31": {
-      "rss": 3,
+      "rss": 4,
       "video": 2
     }
   },
@@ -895,7 +896,7 @@
       "texas": 1
     },
     "2026-12-31": {
-      "dfw": 3,
+      "dfw": 4,
       "local": 2
     }
   },
@@ -1042,7 +1043,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-31T08:32:00-06:00",
+  "last_post_at": "2026-12-31T08:57:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1960,6 +1961,19 @@
       "source": "CBS Texas",
       "title": "Tarrant County commissioners clash ahead of shift to Democratic majority",
       "url": "https://www.youtube.com/watch?v=5b7oTc0egrg"
+    },
+    "1a4d3a66724be12d": {
+      "at": "2026-12-31T08:57:00-06:00",
+      "category": "traffic",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "496165005",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7566285312749386681",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Dallas police investigate deadly early-morning crash diverting U.S. 67 traffic at South Hampton Road",
+      "url": "https://www.fox4news.com/news/one-dead-in-southwest-dallas-u-s-67-rollover-crash"
     },
     "1b51630397989418": {
       "at": "2026-12-06T11:41:00-06:00",
@@ -11802,6 +11816,11 @@
       "reason": "a station's holiday-shopping segment (two Dallas groups on giving with your shopping): a shopping guide, not Fort Worth news",
       "title": "How to find gifts that give back in North Texas"
     },
+    "54bf3d1d68cdad25": {
+      "at": "2026-12-31T13:48:37.343845+00:00",
+      "reason": "another city's crime from Friday, days ago: WFAA's only sentence dates the Dallas hit-and-run to just after 6 p.m. Friday (Christmas evening",
+      "title": "Dallas Police seeking public help identifying hit-and-run suspect who struck a juvenile"
+    },
     "5644eb7a81580ae7": {
       "at": "2026-12-28T13:39:05.528358+00:00",
       "reason": "pulled at 7:38 am: FOX 4 updated it, the standoff ended (suspect to hospital); the 8:10 post would have called it under way",
@@ -13770,12 +13789,17 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 744,
+  "total_posts": 745,
   "tried": {
     "095b6191e500baa9": {
       "at": "2026-12-30T15:07:17.954960+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Samantha Tapp disappeared from North Texas in 2004. Her sister has never stopped searching for answers"
+    },
+    "0e11ced2e1d8b8a7": {
+      "at": "2026-12-31T13:42:51.598127+00:00",
+      "reason": "retry: the only picture was the library's downtown Fort Worth skyline (Downtown_Fort_Worth_in_2015.jpg, a parking lot under the skyline), no",
+      "title": "Toddler who couldn't swallow water finds cure thanks to groundbreaking North Texas technology"
     },
     "1ead38a706174f52": {
       "at": "2026-12-31T12:13:16.013889+00:00",
