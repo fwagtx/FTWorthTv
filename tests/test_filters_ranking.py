@@ -1937,6 +1937,35 @@ def test_render_886_a_player_out_for_a_game_already_played_is_no_news(settings, 
     assert not player_status_note("Fans fume over questionable call in Cowboys' Sunday game")
 
 
+def test_render_1501_an_odds_piece_is_no_result_for_a_status_note(now):
+    from datetime import timedelta
+    from ftworthtv.filters import _final_scores, status_game_played
+    # Dec 31, render 1501: CBS Sports' injury note for that night's game was read as a note on a game already played, the
+    # "result" being the same site's picks piece, whose "32-14 run" is the tipster's record. A Cowboys note would go the same way
+    assert _final_scores("'Thursday Night Football' odds, prediction, time: Ravens vs. Bengals picks from expert on 32-14 run") == set()
+    assert _final_scores("Cowboys vs. Eagles picks from model on a 38-20 roll") == set()
+    assert _final_scores("Mavericks use 21-0 run to rout Blazers 129-95") == {(129, 95)}
+    note = Story(id="note", source="CBS Sports", source_kind="rss", title="CeeDee Lamb ruled out vs. Eagles", summary="",
+                 url="https://www.cbssports.com/nfl/news/ceedee-lamb-ruled-out-vs-eagles/", published=now - timedelta(minutes=20),
+                 category_hint="sports")
+    odds = Story(id="odds", source="CBS Sports", source_kind="rss", summary="",
+                 title="Cowboys vs. Eagles odds, prediction, time: NFL picks from expert on 32-14 run",
+                 url="https://www.cbssports.com/nfl/news/cowboys-vs-eagles-odds-prediction-time-nfl-picks-from-expert-on-32-14-run/",
+                 published=now - timedelta(minutes=40), category_hint="sports")
+    # a projected score in a picks headline is no final either
+    proj = Story(id="proj", source="CBS Sports", source_kind="rss", summary="",
+                 title="Cowboys vs. Eagles prediction, odds: SportsLine model projects 27-24 finish",
+                 url="https://www.cbssports.com/nfl/news/cowboys-vs-eagles-prediction-odds-sportsline-model/",
+                 published=now - timedelta(minutes=30), category_hint="sports")
+    assert status_game_played(note, [note, odds]) is None
+    assert status_game_played(note, [note, proj]) is None
+    # the game's real result still marks the note as one for a game already played
+    recap = Story(id="recap", source="WFAA Sports", source_kind="rss", title="Eagles beat Cowboys 27-24", summary="",
+                  url="https://www.wfaa.com/article/sports/nfl/cowboys/eagles-beat-cowboys/1/", published=now - timedelta(minutes=10),
+                  category_hint="sports")
+    assert status_game_played(note, [note, odds, proj, recap]) == recap.title
+
+
 def test_render_886_a_visit_to_another_texas_city_is_that_citys_calendar(settings, now):
     from datetime import timedelta
     from ftworthtv.filters import event_held_elsewhere
@@ -3969,3 +3998,40 @@ def test_render_1492_the_parties_in_the_plural_are_politics(settings, tmp_path):
     assert cat("With more power next year, Texas Democrats eye intercity rail, public transit") == "politics"
     assert cat("Incoming Texas Democratic leaders turn to experienced Republicans as they build their teams") == "politics"
     assert cat("San Marcos High School mariachi group hopes to perform at Gina Hinojosa's inauguration") == "community"
+
+
+def test_render_1501_a_holiday_is_no_subject_and_a_countdown_ends_with_its_year(settings):
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+    from ftworthtv.filters import filter_stories, same_subjects, stale_dated_title
+    from ftworthtv.state import State
+    # Dec 31, render 1501: WFAA's New Year's Eve video was dropped as a video of the Dec 30 post on celebratory gunfire, the two
+    # sharing only "Fort Worth" and "New Year's": a place and a date (render 1264), not two subjects
+    gunfire = "Fort Worth police urge New Year's revelers to avoid celebratory gunfire amid safety warnings"
+    video = Story(id="count", source="WFAA", source_kind="video", title="North Texas counting down to 2027",
+                  summary="Preparations and early New Year's celebrations are underway across North Texas, including a big one at "
+                          "Sundance Square in Fort Worth.",
+                  url="https://www.youtube.com/watch?v=aaaaaaaaaaa", published=datetime(2026, 12, 31, 23, 33, tzinfo=timezone.utc),
+                  extra={"channel": "WFAA"})
+    assert not same_subjects(f"{video.title}. {video.summary}", gunfire)
+    # two real subjects still make one story, whatever holiday the video names (render 152)
+    assert same_subjects("Salvation Army kicks off Christmas campaign with the Cowboys",
+                         "Dallas Cowboys mark 30 years of giving back with Salvation Army")
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["gunfire"] = {"at": "2026-12-30T12:41:00-06:00", "category": "crime", "scope": "local", "kind": "rss",
+                                       "source": "WFAA", "title": gunfire}
+    state.save()
+    kept, dropped = filter_stories([video], settings, State(settings.state_path), datetime(2026, 12, 31, 23, 42, tzinfo=timezone.utc))
+    assert kept == [video], dropped
+    # once 2027 has begun, a countdown to it, or getting ready to ring it in, is over
+    kept, dropped = filter_stories([video], settings, State(settings.state_path), datetime(2027, 1, 1, 12, 11, tzinfo=timezone.utc))
+    assert not kept and dropped[0][1] == "dated for a day that has passed", dropped
+    tz = ZoneInfo("America/Chicago")
+    eve, day = datetime(2026, 12, 31, 18, 0, tzinfo=tz), datetime(2027, 1, 1, 6, 11, tzinfo=tz)
+    for t in ("North Texas counting down to 2027", "Countdown to 2027: where to watch fireworks in Fort Worth",
+              "Fort Worth gets ready to ring in 2027 at Sundance Square"):
+        assert not stale_dated_title(t, eve) and stale_dated_title(t, day), t
+    # what happened at midnight, and a year's plans, are New Year's Day news
+    assert not stale_dated_title("Fort Worth rings in 2027 with fireworks at Sundance Square", day)
+    assert not stale_dated_title("Fort Worth prepares for 2027 legislative session", day)

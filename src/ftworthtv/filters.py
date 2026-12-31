@@ -1571,7 +1571,11 @@ _NAME_RUN_RE =re.compile(r"\b([A-Z][\w&.'’-]+(?:\s+(?:of\s+)?[A-Z][\w&.'’-]+
 def _subject_names(text: str) -> set[str]:
     from .images.subject import TEAM_WORDS
     names = set()
-    for m in _NAME_RUN_RE.findall(text or ""):
+    # Dec 31, render 1501: WFAA's video "North Texas counting down to 2027" ("early New Year's celebrations ... at Sundance Square
+    # in Fort Worth") was dropped as a video of the Dec 30 post on celebratory gunfire: "Fort Worth" and "New Year's" were the two
+    # subjects they shared. A holiday is a date, not a subject (render 1264)
+    text = _HOLIDAY_RE.sub(" ", text or "")
+    for m in _NAME_RUN_RE.findall(text):
         n = re.sub(r"^(?:the|dallas|fort worth|texas)\s+", "", m.lower())    # "Dallas Cowboys" is the Cowboys
         if len(n) > 3:
             names.add(n)
@@ -5465,7 +5469,9 @@ _RECORD_RE = re.compile(r"\b(?:finish(?:es|ed)?|improves?|improved|moves?|moved|
                         # No. 3 CFP)" in AP's preview of the SEC title game ("(34-33, OT)" stays a score)
                         r"\(\d{1,3}-\d{1,3}(?:,\s*\d{1,3}-\d{1,3}(?:\s+[a-z][\w&.-]*(?:\s+[a-z0-9][\w&.-]*){0,2})?)?"
                         r"(?:,\s*No\.\s*\d{1,2}\b[^)]{0,20})?\)|"
-                        r"\b\d{1,3}-\d{1,3}\s+(?:start|record|mark|season)\b", re.I)
+                        # Dec 31, render 1501: CBS Sports' "'Thursday Night Football' odds, prediction, time: Ravens vs. Bengals
+                        # picks from expert on 32-14 run" gives a tipster's record, and a "21-0 run" inside a game is no final
+                        r"\b\d{1,3}-\d{1,3}\s+(?:start|record|mark|season|run|roll|streak|heater)\b", re.I)
 
 
 # Dec 3, render 488: "12-0 Utah, defending champ Texas Tech, go into Big 12 title" leads with a team's record, not a score
@@ -5938,6 +5944,10 @@ def status_game_played(story: Story, stories: list[Story]) -> str | None:
     since = aware(story.published) - timedelta(hours=STATUS_NOTE_FILING_HOURS)
     for other in stories:
         if other is story or not other.published or aware(other.published) < since:
+            continue
+        if betting_promo(other.title, other.summary or "", other.url or ""):
+            # Dec 31, render 1501: an odds piece is no result, whatever numbers it carries (a tipster's record, a projected
+            # score): "Bengals' Dalton Risner ... ruled out vs. Ravens" was read as a note on a game already played
             continue
         if _final_scores(other.title) and teams & _named_teams(other.title):
             return other.title
@@ -12137,6 +12147,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             vtwin = state.recent_title_like(story.title, now, hours=48,
                                             match=lambda x, y: same_subjects(f"{x}. {(story.summary or '')[:300]}", y)
                                             or same_topic_phrase(sentence, y)
+                                            or same_safety_appeal(x, y)       # one police warning, article then video (render 1441)
                                             or interview_again(x, story.summary or "", y))   # an extended cut (render 1210)
             if vtwin:
                 dropped.append((story, f"a video of a story already posted: {vtwin[:60]}"))
@@ -12831,6 +12842,10 @@ _DATED_TITLE = re.compile(r"\b(?:for|on)\s+(?:monday|tuesday|wednesday|thursday|
 
 _AHEAD_OF_HOLIDAY_RE = re.compile(r"\b(?:ahead of|before|leading up to|in the lead-up to|days before)\s+(?:the\s+)?(thanksgiving|christmas|new year'?s)\b",
                                   re.I)
+# Dec 31, render 1501: WFAA's New Year's Eve video "North Texas counting down to 2027" (uploaded at 5:33 pm) was still in reach of
+# the next morning's render: a countdown to a year, or getting ready to ring it in, is over once that year has begun
+_YEAR_COUNTDOWN_RE = re.compile(r"\b(?:counting down|counts? down|countdown)\s+to\s+(?:the\s+new\s+year,?\s+)?(20\d\d)\b|"
+                                r"\b(?:ready|prepares?|preparing|gets? set|getting set)\s+to\s+ring\s+in\s+(20\d\d)\b", re.I)
 
 
 # Nov 29, render 362: NBC 5's video "North Texas shops hope personal touch wins over shoppers on Small Business Saturday"
@@ -13056,6 +13071,9 @@ def stale_dated_title(title: str, now_local) -> bool:
         if when is not None and today >= (when.date() if hasattr(when, "date") and callable(when.date) else when):
             return True
     if passed_shopping_day(title, now_local):
+        return True
+    y = _YEAR_COUNTDOWN_RE.search(title or "")
+    if y and now_local.year >= int(y.group(1) or y.group(2)):
         return True
     m = _DATED_TITLE.search(title or "")
     if not m:
