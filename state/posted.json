@@ -42,7 +42,8 @@
     "2026-12-27": 13,
     "2026-12-28": 16,
     "2026-12-29": 20,
-    "2026-12-30": 19
+    "2026-12-30": 19,
+    "2026-12-31": 1
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -456,6 +457,9 @@
       "sports": 5,
       "traffic": 2,
       "weather": 1
+    },
+    "2026-12-31": {
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -665,6 +669,9 @@
     "2026-12-30": {
       "rss": 17,
       "video": 2
+    },
+    "2026-12-31": {
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -881,6 +888,9 @@
       "dfw": 7,
       "local": 11,
       "texas": 1
+    },
+    "2026-12-31": {
+      "dfw": 1
     }
   },
   "deferred": {
@@ -888,11 +898,6 @@
       "at": "2026-12-30T04:54:22.372496+00:00",
       "reason": "daily cap for sports reached",
       "title": "Wyatt Johnston scores twice as Dallas Stars fall to Ottawa Senators"
-    },
-    "31a61740b9f802b5": {
-      "at": "2026-12-28T22:45:19.144385+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "North Texas man arrested for fatal northwest Dallas shooting"
     },
     "47c531f2d5027591": {
       "at": "2026-12-29T23:15:18.518529+00:00",
@@ -914,11 +919,6 @@
       "reason": "daily cap for crime reached",
       "title": "Mother of drowned Rowlett teen says justice system 'failed' her family, renews calls for homicide charges"
     },
-    "5e3ac08aa13be4a3": {
-      "at": "2026-12-28T22:20:04.444477+00:00",
-      "reason": "daily cap for traffic reached",
-      "title": "Know Your Route: Route 2"
-    },
     "707dee41954dd7e0": {
       "at": "2026-12-30T00:52:20.692436+00:00",
       "reason": "daily cap for traffic reached",
@@ -928,11 +928,6 @@
       "at": "2026-12-29T17:40:48.148097+00:00",
       "reason": "daily cap for other reached",
       "title": "Cuban Americans in North Texas celebrate after US air strike"
-    },
-    "794a7b35c19f06eb": {
-      "at": "2026-12-28T22:45:19.144407+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "18 people charged in Dallas-based bank takeover scheme"
     },
     "88849f0c6de491c6": {
       "at": "2026-12-30T14:35:02.497743+00:00",
@@ -948,11 +943,6 @@
       "at": "2026-12-29T17:40:48.148087+00:00",
       "reason": "daily cap for other reached",
       "title": "Texas bass catching program kicks off 41st season Jan. 1"
-    },
-    "8ef1a628834cb108": {
-      "at": "2026-12-29T01:45:42.247702+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Feds indict 21 in $300M+ North Texas bank fraud, Spectra Bank bribery ases"
     },
     "aa084cc522d14b12": {
       "at": "2026-12-30T00:52:20.692440+00:00",
@@ -1046,7 +1036,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-30T15:26:00-06:00",
+  "last_post_at": "2026-12-31T06:27:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -8905,6 +8895,20 @@
       "title": "No. 15 TCU Handles Mississippi State, Off to 10-0 Start",
       "url": "https://gofrogs.com/news/2026/11/28/womens-basketball-no-15-tcu-handles-mississippi-state-off-to-10-0-start"
     },
+    "d90ff3ca7d4df533": {
+      "at": "2026-12-31T06:27:00-06:00",
+      "category": "weather",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "496030874",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6156044071201752702",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS Texas",
+      "summary": "Areas farther west should see highs in the low 70s.",
+      "title": "New Year’s Eve looks pleasant across North Texas as temperatures reach upper-60s",
+      "url": "https://www.youtube.com/watch?v=tja0UGRUqks"
+    },
     "da5c1b7fc6b258ac": {
       "at": "2026-12-13T09:00:00-06:00",
       "category": "sports",
@@ -10991,6 +10995,11 @@
       "at": "2026-12-09T18:17:04.019683+00:00",
       "reason": "a trooper shooting a man dead at a McKinney traffic stop is crime, not traffic, and the day's crime posts are used up (CBS News Texas's vers",
       "title": "Texas DPS trooper shoots, kills man during early morning traffic stop"
+    },
+    "1776d129296d6758": {
+      "at": "2026-12-31T12:25:31.380656+00:00",
+      "reason": "same news as CBS News Texas's report of the third girl's death after the Forney Christmas Eve fire (one later death, two outlets)",
+      "title": "Third girl, 11, dies days after Forney Christmas Eve house fire"
     },
     "17d95716459e3730": {
       "at": "2026-11-26T14:16:03.077113+00:00",
@@ -13687,27 +13696,32 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 739,
+  "total_posts": 740,
   "tried": {
     "095b6191e500baa9": {
       "at": "2026-12-30T15:07:17.954960+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Samantha Tapp disappeared from North Texas in 2004. Her sister has never stopped searching for answers"
     },
+    "1ead38a706174f52": {
+      "at": "2026-12-31T12:13:16.013889+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Iowa Hawkeyes arrive in Grapevine ahead of Cotton Bowl matchup against Notre Dame"
+    },
     "1f6fc0568f6c21c6": {
       "at": "2026-12-30T12:42:31.128449+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "See the stories that mattered the most to Texas Tribune readers in 2026"
     },
-    "376de8d62d1badf2": {
-      "at": "2026-12-29T22:13:01.342723+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Mellow Mushroom pizzeria to close after 15 groovy years in Arlington"
-    },
     "3b0fefb6984f1a36": {
       "at": "2026-12-30T14:01:04.923881+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Casa Cabarets are a trip into magical times"
+    },
+    "44c17759683372d0": {
+      "at": "2026-12-31T12:13:16.013889+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Juvenile arrested for firing BB gun at vehicles on Fort Worth roadway, police say"
     },
     "497566da11b52878": {
       "at": "2026-12-30T15:07:17.954960+00:00",
@@ -13723,6 +13737,11 @@
       "at": "2026-12-30T14:12:49.824814+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Marvel Studios Is Developing a ‘Canon Map’ Database So That MCU Screenwriters Can ‘Pull Up, Access and Reference Anything’ in the Franchise"
+    },
+    "674e4ad25e4c87ed": {
+      "at": "2026-12-31T12:13:16.013889+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "How the U.S.-Mexico border looks heading into 2027"
     },
     "a41d32f912c9ac48": {
       "at": "2026-12-30T15:42:30.622157+00:00",
@@ -13768,6 +13787,11 @@
       "at": "2026-12-30T13:12:25.868617+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Man reports machete injury, is taken into custody after vehicle hits fire hydrant"
+    },
+    "culture-nye-2026-0": {
+      "at": "2026-12-31T12:13:16.013889+00:00",
+      "reason": "no picture of the moment that we may use",
+      "title": "Happy New Year Fort Worth 🎆"
     },
     "df583f7db8383ccd": {
       "at": "2026-12-30T16:42:44.918591+00:00",
