@@ -2551,10 +2551,28 @@ _EVENTS_LISTING_RE = re.compile(r"\b(?:events|things to do|free (?:&|and) fun)\b
                                 r"\s+)?\d{1,2}\b", re.I)
 
 
-def events_listing(title: str) -> bool:
+# Dec 31, render 1496: the City of Arlington's "Ring In a Naturally Fun New Year with Arlington Parks' January Events" ("2027 is
+# here! ... Mark your calendar for these upcoming January events with Arlington Parks, Recreation & Culture.") was drafted with
+# a caption that named no event: a story whose text sends the reader to "these" events below is a list of them, as a week's
+# listing is, whatever its headline says
+_EVENTS_LIST_LEAD_RE = re.compile(r"\b(?:mark your calendars?|save the dates?|check out|here are|don[’']?t miss)\b[^.!?]{0,60}?"
+                                  r"\b(?:these|the following)\s+(?:(?!(?:photos?|pictures?|videos?|images?|scenes|moments|"
+                                  r"highlights|results|winners)\b)[\w’'&-]+\s+){0,3}events\b", re.I)
+# a list of what was called off is the news of a storm or a closing, not a calendar
+_EVENTS_CALLED_OFF_RE = re.compile(r"\b(?:cancel|postpon|reschedul|clos|delay|call(?:ed|ing)? off)", re.I)
+
+
+def events_list_lead(summary: str) -> bool:
+    """'Mark your calendar for these upcoming January events with Arlington Parks' (render 1496): the text is a list's intro."""
+    return any(_EVENTS_LIST_LEAD_RE.search(x) and not _EVENTS_CALLED_OFF_RE.search(x)
+               for x in re.split(r"(?<=[.!?])\s+", " ".join((summary or "").split())))
+
+
+def events_listing(title: str, summary: str = "") -> bool:
     """'Free & Fun Events in Arlington: December 31, 2026 - January 6, 2027' or 'Free & Fun in Arlington | December 31, 2026 -
-    January 6, 2027': a week's list of events, a listings page (renders 692, 1471)."""
-    return bool(_EVENTS_LISTING_RE.search(title or ""))
+    January 6, 2027': a week's list of events, a listings page (renders 692, 1471); or a story whose text points at "these
+    upcoming January events" (render 1496)."""
+    return bool(_EVENTS_LISTING_RE.search(title or "")) or events_list_lead(summary)
 
 
 # Dec 21, render 1118: CultureMap's "Fort Worth restaurant news brims over with cheery breakfast bounty" ("This Christmas-week
@@ -12015,8 +12033,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.source_kind == "rss" and entertainment_interview(story.title, story.summary or "", story.url or ""):
             dropped.append((story, "a celebrity's interview with the AP (an entertainment feature), not news"))   # render 733
             continue
-        if story.source_kind in ("rss", "video") and events_listing(story.title):
-            dropped.append((story, "a week's list of events (a listings page), not news"))   # renders 692, 1471
+        if story.source_kind in ("rss", "video") and events_listing(story.title, story.summary or ""):
+            dropped.append((story, "a week's list of events (a listings page), not news" if events_listing(story.title)
+                            else "a list of upcoming events (a listings page), not news"))   # renders 692, 1471, 1496
             continue
         if story.source_kind == "rss" and roundup_column(story.title):
             dropped.append((story, "fans' feelings about a team or a game (a fan feature), not news" if fans_feelings(story.title)

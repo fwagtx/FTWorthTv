@@ -3341,7 +3341,7 @@ def template_copy(story: Story, settings: Settings, now: datetime) -> PostCopy:
     kind = story.source_kind
     first_comment = f"Source: {story.source} {story.url}\n{{photo_credit}}\nDM us your videos & photos 📲"
     image_query = DEFAULT_IMAGE_QUERIES.get(category, "Fort Worth skyline")
-    headline = team_headline(_tidy(smart_headline(story.title, 110), story.summary or ""), story)
+    headline = escalated_alarm(team_headline(_tidy(smart_headline(story.title, 110), story.summary or ""), story), story.summary or "")
 
     if kind == "nws_alert":
         until = alert_when(story.summary or "", story.extra.get("ends"), now, settings.tz)
@@ -3569,7 +3569,7 @@ def finalize(copy: PostCopy, story: Story, settings: Settings) -> PostCopy:
     if story.source_kind in ("rss", "video") and not story.official:
         headline = strip_section_label(headline)
     headline = compound_verbs(drop_headline_teaser(clean_headline_tags(headline)))
-    headline = smart_headline(headline, 120) if len(headline) > 120 else headline
+    headline = escalated_alarm(smart_headline(headline, 120) if len(headline) > 120 else headline, story.summary or "")
     return copy.model_copy(update={"caption": caption, "hashtags": tags, "first_comment": first_comment,
                                    "headline": headline or pair_single_quotes(smart_headline(story.title, 110))})
 
@@ -4651,6 +4651,33 @@ def full_video_title(title: str, summary: str, limit: int = 200) -> str:
         if len(out) >= len(stem):
             break
     return out if len(stem) < len(out) <= limit else (title or "")
+
+
+# Dec 31, render 1496: CBS's "Fort Worth firefighters are battling a two-alarm fire at a pool supply company, officials say" led
+# "Fort Worth firefighters are battling a three-alarm fire at a pool supply company ...": the fire had grown since the headline
+# was written, and the card would have said two alarms over a caption that says three. A lead that restates the headline's fire
+# with more alarms is the later count, and the card takes it; a lead with fewer is left alone (it may be another fire)
+_ALARM_COUNT_RE = re.compile(r"\b(two|three|four|five|six|2|3|4|5|6)([- ])alarm\b", re.I)
+_ALARM_WORDS = ("two", "three", "four", "five", "six")
+
+
+def _alarm_number(word: str) -> int:
+    w = word.lower()
+    return int(w) if w.isdigit() else _ALARM_WORDS.index(w) + 2
+
+
+def escalated_alarm(headline: str, summary: str) -> str:
+    """'... battling a two-alarm fire ...' over a lead that says 'a three-alarm fire': the headline takes the lead's count."""
+    m = _ALARM_COUNT_RE.search(headline or "")
+    lead = _split_sentences(collapse_ws(summary or ""))[:1]
+    n = _ALARM_COUNT_RE.search(lead[0]) if m and lead else None
+    if not n or _alarm_number(n.group(1)) <= _alarm_number(m.group(1)):
+        return headline
+    count = _alarm_number(n.group(1))
+    word = str(count) if m.group(1).isdigit() else _ALARM_WORDS[count - 2]
+    if m.group(1)[:1].isupper():
+        word = word.capitalize()
+    return f"{headline[:m.start(1)]}{word}{headline[m.end(1):]}"
 
 
 def only_tail_places(head: str, tail: str) -> bool:

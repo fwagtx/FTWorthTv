@@ -21124,3 +21124,58 @@ def test_render_1495_a_teams_road_game_or_other_sport_never_searches_its_stadium
                   "Cowboys seek first winning streak this year in Thanksgiving rematch with Eagles",
                   "Rangers' Kartye agrees to 4-year extension"):
         assert topic_image_query(sports(title, ""), "football stadium Texas") == "football stadium Texas", title
+
+
+def test_render_1496_a_fire_that_grew_gives_the_card_the_leads_alarm_count(settings):
+    """Dec 31, render 1496: a station's headline said "battling a two-alarm fire at a pool supply company" while its updated lead
+    said "a three-alarm fire": the card would have shown two alarms over a caption that says three. The later count wins."""
+    from datetime import datetime, timezone
+    from ftworthtv.models import Story
+    from ftworthtv.writer import escalated_alarm, write_copy
+
+    lead = ("Fort Worth firefighters are battling a three-alarm fire at a warehouse on the city's east side Thursday afternoon. "
+            "No injuries have been reported.")
+    title = "Fort Worth firefighters are battling a two-alarm fire at a warehouse, officials say"
+    assert escalated_alarm(title, lead) == title.replace("two-alarm", "three-alarm")
+    assert escalated_alarm("Two-alarm fire burns east Fort Worth warehouse", lead) == "Three-alarm fire burns east Fort Worth warehouse"
+    assert escalated_alarm("Crews fight 2-alarm fire in Haltom City", "Crews fought a 4-alarm fire on Tuesday.") == \
+        "Crews fight 4-alarm fire in Haltom City"
+    # a lead with fewer alarms, none, or only a later sentence with more is left alone
+    for headline, summary in (("Three-alarm fire burns apartments", "Crews fought a two-alarm fire. It was put out by noon."),
+                              ("Two-alarm fire burns apartments", "Crews fought the fire for two hours."),
+                              ("Two-alarm fire burns apartments", "Crews fought the fire for two hours. A three-alarm fire burned nearby.")):
+        assert escalated_alarm(headline, summary) == headline, (headline, summary)
+    story = Story(id="fire", title=title, summary=lead, source="CBS News Texas", source_kind="rss", category="breaking",
+                  url="https://www.cbsnews.com/texas/news/fort-worth-firefighters-warehouse-fire/",
+                  published=datetime(2026, 12, 31, 21, 25, tzinfo=timezone.utc))
+    copy, _ = write_copy(story, settings, datetime(2026, 12, 31, 21, 44, tzinfo=timezone.utc), force_template=True)
+    assert "three-alarm" in copy.headline and "two-alarm" not in copy.headline, copy.headline
+
+
+def test_render_1496_an_events_calendar_teaser_is_a_listings_page(settings):
+    """Dec 31, render 1496: the City of Arlington's "Ring In a Naturally Fun New Year with Arlington Parks' January Events" was
+    drafted with a caption that named no event ("Mark your calendar for these upcoming January events ..."): its text is the
+    intro of a list, the way a week's listing is."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import events_listing, filter_stories
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+
+    title = "Ring In a Naturally Fun New Year with Arlington Parks’ January Events"
+    summary = ("2027 is here! It’s a fresh year and a great time to try something new. Mark your calendar for these upcoming "
+               "January events with Arlington Parks, Recreation & Culture.")
+    assert events_listing(title, summary) and not events_listing(title)
+    for teaser in ("Check out these free and fun events happening in Arlington this week.",
+                   "Don't miss these events this weekend in Fort Worth.", "Save the date for the following spring events."):
+        assert events_listing("Things to do", teaser), teaser
+    for headline, text in (("Fort Worth announces events for MLK Day: Jan. 19", "The city will hold a parade downtown on Jan. 19."),
+                           ("Ice storm: what's closed", "Here are the following events that have been canceled because of ice."),
+                           ("New Year's Eve in Fort Worth", "Check out these photos from the New Year's events downtown."),
+                           ("Police: shooting followed an argument", "Police say these events unfolded early Sunday.")):
+        assert not events_listing(headline, text), headline
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    story = Story(id="arl-jan", source="City of Arlington", source_kind="rss", category_hint="community", title=title,
+                  summary=summary, url="https://www.arlingtontx.gov/News-Events/All-News/january-events",
+                  published=datetime(2026, 12, 31, 20, 0, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), datetime(2026, 12, 31, 21, 44, tzinfo=timezone.utc))
+    assert not kept and dropped[0][1] == "a list of upcoming events (a listings page), not news", dropped
