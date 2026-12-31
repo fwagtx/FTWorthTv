@@ -427,7 +427,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                                   same_reaction, same_reelection_news, same_store_news, same_district_plan,
                                   same_rare_fatal_incident, same_rare_incident, same_honor, same_small_city_incident,
                                   same_injury, same_new_facility, same_charges_case, same_stranded_traveler,
-                                  same_later_death, same_bb_gun_incident, same_band_trip)
+                                  same_later_death, same_bb_gun_incident, same_band_trip, same_portal_entry)
 
             def _same_news(x: str, y: str) -> bool:
                 return (same_personnel_news(x, story.summary or "", y) or same_seat_news(x, story.summary or "", y)
@@ -453,6 +453,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                         or same_later_death(x, story.summary or "", y)            # one girl's later death in the Forney fire, two outlets (render 1475)
                         or same_bb_gun_incident(x, story.summary or "", y)        # one BB-gun spree, two outlets (render 1477)
                         or same_band_trip(x, story.summary or "", y)              # one band's parade trip, three outlets (render 1477)
+                        or same_portal_entry(x, story.summary or "", y)           # one player into the portal, two outlets (render 1488)
                         or same_honor(x, story.summary or "", y))                 # one Hall of Fame vote, told again (render 672)
             twin = state.recent_title_like(story.title, now, hours=48, match=_same_news)
             twin = twin or next((d.story.title for d in drafts if _same_news(story.title, d.story.title)), None)
@@ -467,11 +468,13 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             # Dec 22, render 1162: an election called for a seat, told again the next day by another outlet, its district only in
             # the page's lead
             # Dec 24, render 1240: a House race won by five votes, told again that afternoon by another outlet, no district named
+            # Dec 31, render 1488: a player's move to the transfer portal, reported as expected and then as made, is one piece of news
             from .filters import ceremony_told_again, same_backing, same_election_call, same_vote_margin
             twin = twin or state.recent_title_like(story.title, now, hours=24 * 7,
                                                    match=lambda x, y: same_hire(x, story.summary or "", y)
                                                    or same_signing(x, story.summary or "", y)
                                                    or same_release(x, story.summary or "", y)
+                                                   or same_portal_entry(x, story.summary or "", y)
                                                    or same_honor(x, story.summary or "", y)
                                                    or same_backing(x, y)
                                                    or ceremony_told_again(x, story.summary or "", y)

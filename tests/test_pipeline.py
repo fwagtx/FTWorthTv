@@ -530,6 +530,55 @@ def test_one_signing_is_one_post_for_a_week(settings, now):
     assert not report.drafts and any(why.startswith("same news already posted: Sources: Left-hander Imanaga") for _, why in report.skipped)
 
 
+def test_one_players_move_to_the_transfer_portal_is_one_story():
+    """Dec 31, render 1488: ESPN's "Aggies QB Reed headed to transfer portal after rough finish to season" was drafted 39
+    minutes after CBS Sports' "Texas A&M QB Marcel Reed expected to enter transfer portal after disappointing 2026" went out:
+    the team by its nickname, the player by his surname, too few shared words for a twin."""
+    from ftworthtv.filters import same_portal_entry
+    posted = "Texas A&M QB Marcel Reed expected to enter transfer portal after disappointing 2026"
+    assert same_portal_entry("Aggies QB Reed headed to transfer portal after rough finish to season", "", posted)
+    assert same_portal_entry("Texas A&M QB Marcel Reed officially enters transfer portal", "", posted)
+    assert same_portal_entry("Texas A&M Quarterback Marcel Reed Expected To Enter Transfer Portal", "", posted)
+    assert same_portal_entry("Mustangs QB Avery headed to portal", "", "SMU QB Cole Avery enters transfer portal")
+    assert same_portal_entry("North Texas running back Dane Corley to enter transfer portal", "",
+                             "UNT RB Dane Corley enters transfer portal")                 # the full name, the team two ways
+    assert not same_portal_entry("Texas A&M WR Dane Corley to enter transfer portal", "", posted)          # another player
+    assert not same_portal_entry("Baylor QB Reed to enter transfer portal", "", posted)                    # another team's Reed
+    assert not same_portal_entry("TCU WR Jordan Price enters transfer portal", "",
+                                 "TCU QB Jordan Hale enters transfer portal")            # one first name, two players
+    assert not same_portal_entry("Oregon State WR Corley to enter transfer portal", "",
+                                 "Oregon State QB Hale to enter transfer portal")        # a school is no player's name
+    assert not same_portal_entry("Texas A&M WR Corley enters portal as coach Mike Elko reshapes roster", "",
+                                 "Texas A&M QB Hale enters portal; coach Mike Elko says Aggies will reload")   # the coach
+    assert not same_portal_entry("Former Texas A&M QB Marcel Reed commits to Texas Tech", "", posted)      # where he goes next
+    assert not same_portal_entry("Texas A&M QB Marcel Reed withdraws from transfer portal, returns to Aggies", "", posted)
+    assert not same_portal_entry("Texas A&M QB Marcel Reed visits LSU after entering transfer portal", "", posted)
+    assert not same_portal_entry("Students who attend failing North Texas schools can transfer next year", "",
+                                 "Families at 272 F-rated Texas schools can ask to transfer")
+
+
+def test_a_players_portal_entry_told_again_is_held_as_the_same_news(settings, now):
+    """Render 1488 end to end: the ESPN account drafted after the CBS Sports post is held as news already posted."""
+    from datetime import timedelta
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["cbs"] = {"at": (now - timedelta(minutes=39)).isoformat(), "category": "sports", "scope": "texas",
+                                   "title": "Texas A&M QB Marcel Reed expected to enter transfer portal after disappointing 2026"}
+    state.save()
+    settings.max_posts = 1
+    again = Story(id="espn", source="ESPN College Football", source_kind="rss",
+                  title="Aggies QB Reed headed to transfer portal after rough finish to season",
+                  summary="After a rough end to his season, Texas A&M quarterback Marcel Reed will enter the transfer portal "
+                          "with one year of eligibility remaining.",
+                  url="https://www.espn.com/college-football/story/_/id/1/after-late-season-slide-qb-marcel-reed-headed-portal",
+                  published=now - timedelta(minutes=20), category_hint="sports", always_relevant=True)
+    report = run(settings, now=now, stories=[again], publisher_name="dryrun")
+    assert not report.drafts and any(why.startswith("same news already posted: Texas A&M QB Marcel Reed")
+                                     for _, why in report.skipped)
+
+
 def test_students_arriving_at_a_temporary_campus_is_the_same_move():
     """Dec 1, render 443: WFAA's video "Students arrive at temporary campus while their Fort Worth school undergoes emergency
     repairs" was the South Hi Mount Elementary move a third time."""

@@ -7920,6 +7920,114 @@ def same_release(title: str, summary: str, posted_title: str) -> bool:
     return bool(names(title) & names(posted_title))
 
 
+# Dec 31, render 1488: ESPN's "Aggies QB Reed headed to transfer portal after rough finish to season" was drafted for 12:26,
+# 39 minutes after CBS Sports' "Texas A&M QB Marcel Reed expected to enter transfer portal after disappointing 2026" went out:
+# one player's move to the portal, told by two outlets. The two name the team two ways ("Aggies" is Texas A&M) and the player
+# two ways (his surname, his full name), so they shared too few words to be twins, and no check read a portal entry. Two
+# headlines that each put a player in the portal are one piece of news for a week when they name the same team and the same
+# player's surname, or the same full name. A headline that says where he goes next (commits, signs, lands, visits, a list of
+# finalists) or that he is staying is news of its own; so is another player, even one with the same first name
+_PORTAL_POSITIONS = (r"(?:QB|RB|WR|TE|OL|OT|OG|IOL|DL|DT|DE|EDGE|LB|CB|DB|ATH|(?i:quarterbacks?|running backs?|(?:wide )?receivers?|"
+                     r"tight ends?|(?:offensive |defensive )?linem[ae]n|linebackers?|cornerbacks?|safet(?:y|ies)|"
+                     r"defensive backs?|kickers?|punters?|(?:edge|pass) rushers?|tailbacks?|wideouts?|signal-callers?|"
+                     r"athletes?|guards?|forwards?))")
+_PORTAL_POSITION_RE = re.compile(r"\b" + _PORTAL_POSITIONS + r"\b")
+_PORTAL_ENTRY_RE = re.compile(r"\btransfer\s+portal\b|\bportal\b|"
+                              r"\b(?:plans?|planning|intends?|intending|intention|expected|set|decides?|decided|will)\s+(?:to\s+)?"
+                              r"transfer\b(?!\s+to\b)|\btransferring\b(?!\s+to\b)", re.I)
+_PORTAL_NEXT_RE = re.compile(
+    r"\b(?:commit(?:s|ted|ting|ment|ments)?|de-?commit\w*|flips?|flipped|sign(?:s|ed|ing)?\s+with|picks?|picked|chooses|chose|"
+    r"lands?|landed|landing|joins?|joined|joining|visits?|visited|visiting|transferr?(?:s|ed|ing)?\s+to|"
+    r"(?:headed|heading|bound|moving|moves?)\s+to\s+(?!(?:the\s+)?(?:transfer\s+)?portal\b|transfer\b|enter\b)|"
+    r"withdraw\w*|withdrew|pulls?\s+(?:his\s+|her\s+)?name|stay(?:s|ing)?\s+(?:put|at|with)\b|"
+    r"(?:decides?|decided|opts?|opted|chooses|chose|plans?|will|to)\s+(?:to\s+)?(?:stay|remain|return)\b(?!\s+on\b)|"
+    r"returns?\s+to|returning\s+to|(?:is|are|will be)\s+returning|finalists?|landing spots?|fits?\s+for|"
+    r"top\s+(?:\d+|three|four|five|six|seven|eight|ten)\b|reunit\w*|(?:out\s+of|from)\s+the\s+(?:transfer\s+)?portal)\b", re.I)
+_PORTAL_EVENT_RE = re.compile(r"\b(?:[A-Z][\w'&.-]*\s+){1,3}(?:Bowl|Classic|Championship|Trophy|Award|Game|Playoff|Series|"
+                              r"Conference|Tournament|Invitational)\b|\b(?:[A-Z][\w'-]*\s+){0,2}of\s+the\s+Year\b")
+_PORTAL_ROLE_RE = re.compile(r"\b(?:OC|DC|AD|(?i:(?:head |interim |assistant )?coach(?:es)?|coordinator|president|agent|director|"
+                             r"chancellor|commissioner))\s+((?:[A-Z][\w'-]+\s+){0,2}[A-Z][\w'-]+)")
+# what follows a player's name when the headline says he is going into the portal: "Reed headed to", "Underwood to enter",
+# "Washington plans to enter", "Legree expected to leave"
+_PORTAL_AFTER_NAME_RE = re.compile(r"(?:'s)?,?\s+(?:(?:is|was|will|reportedly|officially|also|now)\s+)?"
+                                   r"(?:(?:plans?|planning|expected|set|intends?|intending|decides?|decided)\s+)?(?:to\s+)?"
+                                   r"(?:enter(?:s|ing|ed)?|headed|heading|hit(?:s|ting)?|transfer(?:s|ring)?|leav(?:e|es|ing)|"
+                                   r"explor(?:e|es|ing)|tells)\b")
+_PORTAL_STOP = {"quarterback", "receiver", "wide", "running", "back", "tight", "end", "lineman", "linemen", "linebacker",
+                "cornerback", "safety", "kicker", "punter", "edge", "rusher", "tailback", "wideout", "athlete", "guard", "forward",
+                "center", "freshman", "sophomore", "junior", "senior", "redshirt", "transfer", "transfers", "portal", "former",
+                "star", "standout", "starter", "starting", "backup", "five-star", "four-star", "three-star", "all-american",
+                "highly", "coveted", "top", "talented", "dynamic", "unbeaten", "best", "available", "agent", "jr", "sr", "ii",
+                "iii", "expected", "plans", "enters", "entering", "enter", "headed", "heading", "will", "to", "is", "in", "how",
+                "what", "why", "who", "when", "where", "which", "inside", "get", "college", "football", "basketball", "cfb",
+                "state", "university"}
+
+
+def _portal_entry(title: str) -> bool:
+    """The headline puts a player in the transfer portal ("expected to enter transfer portal", "headed to transfer portal",
+    "plans to transfer"), names no next step for him, and reads as sports: a bare "portal" needs a position or a team."""
+    t = title or ""
+    m = _PORTAL_ENTRY_RE.search(t)
+    if not m or _PORTAL_NEXT_RE.search(t):
+        return False
+    if m.group(0).lower() == "portal" and not (_PORTAL_POSITION_RE.search(t) or _portal_teams(t)):
+        return False                                     # "City of DeSoto to roll out portal allowing city bids online"
+    return True
+
+
+def _portal_teams(title: str) -> set[str]:
+    """The teams a portal headline names; a plain alias before a position is the team ("North Texas RB White")."""
+    t = title or ""
+    teams = _named_teams(t)
+    for alias in _PLAIN_ALIASES:
+        if alias in TEAM_ALIASES and re.search(r"(?<![\w])(?i:" + re.escape(alias) + r")(?:['’]s?)?\s+" + _PORTAL_POSITIONS + r"\b", t):
+            teams.add(TEAM_ALIASES[alias])
+    return teams
+
+
+def _portal_players(title: str) -> tuple[set[str], set[str]]:
+    """The surnames and the full names of the players a portal headline puts in the portal: a name after a position ("QB
+    Reed", "WR Mario Craver"), a name before the move ("Bryce Underwood to enter"), or a full name that opens the headline
+    ("Luke Wafle's portal decision"). Teams, games, coaches and agents are no player's name."""
+    def spaces(m: re.Match) -> str:
+        return " " * len(m.group(0))
+    t = (title or "").replace("’", "'")
+    t = _PORTAL_ROLE_RE.sub(lambda m: m.group(0)[:m.start(1) - m.start(0)] + " " * len(m.group(1)), t)
+    t = _PORTAL_EVENT_RE.sub(spaces, t)
+    for team in _ALL_TEAM_NAMES:
+        t = re.sub(r"(?<![\w])" + re.escape(team) + r"(?![\w])", spaces, t, flags=re.I)
+    stop = _SIGNING_STOP | _NOT_SURNAMES | _HEADLINE_WORDS | _TEAM_STOP | _NOT_NAMES | _PORTAL_STOP
+    surnames: set[str] = set()
+    full: set[str] = set()
+    opener = True                                         # no word of the headline's own has come before this name yet
+    for m in re.finditer(r"\b[A-Z][a-z][\w'-]*(?:\s+[A-Z][a-z][\w'-]*)*", t):
+        before = t[:m.start()]
+        opener = opener and all(w.lower() in stop for w in re.findall(r"[A-Za-z][\w'-]*", before)
+                                if not _PORTAL_POSITION_RE.fullmatch(w))
+        names = [w for w in (re.sub(r"'s?$", "", x).lower() for x in m.group(0).split()) if w not in stop]
+        if not names or re.match(r"(?:'s)?\s+" + _PORTAL_POSITIONS + r"\b", t[m.end():]):
+            continue                                      # "Oregon State QB Atkinson": a school before a position
+        anchored = bool(re.search(_PORTAL_POSITIONS + r"\s+$", before) or _PORTAL_AFTER_NAME_RE.match(t[m.end():]))
+        if anchored or (opener and len(names) >= 2):
+            surnames.add(names[-1])
+            if len(names) >= 2:
+                full.add(" ".join(names[-2:]))
+    return surnames, full
+
+
+def same_portal_entry(title: str, summary: str, posted_title: str) -> bool:
+    """One player's move to the transfer portal told twice (render 1488): both headlines put a player in the portal and say
+    nothing of where he goes next; they name the same team and the player's surname ("Aggies QB Reed" and "Texas A&M QB
+    Marcel Reed"), or the same full name. Two players who share a first name are two players."""
+    if not (_portal_entry(title) and _portal_entry(posted_title)):
+        return False
+    surnames_a, full_a = _portal_players(title)
+    surnames_b, full_b = _portal_players(posted_title)
+    if full_a & full_b:
+        return True
+    return bool(surnames_a & surnames_b and _portal_teams(title) & _portal_teams(posted_title))
+
+
 # Dec 12, render 796: WFAA's (AP) "Mavs star Kyrie Irving plans to play through fractured thumb on his non-shooting hand, coach
 # says" was drafted half an hour after ESPN's "Mavericks' Irving has thumb fracture, but considered day-to-day" went out (1:26
 # pm): one player's one injury, reported twice. Both headlines name the injury and the same part of the body (a thumb is part of
