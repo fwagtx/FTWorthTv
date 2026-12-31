@@ -20774,3 +20774,42 @@ def test_render_1479_a_child_a_patient_or_their_cure_takes_no_city_view(settings
         assert set(topics_for(t, "other", "local", title=t)) & GENERIC_CITY_TOPICS, t
     # "Cowboys" is no boy, "childhood" no child
     assert not city_view_misfit("Cowboys fans pack downtown Fort Worth watch party", "other")
+
+
+def test_render_1479_a_companys_award_release_never_drafts(settings):
+    """Dec 31, render 1479: the Business Press's "First Command Named a Military Times Best for Vets: Employer for 10th
+    Consecutive Year" waited only for a picture as local business news. Its text was the company's own release: its dek, then
+    "FORT WORTH, Texas–For the 10th consecutive year, ... has been recognized as ..., continuing a decade-long record of
+    recognition for its commitment to the military community." A newsroom's story of a ranking or a prize stays."""
+    from ftworthtv.filters import award_release, filter_stories
+    from ftworthtv.state import State
+
+    thu = datetime(2026, 12, 31, 13, 42, tzinfo=timezone.utc)
+    title = "First Command Named a Military Times Best for Vets: Employer for 10th Consecutive Year"
+    lead = ("Only company recognized in the Financial Planning category; also earns a place among the Top 100 employers overall "
+            "FORT WORTH, Texas–For the 10th consecutive year, First Command Financial Services, Inc. has been recognized as a "
+            "Military Times Best for Vets: Employer, continuing a decade-long record of recognition for its commitment to the "
+            "military community. In […]")
+    assert award_release(title, lead)
+    assert award_release("Acme Logistics earns Top Workplaces honor", "Acme Logistics has been named one of the region's top "
+                         "workplaces for the third straight year, a recognition of our commitment to our employees.")
+    # a newsroom's story of a ranking or a prize, in its own voice
+    assert not award_release("H-E-B named best company in Texas, according to report",
+                             "H-E-B topped a new ranking of the best companies in Texas, according to a report released "
+                             "Tuesday.")
+    assert not award_release("Texas safety Jelani McDonald wins 2026 Jim Thorpe Award",
+                             "Texas safety Jelani McDonald won the Jim Thorpe Award on Thursday, given each year to the "
+                             "nation's top defensive back.")
+    assert not award_release("Fort Worth teacher named best in the state",
+                             "A Fort Worth ISD teacher has been named Texas Teacher of the Year, the state education agency said "
+                             "Monday.")                                                   # recognized, but no tally of its own
+    assert not award_release("First Command to add 200 jobs at Fort Worth headquarters", lead)   # no award in the headline
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    story = Story(id="2f45cc443ef03310", source="Fort Worth Business Press", source_kind="rss", category="business",
+                  title=title, summary=lead, url="https://fortworthbusiness.com/business/first-command-best-for-vets/",
+                  published=thu - timedelta(hours=9), extra={"scope": "local"})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), thu)
+    why = {s.id: r for s, r in dropped}
+    assert not kept and why.get("2f45cc443ef03310") == ("a company's release on its own award, with its tally of years and its "
+                                                        "commitment (reads like an ad), not news"), why

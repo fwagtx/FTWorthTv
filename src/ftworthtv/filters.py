@@ -3022,6 +3022,31 @@ def partnership_release(title: str, summary: str = "") -> bool:
     return bool(_PARTNERSHIP_TITLE_RE.match((title or "").strip()) and _SELF_PRAISE_RE.search((summary or "")[:900]))
 
 
+# Dec 31, render 1479: the Business Press's "First Command Named a Military Times Best for Vets: Employer for 10th Consecutive
+# Year" ("Only company recognized in the Financial Planning category; also earns a place among the Top 100 employers overall
+# FORT WORTH, Texas–For the 10th consecutive year, First Command Financial Services, Inc. has been recognized as a Military Times
+# Best for Vets: Employer, continuing a decade-long record of recognition for its commitment to the military community.") waited
+# only for a picture as local business news: a company telling of its own award, with its tally of years and its commitment, is
+# its release, and it reads like an ad. A newsroom's story of a ranking or a prize ("H-E-B named best company in Texas,
+# according to report") says it in its own voice, and stays
+_AWARD_TITLE_RE = re.compile(r"\b(?:named|recognized|honored|ranked|earns?|wins?|receives?|awarded|selected)\b.{0,60}?\b(?:best|"
+                             r"top \d+|awards?|employers?|workplaces?|places to work|honorees?)\b", re.I)
+_SELF_RECOGNITION_RE = re.compile(r"\b(?:has|have) been (?:recognized|named|honored|selected|ranked) (?:as|among|by|one of)\b",
+                                  re.I)
+_SELF_TALLY_RE = re.compile(r"\bfor the (?:\d+(?:st|nd|rd|th)|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|"
+                            r"eleventh|twelfth|\w+teenth|twentieth) (?:consecutive|straight) year\b|"
+                            r"\b(?:continuing|extending) (?:a|an|its|our) [^.]{0,40}?\brecord of (?:recognition|excellence)\b|"
+                            r"\b(?:its|our) (?:ongoing |longstanding |long-standing |continued )?commitment to\b", re.I)
+
+
+def award_release(title: str, summary: str = "") -> bool:
+    """'First Command Named a Military Times Best for Vets: Employer for 10th Consecutive Year', whose text says the company
+    'has been recognized as' one 'for the 10th consecutive year, continuing a decade-long record of recognition for its
+    commitment': the company's own release of its award (render 1479)."""
+    text = (summary or "")[:900]
+    return bool(_AWARD_TITLE_RE.search(title or "") and _SELF_RECOGNITION_RE.search(text) and _SELF_TALLY_RE.search(text))
+
+
 # Dec 8, render 652: the Fort Worth Business Press's "Vision Commercial Completes Significant Office Sale in Flower Mound" was the
 # brokerage's own release ("FLOWER MOUND, TX – December 2026 – Vision Commercial Real Estate has completed the sale of a
 # 14,785-square-foot office property ... The property offers excellent accessibility ... Vision Commercial's Founder and
@@ -11970,6 +11995,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.source_kind == "rss" and not story.official and partnership_release(story.title, story.summary or ""):
             dropped.append((story, "two companies' release on their partnership, in their own praise of themselves (reads "
                                    "like an ad), not news"))                                               # render 1409
+            continue
+        if story.source_kind == "rss" and not story.official and award_release(story.title, story.summary or ""):
+            dropped.append((story, "a company's release on its own award, with its tally of years and its commitment (reads "
+                                   "like an ad), not news"))                                               # render 1479
             continue
         if expert_commentary(story.title):
             dropped.append((story, "an expert's commentary, not news"))
