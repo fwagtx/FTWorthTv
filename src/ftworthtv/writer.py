@@ -3715,7 +3715,7 @@ def _near_spelling(a: str, b: str) -> bool:
 def headline_spelling(text: str, title: str) -> str:
     """'Mavrick Bourque scored his first goal' under 'Mavrik Bourque returns to Dallas ...' -> 'Mavrik Bourque scored ...':
     a first name spelled a near way next to the headline's surname takes the headline's spelling."""
-    text = address_spelling(text)
+    text = office_spelling(address_spelling(text))
     if not text or not title:
         return text
     for first, last in _NAME_PAIR_RE.findall(title):
@@ -3774,6 +3774,17 @@ def address_spelling(text: str) -> str:
             return m.group(0)
         return fixed + m.group(0)[m.end("venue") - m.start():]
     return _VENUE_ADDRESS_RE.sub(fix, text) if text else text
+
+
+# Dec 31, render 1475: CBS News Texas's lead on the third girl's death after the Forney house fire quoted "Kaufman County Fire
+# Marshall Mike Taylor", and the caption kept the misspelling: the office is a fire marshal, with one "l", whoever holds it
+# ("the Fire Marshal's Office", "Deputy Fire Marshal")
+_FIRE_MARSHALL_RE = re.compile(r"\b(Fire|fire|FIRE)\s+(Marshall|marshall|MARSHALL)(s?)\b")
+
+
+def office_spelling(text: str) -> str:
+    """'Kaufman County Fire Marshall Mike Taylor' -> 'Kaufman County Fire Marshal Mike Taylor' (render 1475)."""
+    return _FIRE_MARSHALL_RE.sub(lambda m: f"{m.group(1)} {m.group(2)[:-1]}{m.group(3)}", text) if text else text
 
 
 # "Dak Prescott, who threw for 300 yards" is a subject without its verb; a recap's first clause always has a game verb

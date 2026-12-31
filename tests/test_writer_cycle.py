@@ -20544,3 +20544,28 @@ def test_render_1473_aubrey_is_a_denton_county_town(settings):
                     published=pub)
     kept, dropped = filter_stories([actress], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1].startswith("not local enough"), dropped
+
+
+def test_render_1475_a_fire_marshal_is_spelled_with_one_l(settings):
+    """Dec 31, render 1475: CBS News Texas's lead on the third girl's death after the Forney house fire quoted "Kaufman County
+    Fire Marshall Mike Taylor", and the caption kept the misspelling: the office is a fire marshal, with one "l"."""
+    from ftworthtv.writer import office_spelling, write_copy
+    title = "11-year-old dies days after Christmas Eve fire killed her two older sisters in Kaufman County"
+    summary = ("An 11-year-old girl has died after a Christmas Eve house fire in Kaufman County, the family confirmed to CBS News "
+               "Texas, bringing the death toll to three young sisters. Forney firefighters were called to the house around 12:30 "
+               "p.m. after receiving a 911 call reporting a fire in the house. Kaufman County Fire Marshall Mike Taylor said the "
+               "caller reported a fire and difficulty breathing before the call disconnected.")
+    story = Story(id="b21306ec63e70047", source="CBS News Texas", source_kind="rss", category="breaking", title=title,
+                  summary=summary, url="https://www.cbsnews.com/texas/news/11-year-old-dies-christmas-eve-fire-killed-sisters-"
+                                       "kaufman-county-12-30-26/",
+                  published=datetime(2026, 12, 31, 4, 7, tzinfo=timezone.utc), extra={"scope": "dfw"})
+    out, _ = write_copy(story, settings, datetime(2026, 12, 31, 12, 13, tzinfo=timezone.utc), force_template=True)
+    assert not out.skip, out.skip_reason
+    assert "Fire Marshal Mike Taylor" in out.caption and "Marshall" not in out.caption, out.caption
+    for seen, want in (("the Fire Marshall's Office said", "the Fire Marshal's Office said"),
+                       ("Deputy Fire Marshalls arrived", "Deputy Fire Marshals arrived"),
+                       ("a fire marshall said", "a fire marshal said")):
+        assert office_spelling(seen) == want, seen
+    # a marshal already spelled right, the Marshall Fire and a person named Marshall are left alone
+    for same in ("Fire Marshal Jones said", "the Marshall Fire in Colorado", "Marshall Thompson scored", "TCU's Marshall Faulk", ""):
+        assert office_spelling(same) == same, same

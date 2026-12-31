@@ -2135,3 +2135,59 @@ def test_render_1438_two_outlets_hall_of_fame_finalists_story_is_one_story(setti
     why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
     assert not report.drafts, why
     assert why.get("c603799876ab7644", "").startswith("same news already posted: Cowboys legends Witten, Woodson"), why
+
+
+def test_render_1475_one_girls_later_death_told_by_two_outlets_is_one_post(settings):
+    """Dec 31, render 1475: NBC 5's "Third girl, 11, dies days after Forney Christmas Eve house fire" and CBS News Texas's
+    "11-year-old dies days after Christmas Eve fire killed her two older sisters in Kaufman County" were drafted in one render for
+    6:52 and 7:17 am: one girl's death after the Christmas Eve fire, told by two outlets. The fire match wanted a city both
+    headlines name (CBS names the county, NBC the town in it). Whichever is drafted or posted first, the other is that news."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import same_later_death
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 31, 12, 13, tzinfo=timezone.utc)
+    nbc_title = "Third girl, 11, dies days after Forney Christmas Eve house fire"
+    nbc_lead = ("An 11-year-old who had been hospitalized in intensive care has died, bringing the death toll to three as "
+                "investigators work to determine what caused the fire. According to the Kaufman County Fire Marshal's Office, "
+                "firefighters arrived to find flames and smoke coming from the single-story brick home.")
+    cbs_title = "11-year-old dies days after Christmas Eve fire killed her two older sisters in Kaufman County"
+    cbs_lead = ("An 11-year-old girl has died after a Christmas Eve house fire in Kaufman County, the family confirmed, bringing "
+                "the death toll to three young sisters. Forney firefighters were called to the house around 12:30 p.m. after "
+                "receiving a 911 call reporting a fire in the house.")
+
+    def stories():
+        return [Story(id="nbc", source="NBC 5 DFW", source_kind="rss", title=nbc_title, summary=nbc_lead,
+                      url="https://www.nbcdfw.com/news/local/third-girl-dies-forney-christmas-eve-house-fire/4123329/",
+                      published=now - timedelta(hours=8, minutes=27), category_hint="breaking", always_relevant=True,
+                      extra={"scope": "dfw"}),
+                Story(id="cbs", source="CBS News Texas", source_kind="rss", title=cbs_title, summary=cbs_lead,
+                      url="https://www.cbsnews.com/texas/news/11-year-old-dies-christmas-eve-fire-killed-sisters-kaufman-county-"
+                          "12-30-26/",
+                      published=now - timedelta(hours=8, minutes=6), category_hint="breaking", always_relevant=True,
+                      extra={"scope": "dfw"})]
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    settings.max_posts = 3
+    report = run(settings, now=now, stories=stories(), publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+    assert len(report.drafts) == 1, ([d.story.title for d in report.drafts], why)
+    other = "cbs" if report.drafts[0].story.id == "nbc" else "nbc"
+    assert why.get(other, "").startswith("same news already posted"), why
+    # either outlet's story posted, the other's is that news again
+    for posted_title, story in ((nbc_title, stories()[1]), (cbs_title, stories()[0])):
+        state = State(settings.state_path)
+        state.data["posted"] = {"first": {"at": (now - timedelta(hours=5)).isoformat(), "category": "breaking", "scope": "dfw",
+                                          "title": posted_title}}
+        state.save()
+        report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+        why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+        assert not report.drafts, why
+        assert why.get(story.id, "").startswith((f"same news already posted: {posted_title[:20]}",
+                                                 f"already posted from another outlet: {posted_title[:20]}")), why
+    assert same_later_death(cbs_title, cbs_lead, nbc_title) and same_later_death(nbc_title, nbc_lead, cbs_title)
+    # the first report of the deaths, a victim of another age, a death in another town and another kind of incident are news
+    assert not same_later_death(nbc_title, nbc_lead, "Two children die after Christmas Eve house fire in Forney")
+    assert not same_later_death("Second girl, 12, dies days after Forney house fire", "Forney firefighters ...", nbc_title)
+    assert not same_later_death("11-year-old dies days after Mesquite house fire", "Mesquite firefighters ...", nbc_title)
+    assert not same_later_death("11-year-old dies days after Forney crash", "Forney police said ...", nbc_title)
+    assert not same_later_death("11-year-old hurt in Forney house fire", "Forney firefighters ...", nbc_title)

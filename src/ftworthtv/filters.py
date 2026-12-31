@@ -8284,6 +8284,46 @@ def same_rare_fatal_incident(title: str, summary: str, posted_title: str, url: s
     return not _newer_fact(title)
 
 
+# Dec 31, render 1475: NBC 5's "Third girl, 11, dies days after Forney Christmas Eve house fire" and CBS News Texas's
+# "11-year-old dies days after Christmas Eve fire killed her two older sisters in Kaufman County" were drafted in one render for
+# 6:52 and 7:17 am: one girl's death, told by two outlets. No repeat check joined them: the fire match wants a city both
+# headlines name (CBS names the county, NBC the town in it), the deadly-incident match a city in each, and the two share too
+# few words for the same-story match. A later death in a fire, a crash or a shooting (one who "dies days after", a "third"
+# victim who dies, one who "dies from injuries"), the same age in both headlines and a place one headline names in the other
+# story's headline or opening are one death told twice; another victim, of another age, is news of its own
+_LATER_DEATH_RE = re.compile(
+    r"\b(?:dies|died|dead)\s+(?:\w+\s+){0,2}?(?:days?|weeks?|months?)\s+after\b|"
+    r"\b(?:dies|died)\s+(?:of|from)\s+(?:(?:her|his|their|the)\s+)?(?:injuries|wounds|burns)\b|"
+    r"\bsuccumb(?:s|ed)?\b|\bdeath toll\b|"
+    r"\b(?:second|third|fourth|fifth|2nd|3rd|4th|5th)\s+(?:[\w-]+,?\s+){0,3}?(?:dies|died|dead)\b", re.I)
+_LATER_DEATH_KINDS = (re.compile(r"\b(?:fires?|blaze|burn(?:s|ed)?)\b", re.I),
+                      re.compile(r"\b(?:crash(?:es|ed)?|wreck|collision)\b", re.I),
+                      re.compile(r"\b(?:shooting|shot)\b", re.I))
+_VICTIM_AGE_RE = re.compile(r"\b(?:girl|boy|man|woman|teen|teenager|child|toddler|baby|infant|son|daughter|student|victim)s?,\s+"
+                            r"(\d{1,2}),", re.I)
+_HEADLINE_COUNTY_RE = re.compile(r"\b[A-Z][a-z]+ County\b")
+
+
+def _victim_ages(title: str) -> set[int]:
+    """The ages a headline gives, with 'Third girl, 11, dies' read as an 11-year-old."""
+    return headline_ages(title) | {int(a) for a in _VICTIM_AGE_RE.findall(title or "")}
+
+
+def same_later_death(title: str, summary: str, posted_title: str) -> bool:
+    """One victim's later death in a fire, a crash or a shooting, told by two outlets (render 1475): both headlines report a
+    later death of someone the same age in the same kind of incident, and a place the posted headline names (a town, or a
+    county) is in the new story's headline or opening."""
+    if not (_LATER_DEATH_RE.search(title or "") and _LATER_DEATH_RE.search(posted_title or "")):
+        return False
+    if not _victim_ages(title) & _victim_ages(posted_title):
+        return False
+    if not any(rx.search(title or "") and rx.search(posted_title or "") for rx in _LATER_DEATH_KINDS):
+        return False
+    places = set(_title_places(posted_title)) | {c.lower() for c in _HEADLINE_COUNTY_RE.findall(posted_title or "")}
+    told = f"{title or ''} {(summary or '')[:600]}".lower()
+    return any(re.search(r"\b" + re.escape(p) + r"\b", told) for p in places)
+
+
 # Dec 16, render 930: NBC 5's YouTube "Fort Worth driver killed in suspected drunk driving crash" (its lead: "Luis Lopez Jimenez
 # was on his way to work when Victor Medellin hit him. Medellin is charged with murder.") was drafted 49 hours after CBS's "Third
 # DWI-related arrest leads to murder charge in Fort Worth after deadly head-on crash" went out on the same Blue Mound Road crash:
