@@ -1,0 +1,55 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-104352/01-texas-rose-bowl-magic-notre-dame-s-cotton-bowl-w/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-104352/01-texas-rose-bowl-magic-notre-dame-s-cotton-bowl-w/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Texas' Rose Bowl magic, Notre Dame's Cotton Bowl wins: CFP quarterfinal history at sites",
+    "caption": "The College Football Playoff quarterfinals, which kicked off Wednesday, feature matchups full of storylines -- and history for select programs. College football bowl games date back to the early 1900s, and as a result, some programs have storied histories in specific ones.\n\nThis year's quarterfinal slate includes matchups at the Fiesta Bowl, Cotton Bowl, Peach Bowl and Rose Bowl. It's four of the oldest postseason sites in college football history, including most notably the Rose Bowl game, which was first played in 1902.",
+    "first_comment": "Source: ESPN College Football https://www.espn.com/college-football/story/_/id/50924352/college-football-quarterfinals-site-notable-games\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "310183e0075a52c4",
+    "source": "ESPN College Football",
+    "source_kind": "rss",
+    "title": "Texas' Rose Bowl magic, Notre Dame's Cotton Bowl wins: CFP quarterfinal history at sites",
+    "summary": "The College Football Playoff quarterfinals, which kicked off Wednesday, feature matchups full of storylines -- and history for select programs. College football bowl games date back to the early 1900s, and as a result, some programs have storied histories in specific ones. This year's quarterfinal slate includes matchups at the Fiesta Bowl, Cotton Bowl, Peach Bowl and Rose Bowl. It's four of the oldest postseason sites in college football history, including most notably the Rose Bowl game, which was first played in 1902. There have been no shortage of memorable moments at each venue, but for some teams, playing in a specific bowl game can warrant an extra boost to the on-field play. Think USC at the Rose Bowl, as it has the most wins (25) of any other program. Or Texas at the Cotton Bowl with 11 wins, more than double the next program. Penn State has found similar dominance at the…",
+    "url": "https://www.espn.com/college-football/story/_/id/50924352/college-football-quarterfinals-site-notable-games",
+    "published": "2026-12-31T13:57:11+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: ESPN College Football",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.63,
+    "extra": {
+      "feed_title": "www.espn.com - NCF",
+      "national": true,
+      "feed_tags": [],
+      "scope": "texas",
+      "page_published": "2026-12-31T13:00:00+00:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.7798
+  }
+}
