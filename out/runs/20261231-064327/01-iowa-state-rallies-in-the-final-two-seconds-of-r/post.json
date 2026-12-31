@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-064327/01-iowa-state-rallies-in-the-final-two-seconds-of-r/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-064327/01-iowa-state-rallies-in-the-final-two-seconds-of-r/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Iowa State rallies in the final two seconds of regulation, then beats No. 10 TCU 84-75 in double OT",
+    "caption": "Tjasa Turnsek had 19 points and 10 rebounds, Ashleigh Connor had 16 points and 10 rebounds, and Iowa State beat No. 10 TCU 84-75 in double overtime.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/ncaa/tcu/iowa-state-rallies-in-the-final-two-seconds-of-regulation-then-beats-no-10-tcu-84-75-in-double-ot/616-9b3e0e63-4d26-4162-89a3-96aeb877e9dc\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "4364fbbe58f6fabe",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Iowa State rallies in the final two seconds of regulation, then beats No. 10 TCU 84-75 in double OT",
+    "summary": "Tjasa Turnsek had 19 points and 10 rebounds, Ashleigh Connor had 16 points and 10 rebounds, and Iowa State beat No. 10 TCU 84-75 in double overtime. The Cyclones...",
+    "url": "https://www.wfaa.com/article/sports/ncaa/tcu/iowa-state-rallies-in-the-final-two-seconds-of-regulation-then-beats-no-10-tcu-84-75-in-double-ot/616-9b3e0e63-4d26-4162-89a3-96aeb877e9dc",
+    "published": "2026-12-31T12:34:58+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/AssociatedPress/images/cddc2f90-b8d1-4a8b-8c7a-75893f52df88/20261231T032006/cddc2f90-b8d1-4a8b-8c7a-75893f52df88_750x422.png",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "tcu",
+        "syndication",
+        "associatedpress",
+        "sports",
+        "ncaa"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.3429
+  }
+}

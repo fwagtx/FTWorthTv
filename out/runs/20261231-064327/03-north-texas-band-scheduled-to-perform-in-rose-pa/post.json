@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=T1XtQVC8yjU",
+  "scheduled_at": "2026-12-31T13:33:27.381021+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "events",
+    "headline": "North Texas band scheduled to perform in Rose Parade waits after event's first-ever postponement",
+    "caption": "WATCH: North Texas band scheduled to perform in Rose Parade waits after event's first-ever postponement\n\nStorms described as \"life-threatening\" are moving into Southern California, affecting the Keller Timber Creek Marching Band along with thousands of Longhorns fans.\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=T1XtQVC8yjU\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "concert crowd lights",
+    "location": "Keller, TX"
+  },
+  "story": {
+    "id": "91c70fed828bfe44",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "North Texas band scheduled to perform in Rose Parade waits after event's first-ever postponement",
+    "summary": "Storms described as \"life-threatening\" are moving into Southern California, affecting the Keller Timber Creek Marching Band along with thousands of Longhorns fans.",
+    "url": "https://www.youtube.com/watch?v=T1XtQVC8yjU",
+    "published": "2026-12-31T04:32:07+00:00",
+    "category_hint": null,
+    "image_url": "https://i1.ytimg.com/vi/T1XtQVC8yjU/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "T1XtQVC8yjU",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 1154,
+      "feed_title": "WFAA",
+      "scope": "dfw"
+    },
+    "category": "events",
+    "relevance": 2,
+    "score": 0.3018
+  }
+}
