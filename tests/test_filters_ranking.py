@@ -3704,3 +3704,64 @@ def test_render_1453_a_person_a_car_hit_is_a_traffic_story_not_a_crime():
     desk = _story("Pedestrian struck and killed by driver in Fort Worth, police say",
                   "Police said the driver remained at the scene.", extra={"feed_tags": ["Crime"]})
     assert not struck_by_vehicle(desk) and infer_category(desk) == "crime"
+
+
+def test_render_1476_an_agencys_year_recap_video_is_a_look_back(settings, tmp_path):
+    """Dec 31, render 1476: Trinity Metro's YouTube "Trinity Metro 2026 Recap" ("What a whirlwind year it's been for Trinity
+    Metro!") was drafted as a traffic text card for 7:42. An agency's recap of its year is its look back, as its top videos
+    are; a recap of a game, a bowl or a meeting is that event's news."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import year_lookback, year_recap
+
+    title, lead = "Trinity Metro 2026 Recap", "What a whirlwind year it’s been for Trinity Metro! 🚌🚆"
+    for t, s in ((title, lead), (title, ""), ("Our 2026 Rewind", ""), ("Fort Worth Zoo 2026 Wrapped", ""),
+                 ("Year-end recap: the stories that shaped Arlington", ""), ("Recapping 2026 at the Fort Worth Zoo", ""),
+                 ("Trinity Metro highlights", "What a year it has been for our riders!")):
+        assert year_recap(t, s) and year_lookback(t, s), t
+    for t, s in (("Cotton Bowl 2026 recap", ""), ("TCU vs. Baylor recap", ""), ("Recap of tonight's council meeting", ""),
+                 ("Big 12 Championship 2026 recap", ""), ("Police recap 2026 shooting on East Lancaster", ""),
+                 ("Thank you, riders!", "What a year it's been for Trinity Metro!"),
+                 ("Fort Worth council recaps budget fight", "Council members argued for hours.")):
+        assert not year_recap(t, s), t
+
+    now = datetime(2026, 12, 31, 12, 31, tzinfo=timezone.utc)
+    video = Story(id="de8d36641ed84d81", source="Trinity Metro", source_kind="video", title=title, summary=lead,
+                  url="https://www.youtube.com/watch?v=xM3q6LzvboA", published=datetime(2026, 12, 31, 2, 0, 24, tzinfo=timezone.utc),
+                  category_hint="traffic", official=True, always_relevant=True,
+                  extra={"channel": "Trinity Metro", "scope": "local", "text_card": True})
+    kept, dropped = filter_stories([video], settings, State(tmp_path / "state.json"), now)
+    assert not kept and [r for _, r in dropped] == ["an outlet's look back at the year, not news"], dropped
+
+
+def test_render_1476_a_north_texas_video_about_dallas_police_is_dallas_news(settings, tmp_path):
+    """Dec 31, render 1476: CBS Texas's YouTube "North Texas law enforcement prepares to increase patrols as revelers ring in
+    the new year" was drafted as a link post: the title names only the region, and the description is Dallas police's downtown
+    closures ("A map provided by DPD shows ..."). A video is shared as a link, and only clear Fort Worth news is; one that
+    names Fort Worth police, a forecast, or a title that names its city is not this rule's."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import region_video_of_another_city
+
+    title = "North Texas law enforcement prepares to increase patrols as revelers ring in the new year"
+    lead = ("A map provided by DPD shows that most, if not all, roads leading downtown will close on Thursday in preparation "
+            "for fireworks. Police will start reducing lanes at 9 p.m. Thursday, with full road closures from 11:45 p.m. "
+            "until 12:10 a.m.")
+    assert region_video_of_another_city(title, lead, "crime") == "Dallas"
+    assert region_video_of_another_city(title, "Plano police say more officers will patrol on New Year's Eve.", "crime") == "Plano"
+    assert region_video_of_another_city("DFW: road closures for New Year's Eve", "Road closures in downtown Dallas start at 9 p.m.",
+                                        "traffic") == "Dallas"
+    for t, s, c in ((title, "Fort Worth police will add officers downtown for the fireworks.", "crime"),
+                    (title, "FWPD and DPD will both add officers on New Year's Eve.", "crime"),
+                    (title, "Police departments across the region will add patrols.", "crime"),
+                    ("Dallas police plan New Year's Eve closures", lead, "crime"),
+                    ("North Texas forecast: a mild New Year's Eve", "DPD says to plan for road closures downtown.", "weather"),
+                    ("North Texas teams ring in the new year", "Dallas police officers were at the game.", "sports")):
+        assert region_video_of_another_city(t, s, c) == "", (t, s)
+
+    now = datetime(2026, 12, 31, 12, 31, tzinfo=timezone.utc)
+    video = Story(id="85d387e16292f406", source="CBS Texas", source_kind="video", title=title, summary=lead,
+                  url="https://www.youtube.com/watch?v=4nAxnT4er8o", published=datetime(2026, 12, 31, 12, 4, 2, tzinfo=timezone.utc),
+                  extra={"channel": "CBS Texas", "scope": "dfw"})
+    kept, dropped = filter_stories([video], settings, State(tmp_path / "state.json"), now)
+    assert not kept and [r for _, r in dropped] == [
+        "a North Texas video about Dallas's police or fire department: a video is shared as a link, and only clear Fort Worth "
+        "news is"], dropped

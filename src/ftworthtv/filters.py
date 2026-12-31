@@ -1667,6 +1667,44 @@ def region_only_feature_video(title: str, summary: str = "", category: str = "")
     return not any(p in low for p in _TARRANT_PLACES + _NON_TARRANT_PLACES + DALLAS_NEIGHBORHOODS + _REGION_VENUES)
 
 
+# Dec 31, render 1476: CBS Texas's YouTube "North Texas law enforcement prepares to increase patrols as revelers ring in the new
+# year" was drafted as a link post for 6:52. Its title names only the region, and its description is one city's plan ("A map
+# provided by DPD shows that most, if not all, roads leading downtown will close on Thursday in preparation for fireworks"):
+# Dallas's, whose own announcements (WFAA's and CBS's "Dallas police announce New Year's Eve ...") were dropped as another
+# city's government. A video is shared as a link, and only clear Fort Worth news is: a video titled for North Texas whose
+# description is another Metroplex city's police or fire department (DPD, Dallas PD, Dallas Fire-Rescue, Plano police) and
+# names none of our places is that city's news. A forecast or a game is the region's, whatever city the description names
+_OTHER_CITY_AGENCY_RE = re.compile(
+    r"\b(?:(?P<abbr>DPD|DFR)|(?P<city>" + "|".join(r"\s+".join(map(re.escape, p.split())) for p in _NON_TARRANT_PLACES) +
+    r")(?:['’]s)?\s+(?:PD|police(?:\s+department)?|fire(?:[- ]rescue|\s+department)?|officers|firefighters)|"
+    r"(?P<down>downtown\s+dallas))\b", re.I)
+_OUR_AGENCY_RE = re.compile(r"\bFW(?:PD|FD)\b|\bTCSO\b")
+
+
+def region_video_of_another_city(title: str, summary: str = "", category: str = "") -> str:
+    """The Metroplex city a North Texas-titled video is about when its description is that city's police or fire department
+    ('A map provided by DPD shows that most, if not all, roads leading downtown will close') and names none of our places; ''
+    otherwise. A title that names a place, or a forecast or a game, is not this (render 1476)."""
+    if category in ("weather", "sports"):
+        return ""
+    t = title or ""
+    if not _REGION_ONLY_RE.search(t):
+        return ""
+    low_t = re.sub(r"dallas[- ]fort worth", " ", t.lower())
+    if any(p in low_t for p in _TARRANT_PLACES + _NON_TARRANT_PLACES + DALLAS_NEIGHBORHOODS + _REGION_VENUES):
+        return ""
+    s = (summary or "")[:500]
+    low_s = re.sub(r"dallas[- ]fort worth", " ", s.lower())
+    if any(p in low_s for p in _TARRANT_PLACES) or _OUR_AGENCY_RE.search(s):
+        return ""
+    m = _OTHER_CITY_AGENCY_RE.search(s)
+    if not m:
+        return ""
+    if m.group("abbr") or m.group("down"):
+        return "Dallas"
+    return " ".join(w.capitalize() for w in m.group("city").split())
+
+
 def same_topic_phrase(text: str, posted_title: str) -> bool:
     """A video whose title shares a two-word topic phrase ("pursuit policy") with a story posted in the last two days, or
     names the same place's annual address ("State of the City") as that story (render 762)."""
@@ -1910,6 +1948,31 @@ _YEAR_LOOKBACK_TITLE_RE = re.compile(
     r"\b(?:best|top|biggest|most[- ](?:read|watched|viewed)|defining|memorable|notable|noteworthy|unforgettable)\s+(?:local\s+)?"
     r"(?:stories|photos|pictures|images|videos|clips|moments|events|headlines)\s+of\s+(?:the\s+year|20\d\d)\b|"
     r"\blook(?:ing|s)? back (?:at|on) (?:the year|20\d\d)\b", re.I)
+# Dec 31, render 1476: Trinity Metro's YouTube "Trinity Metro 2026 Recap" ("What a whirlwind year it's been for Trinity
+# Metro!") was drafted as a traffic text card for 7:42: an agency's recap of its year is its look back, as its top videos are,
+# and so are its "2026 Rewind" and "2026 Wrapped". A recap of a game, a bowl, a meeting or a night ("Cotton Bowl 2026 recap",
+# "Recap of tonight's council meeting") is that event's news, and a lead that only says what a year it was needs a headline
+# that names the year or a recap
+_YEAR_RECAP_RE = re.compile(
+    r"\b20\d\d\s+(?:year[- ]end\s+|year[- ]in[- ]review\s+)?(?:recap|rewind|wrap[- ]?up|wrapped)\b|"
+    r"\byear[- ](?:end\s+|in[- ]review\s+)?(?:recap|rewind|wrap[- ]?up)\b|\bend[- ]of[- ](?:the[- ])?year\s+(?:recap|rewind)\b|"
+    r"\brecap(?:ping|s)?\s+(?:of\s+)?(?:the\s+year|our\s+year|20\d\d)(?=\s*(?:$|[:|!.,—–-]|(?:at|in|for|with|on)\b))", re.I)
+_RECAP_EVENT_RE = re.compile(r"\b(?:vs\.?|v\.|versus|games?|match(?:es|up)?|bowl|week\s+\d+|championships?|playoffs?|"
+                             r"semifinals?|finals?|round|meetings?|session|tonight|night)\b", re.I)
+_YEAR_EXCLAIM_RE = re.compile(r"\bwhat\s+an?\s+(?:[\w-]+\s+){0,2}?year\s+(?:it['’]s\s+been|it\s+has\s+been|it\s+was|"
+                              r"20\d\d\s+(?:has\s+been|was)|we['’]ve\s+had|we\s+had)\b", re.I)
+_RECAP_WORD_RE = re.compile(r"\b(?:recap|rewind|wrap[- ]?up|wrapped|highlights|20\d\d)\b", re.I)
+
+
+def year_recap(title: str, summary: str = "") -> bool:
+    """'Trinity Metro 2026 Recap' ('What a whirlwind year it's been for Trinity Metro!'): an outlet's or agency's recap of its
+    year is a look back (render 1476). 'Cotton Bowl 2026 recap' and 'Recap of tonight's council meeting' are an event's news."""
+    t = title or ""
+    if _YEAR_RECAP_RE.search(t) and not _RECAP_EVENT_RE.search(t):
+        return True
+    return bool(_YEAR_EXCLAIM_RE.search((summary or "")[:200]) and _RECAP_WORD_RE.search(t) and not _RECAP_EVENT_RE.search(t))
+
+
 _COUNTED_EVENTS_RE = re.compile(
     r"^\W*(?:the\s+)?(?:\d+|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty)\s+"
     r"(?:noteworthy|notable|memorable|biggest|defining|unforgettable|remarkable|historic|top)\s+"
@@ -2072,6 +2135,8 @@ def year_lookback(title: str, summary: str = "", url: str = "") -> bool:
         return True                         # "Royalty and caviar bump Fort Worth's society scene over the top in 2026" (1469)
     if _YEAR_LOOKBACK_TITLE_RE.search(t):
         return True
+    if year_recap(t, summary):
+        return True                         # "Trinity Metro 2026 Recap" (render 1476)
     if _RANKED_YEAR_LIST_RE.search(t) and not _COMING_UP_RE.search(t) and not _FORWARD_LIST_RE.search(t):
         return True
     if _YEAR_STORIES_RE.search(t) and not _COMING_UP_RE.search(t) and not _FORWARD_LIST_RE.search(t):
@@ -11888,6 +11953,13 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 dropped.append((story, "a feature video that names no place nearer than North Texas: a video is shared as a link, "
                                        "and only clear Fort Worth news is"))   # render 1263
                 continue
+            if tier[0] in ("dfw", "texas") and story.source_kind == "video":
+                city = region_video_of_another_city(story.title, story.summary or "", cat)
+                if city:
+                    # render 1476: "North Texas law enforcement prepares to increase patrols ..." was DPD's downtown closures
+                    dropped.append((story, f"a North Texas video about {city}'s police or fire department: a video is shared as "
+                                           "a link, and only clear Fort Worth news is"))
+                    continue
             if tier[0] == "texas" and cat in ("community", "other", "culture") and \
                     event_held_elsewhere(story.title, story.summary or "") and not statewide(story):
                 # render 886: a relic's "only Texas stop", at a San Antonio mission, is San Antonio's calendar
