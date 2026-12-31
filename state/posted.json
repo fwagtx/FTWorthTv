@@ -43,7 +43,7 @@
     "2026-12-28": 16,
     "2026-12-29": 20,
     "2026-12-30": 19,
-    "2026-12-31": 8
+    "2026-12-31": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -461,7 +461,7 @@
     "2026-12-31": {
       "breaking": 1,
       "crime": 3,
-      "events": 1,
+      "events": 2,
       "sports": 1,
       "traffic": 1,
       "weather": 1
@@ -676,6 +676,7 @@
       "video": 2
     },
     "2026-12-31": {
+      "culture": 1,
       "rss": 5,
       "video": 2,
       "wanted": 1
@@ -898,7 +899,7 @@
     },
     "2026-12-31": {
       "dfw": 5,
-      "local": 3
+      "local": 4
     }
   },
   "deferred": {
@@ -1074,7 +1075,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-31T09:47:00-06:00",
+  "last_post_at": "2026-12-31T10:30:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -8700,6 +8701,19 @@
       "title": "Fort Worth when it drops below 40 🥶",
       "url": ""
     },
+    "culture-nye-2026-0": {
+      "at": "2026-12-31T10:30:00-06:00",
+      "category": "events",
+      "kind": "culture",
+      "mode": "photo",
+      "post_id": "496427620",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7728556770416083441",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Texas TV",
+      "title": "Happy New Year Fort Worth 🎆",
+      "url": ""
+    },
     "culture-parade-of-lights-2026-0": {
       "at": "2026-11-20T07:44:00-06:00",
       "category": "events",
@@ -13857,7 +13871,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 747,
+  "total_posts": 748,
   "tried": {
     "0e11ced2e1d8b8a7": {
       "at": "2026-12-31T13:42:51.598127+00:00",
@@ -13865,7 +13879,7 @@
       "title": "Toddler who couldn't swallow water finds cure thanks to groundbreaking North Texas technology"
     },
     "1ead38a706174f52": {
-      "at": "2026-12-31T14:13:15.693579+00:00",
+      "at": "2026-12-31T16:12:28.583410+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Iowa Hawkeyes arrive in Grapevine ahead of Cotton Bowl matchup against Notre Dame"
     },
@@ -13890,7 +13904,7 @@
       "title": "Juvenile arrested for firing BB gun at vehicles on Fort Worth roadway, police say"
     },
     "674e4ad25e4c87ed": {
-      "at": "2026-12-31T14:13:15.693579+00:00",
+      "at": "2026-12-31T16:12:28.583410+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "How the U.S.-Mexico border looks heading into 2027"
     },
@@ -13899,20 +13913,10 @@
       "reason": "no picture of the subject that we may use",
       "title": "Amber Crum disappeared from Dallas the day after Christmas in 1983. Forty-three years later, she's still missing"
     },
-    "a6f5c6c095a802f8": {
-      "at": "2026-12-30T16:12:27.975991+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "How a Texas private school network created its own accrediting agency"
-    },
     "a879f931057e89b0": {
       "at": "2026-12-30T20:12:33.425118+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "GATEWAY FIRST BANK TAPS WELLS FARGO VETERAN BRICE KING TO HELP LEAD GROWTH IN OKLAHOMA AND TEXAS"
-    },
-    "c53b5f34cd670f44": {
-      "at": "2026-12-30T16:12:27.975991+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Texas DPS is changing how Texans renew their driver's license. Here's when the new rules go into effect."
     },
     "c79649b4a9f2da17": {
       "at": "2026-12-30T20:42:42.121694+00:00",
@@ -13939,11 +13943,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Lina Sardar Khil vanished from a Texas playground in 2021. Reward for her safe return rises to $290,000"
     },
-    "eb4314db00bc7457": {
-      "at": "2026-12-30T16:12:27.975991+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "How a Texas private school network created its own accrediting agency"
-    },
     "f611191b6c7d306c": {
       "at": "2026-12-30T16:42:44.918591+00:00",
       "reason": "no picture of the subject that we may use",
@@ -13961,7 +13960,6 @@
     }
   },
   "used_photos": [
-    "sunshine-lib-downtown-fort-worth-jpg",
     "lib-dell-city-isd-school-bus-jpg",
     "commons-200065247",
     "lib-2026-05-26-texas-state-capitol-09-jpg",
@@ -14040,7 +14038,8 @@
     "lib-tctx-fireworks-condensed-png",
     "lib-tctx-fireworks-condensed-png",
     "lib-2026-05-26-texas-state-capitol-09-jpg",
-    "commons-180685495"
+    "commons-180685495",
+    "lib-tctx-fireworks-condensed-png"
   ],
   "version": 1
 }
