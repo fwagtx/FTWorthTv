@@ -591,6 +591,16 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
         # the planner reads names from capitals, so it gets the summary as written: story.text() is lowercased (Nov 23: every
         # Title Case headline lost its names and drew a Stockyards beat photo, Justin Timberlake's documentary among them)
         sp = plan_subject(story.title, story.summary or "", copy.category)
+        moment_query = ""
+        if story.source_kind == "culture" and sp.mode == "search" and str(story.extra.get("photo_words") or ""):
+            # Dec 31, render 1482: the calendar's "Happy New Year Fort Worth 🎆" (New Year's Eve, photo words "fireworks|new
+            # year ...") was read as a named subject, "New Year Fort Worth": its search found no file that names it, and the
+            # library, whose fireworks topic holds three files of fireworks over North Texas, was never asked, so the moment
+            # went without a picture all day. A greeting's capitals name no one: the moment is its beat, its own search phrase
+            # ("Fort Worth skyline fireworks") names the library topics, and its photo words still hold every file. A place
+            # the library knows ("Christmas in the Stockyards") stays the place, held to the same words
+            moment_query = str(story.extra.get("image_query") or "")
+            sp = type(sp)(primary=None, mode="beat")
         weather_text = " ".join(str(x) for x in (story.title, story.extra.get("short"), story.extra.get("event"))).lower()
         if story.source_kind == "nws_alert":
             # Nov 28, render 327: a Wind Advisory for 46 counties drew a rain photo from "Rains" County in its headline's
@@ -630,6 +640,9 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
             lib_topics = []
         else:
             lib_topics = topics_for(story.text(), copy.category, scope, title=story.title)
+            if moment_query:
+                own = topics_for(moment_query.lower(), copy.category, scope, title=moment_query)
+                lib_topics = own + [t for t in lib_topics if t not in own]
         from .library import WORK_STAND_INS, names_a_work
         if names_a_work(story.title):
             # Dec 20, render 1096: a named film, series or album takes its own picture, its stage or none; the library's theater

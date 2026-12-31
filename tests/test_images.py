@@ -529,6 +529,40 @@ def test_a_culture_moment_takes_a_picture_of_the_moment_or_none(tmp_path):
     assert story.source_kind == "culture" and "christmas" in story.extra["photo_words"]
 
 
+def test_render_1482_a_greetings_capitals_name_no_one_its_moment_takes_its_beat(settings, tmp_path):
+    """Dec 31, render 1482: the calendar's "Happy New Year Fort Worth 🎆" (New Year's Eve; photo words "fireworks|new year
+    ...") was read as a named subject, "New Year Fort Worth", and the library, whose fireworks topic holds fireworks over North
+    Texas, was never asked: the moment went without a picture all day. A greeting's moment takes the library topics of its own
+    search phrase, held to its photo words; a place the library knows (the Stockyards at Christmas) stays the place."""
+    from datetime import datetime, timezone
+    import ftworthtv.images as images
+    from ftworthtv.images.subject import plan_subject
+    from ftworthtv.models import PostDraft
+    from ftworthtv.sources.calendar import load_moments, moment_story
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+
+    now = datetime(2026, 12, 31, 16, 13, tzinfo=timezone.utc)
+    moments = {m["slug"]: m for m in load_moments(settings)}
+
+    def planned(slug):
+        story = moment_story(moments[slug], now.date(), 0, now, "Fort Worth")
+        story.category = moments[slug].get("category")
+        copy, writer = write_copy(story, settings, now)
+        return story, images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings,
+                                        State(tmp_path / f"{slug}.json"), tmp_path / slug)
+
+    story, nye = planned("nye")
+    assert story.title == "Happy New Year Fort Worth 🎆" and plan_subject(story.title, story.summary, "events").mode == "search"
+    assert nye is not None and nye.provider == "library" and nye.subject == "beat:fireworks", nye
+    assert "fireworks" in str(nye.photo_id) and not any(w in str(nye.photo_id) for w in ("homecoming", "houston")), nye.photo_id
+    for _ in range(10):                                 # every pick is a file of fireworks, never the game or Houston's skyline
+        _, again = planned("nye")
+        assert again.subject == "beat:fireworks" and not any(w in str(again.photo_id) for w in ("homecoming", "houston"))
+    _, stockyards = planned("stockyards-christmas")      # no library file shows the Stockyards at Christmas (render 429)
+    assert stockyards is None or stockyards.provider in ("card", "placeholder"), stockyards
+
+
 def test_an_immigration_story_takes_no_web_photo(settings, now, tmp_path, monkeypatch):
     """Dec 1, render 431: KVUE's "Dallas County Sheriff signs controversial agreement with ICE" drew a Flickr photo of deputies
     at a traffic stop beside a man and a towed car."""
