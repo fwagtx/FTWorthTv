@@ -43,7 +43,7 @@
     "2026-12-28": 16,
     "2026-12-29": 20,
     "2026-12-30": 19,
-    "2026-12-31": 1
+    "2026-12-31": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -459,6 +459,7 @@
       "weather": 1
     },
     "2026-12-31": {
+      "breaking": 1,
       "weather": 1
     }
   },
@@ -671,6 +672,7 @@
       "video": 2
     },
     "2026-12-31": {
+      "rss": 1,
       "video": 1
     }
   },
@@ -890,7 +892,7 @@
       "texas": 1
     },
     "2026-12-31": {
-      "dfw": 1
+      "dfw": 2
     }
   },
   "deferred": {
@@ -1036,7 +1038,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-31T06:27:00-06:00",
+  "last_post_at": "2026-12-31T07:17:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -7285,6 +7287,19 @@
       "title": "North Texas RB White to enter portal, weighing draft",
       "url": "https://www.espn.com/college-football/story/_/id/50903607/north-texas-jahiem-white-transfer-portal-nfl-draft"
     },
+    "b21306ec63e70047": {
+      "at": "2026-12-31T07:17:00-06:00",
+      "category": "breaking",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "496054951",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4795979898752683877",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "11-year-old dies days after Christmas Eve fire killed her two older sisters in Kaufman County",
+      "url": "https://www.cbsnews.com/texas/news/11-year-old-dies-christmas-eve-fire-killed-sisters-kaufman-county-12-30-26/"
+    },
     "b22aace751c7b88f": {
       "at": "2026-12-28T17:26:00-06:00",
       "category": "culture",
@@ -12307,6 +12322,11 @@
       "reason": "not Fort Worth news: a trade outlet's piece on Netflix's box office and the 45-day theatrical window; the photo is a TV remote, not Ted Sara",
       "title": "Netflix’s Ted Sarandos On “Unfilled Demand” Of Cliff Booth & What Streamer Doesn’t Know About The 45-Day Window"
     },
+    "85d387e16292f406": {
+      "at": "2026-12-31T12:32:55.274257+00:00",
+      "reason": "another city's New Year's Eve road closures: the video's description is the Dallas Police Department's (DPD) map of downtown Dallas closures",
+      "title": "North Texas law enforcement prepares to increase patrols as revelers ring in the new year"
+    },
     "87195d5bd1e39005": {
       "at": "2026-12-01T16:46:24.344056+00:00",
       "reason": "not Fort Worth or regional news: a streaming service's bundle update (industry trade), with a generic TV remote",
@@ -13366,6 +13386,11 @@
       "reason": "a player's status for a game already played: WFAA's wire note 'Kyrie Irving out for Mavericks in first game since fracturing thumb' was writ",
       "title": "Kyrie Irving out for Mavericks in first game since fracturing thumb on non-shooting hand"
     },
+    "de8d36641ed84d81": {
+      "at": "2026-12-31T12:32:55.274271+00:00",
+      "reason": "an agency's year-in-review video (Trinity Metro's 2026 recap, 'what a whirlwind year'), not news",
+      "title": "Trinity Metro 2026 Recap"
+    },
     "dee97de2c25f9a04": {
       "at": "2026-12-09T13:50:06.003203+00:00",
       "reason": "repeat: the Dec 4 post 'Applications for Texas' school voucher program open Dec. 8' already told this window; CBS's opening-day 'opens appli",
@@ -13696,7 +13721,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 740,
+  "total_posts": 741,
   "tried": {
     "095b6191e500baa9": {
       "at": "2026-12-30T15:07:17.954960+00:00",
@@ -13712,6 +13737,16 @@
       "at": "2026-12-30T12:42:31.128449+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "See the stories that mattered the most to Texas Tribune readers in 2026"
+    },
+    "2f45cc443ef03310": {
+      "at": "2026-12-31T12:30:31.806877+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "First Command Named a Military Times Best for Vets: Employer for 10th Consecutive Year"
+    },
+    "374349519ccc5c74": {
+      "at": "2026-12-31T12:30:31.806877+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas property tax cap set to expire, potentially leading to higher appraisals in 2027"
     },
     "3b0fefb6984f1a36": {
       "at": "2026-12-30T14:01:04.923881+00:00",
@@ -13792,6 +13827,11 @@
       "at": "2026-12-31T12:13:16.013889+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "Happy New Year Fort Worth 🎆"
+    },
+    "d88e7adf77054af6": {
+      "at": "2026-12-31T12:30:31.806877+00:00",
+      "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
+      "title": "Cowboys WR Pickens fined $100K for violating NFL's media policy"
     },
     "df583f7db8383ccd": {
       "at": "2026-12-30T16:42:44.918591+00:00",
