@@ -8051,6 +8051,32 @@ def same_portal_entry(title: str, summary: str, posted_title: str) -> bool:
     return bool(surnames_a & surnames_b and _portal_teams(title) & _portal_teams(posted_title))
 
 
+# Dec 31, render 1493: WFAA's "Pro Bowl recognizes three Dallas Cowboys stars; Dak Prescott notably absent amid another
+# standout season" went out at 3:16 pm, and the other stations tell the same roster announcement by one player's selection
+# ("Cowboys' CeeDee Lamb earns fifth Pro Bowl selection"): one team, one announcement, too few shared words for a twin. A
+# change to the roster is news of its own (a player added as a replacement, one who withdraws), and so is the game; "Pro Bowl"
+# as a player's description ("former Pro Bowl guard dies", "Pro Bowl linebacker signs") is no selection at all
+SAME_PRO_BOWL_HOURS = 72
+_PRO_BOWL_RE = re.compile(r"\bpro[- ]bowl(?:s|ers?)?\b", re.I)
+_PRO_BOWL_PICK_RE = re.compile(r"\b(?:named|names|selected|selections?|picks?|picked|nods?|rosters?|snub\w*|left off|"
+                               r"recogni[sz]\w*|honou?r(?:s|ed)?|earns?|earned|makes?|made|voted|invit\w*|announc\w*|absent|"
+                               r"omitted|omission|berths?)\b", re.I)
+_PRO_BOWL_NOT_ROSTER_RE = re.compile(r"\b(?:add(?:s|ed|ing)?|replac\w*|withdr[ae]w\w*|withdraws?|pull(?:s|ed|ing)? out|"
+                                     r"opt(?:s|ed|ing)? out|bow(?:s|ed)? out|declin\w*|mvp|wins?|won|beats?|routs?|former|"
+                                     r"ex-|legend\w*|great|dies|died|death|obituary|retir\w*|hall of fame|arrest\w*|charged|"
+                                     r"sign(?:s|ed|ing)?|trade[sd]?|released|waived)\b", re.I)
+
+
+def same_pro_bowl_roster(title: str, summary: str, posted_title: str) -> bool:
+    """One team's Pro Bowl selections told twice (render 1493): both headlines name the Pro Bowl and a selection to it, neither
+    a change to the roster, the game or another kind of story, and the new story's headline or lead names a team the posted
+    headline names."""
+    if not all(_PRO_BOWL_RE.search(t or "") and _PRO_BOWL_PICK_RE.search(t or "") and not _PRO_BOWL_NOT_ROSTER_RE.search(t or "")
+               for t in (title, posted_title)):
+        return False
+    return bool(_named_teams(f"{title} {summary or ''}") & _named_teams(posted_title))
+
+
 # Dec 12, render 796: WFAA's (AP) "Mavs star Kyrie Irving plans to play through fractured thumb on his non-shooting hand, coach
 # says" was drafted half an hour after ESPN's "Mavericks' Irving has thumb fracture, but considered day-to-day" went out (1:26
 # pm): one player's one injury, reported twice. Both headlines name the injury and the same part of the body (a thumb is part of
@@ -12119,6 +12145,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         twin = state.recent_title_like(story.title, now, hours=SAME_ANNIVERSARY_HOURS,
                                        match=lambda x, y: same_anniversary(x, story.summary or "", y))   # render 1331
+        if twin:
+            dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))
+            continue
+        twin = state.recent_title_like(story.title, now, hours=SAME_PRO_BOWL_HOURS,
+                                       match=lambda x, y: same_pro_bowl_roster(x, story.summary or "", y))   # render 1493
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))
             continue

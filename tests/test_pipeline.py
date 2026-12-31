@@ -608,6 +608,48 @@ def test_a_players_portal_entry_told_again_is_held_as_the_same_news(settings, no
                                      for _, why in report.skipped)
 
 
+def test_one_teams_pro_bowl_selections_are_one_story():
+    """Dec 31, render 1493: after WFAA's account of the Cowboys' Pro Bowl selections went out, a station telling the same
+    announcement by one player's selection is the same news; a change to the roster, the game, another team's selections and
+    "Pro Bowl" as a player's description are not."""
+    from ftworthtv.filters import same_pro_bowl_roster
+    posted = "Pro Bowl recognizes three Dallas Cowboys stars; Dak Prescott notably absent amid another standout season"
+    assert same_pro_bowl_roster("Cowboys' CeeDee Lamb earns fifth Pro Bowl selection", "", posted)
+    assert same_pro_bowl_roster("CeeDee Lamb earns fifth Pro Bowl nod", "Dallas Cowboys wide receiver CeeDee Lamb was named "
+                                "to the Pro Bowl for the fifth time on Wednesday.", posted)       # the lead names the team
+    assert same_pro_bowl_roster("3 Dallas Cowboys named to 2027 Pro Bowl roster", "", posted)
+    assert same_pro_bowl_roster("Dak Prescott snubbed again as Cowboys send three to Pro Bowl", "", posted)
+    assert not same_pro_bowl_roster("Dak Prescott added to Pro Bowl roster as injury replacement", "", posted)
+    assert not same_pro_bowl_roster("CeeDee Lamb withdraws from Pro Bowl Games", "", posted)
+    assert not same_pro_bowl_roster("Texans' C.J. Stroud named to Pro Bowl", "", posted)              # another team
+    assert not same_pro_bowl_roster("Former Cowboys Pro Bowl guard dies at 60", "", posted)
+    assert not same_pro_bowl_roster("Cowboys sign Pro Bowl linebacker to one-year deal", "", posted)
+    assert not same_pro_bowl_roster("Cowboys' CeeDee Lamb fined by NFL for taunting", "", posted)
+    assert not same_pro_bowl_roster("Cowboys' Lamb earns Pro Bowl nod", "", "Cowboys' Lamb wins Pro Bowl Games MVP")
+
+
+def test_a_players_pro_bowl_selection_after_the_teams_is_dropped_as_the_same_story(settings, now):
+    """Render 1493 end to end: FOX 4's account of one player's selection, after the team's selections went out."""
+    from datetime import timedelta
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["wfaa"] = {"at": (now - timedelta(minutes=30)).isoformat(), "category": "sports", "scope": "local",
+                                    "title": "Pro Bowl recognizes three Dallas Cowboys stars; Dak Prescott notably absent "
+                                             "amid another standout season"}
+    state.save()
+    settings.max_posts = 1
+    again = Story(id="fox4", source="FOX 4 Dallas-Fort Worth", source_kind="rss",
+                  title="Cowboys' CeeDee Lamb earns fifth Pro Bowl selection",
+                  summary="Dallas Cowboys wide receiver CeeDee Lamb was named to the Pro Bowl for the fifth time in his career.",
+                  url="https://www.fox4news.com/sports/cowboys-ceedee-lamb-pro-bowl-selection",
+                  published=now - timedelta(minutes=10), category_hint="sports", always_relevant=True)
+    report = run(settings, now=now, stories=[again], publisher_name="dryrun")
+    assert not report.drafts and any(why.startswith("same story already posted (another outlet or format): Pro Bowl")
+                                     for _, why in report.dropped)
+
+
 def test_students_arriving_at_a_temporary_campus_is_the_same_move():
     """Dec 1, render 443: WFAA's video "Students arrive at temporary campus while their Fort Worth school undergoes emergency
     repairs" was the South Hi Mount Elementary move a third time."""
