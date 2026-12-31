@@ -43,7 +43,7 @@
     "2026-12-28": 16,
     "2026-12-29": 20,
     "2026-12-30": 19,
-    "2026-12-31": 6
+    "2026-12-31": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -460,7 +460,7 @@
     },
     "2026-12-31": {
       "breaking": 1,
-      "crime": 1,
+      "crime": 2,
       "events": 1,
       "sports": 1,
       "traffic": 1,
@@ -676,7 +676,7 @@
       "video": 2
     },
     "2026-12-31": {
-      "rss": 4,
+      "rss": 5,
       "video": 2
     }
   },
@@ -896,15 +896,25 @@
       "texas": 1
     },
     "2026-12-31": {
-      "dfw": 4,
+      "dfw": 5,
       "local": 2
     }
   },
   "deferred": {
+    "11b862d263c1520c": {
+      "at": "2026-12-31T14:17:37.138898+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Suspect arrested weeks after 18-year-old killed in Dallas event hall shooting"
+    },
     "23e5116906facd82": {
       "at": "2026-12-30T04:54:22.372496+00:00",
       "reason": "daily cap for sports reached",
       "title": "Wyatt Johnston scores twice as Dallas Stars fall to Ottawa Senators"
+    },
+    "2b1dabc17707afeb": {
+      "at": "2026-12-31T14:17:37.138908+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Human remains found near Denton Katy Trail identified, Lake Dallas police say"
     },
     "47c531f2d5027591": {
       "at": "2026-12-29T23:15:18.518529+00:00",
@@ -1043,7 +1053,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-31T08:57:00-06:00",
+  "last_post_at": "2026-12-31T09:22:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3102,6 +3112,19 @@
       "source": "CBS News Texas",
       "title": "First Alert Weather Day issued for Tuesday as severe storms threaten North Texas",
       "url": "https://www.cbsnews.com/texas/news/north-texas-first-alert-weather-day-tuesday-severe-storms-december-2026/"
+    },
+    "3c6e64227d723624": {
+      "at": "2026-12-31T09:22:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "496214514",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7093139680291765152",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "One person dead after late-night shooting at Dallas home",
+      "url": "https://www.fox4news.com/news/one-person-dead-after-late-night-shooting-dallas-home"
     },
     "3c82ba6010b82f05": {
       "at": "2026-12-17T13:58:00-06:00",
@@ -12813,6 +12836,11 @@
       "reason": "photo is Winston-Salem, N.C.'s 100 North Main tower (Commons, matched on the street name), not Fort Worth's North Main or Howdy Honey; the t",
       "title": "Howdy, Fort Worth! Howdy Honey Brings Its Coffee and Bakery Concept to North Main"
     },
+    "a887c05b9313a089": {
+      "at": "2026-12-31T14:17:37.138197+00:00",
+      "reason": "a writer's list of one New Year's resolution for every NFL team (a column, not news); its picture is Allegiant Stadium dressed for Super Bow",
+      "title": "2027 New Year's resolutions for every NFL team: Super Bowl or bust for 49ers, Cowboys need overhaul"
+    },
     "a8f9d1b10e907976": {
       "at": "2026-12-17T13:52:16.227436+00:00",
       "reason": "a re-run, not fresh news: KXAN Austin's copy of the Texas Tribune's story of Dec 15 (19:02 UTC), which this run dropped as older than 14h; a",
@@ -13789,7 +13817,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 745,
+  "total_posts": 746,
   "tried": {
     "095b6191e500baa9": {
       "at": "2026-12-30T15:07:17.954960+00:00",
@@ -13802,7 +13830,7 @@
       "title": "Toddler who couldn't swallow water finds cure thanks to groundbreaking North Texas technology"
     },
     "1ead38a706174f52": {
-      "at": "2026-12-31T12:13:16.013889+00:00",
+      "at": "2026-12-31T14:13:15.693579+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Iowa Hawkeyes arrive in Grapevine ahead of Cotton Bowl matchup against Notre Dame"
     },
@@ -13821,11 +13849,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Texas property tax cap set to expire, potentially leading to higher appraisals in 2027"
     },
-    "3b0fefb6984f1a36": {
-      "at": "2026-12-30T14:01:04.923881+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Casa Cabarets are a trip into magical times"
-    },
     "44c17759683372d0": {
       "at": "2026-12-31T12:13:16.013889+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -13841,13 +13864,8 @@
       "reason": "no picture of the subject that we may use",
       "title": "Sid Miller reflects on nearly 12 years as Texas agriculture commissioner in farewell letter"
     },
-    "5b6e7cc229ea4bae": {
-      "at": "2026-12-30T14:12:49.824814+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Marvel Studios Is Developing a ‘Canon Map’ Database So That MCU Screenwriters Can ‘Pull Up, Access and Reference Anything’ in the Franchise"
-    },
     "674e4ad25e4c87ed": {
-      "at": "2026-12-31T12:13:16.013889+00:00",
+      "at": "2026-12-31T14:13:15.693579+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "How the U.S.-Mexico border looks heading into 2027"
     },
@@ -13865,11 +13883,6 @@
       "at": "2026-12-30T20:12:33.425118+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "GATEWAY FIRST BANK TAPS WELLS FARGO VETERAN BRICE KING TO HELP LEAD GROWTH IN OKLAHOMA AND TEXAS"
-    },
-    "c1033f3c49c616f1": {
-      "at": "2026-12-30T14:12:49.824814+00:00",
-      "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
-      "title": "Texas A&M hiring UConn athletic director Benedict as new AD"
     },
     "c295ece3a0019d4f": {
       "at": "2026-12-30T15:07:17.954960+00:00",
@@ -13892,7 +13905,7 @@
       "title": "North Texas high school marching band in limbo as extreme weather threatens Rose Parade"
     },
     "culture-nye-2026-0": {
-      "at": "2026-12-31T12:13:16.013889+00:00",
+      "at": "2026-12-31T14:13:15.693579+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "Happy New Year Fort Worth 🎆"
     },
