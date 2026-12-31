@@ -1,0 +1,126 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-31T23:07:40.055224+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-164240/02-eyes-from-near-and-far-were-fixed-on-arlington-i/post.jpg",
+    "credit": "Photo: Maria Crane | Fort Worth Report/CatchLight Local/Report for America (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/31/eyes-from-near-and-far-were-fixed-on-arlington-in-2026-heres-what-they-saw/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-164240/02-eyes-from-near-and-far-were-fixed-on-arlington-i/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Eyes from near and far were fixed on Arlington in 2026",
+    "caption": "From the World Cup to a milestone birthday and a school closure, here are five notable events the Arlington Report photographed this year.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/31/eyes-from-near-and-far-were-fixed-on-arlington-in-2026-heres-what-they-saw/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "1f77b39f83774caf",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Eyes from near and far were fixed on Arlington in 2026. Here’s what they saw",
+    "summary": "From the World Cup to a milestone birthday and a school closure, here are five notable events the Arlington Report photographed this year.",
+    "url": "https://fortworthreport.org/2026/12/31/eyes-from-near-and-far-were-fixed-on-arlington-in-2026-heres-what-they-saw/",
+    "published": "2026-12-31T22:15:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/ArlingtonTop5-300x200.gif",
+    "image_credit": "Photo: Maria Crane | Fort Worth Report/CatchLight Local/Report for America",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "News",
+        "#ARLead",
+        "#ArlingtonReport",
+        "Arlington"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_published": "2026-12-31T22:15:00+00:00",
+      "page_caption": "On Oct. 29, Mayor Jim Ross’s State of the City address tied Arlington’s history to a look forward at how it will continue to grow and develop. (Maria Crane | Fort Worth Report/CatchLight Local/Report for America) Credit: (Maria Crane | Fort",
+      "page_credit": "Maria Crane | Fort Worth Report/CatchLight Local/Report for America",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/1029-MC-StateoftheCity-10.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "On Oct. 29, Mayor Jim Ross’s State of the City address tied Arlington’s history to a look forward at how it will continue to grow and develop. (Maria Crane | Fort Worth Report/CatchLight Local/Report for America) Credit: (Maria Crane | Fort Worth Report/CatchLight Local/Report for America)"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/DSC04632-1.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Visitors walk through the Arlington Museum of Art’s ‘Arlington 150: Stories of a Legacy’ exhibit on Nov. 18. (Mica Magday | Arlington Report)"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/DSC07730.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Arlington residents gather downtown around “Touched by Time,” a new Arlington centerpiece installed on Dec. 18. The tower weighs 2.5 tons and is made of 150 glass plates in honor of Arlington’s 150th anniversary. (Mica Magday | Arlington Report) Credit: Mica Magday"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/20260705_MEXvsENG-9.jpg?fit=1707%2C2560&ssl=1",
+          "caption": "Fans cheer during a broadcast of the World Cup Round of 16 match between Mexico and England on July 5 at Texas Live! in Arlington. (Christine Vo | Fort Worth Report) Credit: (Christine Vo | Fort Worth Report)"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/0622-MC-ArgentinaAustriaWC-08.jpg?fit=2560%2C1708&ssl=1",
+          "caption": "Tobias Kotler, 14, has the Argentina flag colors painted on his face outside of Dallas Stadium in Arlington prior to the World Cup group match between Argentina and Austria on June 22. (Maria Crane | Fort Worth Report/CatchLight Local/Report for America) Credit: (Maria Crane | Fort Worth Report/CatchLight Local/Report for America)"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/20260714_AP_SPNvsFRA-2.jpg?fit=2560%2C1706&ssl=1",
+          "caption": "Marlon Vinueza, a fan from Spain, leads cheers during a parade before the World Cup semifinal match between Spain and France on July 14 at Dallas Stadium in Arlington. (Ash Petrie | Fort Worth Report) Credit: (Ash Petrie | Fort Worth Report)"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/20260224_ArlingtonAntiDis-2.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Mayor Jim Ross listens to speakers during an Arlington City Council meeting Feb. 24. Ross said he doesn’t believe the new antidiscrimination ordinance was perfect but reiterated that the board does not have the votes to reinstate the original ordinance. (Christine Vo | Fort Worth Report) Credit: Christine Vo/ Fort Worth Report"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/20260224_ArlingtonAntiDis-1.jpg?fit=2560%2C1708&ssl=1",
+          "caption": "Sharon Herrera, founder of LGBTQ SAVES, wears various Pride patches, stickers and pins before attending the Arlington City Council meeting Feb. 24. (Christine Vo | Fort Worth Report) Credit: Christine Vo/ Fort Worth Report"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/20260224_ArlingtonAntiDis-7.jpg?fit=1570%2C1023&ssl=1",
+          "caption": "Retired pastor David Grable sits during an Arlington City Council meeting Feb. 24. Grable said the new antidiscrimination ordinance is empty, with no meaning or effect that relies on enforcement from an “unreliable government.” (Christine Vo | Fort Worth Report) Credit: Christine Vo/ Fort Worth Report"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/0120-AISDBlantonElementaryspecialmeeting-01.jpg?fit=2560%2C1708&ssl=1",
+          "caption": "Mattia Torres, 11, listens to parents speak during a special Arlington ISD meeting Jan. 20 on closing Blanton Elementary. Torres was a fifth grader at Blanton at the time. (Maria Crane | Fort Worth Report/CatchLight Local/Report for America) Credit: (Maria Crane | Fort Worth Report/CatchLight Local/Report for America)"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/20260114_Parents-Reax-Blanton-11.jpg?fit=2560%2C1708&ssl=1",
+          "caption": "Michael Hill, Arlington ISD chief operations officer, helps parents understand the drafted map during a school closure meeting Jan. 14 at Blanton Elementary School in Arlington. The map highlights which zones will be moved to one of four schools. (Christine Vo | Fort Worth Report) Credit: Christine Vo/ Fort Worth Report"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/20260114_Parents-Reax-Blanton-12.jpg?fit=2560%2C1708&ssl=1",
+          "caption": "Fifth grader Clarissa Rocha, center, points to the drafted map with her classmates Gabriela Mosqueda, right, and Katherine Hernandez during a school closure meeting Jan. 14 at Blanton Elementary School in Arlington. The three have been friends for a few years and hope to stay in contact if they are moved to different schools. (Christine Vo | Fort Worth Report) Credit: Christine Vo/ Fort Worth Report"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/20260315_GrandPrix-5.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Andretti Global driver Kyle Kirkwood turns at The Horseshoe during the Java House Grand Prix of Arlington on March 15. (Christine Vo | Fort Worth Report) Credit: Christine Vo/ Fort Worth Report"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/20260315_GrandPrix-4.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Fans fill up the sold-out grandstands during the Java House Grand Prix of Arlington on March 15. (Christine Vo | Fort Worth Report) Credit: Christine Vo/ Fort Worth Report"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/20260315_GrandPrix-15.jpg?fit=2560%2C1708&ssl=1",
+          "caption": "Andretti Global driver Kyle Kirkwood jumps into his team’s arms after winning the Java House Grand Prix of Arlington on March 15. (Christine Vo | Fort Worth Report) Credit: Christine Vo/ Fort Worth Report"
+        }
+      ]
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.344
+  }
+}

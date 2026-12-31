@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-164240/01-firefighters-battle-large-business-fire-in-south/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-164240/01-firefighters-battle-large-business-fire-in-south/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "breaking",
+    "headline": "Firefighters battle large business fire in southwest Fort Worth",
+    "caption": "Firefighters are battling a large business fire in southwest Fort Worth on Thursday afternoon. The fire broke out in the Bomber Heights neighborhood near Southwest Boulevard and has been burning for at least an hour.\n\nThe Fort Worth Fire Department has called in additional crews to help bring the fire under control. No injuries or evacuations have been reported at this time.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/firefighters-battle-large-business-fire-in-southwest-fort-worth/4123510/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "735791657238c65e",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Firefighters battle large business fire in southwest Fort Worth",
+    "summary": "Firefighters are battling a large business fire in southwest Fort Worth on Thursday afternoon. The fire broke out in the Bomber Heights neighborhood near Southwest Boulevard and has been burning for at least an hour. The Fort Worth Fire Department has called in additional crews to help bring the fire under control. No injuries or evacuations have been reported at this time. The cause of the fire remains unknown. This is a developing story. Check back and refresh for the latest.",
+    "url": "https://www.nbcdfw.com/news/local/firefighters-battle-large-business-fire-in-southwest-fort-worth/4123510/",
+    "published": "2026-12-31T22:20:12+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/fw-commercial-fire.png?fit=1280,720&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local"
+    },
+    "category": "breaking",
+    "relevance": 2,
+    "score": 1.5323
+  }
+}
