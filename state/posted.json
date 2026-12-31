@@ -924,6 +924,11 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas police to release body camera video, provide update on officer shot in ‘ambush'"
     },
+    "44c17759683372d0": {
+      "at": "2026-12-31T17:49:32.554228+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Juvenile arrested for firing BB gun at vehicles on Fort Worth roadway, police say"
+    },
     "47c531f2d5027591": {
       "at": "2026-12-29T23:15:18.518529+00:00",
       "reason": "daily cap for traffic reached",
@@ -933,11 +938,6 @@
       "at": "2026-12-29T23:15:18.518534+00:00",
       "reason": "daily cap for sports reached",
       "title": "Fantasy football Week 17 wide receiver preview: Malik Nabers could break the slate vs. Dallas with Jameis"
-    },
-    "4cdc4d4dde2f65a5": {
-      "at": "2026-12-29T17:40:48.148089+00:00",
-      "reason": "daily cap for other reached",
-      "title": "Sid Miller reflects on nearly 12 years as Texas agriculture commissioner in farewell letter"
     },
     "56dcc23b1e57a4ea": {
       "at": "2026-12-30T17:15:08.003139+00:00",
@@ -949,11 +949,6 @@
       "reason": "daily cap for traffic reached",
       "title": "Fort Worth firefighters respond to about 145 crashes into structures this year | NBC DFW"
     },
-    "74e5e9e8aeaeb707": {
-      "at": "2026-12-29T17:40:48.148097+00:00",
-      "reason": "daily cap for other reached",
-      "title": "Cuban Americans in North Texas celebrate after US air strike"
-    },
     "88849f0c6de491c6": {
       "at": "2026-12-30T14:35:02.497743+00:00",
       "reason": "daily cap for traffic reached",
@@ -964,11 +959,6 @@
       "reason": "daily cap for crime reached",
       "title": "Fort Worth police urge New Year's revelers to avoid celebratory gunfire amid safety warnings"
     },
-    "89a092ff2b4a2ac9": {
-      "at": "2026-12-29T17:40:48.148087+00:00",
-      "reason": "daily cap for other reached",
-      "title": "Texas bass catching program kicks off 41st season Jan. 1"
-    },
     "9ea24d0f4ae7daf9": {
       "at": "2026-12-31T15:21:19.693184+00:00",
       "reason": "daily cap for crime reached",
@@ -978,11 +968,6 @@
       "at": "2026-12-30T00:52:20.692440+00:00",
       "reason": "daily cap for traffic reached",
       "title": "Car crashes into Fort Worth home day after Christmas | NBC DFW"
-    },
-    "b3ee19441ec34432": {
-      "at": "2026-12-29T17:40:48.148095+00:00",
-      "reason": "daily cap for other reached",
-      "title": "Historian from UT-Arlington returned from Cuba days before strike"
     },
     "b503bcde362ed5b9": {
       "at": "2026-12-29T23:15:18.518538+00:00",
@@ -998,11 +983,6 @@
       "at": "2026-12-30T02:53:04.413644+00:00",
       "reason": "daily cap for crime reached",
       "title": "Arrests made after Dallas police officer shot early Tuesday"
-    },
-    "c4fa7667dda8efb7": {
-      "at": "2026-12-29T17:40:48.148082+00:00",
-      "reason": "daily cap for other reached",
-      "title": "Are liquor stores open in Texas on New Year's Eve, New Year's Day?"
     },
     "c603799876ab7644": {
       "at": "2026-12-29T21:17:05.730217+00:00",
@@ -1024,20 +1004,10 @@
       "reason": "daily cap for sports reached",
       "title": "Cooper Flagg drops 39-point triple-double as Mavs beat Heat 115-99"
     },
-    "df583f7db8383ccd": {
-      "at": "2026-12-29T17:40:48.148093+00:00",
-      "reason": "daily cap for other reached",
-      "title": "Lina Sardar Khil vanished from a Texas playground in 2021. Reward for her safe return rises to $290,000"
-    },
     "e185d74dc5f95e3a": {
       "at": "2026-12-30T03:51:31.284195+00:00",
       "reason": "daily cap for sports reached",
       "title": "At 79, Plano's 'Marathon Man' has run more than 800 marathons — and isn't slowing down"
-    },
-    "e2a508c6fba94fa4": {
-      "at": "2026-12-29T17:40:48.148098+00:00",
-      "reason": "daily cap for other reached",
-      "title": "Cuban Americans in North Texas share mixed reactions to U.S. military strike on Cuba"
     },
     "e319d19dc2b06fe5": {
       "at": "2026-12-29T23:56:51.843939+00:00",
@@ -1058,11 +1028,6 @@
       "at": "2026-12-31T15:21:19.693167+00:00",
       "reason": "daily cap for crime reached",
       "title": "Woman shot, killed near southern Dallas golf course, police say"
-    },
-    "f611191b6c7d306c": {
-      "at": "2026-12-29T17:40:48.148091+00:00",
-      "reason": "daily cap for other reached",
-      "title": "16 states are raising their minimum wage in 2027, while Texas remains at $7.25 ... again"
     },
     "ff474f162226cb0f": {
       "at": "2026-12-30T04:54:22.372500+00:00",
@@ -12775,6 +12740,11 @@
       "reason": "photo: the Texas Capitol (topic:capitol, drawn for the trailing 'as Texas lawmakers call for urgent federal action') does not show the screw",
       "title": "Bexar County screwworm cases put ranchers, pet owners on alert as Texas lawmakers call for urgent federal action"
     },
+    "9c95d72cd50bf3cb": {
+      "at": "2026-12-31T17:49:32.553352+00:00",
+      "reason": "brand safety: a former teacher accused of an inappropriate relationship with a student (an educator's sexual misconduct with a student), the",
+      "title": "Former North Texas teacher arrested, accused of having an inappropriate relationship with a student"
+    },
     "9d06654210f15470": {
       "at": "2026-12-10T23:19:40.450898+00:00",
       "reason": "the photo for SMU (entity:smu) was Flickr's \"SMU Kwa Geok Choo law library\", Singapore Management University's law library in Singapore, not",
@@ -13936,6 +13906,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "How the U.S.-Mexico border looks heading into 2027"
     },
+    "6d31a85a527b6857": {
+      "at": "2026-12-31T17:42:26.706082+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "H Mart sets opening date for long-awaited store in Haltom City"
+    },
     "8ee9b6ecf89376c6": {
       "at": "2026-12-31T14:42:31.820197+00:00",
       "reason": "no picture of the subject that we may use",
@@ -13965,6 +13940,11 @@
       "at": "2026-12-31T16:43:52.440284+00:00",
       "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
       "title": "Cowboys WR Pickens fined $100K for violating NFL's media policy"
+    },
+    "f388e1c888e71e6f": {
+      "at": "2026-12-31T17:42:26.706082+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "DART offers free New Year’s Eve rides across North Texas"
     },
     "fd1a2c933ee4cb18": {
       "at": "2026-12-31T13:13:04.046117+00:00",
