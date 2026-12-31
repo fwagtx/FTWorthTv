@@ -43,7 +43,7 @@
     "2026-12-28": 16,
     "2026-12-29": 20,
     "2026-12-30": 19,
-    "2026-12-31": 2
+    "2026-12-31": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -460,6 +460,9 @@
     },
     "2026-12-31": {
       "breaking": 1,
+      "crime": 1,
+      "events": 1,
+      "sports": 1,
       "weather": 1
     }
   },
@@ -672,8 +675,8 @@
       "video": 2
     },
     "2026-12-31": {
-      "rss": 1,
-      "video": 1
+      "rss": 3,
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -892,7 +895,8 @@
       "texas": 1
     },
     "2026-12-31": {
-      "dfw": 2
+      "dfw": 3,
+      "local": 2
     }
   },
   "deferred": {
@@ -1038,7 +1042,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-31T07:17:00-06:00",
+  "last_post_at": "2026-12-31T08:32:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3331,6 +3335,19 @@
       "source": "CBS News Texas",
       "title": "New video shows wanted capital murder suspect allegedly shooting Dallas man in 2023, police say",
       "url": "https://www.cbsnews.com/texas/news/dallas-police-video-capital-murder-suspect-prince-gilbert-wanted-lyrone-moore-shooting/"
+    },
+    "4364fbbe58f6fabe": {
+      "at": "2026-12-31T07:42:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "496077483",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7839190244851563796",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA Sports",
+      "title": "Iowa State rallies in the final two seconds of regulation, then beats No. 10 TCU 84-75 in double OT",
+      "url": "https://www.wfaa.com/article/sports/ncaa/tcu/iowa-state-rallies-in-the-final-two-seconds-of-regulation-then-beats-no-10-tcu-84-75-in-double-ot/616-9b3e0e63-4d26-4162-89a3-96aeb877e9dc"
     },
     "438b23d84354550b": {
       "at": "2026-12-17T11:03:00-06:00",
@@ -6268,6 +6285,20 @@
       "title": "Fort Worth recommends experienced developer for convention center hotel project",
       "url": "https://fortworthreport.org/2026/11/24/fort-worth-recommends-experienced-developer-for-convention-center-hotel-project/"
     },
+    "91c70fed828bfe44": {
+      "at": "2026-12-31T08:32:00-06:00",
+      "category": "events",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "496077673",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2036806907181551351",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "summary": "Storms described as \"life-threatening\" are moving into Southern California, affecting the Keller Timber Creek Marching Band along with thousands of Longhorns fans.",
+      "title": "North Texas band scheduled to perform in Rose Parade waits after event's first-ever postponement",
+      "url": "https://www.youtube.com/watch?v=T1XtQVC8yjU"
+    },
     "927a8c0a283b652f": {
       "at": "2026-12-21T06:54:00-06:00",
       "category": "politics",
@@ -7956,6 +7987,19 @@
       "source": "National Weather Service Fort Worth",
       "title": "Freeze Warning: Montague; Cooke; Young; Jack; Wise; Denton; Stephens; Palo Pinto; Parker; Tarrant; Eastland; Erath; Hood; Somervell; Johnson",
       "url": "https://forecast.weather.gov/MapClick.php?zoneid=TXZ118"
+    },
+    "c080469d512c2656": {
+      "at": "2026-12-31T08:07:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "496077549",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3048294330540248230",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "‘I felt a sharp pain’: Teen arrested after dozens of drivers hit by BB gun fire in North Fort Worth",
+      "url": "https://www.fox4news.com/news/i-felt-sharp-pain-teen-arrested-after-dozens-drivers-hit-bb-gun-fire-fort-worth"
     },
     "c1388db7d6fa5239": {
       "at": "2026-12-07T17:56:00-06:00",
@@ -13721,7 +13765,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 741,
+  "total_posts": 744,
   "tried": {
     "095b6191e500baa9": {
       "at": "2026-12-30T15:07:17.954960+00:00",
@@ -13732,11 +13776,6 @@
       "at": "2026-12-31T12:13:16.013889+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Iowa Hawkeyes arrive in Grapevine ahead of Cotton Bowl matchup against Notre Dame"
-    },
-    "1f6fc0568f6c21c6": {
-      "at": "2026-12-30T12:42:31.128449+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "See the stories that mattered the most to Texas Tribune readers in 2026"
     },
     "2f45cc443ef03310": {
       "at": "2026-12-31T12:30:31.806877+00:00",
@@ -13847,6 +13886,11 @@
       "at": "2026-12-30T16:42:44.918591+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "16 states are raising their minimum wage in 2027, while Texas remains at $7.25 ... again"
+    },
+    "fd2982cbeaf34d05": {
+      "at": "2026-12-31T12:43:27.381021+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "For one North Texas ad writer, the best scripts still start on a typewriter"
     }
   },
   "used_photos": [
