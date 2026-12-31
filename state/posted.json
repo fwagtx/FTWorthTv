@@ -1015,11 +1015,6 @@
       "reason": "daily cap for crime reached",
       "title": "Fort Worth police asking people to enjoy New Year's without gunfire"
     },
-    "e72051afb3528da0": {
-      "at": "2026-12-29T22:49:58.167744+00:00",
-      "reason": "daily cap for other reached",
-      "title": "Lawmakers file slew of data center bills. Two could drive fines, increase water usage transparency"
-    },
     "f194e7b7641d0a90": {
       "at": "2026-12-30T14:35:02.497723+00:00",
       "reason": "daily cap for traffic reached",
@@ -11287,6 +11282,11 @@
       "at": "2026-11-22T17:14:19.269083+00:00",
       "reason": "a national picks column ('upset alert'), with AT&T Stadium for a game in Nashville (rule added)"
     },
+    "1f77b39f83774caf": {
+      "at": "2026-12-31T22:58:34.737365+00:00",
+      "reason": "a year-end photo look-back (five Arlington events the Report photographed in 2026), not news",
+      "title": "Eyes from near and far were fixed on Arlington in 2026. Here’s what they saw"
+    },
     "1f85511983a4c451": {
       "at": "2026-11-25T14:17:32.331283+00:00",
       "reason": "WFAA's Garland shooting from Sunday, drafted on Wednesday: another DFW city's crime days ago, with a one-line caption; rule added",
@@ -12293,6 +12293,11 @@
       "at": "2026-12-05T19:49:12.369912+00:00",
       "reason": "Variety's 'Boost Oscar's Original Song Category': an awards-season forecast, national entertainment and not Fort Worth news; it passed as a ",
       "title": "Taylor Swift, Lady Gaga, Phoebe Bridgers Boost Oscar’s Original Song Category"
+    },
+    "735791657238c65e": {
+      "at": "2026-12-31T22:58:34.737343+00:00",
+      "reason": "same news already posted: another outlet's account of the 4:08 pm three-alarm fire at a pool supply company in southwest Fort Worth",
+      "title": "Firefighters battle large business fire in southwest Fort Worth"
     },
     "73a995216a627ca0": {
       "at": "2026-12-12T00:48:57.999569+00:00",
@@ -13597,6 +13602,11 @@
       "at": "2026-12-03T12:46:55.590378+00:00",
       "reason": "a satellite radar image of Port Arthur (Umbra SAR) stood in for a 1967 message in a bottle found on a Florida beach; a Port Arthur family's ",
       "title": "A couple searches for Port Arthur, Texas, family after finding 1967 message in a bottle in Florida"
+    },
+    "dcb7467811ab2b17": {
+      "at": "2026-12-31T22:58:34.737361+00:00",
+      "reason": "same news already posted: CBS Texas's video of the 4:08 pm southwest Fort Worth business fire (its caption is only a broadcast time slug)",
+      "title": "Large fire breaks out in southwest Fort Worth"
     },
     "dd300947c042a30d": {
       "at": "2026-11-28T17:46:42.812329+00:00",
