@@ -1,0 +1,55 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-091300/01-the-rangers-all-time-single-season-team/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-091300/01-the-rangers-all-time-single-season-team/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "The Rangers' all-time single-season team",
+    "caption": "MLB.com has been compiling each club's best position player and pitching seasons. And now, here's the Rangers' all-time team based on single-season performances.\n\nCatcher: Ivan Rodriguez, 1999 Key stats: .332 BA, .356 OBP, .558 SLG, 116 runs, 35 HR, 113 RBI. Rodriguez won the American League Most Valuable Player Award with the best season of his career.",
+    "first_comment": "Source: Texas Rangers (MLB.com) https://www.mlb.com/rangers/news/rangers-all-time-single-season-team\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Globe Life Field",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "52ed96df3e730ff6",
+    "source": "Texas Rangers (MLB.com)",
+    "source_kind": "rss",
+    "title": "The Rangers' all-time single-season team",
+    "summary": "MLB.com has been compiling each club's best position player and pitching seasons. And now, here's the Rangers' all-time team based on single-season performances. MLB.com has been compiling each club's best position player and pitching seasons. And now, here's the Rangers' all-time team based on single-season performances. Catcher: Ivan Rodriguez , 1999 Key stats: .332 BA, .356 OBP, .558 SLG, 116 runs, 35 HR, 113 RBI. Rodriguez won the American League Most Valuable Player Award with the best season of his career. Defensively, he won his eighth of 13 Gold Glove Awards. This season was as good as it gets for any Major League catcher. First base: Mark Teixeira , 2005 Key stats: .301 BA, .379 OBP, .575 SLG, 112 runs, 43 HR 144 RBI. The Rangers had a great run at first base from 1991 to 2006, with Rafael Palmeiro, Will Clark and Teixeira. Palmeiro and Teixeira’s best years were almost…",
+    "url": "https://www.mlb.com/rangers/news/rangers-all-time-single-season-team",
+    "published": "2026-12-31T14:46:00+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: Texas Rangers (MLB.com)",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "Rangers News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "dfw",
+      "page_published": "2026-12-31T14:46:00+00:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.8971
+  }
+}
