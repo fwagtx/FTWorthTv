@@ -43,7 +43,7 @@
     "2026-12-28": 16,
     "2026-12-29": 20,
     "2026-12-30": 19,
-    "2026-12-31": 7
+    "2026-12-31": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -460,7 +460,7 @@
     },
     "2026-12-31": {
       "breaking": 1,
-      "crime": 2,
+      "crime": 3,
       "events": 1,
       "sports": 1,
       "traffic": 1,
@@ -677,7 +677,8 @@
     },
     "2026-12-31": {
       "rss": 5,
-      "video": 2
+      "video": 2,
+      "wanted": 1
     }
   },
   "daily_by_scope": {
@@ -897,7 +898,7 @@
     },
     "2026-12-31": {
       "dfw": 5,
-      "local": 2
+      "local": 3
     }
   },
   "deferred": {
@@ -1053,7 +1054,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-31T09:22:00-06:00",
+  "last_post_at": "2026-12-31T09:47:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1554,6 +1555,20 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Dallas janitorial company owner accused of bribing city official for Love Field, $35M contracts",
       "url": "https://www.fox4news.com/news/dallas-janitorial-company-owner-accused-bribing-city-official-love-field-35m-contracts"
+    },
+    "0fb1cca27520bb6c": {
+      "at": "2026-12-31T09:47:00-06:00",
+      "category": "crime",
+      "kind": "wanted",
+      "lead": "Arlington police are looking for India Sumblin, wanted for theft.",
+      "mode": "photo",
+      "post_id": "496260860",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3436391502958737795",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Arlington Police Department",
+      "title": "WANTED: India Sumblin",
+      "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
     },
     "0fc4433d764e35c1": {
       "at": "2026-12-03T06:21:00-06:00",
@@ -13817,7 +13832,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 746,
+  "total_posts": 747,
   "tried": {
     "095b6191e500baa9": {
       "at": "2026-12-30T15:07:17.954960+00:00",
@@ -13868,6 +13883,11 @@
       "at": "2026-12-31T14:13:15.693579+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "How the U.S.-Mexico border looks heading into 2027"
+    },
+    "8ee9b6ecf89376c6": {
+      "at": "2026-12-31T14:42:31.820197+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Amber Crum disappeared from Dallas the day after Christmas in 1983. Forty-three years later, she's still missing"
     },
     "a41d32f912c9ac48": {
       "at": "2026-12-30T15:42:30.622157+00:00",
@@ -13935,7 +13955,7 @@
       "title": "Arlington mayor hit with campaign finance, ethics violations"
     },
     "fd2982cbeaf34d05": {
-      "at": "2026-12-31T12:43:27.381021+00:00",
+      "at": "2026-12-31T14:42:31.820197+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "For one North Texas ad writer, the best scripts still start on a typewriter"
     }
