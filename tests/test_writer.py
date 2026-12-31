@@ -117,8 +117,11 @@ def test_topic_image_queries(settings, now):
     from ftworthtv.writer import template_copy
     s = Story(id="p", source="CultureMap", source_kind="rss", title="Fort Worth Parade of Lights 2026: street closures, parking & more", summary="", url="https://x/p", category="events")
     assert template_copy(s, settings, now).image_query == "Fort Worth Parade of Lights"
-    c = Story(id="c", source="NBC 5", source_kind="rss", title="Cowboys trade football for food service in Thanksgiving tradition", summary="", url="https://x/c", category="sports")
+    c = Story(id="c", source="NBC 5", source_kind="rss", title="Cowboys host Eagles at AT&T Stadium on Thanksgiving", summary="", url="https://x/c", category="sports")
     assert template_copy(c, settings, now).image_query == "category:AT&T Stadium"
+    # render 1495: a team story that is no game at its stadium searches no stadium, and no turkey stands in for the players
+    c = Story(id="c", source="NBC 5", source_kind="rss", title="Cowboys trade football for food service in Thanksgiving tradition", summary="", url="https://x/c", category="sports")
+    assert template_copy(c, settings, now).image_query == "football stadium Texas"
 
 
 def test_a_charge_qualifier_is_not_a_second_charge():

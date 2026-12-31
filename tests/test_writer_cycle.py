@@ -21094,3 +21094,33 @@ def test_render_1485_a_headline_whose_subject_is_a_history_is_a_history_feature(
     settings.state_path.parent.mkdir(parents=True, exist_ok=True)
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1] == "a history feature (a headline whose subject is a history), not news", dropped
+
+
+def test_render_1495_a_teams_road_game_or_other_sport_never_searches_its_stadium():
+    """Dec 31, render 1495: TCU Athletics' men's basketball "Preview: at No. 3 Houston" searched "category:Amon G. Carter
+    Stadium" for the school's name, and Commons answered with a view of downtown Fort Worth filed in that category."""
+    from datetime import datetime, timezone
+    from ftworthtv.models import Story
+    from ftworthtv.writer import topic_image_query
+
+    def sports(title, summary, source="WFAA", url="https://www.wfaa.com/article/sports/x"):
+        return Story(id="s", title=title, summary=summary, source=source, url=url, source_kind="rss",
+                     published=datetime(2026, 12, 31, tzinfo=timezone.utc), category="sports")
+
+    preview = sports("Preview: at No. 3 Houston", "FORT WORTH – TCU (12-2) will open its 15th season of Big 12 Conference play "
+                     "at No. 3 Houston (13-1) on Saturday at 7 p.m. on ESPN2.", source="TCU Athletics (men's basketball)",
+                     url="https://gofrogs.com/news/2026/12/31/mens-basketball-preview-at-no-3-houston")
+    assert topic_image_query(preview, "football stadium Texas") == "football stadium Texas"
+    home_hoops = sports("TCU hosts Baylor", "FORT WORTH – The Horned Frogs host Baylor at Schollmaier Arena.",
+                        source="TCU Athletics (men's basketball)", url="https://gofrogs.com/news/2026/12/31/mens-basketball-x")
+    assert "Amon G. Carter" not in topic_image_query(home_hoops, "football stadium Texas")    # a football ground is no court
+    # a game at home keeps its stadium's search
+    assert topic_image_query(sports("Utah visits TCU in home finale", "The Horned Frogs host the Utes on Saturday."),
+                             "football stadium Texas") == "category:Amon G. Carter Stadium"
+    assert topic_image_query(sports("Cowboys host Eagles on Sunday night", "The Cowboys host the Eagles at AT&T Stadium."),
+                             "football stadium Texas") == "category:AT&T Stadium"
+    # a team story that is no game there gets no other beat either: no hockey rink for "Cowboys star", no roast turkey
+    for title in ("Cowboys star CeeDee Lamb frustrated over what he calls constant NFL fines",
+                  "Cowboys seek first winning streak this year in Thanksgiving rematch with Eagles",
+                  "Rangers' Kartye agrees to 4-year extension"):
+        assert topic_image_query(sports(title, ""), "football stadium Texas") == "football stadium Texas", title

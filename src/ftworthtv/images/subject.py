@@ -431,6 +431,19 @@ _OPENERS = frozenset({
     "you", "they", "our", "your", "their", "his", "her"})
 
 
+# the personal pronouns STOP leaves out: a sentence that opens with one names nobody (render 1495)
+_OPENING_PRONOUNS = frozenset({"he", "she", "i", "him", "me"})
+# lowercase abbreviations whose period ends no sentence
+_LOWER_ABBREVIATIONS = frozenset({"vs", "etc", "approx", "est", "ft", "mi", "lb", "lbs", "oz", "no", "nos", "pt", "pts"})
+
+
+def _ends_sentence(token: str) -> bool:
+    """A headline word that ends a sentence with its period: a lowercase word, not an abbreviation ("vs.", "a.m.")."""
+    word = token[:-1]
+    return (token.endswith(".") and token[:1].islower() and len(word) >= 2 and "." not in word
+            and word.lower() not in _LOWER_ABBREVIATIONS)
+
+
 def _sentence_case(tokens: list[str], title: str, body: str) -> tuple[list[str], set[str]]:
     """A Title Case headline rewritten the way the story text writes it: words the text never capitalises are lowered, so
     they end a run. Acronyms, places and library subjects stay ("TCU Falls to Utah" -> "TCU", "Utah"). With no text to go
@@ -603,6 +616,12 @@ def entities(title: str, body: str = "") -> list[str]:
             words_in = _TOKEN.findall(sentence)
             if n and words_in and seg:
                 sentence_starts.add(len(tokens) + len(seg))
+            # Dec 31, render 1495: NBC 5's "Arlington mayor fined $1k by ethics commission. He says it's part of campaign
+            # 'nastiness'" searched "He" and found a Commons portrait of a stranger whose name contains it: a period after a
+            # lowercase word ends a sentence as a question mark does ("No. 3", "St. Louis", "Gov. Abbott", "7 p.m." and "vs."
+            # keep theirs), and the next sentence's first word opens it
+            sentence_starts.update(len(tokens) + len(seg) + k for k in range(1, len(words_in))
+                                   if _ends_sentence(words_in[k - 1]) and words_in[k][:1].isupper())
             seg += words_in
         if seg:
             tokens += seg + ["|"]
@@ -627,7 +646,8 @@ def entities(title: str, body: str = "") -> list[str]:
         # out of _OPENERS)
         if tok == "|" or not _capitalised(tok) or (i == 0 or tokens[i - 1] == "|" or i in sentence_starts) and (
                 _clean(tok).lower() in STOP and not tok.endswith(("'s", "’s"))
-                or tok.endswith(("'s", "’s")) and _clean(tok).lower() in _OPENERS):
+                or tok.endswith(("'s", "’s")) and _clean(tok).lower() in _OPENERS
+                or _clean(tok).lower() in _OPENING_PRONOUNS):     # "... commission. He says": nobody's name (render 1495)
             i += 1
             continue
         run = [tok]

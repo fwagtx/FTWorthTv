@@ -3223,6 +3223,14 @@ TOPIC_IMAGE_QUERIES = [  # first match wins; specific landmarks before generic b
 # the beat searches that are a view of a place (a downtown street, a suburb), not of anything the story is about
 CITY_VIEW_KEYS = {"downtown", "arlington", "haslet", "keller"}
 
+# Dec 31, render 1495: TCU Athletics' "Preview: at No. 3 Houston" (men's basketball, at Houston) searched "category:Amon G.
+# Carter Stadium" for the school's name, and Commons answered with a view of downtown Fort Worth filed in that category. In
+# a sports story a team's name brings its venue's search only as it brings the library's photos of it (library.venue_fits):
+# for a game there, and a football stadium never for another sport (library.another_sport). A venue the headline names is
+# its own search (the "at&t stadium" and "globe life" keys); an arena deal filed as business keeps its arena's
+TEAM_VENUE_KEYS = {"tcu": "tcu-football", "horned frogs": "tcu-football", "cowboys": "att-stadium",
+                   "rangers": "globe-life-field", "mavericks": "aac"}
+
 # a dish is the picture only for a food or business story whose headline names it: "officers stop at Whataburger in New Mexico"
 # is a prisoner's escape, and an Italian restaurant whose menu lists pizza is not a pizza story
 DISH_KEYS = {"pizza", "hamburger", "burger", "whataburger", "donut", "doughnut"}
@@ -3255,12 +3263,14 @@ def topic_image_query(story: Story, default: str) -> str:
     """A search phrase for the story's beat. A holiday named as a date ('Gas prices drop ahead of Thanksgiving') is not
     the subject (Nov 22: the gas story searched 'Thanksgiving dinner table' and found strangers at a family table), and a
     beat search asks for things, not people."""
-    from .images.library import (_DINING_SUBJECT_RE, _FACILITY_SUBJECT_RE, NOT_ARLINGTON_TX_RE, city_view_misfit,
-                                  headline_elsewhere, topic_excluded)
+    from .images.library import (_DINING_SUBJECT_RE, _FACILITY_SUBJECT_RE, FOOTBALL_STADIUM_TOPICS, NOT_ARLINGTON_TX_RE,
+                                  another_sport, city_view_misfit, headline_elsewhere, topic_excluded, venue_fits)
+    from .images.subject import story_sport
     # Dec 27, render 1347: the 52 Faces note's "It is sponsored by Central Market and H-E-B ." gave a parent's profile the
     # search "H-E-B grocery store": the outlet's sponsor line and series note are not the story, and name no beat
     kept = [s for s in re.split(r"(?<=[.!?])\s+", story.summary or "") if s and not is_boilerplate(s)]
-    text = f"{story.title} {' '.join(kept)}".lower()
+    whole = f"{story.title} {' '.join(kept)}"
+    text = whole.lower()
     if _FACILITY_SUBJECT_RE.search(story.title or ""):
         # Nov 30, render 414: "Where to help Tarrant area pets this holiday season" searched "Arlington Texas downtown" (for
         # "Arlington Animal Services" in the lead) and found the Arlington Public Library: a story about animals or a building
@@ -3288,6 +3298,13 @@ def topic_image_query(story: Story, default: str) -> str:
             continue
         if key == "stars" and category != "sports":
             continue                  # Dec 4, render 521: a film's star is not the Dallas Stars' rink
+        venue = TEAM_VENUE_KEYS.get(key)
+        if venue and category == "sports" and (not venue_fits(venue, whole, story.title) or venue in FOOTBALL_STADIUM_TOPICS
+                                               and another_sport(whole, story_sport(story.source, story.url))):
+            # Dec 31, render 1495: a road game, or another sport, is not the team's stadium; and the team is the story's
+            # subject, so no later beat stands in for it either ("Cowboys star CeeDee Lamb" is no hockey rink, and a
+            # Thanksgiving game no roast turkey)
+            return default
         if key in CITY_VIEW_KEYS and city_view_misfit(story.title or "", category, ("downtown",) if key == "downtown" else ()):
             # Dec 6, render 601: NBC 5's "Arlington nursing graduate enters high-demand field as Texas faces shortage" searched
             # "Arlington Texas downtown" for the word "Arlington" and found a 1950s Arlington State College homecoming parade:

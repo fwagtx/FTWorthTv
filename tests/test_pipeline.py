@@ -201,6 +201,8 @@ def test_a_teams_basketball_preview_is_a_text_card_not_its_football_stadium(sett
     report = run(settings, now=now, stories=[story], publisher_name="dryrun")
     assert report.drafts and report.drafts[0].image.provider == "card", (report.drafts and report.drafts[0].image.subject, report.skipped)
     assert "tcu-football" not in str(report.drafts[0].image.subject or "")
+    # render 1495: nor the writer's search for the stadium, which found a view of downtown filed under it
+    assert "Amon G. Carter" not in (report.drafts[0].copy.image_query or "")
 
 
 def test_a_cap_held_draft_is_remembered_for_tomorrow(settings, now):
