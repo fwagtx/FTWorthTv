@@ -20879,3 +20879,31 @@ def test_render_1480_a_bare_super_bowl_is_never_searched():
     plan = plan_subject("Super Bowl LXI will be played in Arlington in 2031", "", "sports")
     assert "Super Bowl LXI" in plan.search_names, plan
 
+
+
+def test_render_1480_a_political_trade_is_not_the_story():
+    """Dec 31, render 1480: WFAA's "For one North Texas ad writer, the best scripts still start on a typewriter" (its feed:
+    "..., an advertising writer and political consultant, cherishes vintage typewriters for their stories and tactile
+    creativity") was filed as politics for "political" alone. A person's trade says who someone is, not what the story is
+    about; a story about an election or a council keeps its own words, and a consultant's arrest is still crime."""
+    from ftworthtv.filters import infer_category
+
+    def desk(title, summary=""):
+        return infer_category(Story(id="x", title=title, url="https://www.wfaa.com/article/news/local/x/287-abc", source="WFAA",
+                                    source_kind="rss", summary=summary))
+
+    lead = ("A North Texas advertising writer and political consultant cherishes vintage typewriters for their stories and "
+            "tactile creativity.")
+    assert desk("For one North Texas ad writer, the best scripts still start on a typewriter", lead) != "politics"
+    assert desk("Fort Worth artist's quilts tell family stories", "A political cartoonist turned quilter shows her work.") != \
+        "politics"
+    # the story's own words still file it
+    assert desk("How two Democrats took Republican-controlled Arlington House seats",
+                "A political science professor said the wins had many factors, from top-of-the-ballot turnout to redistricting.") \
+        == "politics"
+    assert desk("Fort Worth political consultant launches run for city council",
+                "The longtime political consultant filed to run for the District 9 seat on the city council.") == "politics"
+    assert desk("Political consultant arrested on fraud charges in Tarrant County",
+                "Police said the political consultant was arrested Tuesday.") == "crime"
+    # "political" on its own (a political landscape, a governor's political crusade) is still the politics desk's word
+    assert desk("Lawmakers face a new political landscape in Austin") == "politics"

@@ -10413,6 +10413,14 @@ _LOTTERY_GAME_RE = re.compile(r"\b(?:texas lottery|lottery (?:players?|buyers?|r
                               r"commission|games?|drawings?|terminals?|purchases?|ids?)|lotto|powerball|mega millions|"
                               r"scratch[- ]?offs?|scratchers?)\b", re.I)
 _TICKETS_RE = re.compile(r"\btickets?\b", re.I)
+# Dec 31, render 1480: WFAA's "For one North Texas ad writer, the best scripts still start on a typewriter" (its feed: "...,
+# an advertising writer and political consultant, cherishes vintage typewriters for their stories and tactile creativity")
+# was filed as politics for "political" alone and would have taken a politics slot and a politics picture. A person's trade
+# (a political consultant, strategist, scientist, analyst or reporter) says who someone is, not what the story is about:
+# read away for the politics desk alone, so a story about an election, a council or a bill keeps its own words
+_POLITICAL_TRADE_RE = re.compile(r"\bpolitical\s+(?:consultants?|strategists?|scientists?|science|analysts?|commentators?|"
+                                 r"cartoonists?|reporters?|correspondents?|editors?|columnists?|advisers?|advisors?|"
+                                 r"pundits?|operatives?|insiders?|experts?|observers?|historians?|writers?)\b", re.I)
 # Dec 24, render 1231: CultureMap's lead "Ella Langley's Fort Worth-shot music video made headlines" scored a crime word: a
 # place or a word joined to "shot" by a hyphen ("Fort Worth-shot", "locally-shot", "a flu-shot clinic", "a long-shot bid")
 # says where something was filmed or what kind of shot it was, and nobody was shot: read away for the crime desk alone
@@ -11159,6 +11167,8 @@ def infer_category(story: Story) -> str:
             continue
         # fair maps are no fair (render 985): the adjective is read away for the events desk alone
         t, tt = (_NOT_EVENTS_RE.sub(" ", text), _NOT_EVENTS_RE.sub(" ", title)) if cat == "events" else (text, title)
+        if cat == "politics":                  # a political consultant's typewriters are his hobby (render 1480)
+            t, tt = _POLITICAL_TRADE_RE.sub(" ", t), _POLITICAL_TRADE_RE.sub(" ", tt)
         if cat == "events" and _LOTTERY_GAME_RE.search(text):     # a lottery story's tickets are lottery tickets (render 1470)
             t, tt = _TICKETS_RE.sub(" ", t), _TICKETS_RE.sub(" ", tt)
         if cat == "business":                  # a food bank is no bank (render 1089)
