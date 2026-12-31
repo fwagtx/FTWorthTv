@@ -4425,6 +4425,18 @@ _LEAD_INCIDENT_DAY_RE = re.compile(
 _CRIME_NEWS_TITLE_RE = re.compile(r"\b(?:charged?|charges|arrests?|arrested|indicted|sentenced|convicted|pleads?|pleaded|guilty|"
                                   r"identified|named|names|in custody|captured|booked|jailed|dies|died|succumbs?|surrender(?:s|ed)?|"
                                   r"turns? (?:himself|herself|themselves) in)\b", re.I)
+# Dec 31, render 1481: KHOU's cold-case feature on a 2-year-old who "disappeared from Dallas the day after Christmas in 1983.
+# Forty-three years later, she's still missing" waited in the queue as DFW news: a year long gone in the headline dates another
+# city's case as "years ago" does, and so do ten years or more since it ("Forty-three years later"; a five-year anniversary
+# with a mother's appeal went out on Dec 27), unless the headline brings news of it (a charge, an arrest, a name, remains
+# found, the case solved or reopened, a new search or video, a lawsuit, a trial)
+_CASE_YEAR_RE = re.compile(r"\b(?:in|since|from) ((?:19|20)\d\d)\b")
+_YEARS_LATER_RE = re.compile(r"\bdecades (?:later|after|ago)\b", re.I)
+_COLD_CASE_NEWS_RE = re.compile(r"\b(?:solved?|solves|reopen\w*|exhum\w*|dna|breakthrough|lawsuits?|sues|sued|trial|verdict|"
+                                r"hearing|parole|exonerat\w*|freed|pardon\w*|video shows|releases? (?:new )?video|"
+                                r"new (?:search|lead|leads|clue|clues|evidence|details?|information|tips?|video|photos?)|"
+                                r"found (?:alive|safe|dead)|(?:body|bones|skeleton) (?:found|located|recovered))\b|"
+                                r"\bremains\b(?!\s+(?:missing|unsolved|unknown|open|a mystery))", re.I)
 # "6 p.m.", "U.S. 75", "Belmont Ave.": a period inside a time, a highway or a street is no sentence's end
 _LEAD_ABBREVIATION_RE = re.compile(r"\b(?:[ap]\.\s?m|u\.s|st|ave|blvd|dr|rd|hwy|ln|mr|mrs|ms|jr|sr|lt|sgt|det|ofc|no)\.", re.I)
 
@@ -4459,10 +4471,41 @@ def another_citys_old_crime(title: str, now_local, summary: str = "") -> str:
     old = _OLD_CRIME_RE.search(text)
     if old:
         return "a Trackdown cold case" if old.group(0).lower() == "trackdown" else old.group(0).lower()
+    if not (_CRIME_NEWS_TITLE_RE.search(title or "") or _COLD_CASE_NEWS_RE.search(title or "")):
+        year = _CASE_YEAR_RE.search(title or "")
+        if year and int(year.group(1)) < now_local.year:
+            return year.group(1)                    # "... disappeared from Dallas ... in 1983" (render 1481)
+        years = _anniversary_years(title or "")
+        if years >= 10:
+            return f"{years} years ago"             # "Forty-three years later, she's still missing"
+        if _YEARS_LATER_RE.search(title or ""):
+            return "decades ago"
     month = _IN_MONTH_RE.search(text)
     if month and _MONTHS.index(month.group(1).lower()) + 1 != now_local.month:
         return f"in {month.group(1).capitalize()}"
     return ""
+
+
+# Dec 31, render 1481: that KHOU cold case was filed as business, for "outside a Dallas grocery store" in its lead, where the
+# child was last seen. A person who vanished is the crime desk's case, as the Plano police's missing-man appeals are, whatever
+# the place they were last seen; a missing pet is the animals desk's
+_DISAPPEARANCE_RE = re.compile(r"\b(?:disappeared|vanished|went missing|gone missing|reported missing|still missing|"
+                               r"remains? missing|missing since)\b|\bdisappearance\b", re.I)
+_MISSING_PERSON_WORD_RE = re.compile(r"\b(?:she|he|her|his|girl|boy|woman|man|teen(?:ager)?|child|toddler|baby|infant|mother|"
+                                     r"mom|father|dad|daughter|son|sister|brother|wife|husband|student|grandmother|grandfather|"
+                                     r"girls|boys|women|men|teens|children|\d{1,3}-year-old)\b", re.I)
+_MISSING_NAME_RE = re.compile(r"\b[A-Z][a-z]+(?:\s+[A-Z]\.)?\s+[A-Z][a-z]+\s+(?:disappeared|vanished|went missing)\b")
+_MISSING_LEAD_RE = re.compile(r"\b(?:she|he|they)\s+(?:disappeared|vanished|went missing)\b|\blast seen\b", re.I)
+
+
+def disappearance_title(title: str, summary: str = "") -> bool:
+    """A headline about a person who vanished ('... disappeared from Dallas in 1983', 'Fort Worth teen missing since 1984'),
+    by a person's word or name in it or by its lead ('she disappeared from a pickup truck'); never a pet's."""
+    if not _DISAPPEARANCE_RE.search(title or "") or _ANIMAL_TITLE_RE.search(title or ""):
+        return False
+    lead = re.split(r"(?<=[.!?])\s+", (summary or "").strip(), maxsplit=1)[0]
+    return bool(_MISSING_PERSON_WORD_RE.search(title or "") or _MISSING_NAME_RE.search(title or "")
+                or _MISSING_LEAD_RE.search(lead))
 
 
 # Nov 27, render 311: NBC 5's "'Everything is under control' after fire at Aerospace facility: Weatherford fire chief" came
@@ -4999,17 +5042,28 @@ def statewide(story) -> bool:
 def other_metro_slug(story) -> bool:
     """An out-of-market station's link whose slug names another metro ('texas-crime-san-antonio-shooting-...') is that metro's
     story, unless the headline or its first line names one of our places."""
+    return bool(slug_metro(story))
+
+
+# Dec 31, render 1481: KENS 5's "H-E-B Cinema on Will's Plaza returns with 12 free outdoor movies in 2027: See the lineup" waited
+# in the queue as Texas culture news: neither the headline nor the lead names a city, and the link (.../heb-cinema-wills-plaza-
+# returns-free-outdoor-movies-2027-lineup-san-antonio-downtown-...) files it under San Antonio, as the station's link does a crime
+# (render 1355)
+def slug_metro(story) -> str:
+    """The other metro an out-of-market station's link files a story under ('san antonio'), when its headline and first line
+    name none of our places; '' otherwise."""
     src = f"{story.source or ''} {story.url or ''}".lower()
     if not any(st in src for st in OTHER_METRO_STATIONS):
-        return False
+        return ""
     lead = re.split(r"(?<=[.!?])\s+", (story.summary or "").strip(), maxsplit=1)[0]
     if any(w in f"{story.title or ''} {lead}".lower() for w in _OUR_TITLE_PLACES):
-        return False
+        return ""
     segments = [s for s in urlsplit(story.url or "").path.lower().split("/") if s.count("-") >= 3 and re.search(r"[a-z]{3}", s)]
     if not segments:
-        return False
+        return ""
     slug = f"-{max(segments, key=len)}-"
-    return any(f"-{m.replace(' ', '-')}-" in slug for m in OTHER_METROS if m not in ("dallas", "denton", "plano", "frisco", "mckinney"))
+    return next((m for m in OTHER_METROS if m not in ("dallas", "denton", "plano", "frisco", "mckinney")
+                 and f"-{m.replace(' ', '-')}-" in slug), "")
 
 
 _STOP = {"the", "a", "an", "of", "in", "on", "at", "to", "for", "and", "or", "with", "after", "as", "by", "is", "are", "was", "be",
@@ -11235,6 +11289,9 @@ def infer_category(story: Story) -> str:
         best, best_hits = max(rest, key=lambda ch: ch[1]) if rest else ("community", 0)
     if best not in ("crime", "traffic", "breaking", "weather") and death_on_crime_desk(story):
         best, best_hits = "crime", max(best_hits, 1)    # a killing the outlet filed under crime is the crime desk's (render 948)
+    if best in (None, "business", "other", "community", "food", "culture", "events") and story.category_hint != "sports" and \
+            disappearance_title(story.title, story.summary or ""):
+        best, best_hits = "crime", max(best_hits, 1)    # a girl who vanished outside a grocery store, never business (render 1481)
     if story.category_hint == "sports" and feature_link_in_sports_feed(story):
         # a heartwarming feature the sports feed carries for a school's tag (render 1255): the next feature desk its words
         # name, or the community's; neither the feed's hint nor a word in its lead makes a hard-news text card of it
@@ -12240,6 +12297,13 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                     event_held_elsewhere(story.title, story.summary or "") and not statewide(story):
                 # render 886: a relic's "only Texas stop", at a San Antonio mission, is San Antonio's calendar
                 dropped.append((story, "another city's event, not Fort Worth or regional news"))
+                continue
+            if tier[0] == "texas" and cat in ("community", "other", "culture", "events") and slug_metro(story) and \
+                    not statewide(story):
+                # render 1481: a free movie series the station's link files under San Antonio is San Antonio's calendar
+                metro = " ".join(w.capitalize() for w in slug_metro(story).split())
+                dropped.append((story, f"another city's event or feature: the station's link files it under {metro}, "
+                                       "not Fort Worth or regional news"))
                 continue
             if tier[0] == "dfw" and another_citys_house_fire(story.title):
                 dropped.append((story, "another city's house fire"))         # a Dallas family's house fire, everyone out, is Dallas news

@@ -655,9 +655,9 @@ def test_a_texas_wide_story_its_lead_makes_a_crime_meets_the_other_metro_rule(se
     from datetime import timedelta
     from ftworthtv.models import Story
     import ftworthtv.sources.article as article
-    story = Story(id="khou1", source="KHOU 11 Houston", source_kind="rss", url="https://www.khou.com/article/news/local/x/285-1",
-                  published=now - timedelta(hours=1), title="Texas family pleads for answers months after son's disappearance",
-                  summary="A Texas family is asking the public for help.")
+    def story(sid, title):
+        return Story(id=sid, source="KHOU 11 Houston", source_kind="rss", url=f"https://www.khou.com/article/news/local/x/285-{sid}",
+                     published=now - timedelta(hours=1), title=title, summary="A Texas family is asking the public for help.")
 
     def lead(s, min_len=160):
         s.summary = ("HOUSTON — Police say the 19-year-old was shot and killed after leaving a party in southeast Houston in June, and "
@@ -665,9 +665,15 @@ def test_a_texas_wide_story_its_lead_makes_a_crime_meets_the_other_metro_rule(se
         return s
     monkeypatch.setattr(article, "enrich_summary", lead)
     settings.offline = False
-    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    report = run(settings, now=now, stories=[story("khou1", "Texas family pleads for answers months after son never came home")],
+                 publisher_name="dryrun")
     assert not report.drafts
     assert any(s.id == "khou1" and r == "other-metro crime, not statewide" for s, r in report.skipped)
+    # Dec 31, render 1481: a headline about a son's disappearance is the crime desk's on its own, and goes at the filter
+    report = run(settings, now=now, stories=[story("khou2", "Texas family pleads for answers months after son's disappearance")],
+                 publisher_name="dryrun")
+    assert not report.drafts
+    assert any(s.id == "khou2" and r == "other-metro crime, not statewide" for s, r in report.dropped), report.dropped
 
 
 def test_render_1226_another_metros_story_its_lead_makes_a_crime_is_dropped_before_the_crime_cap_holds_it(settings, now, monkeypatch):
@@ -690,7 +696,7 @@ def test_render_1226_another_metros_story_its_lead_makes_a_crime_is_dropped_befo
                      PublishResult(ok=True, publisher="dryrun", post_id=str(i)), now - timedelta(hours=4), day)
     state.save()
     story = Story(id="khou2", source="KHOU 11 Houston", source_kind="rss", url="https://www.khou.com/article/news/local/y/285-2",
-                  published=now - timedelta(hours=1), title="Texas family pleads for answers months after son's disappearance",
+                  published=now - timedelta(hours=1), title="Texas family pleads for answers months after son never came home",
                   summary="A Texas family is asking the public for help.")
 
     def lead(s, min_len=160):

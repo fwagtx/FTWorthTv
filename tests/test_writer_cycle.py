@@ -20907,3 +20907,90 @@ def test_render_1480_a_political_trade_is_not_the_story():
                 "Police said the political consultant was arrested Tuesday.") == "crime"
     # "political" on its own (a political landscape, a governor's political crusade) is still the politics desk's word
     assert desk("Lawmakers face a new political landscape in Austin") == "politics"
+
+
+def test_render_1481_another_citys_decades_old_disappearance_is_its_cold_case(settings):
+    """Dec 31, render 1481: KHOU's cold-case feature on a 2-year-old who "disappeared from Dallas the day after Christmas in
+    1983. Forty-three years later, she's still missing" was filed as business, for "outside a Dallas grocery store" in its
+    lead, and waited in the queue as DFW news. A person who vanished is the crime desk's case, and another DFW city's case from
+    1983 with nothing new in it is that city's cold case (render 263); a five-year anniversary with a mother's appeal went out
+    on Dec 27 and still may, and so does news of an old case (an arrest, remains found, a new search, a video)."""
+    from ftworthtv.filters import another_citys_old_crime, disappearance_title, filter_stories, infer_category
+    from ftworthtv.state import State
+
+    now = datetime(2026, 12, 31, 14, 42, tzinfo=timezone.utc)                    # 8:42 am Central
+    local = now.astimezone(settings.tz)
+    title = ("A 2-year-old girl disappeared from Dallas the day after Christmas in 1983. Forty-three years later, she's still "
+             "missing")
+    lead = ("The girl was 2 when she disappeared from a pickup truck outside a Dallas grocery store. She would now be 45 years "
+            "old.")
+    url = "https://www.khou.com/article/news/local/texas-missing/girl-missing-dallas-1983/285-5cd447cc-e05d-4d52-9d3f-25bf857465fa"
+
+    def desk(title, summary="", source="KHOU 11 Houston", url=url):
+        return infer_category(Story(id="x", title=title, url=url, source=source, source_kind="rss", summary=summary))
+
+    assert desk(title, lead) == "crime"                                          # never business for the grocery store
+    assert desk("What happened to a Fort Worth teen missing since 1984?") == "crime"
+    assert desk("Amber Alert issued for missing 3-year-old girl from Pilot Point", "", "NBC 5 DFW",
+                "https://www.nbcdfw.com/news/local/amber-alert-pilot-point/1") == "breaking"   # an alert stays breaking news
+    assert disappearance_title("Her disappearance still haunts a Fort Worth family")
+    assert not disappearance_title("Family dog vanished from Dallas yard on Christmas")                   # a pet's
+    assert not disappearance_title("Thousands of jobs vanished from North Texas in 2025, report says")    # no person
+    assert not disappearance_title("How a season without their 'admiral' showed the Rockets what they were missing")
+
+    assert another_citys_old_crime(title, local, lead) == "1983"
+    assert another_citys_old_crime("Forty-three years later, a Dallas girl's disappearance is still a mystery", local) == \
+        "43 years ago"
+    # an anniversary account (posted Dec 27) and news of an old case still pass
+    assert another_citys_old_crime("Five years after deadly Garland shooting, a mother still waits for justice", local) == ""
+    assert another_citys_old_crime("Man arrested in 1983 disappearance of Dallas girl", local) == ""
+    assert another_citys_old_crime("Remains found in 1983 disappearance of Dallas girl", local) == ""
+    assert another_citys_old_crime("A Dallas woman disappeared in 1991. A new search brings renewed attention to her case",
+                                   local) == ""
+    assert another_citys_old_crime("New video shows wanted suspect shooting Dallas man in 2023, police say", local) == ""
+    assert another_citys_old_crime("A Fort Worth girl disappeared in 1983. Her family still searches", local) == ""   # ours
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    story = Story(id="8ee9b6ecf89376c6", source="KHOU 11 Houston", source_kind="rss", title=title, summary=lead, url=url,
+                  weight=0.6, published=now - timedelta(minutes=6),
+                  extra={"feed_title": "KHOU", "national": False, "feed_tags": ["texas-missing", "local"]})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    assert not kept and why.get("8ee9b6ecf89376c6") == "another city's crime from 1983", why
+
+
+def test_render_1481_a_feature_another_stations_link_files_under_its_city(settings):
+    """Dec 31, render 1481: KENS 5's "H-E-B Cinema on Will's Plaza returns with 12 free outdoor movies in 2027: See the lineup"
+    waited in the queue as Texas culture news: neither its headline nor its lead names a city, and only its link
+    (.../heb-cinema-wills-plaza-returns-free-outdoor-movies-2027-lineup-san-antonio-downtown-...) files it under San Antonio, as
+    the station's link did a crime (render 1355). A headline that names one of our places keeps the story ours, and a DFW
+    station's link names no other metro's calendar."""
+    from ftworthtv.filters import filter_stories, other_metro_slug, slug_metro
+    from ftworthtv.state import State
+
+    now = datetime(2026, 12, 31, 14, 42, tzinfo=timezone.utc)
+    url = ("https://www.kens5.com/article/news/local/heb-cinema-wills-plaza-returns-free-outdoor-movies-2027-lineup-san-antonio-"
+           "downtown-entertainment-screenings-selena/273-c1e787b9-efd3-44b6-ae4d-b69bef9c1913")
+    title = "H-E-B Cinema on Will\u2019s Plaza returns with 12 free outdoor movies in 2027: See the lineup"
+    lead = ("From \"Selena\" and \"Twilight\" to beloved '80s favorites and classic Hollywood musicals, the free monthly movie "
+            "series features 12 films.")
+
+    def story(title, url=url, source="KENS 5 San Antonio", summary=lead, sid="851b019903eeb095"):
+        return Story(id=sid, source=source, source_kind="rss", title=title, summary=summary, url=url, weight=0.6,
+                     published=now - timedelta(minutes=2),
+                     extra={"feed_title": "KENS", "national": False,
+                            "feed_tags": ["local", "news", "events", "entertainment", "community", "family", "features"]})
+
+    assert slug_metro(story(title)) == "san antonio"
+    assert slug_metro(story("Fort Worth's Sundance Square brings back free outdoor movies in 2027")) == ""   # ours
+    assert slug_metro(story(title, url="https://www.wfaa.com/article/news/local/outdoor-movies-2027-san-antonio-downtown/287-1",
+                            source="WFAA")) == ""                                                         # a DFW station
+    assert other_metro_slug(story("Texas Rangers investigating a shooting between police, man with pickaxe in Fair Oaks Ranch",
+                                  url="https://www.kens5.com/article/news/crime/texas-crime-san-antonio-shooting-police-man-"
+                                      "pickaxe-fair-oaks-ranch/273-0000"))                                # render 1355
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    kept, dropped = filter_stories([story(title)], settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    assert not kept and why.get("851b019903eeb095") == ("another city's event or feature: the station's link files it under "
+                                                        "San Antonio, not Fort Worth or regional news"), why
