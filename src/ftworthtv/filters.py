@@ -1315,6 +1315,14 @@ _COLUMN_ROUNDUP_RE = re.compile(
                          # (power rankings, picks columns). A hospital's patients' Christmas wish lists name no league or team
                          r"\b(?:nfl|nba|mlb|nhl|nwsl|mls|wnba|college football|cfp|playoffs?|league|teams)\b[^.]{0,60}?\bwish ?lists?\b|"
                          r"\bwish ?lists?\b[^.]{0,40}?\b(?:nfl|nba|mlb|nhl|nwsl|mls|wnba|teams|league)\b|"
+                         # Dec 31, render 1480: CBS Sports' "2027 New Year's resolutions for every NFL team: Super Bowl or bust for
+                         # 49ers, Cowboys need overhaul" ("Here is one New Year's resolution for every NFL team") reached the writer
+                         # as Cowboys news: a league's or its teams' New Year's resolutions are a writer's list of what each team
+                         # should want, as their wish lists are. A gym's resolution crowds and league owners' resolutions stay
+                         r"\b(?:nfl|nba|mlb|nhl|nwsl|mls|wnba|college football|cfp|league|teams?|franchises?)\b[^.]{0,60}?"
+                         r"\bnew\s+year(?:'|’)?s?(?:'|’)?\s+resolutions?\b|"
+                         r"\bnew\s+year(?:'|’)?s?(?:'|’)?\s+resolutions?\b[^.]{0,40}?\b(?:nfl|nba|mlb|nhl|nwsl|mls|wnba|teams?|"
+                         r"franchises?|league)\b|"
                          # Nov 26, render 264: the Arlington Report's weekly "Out and About in Arlington: ..." events column
                          r"^out and about\b|^weekend worthy\b|"
                          # Dec 9, render 692: the City of Arlington's weekly "Free & Fun Events in Arlington: December 10 - 16,

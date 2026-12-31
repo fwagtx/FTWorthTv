@@ -20813,3 +20813,69 @@ def test_render_1479_a_companys_award_release_never_drafts(settings):
     why = {s.id: r for s, r in dropped}
     assert not kept and why.get("2f45cc443ef03310") == ("a company's release on its own award, with its tally of years and its "
                                                         "commitment (reads like an ad), not news"), why
+
+
+def test_render_1480_a_leagues_new_years_resolutions_never_draft(settings):
+    """Dec 31, render 1480: CBS Sports' "2027 New Year's resolutions for every NFL team: Super Bowl or bust for 49ers, Cowboys
+    need overhaul" ("Here is one New Year's resolution for every NFL team as 2027 ...") reached the writer as Cowboys news: a
+    league's or its teams' New Year's resolutions are a writer's list of what each team should want, as their wish lists are.
+    A gym's resolution crowds and league owners voting on a resolution stay."""
+    from ftworthtv.filters import filter_stories, roundup_column
+    from ftworthtv.state import State
+
+    thu = datetime(2026, 12, 31, 14, 13, tzinfo=timezone.utc)
+    title = "2027 New Year's resolutions for every NFL team: Super Bowl or bust for 49ers, Cowboys need overhaul"
+    assert roundup_column(title)
+    assert roundup_column("Every NBA team's New Year's resolution for 2027")
+    assert roundup_column("New Years resolutions for all 32 NFL teams")
+    assert roundup_column("New Year’s resolutions for every Big 12 team")
+    # a gym's crowds, league owners' vote and a council's resolution are news or features of their own
+    assert not roundup_column("Fort Worth gyms brace for New Year's resolution crowds")
+    assert not roundup_column("NFL owners approve resolution to expand the playoffs")
+    assert not roundup_column("Fort Worth council passes resolution supporting Little League field upgrades")
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    lead = ("The biggest goal for all 32 franchises as they flip the calendar. Here is one New Year's resolution for every NFL "
+            "team as 2027 begins.")
+    story = Story(id="a887c05b9313a089", source="CBS Sports", source_kind="rss", category="sports", title=title, summary=lead,
+                  url="https://www.cbssports.com/nfl/news/2027-new-years-resolutions-nfl-team-super-bowl-49ers-cowboys/",
+                  published=thu - timedelta(hours=1, minutes=27), extra={"scope": "local"})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), thu)
+    why = {s.id: r for s, r in dropped}
+    assert not kept and why.get("a887c05b9313a089") == "a roundup column (winners and losers, takeaways), not news", why
+
+
+def test_render_1480_a_bare_super_bowl_is_never_searched():
+    """Dec 31, render 1480: the same list searched "Super Bowl" and drew Commons' Allegiant Stadium in Las Vegas dressed for
+    Super Bowl LVIII (2024). The Super Bowl without its number is every year's game, in another city with other teams, and a
+    headline that names it as a goal ("or bust", "favorites", "hopes", "road to the") is about a team. A numbered game is that
+    one game and stays; a team the name swallowed is the team; the day of the game is no subject."""
+    from ftworthtv.images.subject import plan_subject
+
+    plan = plan_subject("2027 New Year's resolutions for every NFL team: Super Bowl or bust for 49ers, Cowboys need overhaul",
+                        "The biggest goal for all 32 franchises as they flip the calendar.", "sports")
+    assert "Super Bowl" not in plan.search_names and plan.primary != "Super Bowl", plan
+    plan = plan_subject("Cowboys' Super Bowl hopes fade after loss to Eagles", "", "sports")
+    assert "Cowboys" in plan.search_names and not any("Super Bowl" in n for n in plan.search_names), plan
+    plan = plan_subject("Road to the Super Bowl: Cowboys clinch playoff berth", "", "sports")
+    assert plan.search_names == ["Cowboys"], plan
+    plan = plan_subject("Chiefs are the Super Bowl favorites after win", "", "sports")
+    assert not plan.search_names and plan.mode == "beat", plan
+    plan = plan_subject("Bad Bunny named Super Bowl halftime show performer", "", "culture")
+    assert plan.search_names == ["Bad Bunny"], plan
+    plan = plan_subject("Fort Worth bars get ready for Super Bowl Sunday crowds", "", "food")
+    assert not any("Sunday" in e or "Super Bowl" in e for e in plan.entities), plan
+    # what the game's name swallowed: a hyphenated "-winning" goes with it, a team or person before it is the subject
+    plan = plan_subject("Super Bowl-winning quarterback Phil Simms previews inspirational sports drama", "", "culture")
+    assert plan.search_names == ["Phil Simms"], plan
+    plan = plan_subject("Jay-Z Super Bowl Halftime Performance Teased in New Trailer", "", "culture")
+    assert plan.search_names == ["Jay-Z"], plan
+    # once the game is no subject, a sentence's "Let's" or "That's" must not become one; a name's possessive stays
+    plan = plan_subject("What are the best catches in Super Bowl history? Let's rank the top 10", "", "sports")
+    assert not plan.search_names, plan
+    assert plan_subject("That's a wrap: TCU wins the bowl", "", "sports").search_names == ["TCU"]
+    assert plan_subject("Abbott's pardons draw criticism", "", "politics").search_names == ["Abbott"]
+    # a numbered game is that one game
+    plan = plan_subject("Super Bowl LXI will be played in Arlington in 2031", "", "sports")
+    assert "Super Bowl LXI" in plan.search_names, plan
+

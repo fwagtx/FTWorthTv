@@ -622,7 +622,12 @@ def entities(title: str, body: str = "") -> list[str]:
     i = 0
     while i < len(tokens):
         tok = tokens[i]
-        if tok == "|" or not _capitalised(tok) or _clean(tok).lower() in STOP and (i == 0 or tokens[i - 1] == "|" or i in sentence_starts) and not tok.endswith(("'s", "’s")):
+        # Dec 31, render 1480: "... in Super Bowl history? Let's rank the top 10" searched "Let" once the Super Bowl was no
+        # subject: a sentence's "Let's" or "That's" is a contraction, never a name's possessive (names that are words stay
+        # out of _OPENERS)
+        if tok == "|" or not _capitalised(tok) or (i == 0 or tokens[i - 1] == "|" or i in sentence_starts) and (
+                _clean(tok).lower() in STOP and not tok.endswith(("'s", "’s"))
+                or tok.endswith(("'s", "’s")) and _clean(tok).lower() in _OPENERS):
             i += 1
             continue
         run = [tok]
@@ -2269,6 +2274,9 @@ def wants_recent_picture(title: str, category: str, kind: str = "") -> bool:
 _WEEKDAY_TAIL_RE = re.compile(r"(?:\s+(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Tonight|Today))+$")
 _COMPETITION_RE = re.compile(r"\b(?:cup|championship(?: game)?|tournament|playoffs?|cfp|college football playoff|final four|"
                              r"group stage|knockout|title game|conference title|bowl game)\b", re.I)
+# Dec 31, render 1480: the Super Bowl without its number (or year) is every year's game, in another city with other teams;
+# "Super Bowl-winning" is that game too
+_BARE_SUPER_BOWL_RE = re.compile(r"\s*\bsuper\s+bowl\b(?!\s+(?:[lxvi]+|\d{1,3}|(?:19|20)\d\d)\b)(?:-[a-z]+)?\s*", re.I)
 _LOCAL_LEAD_RE = re.compile(r"(?:the\s+)?(?:dallas\s+|texas\s+|fort worth\s+)?(?:cowboys|mavericks|mavs|stars|rangers|wings|fc dallas|"
                             r"tcu|horned frogs|frogs)\b", re.I)
 _VISIT_RE = re.compile(r"\b(?:visit|visits|visiting|travel to|travels to|head to|heads to)\s+(?:the\s+)?"
@@ -2535,6 +2543,32 @@ def plan_subject(title: str, body: str = "", category: str = "") -> "SubjectPlan
                 plan.primary = plan.entities[0] if plan.entities else None
             if plan.mode in ("search", "entity") and not plan.search_names and not plan.entity_topics:
                 plan.mode = "institution" if plan.fallback_topics else "beat"
+    bowls = [e for e in plan.entities if _BARE_SUPER_BOWL_RE.search(e)]
+    if bowls:
+        # Dec 31, render 1480: CBS Sports' "2027 New Year's resolutions for every NFL team: Super Bowl or bust for 49ers, Cowboys
+        # need overhaul" searched "Super Bowl" and drew Commons' Allegiant Stadium in Las Vegas dressed for Super Bowl LVIII
+        # (2024). The Super Bowl without its number is every year's game, played in another city by other teams, and a headline
+        # that names it as a goal ("or bust", "favorites", "hopes", "road to the") is about a team: it is never searched. A
+        # numbered game ("Super Bowl LXI") is that one game and stays. A team or person the name swallowed ("Cowboys Super Bowl",
+        # "Jay-Z Super Bowl Halftime Performance") is the subject and what follows only describes the game; with nothing before
+        # it, what follows stays ("Super Bowl MVP Patrick Mahomes"), and the day of the game ("Super Bowl Sunday") is no subject
+        def _unbowled(name: str) -> str:
+            if name not in bowls:
+                return name
+            before, after = _BARE_SUPER_BOWL_RE.split(name, maxsplit=1)     # the name matched: always two parts
+            rest = before.strip(" -–—'’,:;") or after.strip(" -–—'’,:;")
+            return _WEEKDAY_TAIL_RE.sub("", " " + rest).strip() if rest[:1].isalnum() else ""
+        kept: list[str] = []
+        for e in plan.entities:
+            rest = _unbowled(e)
+            if rest and rest not in kept:
+                kept.append(rest)
+        plan.entities = kept
+        if plan.primary in bowls:
+            rest = _unbowled(plan.primary)
+            plan.primary = rest if rest in kept else next((e for e in kept if not _is_place(e)), None)
+        if plan.mode == "search" and not plan.search_names:
+            plan.mode = "beat"
     where = [e for e in plan.entities if not _is_place(e) and only_where(e, title, plan.entities)]
     if where:
         # Dec 20, render 1075: "... museum award in Paris" searched "Paris" once the museum had no picture (only_where)
