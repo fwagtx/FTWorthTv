@@ -1320,6 +1320,56 @@ def test_render_1080_an_announced_weekday_that_has_passed_is_gone(settings, tmp_
     assert not any("has passed" in why for _, why in dropped), dropped
 
 
+def test_render_1483_a_headline_announcement_takes_the_day_its_lead_sets(settings, tmp_path):
+    """Dec 31, render 1483: NBC 5's "Dallas police to release body camera video, provide update on officer shot in 'ambush'"
+    ("Dallas police will hold a news conference Thursday morning to provide an update ...") was held by that day's crime cap
+    for the next morning, when it would have announced Thursday's news conference on Friday: the rule read a weekday in the
+    headline only."""
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+
+    from ftworthtv.filters import passed_announced_day
+
+    tz = ZoneInfo("America/Chicago")
+    title = "Dallas police to release body camera video, provide update on officer shot in 'ambush'"
+    lead = ("Dallas police will hold a news conference Thursday morning to provide an update on the shooting of an officer in "
+            "what the police chief described as an \u201cambush\u201d earlier this week. The news conference is scheduled for 10 a.m. "
+            "at police headquarters, where police will show body camera footage of the Dec. 29 shooting.")
+    thursday = datetime(2026, 12, 31, 14, 43, tzinfo=timezone.utc)          # 8:43 am Central, the day of the news conference
+    friday = datetime(2027, 1, 1, 6, 11, tzinfo=tz)
+    assert passed_announced_day(title, thursday, friday, lead) == "Thursday"
+    assert passed_announced_day(title, thursday, datetime(2026, 12, 31, 16, 0, tzinfo=tz), lead) == ""   # that day it stands
+    assert passed_announced_day(title, thursday, friday) == ""                # the headline alone names no day
+    fox = ("Dallas police leaders will hold a news conference Thursday at 10 a.m. to release body-worn camera footage from a "
+           "Dallas ambush shooting that wounded an officer. Two juvenile suspects are in custody.")
+    assert passed_announced_day("Dallas police to release body camera video from ambush shooting that wounded officer",
+                                thursday, friday, fox) == "Thursday"
+    # Wednesday evening's "Thursday" is the next day, gone by Friday; a lead's "this morning" is the day the story came out
+    wednesday = datetime(2026, 12, 31, 2, 30, tzinfo=timezone.utc)
+    assert passed_announced_day(title, wednesday, friday, lead) == "Thursday"
+    assert passed_announced_day(title, wednesday, datetime(2026, 12, 31, 9, 0, tzinfo=tz), lead) == ""
+    assert passed_announced_day("Fort Worth police to give update on officer shooting", thursday, friday,
+                                "Fort Worth police will hold a news conference this morning to share what they know.") == "Thursday"
+    # a headline that reports what happened, a lead that sets next week's day and a day the lead's second sentence names stay
+    assert passed_announced_day("Dallas police release body camera video from ambush shooting", thursday, friday, fox) == ""
+    assert passed_announced_day(title, thursday, friday, "Dallas police will hold a news conference next Thursday.") == ""
+    assert passed_announced_day(title, thursday, friday,
+                                "An officer was shot early Tuesday in northeast Dallas. Police will hold a news conference "
+                                "Thursday.") == ""
+    # a headline that sets its own day keeps it: Thursday's "Saturday" has not come by Friday
+    assert passed_announced_day("Governor to sign flood bill Saturday", thursday, friday,
+                                "The governor will sign the bill Thursday, his office said.") == ""
+    assert passed_announced_day("Governor to sign flood bill Saturday", thursday, datetime(2027, 1, 3, 9, 0, tzinfo=tz)) == "Saturday"
+
+    story = Story(id="bc", source="NBC 5 DFW", source_kind="rss", title=title, summary=lead,
+                  url="https://www.nbcdfw.com/news/local/dallas-police-to-release-body-camera-video/4123401/", published=thursday)
+    kept, dropped = filter_stories([story], settings, State(tmp_path / "s.json"), friday.astimezone(timezone.utc))
+    assert not kept and "Thursday" in dropped[0][1] and "has passed" in dropped[0][1], dropped
+    kept, dropped = filter_stories([story], settings, State(tmp_path / "s2.json"),
+                                   datetime(2026, 12, 31, 16, 0, tzinfo=timezone.utc))
+    assert not any("has passed" in why for _, why in dropped), dropped
+
+
 def test_render_1089_a_banks_chief_is_business_and_a_food_bank_is_no_bank():
     """Dec 20, render 1089: the Fort Worth Report's "JPMorgan CEO bullish on Fort Worth, Texas with growing presence" was filed
     as culture for the "Cultural District" its offices will be in: no business word came in its first 900 characters."""

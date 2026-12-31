@@ -1995,10 +1995,16 @@ _COMING_UP_RE = re.compile(r"\b(?:this weekend|next week|to attend|happening|upc
 # run, whose caption check skipped it each time. A headline that opens on a ranked list of the year's stories and names their
 # beat or city between the rank and the noun ("top Fort Worth arts stories", "biggest North Texas sports moments") is the same
 # look back, and so is a lead that looks back at the year's most-read or top stories. A list of what is to come is not
+# Dec 31, render 1483: CultureMap's "The 15 most delectable dining stories Fort Worth savored in 2026" passed this rule, which
+# knew a rank word ("top", "best", "most-read") before the year's stories but not a counted superlative, and reached the
+# writer, whose caption check skipped it: "The 15 most delectable", "10 most memorable" rank the year's stories too. "The 10
+# most anticipated events of 2027" looks ahead and is not
+_YEAR_LIST_COUNT = r"\d{1,2}|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|twenty-five|fifty"
 _RANKED_YEAR_LIST_RE = re.compile(
-    r"^\W*(?:the\s+)?(?:(?:\d{1,2}|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|twenty-five|fifty)\s+)?"
-    r"(?:top|best|biggest|most[- ](?:read|popular|viewed)|defining|memorable|notable|noteworthy|unforgettable)\s+(?:\d{1,2}\s+)?"
-    r"(?:[\w'’&.-]+\s+){0,4}?(?:stories|photos|pictures|images|videos|moments|events|headlines)\b"
+    rf"^\W*(?:the\s+)?(?:(?:(?:{_YEAR_LIST_COUNT})\s+)?"
+    r"(?:top|best|biggest|most[- ](?:read|popular|viewed)|defining|memorable|notable|noteworthy|unforgettable)|"
+    rf"(?:{_YEAR_LIST_COUNT})\s+most[\s-]+(?!(?:anticipated|awaited|expected|likely|wanted)\b)[a-z]+(?:-[a-z]+){{0,2}})\s+"
+    r"(?:\d{1,2}\s+)?(?:[\w'’&.-]+\s+){0,4}?(?:stories|photos|pictures|images|videos|moments|events|headlines)\b"
     r"[^.:;!?]{0,60}?\b(?:of|in|from|during)\s+(?:the\s+year\b|20\d\d\b)", re.I)
 _FORWARD_LIST_RE = re.compile(r"\b(?:to watch|to expect|ahead|upcoming|coming|next year|preview|predictions?|will)\b", re.I)
 _LOOKBACK_LEAD_RE = re.compile(
@@ -2095,8 +2101,9 @@ _READERS_INTEREST_RE = re.compile(
 # ("/news/society/most-popular-stories-2026-galas/"): an address that files a piece as a year's most popular, most read or
 # top stories is the outlet's year-end list, as the same words in a headline are. An address for the stories to watch in 2027
 # looks ahead and is not
+# (Dec 31, render 1483: or with the beat between, "/news/restaurants-bars/most-popular-restaurant-stories-2026/")
 _YEAR_LIST_SLUG_RE = re.compile(r"(?:^|[-_])(?:most[-_](?:popular|read|viewed|shared|clicked)|top|best|biggest)[-_]"
-                                r"(?:stories|articles|reads|headlines|posts|news)(?:[-_]|$)")
+                                r"(?:[a-z]+[-_]){0,2}?(?:stories|articles|reads|headlines|posts|news)(?:[-_]|$)")
 _SLUG_YEAR_RE = re.compile(r"(?:^|[-_])20\d\d(?:[-_]|$)")
 
 
@@ -12022,7 +12029,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if past_forecast_page(story.url, story.title, now.astimezone(settings.tz)):
             dropped.append((story, "a forecast page dated for a day that has passed"))   # CBS's Dec 2 page, read on Dec 3
             continue
-        gone = "" if story.source_kind == "event" else passed_announced_day(story.title, story.published, now.astimezone(settings.tz))
+        gone = "" if story.source_kind == "event" else passed_announced_day(story.title, story.published, now.astimezone(settings.tz),
+                                                                            story.summary or "")
         if gone:
             dropped.append((story, f"announces what happens on {gone}, and that {gone} has passed since it was published"))   # render 1080
             continue
@@ -12638,7 +12646,9 @@ def stale_dated_title(title: str, now_local) -> bool:
 _ANNOUNCE_VERBS = (r"lay|place|host|hold|open|reopen|close|celebrate|honou?r|mark|gather|march|rally|hand out|give away|distribute|"
                    r"light|begin|start|launch|unveil|dedicate|kick off|present|perform|vote|decide|consider|meet|debate|discuss|"
                    r"offer|serve|collect|deliver|clean up|plant|walk|ride|parade|raise|remember|commemorate|welcome|showcase|"
-                   r"debut|premiere|break ground|resume|wrap up|take place|visit|face|play|take on")
+                   r"debut|premiere|break ground|resume|wrap up|take place|visit|face|play|take on|"
+                   # Dec 31, render 1483: "Dallas police to release body camera video, provide update on officer shot"
+                   r"release|provide|give|announce|reveal|share|show|sign|speak|address|testify|update")
 _DAY_ALT = "monday|tuesday|wednesday|thursday|friday|saturday|sunday"
 _ANNOUNCED_DAY_RE = re.compile(
     rf"(?:(?<![\w'’])(?:to|will)\s+(?:{_ANNOUNCE_VERBS})\b|\b(?:set|scheduled|slated|planned|expected)\s+(?:to|for)\b|\bplans?\s+to\b)"
@@ -12646,25 +12656,61 @@ _ANNOUNCED_DAY_RE = re.compile(
 # "taken to hospital Saturday", "went to vote Tuesday": a "to" after a verb is no announcement
 _NOT_ANNOUNCING_TO_RE = re.compile(r"\b(?:\w+ed|went|came|began|had|has|have|got|was|were|is|are|used|taken|sent|flown|"
                                    r"returns?|heads?|comes?|goes?|due|back)\s+$", re.I)
+# Dec 31, render 1483: NBC 5's "Dallas police to release body camera video, provide update on officer shot in 'ambush'"
+# ("Dallas police will hold a news conference Thursday morning to provide an update on the shooting ...") and FOX 4's "Dallas
+# police to release body camera video from ambush shooting that wounded officer" ("Dallas police leaders will hold a news
+# conference Thursday at 10 a.m. ..."), both held by that day's crime cap for the next morning, would have announced
+# Thursday's news conference on Friday: this rule read a weekday in the headline only. A headline that announces what is to
+# come and names no day of its own takes the day its lead's first sentence sets the announced thing on ("will hold a news
+# conference Thursday", "this morning"), counted from the day the story was published the same way
+_HEADLINE_ANNOUNCES_RE = re.compile(
+    rf"(?<![\w'’])(?:to|will)\s+(?:{_ANNOUNCE_VERBS})\b|\b(?:set|scheduled|slated|planned)\s+(?:to|for)\b|\bplans?\s+to\b", re.I)
+_LEAD_ANNOUNCED_DAY_RE = re.compile(
+    rf"(?:(?<![\w'’])(?:to|will)\s+(?:{_ANNOUNCE_VERBS})\b|\b(?:set|scheduled|slated|planned)\s+(?:to|for)\b|\bplans?\s+to\b)"
+    rf"[^.!?:;|]{{0,90}}?\b(?:on\s+|this\s+)?({_DAY_ALT}|today|tonight|this\s+(?:morning|afternoon|evening))\b", re.I)
+_LEAD_FIRST_SENTENCE_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z\"“])")
 
 
-def passed_announced_day(title: str, published, now_local) -> str:
+def passed_announced_day(title: str, published, now_local, summary: str = "") -> str:
     """The weekday a headline sets what it announces on ("Volunteers to lay ... wreaths ... Saturday", "set for Tuesday"),
     counted from the day the story was published, when that day is gone. '' otherwise. A headline that says "next Saturday"
-    is left alone: which Saturday it means depends on the writer."""
+    is left alone: which Saturday it means depends on the writer. A headline that announces with no day of its own ("Dallas
+    police to release body camera video") takes the day its lead's first sentence sets ("will hold a news conference Thursday
+    morning", render 1483); a lead's "today" or "this morning" is the day the story came out."""
     t = title or ""
     if published is None or re.search(rf"\bnext\s+(?:{_DAY_ALT})\b", t, re.I):
         return ""
     from datetime import timedelta, timezone as _tz
     pub = published if published.tzinfo else published.replace(tzinfo=_tz.utc)
     day = pub.astimezone(now_local.tzinfo).date()
+    headline_day = False
     for m in _ANNOUNCED_DAY_RE.finditer(t):
         if m.group(0)[:2].lower() in ("to", "wi") and _NOT_ANNOUNCING_TO_RE.search(t[:m.start()]):
             continue
+        headline_day = True
         name = m.group(1).lower()
         when = day + timedelta(days=(_WEEKDAYS.index(name) - day.weekday()) % 7)
         if now_local.date() > when:
             return name.capitalize()
+    if headline_day or not summary:
+        return ""
+    if not any(not (m.group(0)[:2].lower() in ("to", "wi") and _NOT_ANNOUNCING_TO_RE.search(t[:m.start()]))
+               for m in _HEADLINE_ANNOUNCES_RE.finditer(t)):
+        return ""                           # a headline that reports what happened is no announcement
+    lead = _LEAD_FIRST_SENTENCE_RE.split((summary or "").strip(), 1)[0][:300]
+    if re.search(rf"\bnext\s+(?:{_DAY_ALT})\b", lead, re.I):
+        return ""
+    for m in _LEAD_ANNOUNCED_DAY_RE.finditer(lead):
+        if m.group(0)[:2].lower() in ("to", "wi") and _NOT_ANNOUNCING_TO_RE.search(lead[:m.start()]):
+            continue
+        name = m.group(1).lower()
+        if name in _WEEKDAYS:
+            when = day + timedelta(days=(_WEEKDAYS.index(name) - day.weekday()) % 7)
+        else:
+            when = day                      # "this morning", "today", "tonight": the day it came out
+        if now_local.date() > when:
+            return when.strftime("%A")
+        return ""
     return ""
 
 

@@ -21024,3 +21024,40 @@ def test_render_1482_a_teams_all_time_single_season_team_is_a_history_list(setti
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept
     assert [r for _, r in dropped] == ["a team's all-time list (the best to play for it), a history feature, not news"], dropped
+
+
+def test_render_1483_a_counted_superlative_list_of_the_years_dining_stories_is_a_look_back(settings):
+    """Dec 31, render 1483: CultureMap's "The 15 most delectable dining stories Fort Worth savored in 2026" ("Editor's note: This
+    year, hungry Fort Worth readers sized up the city's best new restaurants ...") passed the year-end rules, which knew a rank
+    word before the year's stories ("top", "best", "most-read") but not a counted superlative, and an address that files the
+    year's most popular stories but not one with the beat between ("/most-popular-restaurant-stories-2026/"), and reached the
+    writer, whose caption check skipped it."""
+    from ftworthtv.filters import filter_stories, year_list_address, year_lookback
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 31, 15, 42, tzinfo=timezone.utc)
+    title = "The 15 most delectable dining stories Fort Worth savored in 2026"
+    lead = ("Editor's note: This year, hungry Fort Worth readers sized up the city's best new restaurants, neighborhood restaurants, "
+            "and sandwich shops as part of the CultureMap Tastemaker Awards. But restaurant news wasn't all about where to eat.")
+    url = "https://fortworth.culturemap.com/news/restaurants-bars/most-popular-restaurant-stories-2026/"
+    assert year_lookback(title, lead)
+    assert year_lookback(title)                              # the headline alone says so
+    assert year_list_address(url)
+    for t in ("The 10 most memorable Fort Worth sports moments of 2026", "20 most delicious food stories in 2026",
+              "The 12 most-talked-about Fort Worth stories of 2026"):
+        assert year_lookback(t), t
+    for u in ("https://example.com/news/top-sports-stories-2026/", "https://example.com/news/best-arts-culture-stories-of-2026/"):
+        assert year_list_address(u), u
+    # a look ahead, a superlative with no count, a building's stories and a list of what is to come are not
+    for t in ("The 10 most anticipated events of 2027", "The 5 most important stories to watch in 2027",
+              "Most delectable new restaurants open in Fort Worth", "Developer plans five stories of apartments near Sundance Square",
+              "The 3 most dangerous intersections in Fort Worth in 2026"):
+        assert not year_lookback(t), t
+    for u in ("https://example.com/news/top-restaurant-stories-to-watch-in-2027/",
+              "https://example.com/news/most-popular-restaurant-stories/",
+              "https://fortworth.culturemap.com/news/restaurants-bars/top-chef-alum-opens-fort-worth-spot-2026/"):
+        assert not year_list_address(u), u
+    story = Story(id="f14d65ee13d1cd9b", source="CultureMap Fort Worth", source_kind="rss", title=title, summary=lead, url=url,
+                  published=now - timedelta(minutes=18), extra={"scope": "local"})
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "an outlet's look back at the year, not news", dropped
