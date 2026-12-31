@@ -173,7 +173,14 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                  # name only (never "Abbott" alone, which is also a school, a lab and a TV show). Of 3,472 past headlines
                  # these words refile seven, all from other or community to politics
                  "political", "politically", "politician", "politicians", "greg abbott", "gov. abbott", "governor abbott",
-                 "dan patrick", "ken paxton", "ice enforcement"],
+                 "dan patrick", "ken paxton", "ice enforcement",
+                 # Dec 31, render 1492: KXAN's "When do Democrats take power in Texas? Here's the inauguration timeline"
+                 # ("Gina Hinojosa, James Talarico and other Democrats are ushering in a new era of Texas politics") named no
+                 # desk's word, for "democrat" does not match the plural as a word, and was filed as other. The parties in
+                 # the plural and the party's adjective are the politics desk's. "Inauguration" alone stays off the list:
+                 # a San Marcos school mariachi group hoping to play at one is its town's feature, and a politics story
+                 # may name another metro in its headline (other_metro_title)
+                 "democrats", "republicans", "democratic"],
     "community": ["volunteer", "nonprofit", "fundraiser", "community", "neighborhood", "school", "schools", "students", "library", "park",
                   # Dec 9, render 680: FOX 4's "North Texas family launches website to find kidney donor for 'Uncle Mike'" was
                   # filed as politics for its "campaign" (the family's, for donors): a family's search for a donor is community
@@ -4698,10 +4705,25 @@ def death_since(title: str | None, earlier: str | None) -> bool:
     return bool(_DEATH_WORD_RE.search(title or "")) and not _DEATH_WORD_RE.search(earlier or "")
 
 
+# Dec 31, render 1492: WFAA's "Fire damages two homes in Dallas, multiple birds killed" (a fire that spread from one house to
+# the next on a Dallas street; no one was hurt) passed as regional news on "killed" and was drafted as a breaking text card:
+# the birds were the household's. Animals a fire kills are no death that makes another city's house fire ours: the death words
+# are read only after the animals' are taken away ("kills 2 dogs", "family dog dies", "birds killed"), and "kills woman and
+# her dog" still names a person
+_FIRE_ANIMALS = (r"(?:birds?|dogs?|cats?|pets?|puppies|puppy|kittens?|horses?|ponies|pony|animals?|chickens?|hens?|roosters?|"
+                 r"ducks?|geese|parrots?|parakeets?|reptiles?|snakes?|lizards?|rabbits?|bunnies|livestock|cattle|cows?|calves|"
+                 r"goats?|sheep|pigs?)")
+_ANIMAL_DEATH_RE = re.compile(
+    r"\b(?:kill(?:s|ed|ing)?|claim(?:s|ed)?)\s+(?:(?:\d+|two|three|four|five|six|seven|eight|nine|ten|dozens?|hundreds?|"
+    r"several|multiple|many|the|a|an|its|their|family|family's|pet|beloved|of)\s+)*" + _FIRE_ANIMALS + r"\b"
+    r"|\b" + _FIRE_ANIMALS + r"\s+(?:(?:were|are|was|is)\s+)?(?:killed|dead|die|dies|died|perish(?:es|ed)?)\b", re.I)
+
+
 def another_citys_house_fire(title: str) -> bool:
     """'Dallas family escapes devastating Thanksgiving Day fire': one home's fire in another DFW city, with no one killed, is that
     city's news (Nov 27, render 301; the Forney fires of Nov 30 and Dec 24 with people airlifted too, renders 419 and 1242); a
-    death, a multi-alarm or a wildfire stays regional news."""
+    death, a multi-alarm or a wildfire stays regional news. A death is a person's: the birds or the dogs a fire killed are not
+    (render 1492)."""
     low = (title or "").lower()
     if any(w in low for w in TARRANT_SIDE_WORDS) or not fire_incident(title):
         return False
@@ -4710,8 +4732,9 @@ def another_citys_house_fire(title: str) -> bool:
         return False
     if _BIG_FIRE_RE.search(title or ""):
         return False
-    return not (any(w in low for w in ("dead", "dies", "died", "killed", "kills", "deadly", "death", "fatal"))
-                or _DEATH_WORD_RE.search(low))
+    people = _ANIMAL_DEATH_RE.sub(" ", low)
+    return not (any(w in people for w in ("dead", "dies", "died", "killed", "kills", "deadly", "death", "fatal"))
+                or _DEATH_WORD_RE.search(people))
 
 
 def another_citys_blotter(title: str) -> bool:

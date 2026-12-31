@@ -3912,3 +3912,60 @@ def test_render_1477_an_event_called_off_elsewhere_with_the_game_still_on_is_tha
     assert {s.id: r for s, r in dropped} == {
         "espn": "another region's news: an event there called off, the game still on as planned",
         "kxan": "another region's news: an event there called off, the game still on as planned"}, dropped
+
+
+def test_render_1492_animals_a_fire_killed_are_no_death_that_makes_another_citys_fire_ours(settings, tmp_path):
+    """Dec 31, render 1492: WFAA's "Fire damages two homes in Dallas, multiple birds killed" (a fire spread from one house to the
+    next; no one was hurt) passed the house-fire rule on "killed" and was drafted as a breaking text card. The birds were the
+    household's: animals a fire kills are no death that makes another city's house fire regional news. A person's death still
+    does, pets or none, and a house fire in Fort Worth is ours whatever it killed."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import another_citys_house_fire
+
+    title = "Fire damages two homes in Dallas, multiple birds killed"
+    assert another_citys_house_fire(title)
+    assert another_citys_house_fire("Dallas house fire kills 2 dogs")
+    assert another_citys_house_fire("Family dog dies in Garland house fire")
+    assert another_citys_house_fire("Garland house fire claims the lives of 3 cats")
+    assert not another_citys_house_fire("Fire kills woman and her dog in Dallas home")
+    assert not another_citys_house_fire("2 dead, dogs killed in Dallas house fire")
+    assert not another_citys_house_fire("Dallas house fire kills 1, dogs rescued")
+    assert not another_citys_house_fire("Fort Worth house fire kills family dog")
+
+    now = datetime(2026, 12, 31, 20, 12, tzinfo=timezone.utc)
+    s = Story(id="bb11ccadb0acd17a", source="WFAA", source_kind="rss", title=title,
+              summary="A fire spread from one home to a neighboring residence in Dallas Thursday morning.",
+              url="https://www.wfaa.com/article/news/local/dallas-fire-birds-killed/287-e29b8170-16e7-4107-af23-eb1a7d583a2b",
+              published=datetime(2026, 12, 31, 20, 0, 17, tzinfo=timezone.utc),
+              extra={"feed_tags": ["local", "news", "home"]})
+    kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
+    assert not kept and dropped[0][1] == "another city's house fire", (kept, dropped)
+
+
+def test_render_1492_the_parties_in_the_plural_are_politics(settings, tmp_path):
+    """Dec 31, render 1492: KXAN's "When do Democrats take power in Texas? Here's the inauguration timeline" ("Gina Hinojosa,
+    James Talarico and other Democrats are ushering in a new era of Texas politics") was filed as other with no desk's word
+    found: "democrat" does not match "Democrats" as a word, and the politics desk had neither "republicans" nor "democratic".
+    Of 11,464 past headlines these words refile 36, each a party's news (a speaker race, a new caucus, the parties' bills), from
+    other, community, culture or business to politics, and the filter keeps and drops the same stories as before. An
+    inauguration alone is not the desk's: a school mariachi group hoping to play at one is its town's feature."""
+    from datetime import datetime, timezone
+    now = datetime(2026, 12, 31, 20, 12, tzinfo=timezone.utc)
+    s = Story(id="dc2c3410d45ff007", source="KXAN Austin", source_kind="rss",
+              title="When do Democrats take power in Texas? Here's the inauguration timeline",
+              summary=("Gina Hinojosa, James Talarico and other Democrats are ushering in a new era of Texas politics. Here's "
+                       "when they'll take office and how they'll celebrate."),
+              url="https://www.kxan.com/news/texas-politics/when-do-democrats-take-power-in-texas-heres-the-inauguration-timeline/",
+              published=datetime(2026, 12, 31, 19, 52, 57, tzinfo=timezone.utc), weight=0.6,
+              extra={"feed_tags": ["Texas Politics", "Austin", "News", "Political News", "Texas", "Top Stories"]})
+    kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
+    assert [(k.extra.get("scope"), k.category) for k in kept] == [("texas", "politics")], dropped
+
+    def cat(title, summary=""):
+        return infer_category(Story(id="x", source="CBS News Texas", source_kind="rss", title=title, summary=summary,
+                                    url="https://example.com/", published=now))
+
+    assert cat("Texas Republicans choose their speaker candidate for upcoming legislative session") == "politics"
+    assert cat("With more power next year, Texas Democrats eye intercity rail, public transit") == "politics"
+    assert cat("Incoming Texas Democratic leaders turn to experienced Republicans as they build their teams") == "politics"
+    assert cat("San Marcos High School mariachi group hopes to perform at Gina Hinojosa's inauguration") == "community"
