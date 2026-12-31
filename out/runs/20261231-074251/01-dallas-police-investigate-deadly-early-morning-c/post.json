@@ -1,0 +1,55 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-074251/01-dallas-police-investigate-deadly-early-morning-c/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-074251/01-dallas-police-investigate-deadly-early-morning-c/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "Dallas police investigate deadly early-morning crash diverting U.S. 67 traffic at South Hampton Road",
+    "caption": "One person died in a single-vehicle rollover crash on southbound U.S. Highway 67 in southwest Dallas early Thursday, shutting down lanes between Kiest Boulevard and Ledbetter Drive. Dallas Fire-Rescue units were dispatched at 4:49 a.m. to the Marvin D. Love Freeway between Kiest Boulevard and Ledbetter Drive on reports of a crash with people pinned, according to DFR spokesperson Jason L. Evans.\n\nEvans confirmed the crash was fatal.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/one-dead-in-southwest-dallas-u-s-67-rollover-crash\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "1a4d3a66724be12d",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "Dallas police investigate deadly early-morning crash diverting U.S. 67 traffic at South Hampton Road",
+    "summary": "One person died in a single-vehicle rollover crash on southbound U.S. Highway 67 in southwest Dallas early Thursday, shutting down lanes between Kiest Boulevard and Ledbetter Drive. DALLAS - One person is dead following a single-vehicle rollover crash that shut down southbound U.S. Highway 67 in Dallas early Thursday morning, authorities said. Dallas Fire-Rescue units were dispatched at 4:49 a.m. to the Marvin D. Love Freeway between Kiest Boulevard and Ledbetter Drive on reports of a crash with people pinned, according to DFR spokesperson Jason L. Evans. Evans confirmed the crash was fatal. No further details regarding the victim's identity or the cause of the crash were immediately released. As of Thursday morning, southbound lanes of U.S. 67 were closed, with all traffic being diverted off the freeway at South Hampton Road. Dallas Fire-Rescue cleared the scene, turning the…",
+    "url": "https://www.fox4news.com/news/one-dead-in-southwest-dallas-u-s-67-rollover-crash",
+    "published": "2026-12-31T13:06:13+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2026/12/dpd-fatal-crash-67-sb-_-part-2_2026_12_31t0606ct_5_06.06.55.00.jpg",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "dfw",
+      "page_published": "2026-12-31T00:00:00+00:00"
+    },
+    "category": "traffic",
+    "relevance": 2,
+    "score": 0.9109
+  }
+}

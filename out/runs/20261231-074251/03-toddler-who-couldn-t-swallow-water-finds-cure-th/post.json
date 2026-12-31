@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-31T14:32:51.598127+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-074251/03-toddler-who-couldn-t-swallow-water-finds-cure-th/post.jpg",
+    "credit": "Photo: Nicolas Henderson via Wikimedia Commons (CC BY 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth_in_2015.jpg",
+    "photo_id": "lib-downtown-fort-worth-in-2015-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-074251/03-toddler-who-couldn-t-swallow-water-finds-cure-th/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Toddler who couldn't swallow water finds cure thanks to groundbreaking North Texas technology",
+    "caption": "A Tarrant County toddler couldn't swallow anything thinner than honey. Eloise Schroeder had always been a picky eater, but her mom, Alyssa, knew something was wrong when, at 9 months old, she introduced a sippy cup with a straw.\n\n\"She took a sip and it was eyes wide, watery, coughing, scared look in her face,\" Alyssa Schroeder said. A swallow study showed Eloise Schroeder had dysphagia, a disorder where food or liquid goes down the air pipe instead of to the stomach.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/toddler-couldnt-swallow-cure-groundbreaking-north-texas-technology-12-30-26/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "0e11ced2e1d8b8a7",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Toddler who couldn't swallow water finds cure thanks to groundbreaking North Texas technology",
+    "summary": "A Tarrant County toddler couldn't swallow anything thinner than honey. Water would literally choke her. A Tarrant County toddler couldn't swallow anything thinner than honey. Water would literally choke her. Her parents had to carry a thickener wherever they went. Eloise Schroeder had always been a picky eater, but her mom, Alyssa, knew something was wrong when, at 9 months old, she introduced a sippy cup with a straw. \"She took a sip and it was eyes wide, watery, coughing, scared look in her face,\" Alyssa Schroeder said. A swallow study showed Eloise Schroeder had dysphagia, a disorder where food or liquid goes down the air pipe instead of to the stomach. \"It was so overwhelming. When we got that diagnosis, I mean, I was in tears,\" Alyssa Schroeder said. Eloise Schroeder needed a prescription thickener to make her fluids to the consistency of honey. \"It meant that we couldn't just up…",
+    "url": "https://www.cbsnews.com/texas/news/toddler-couldnt-swallow-cure-groundbreaking-north-texas-technology-12-30-26/",
+    "published": "2026-12-30T23:54:11+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/30/879e41dd-ba62-499e-a428-15207b79cf10/thumbnail/1024x576/8bb6ab5ff227ab1e03e2085604e6e2e1/snapshot-71.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local",
+        "Health"
+      ],
+      "scope": "local",
+      "page_published": "2026-12-30T17:54:11-06:00"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.1331
+  }
+}
