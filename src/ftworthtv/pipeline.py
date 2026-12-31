@@ -89,6 +89,7 @@ def in_quiet_hours(local: datetime, window) -> bool:
 
 
 WRITER_POOL_MIN = 12      # ranked candidates the writer may look at in one run, however few posts it needs
+WANTED_TURN_REASON = "wanted bulletins past this run's share wait their turn"     # bulletins the run cannot draft take no pool slot
 RETRY_HOURS = 2           # a story the writer could not use is tried again this long after, not every run
 # Dec 20, render 1074: the Medal of Honor Museum, the DFW National Cemetery wreaths and the pet fosters, tried by the 12:12
 # render, were still "tried at 12:13" for the 14:12 render and waited for the 14:42 one: the runs start at the same minute past
@@ -231,9 +232,19 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             return "this statewide outlet already had its post today"
         return None
 
+    # Dec 31, render 1490: the 1:26 pm Arlington bulletin took the run's one wanted slot, and the list's eight other bulletins,
+    # ranked 0.77, filled the rest of the twelve-story pool past the one story a category the diversity pass allows. None could
+    # be drafted that run, and KENS 5's "Watauga police search for 'Pokémon Bandit' ..." (0.71) and WFAA's BB-gun arrest were
+    # never written. The pool takes the bulletins the run may draft and one spare (a bulletin whose photo fails); the rest wait
+    wanted_run_cap = int(os.environ.get("FTWTV_WANTED_MAX_PER_RUN") or (settings.sources.get("wanted", {}) or {}).get("max_per_run", 1))
+    wanted_room = max(0, min(wanted_run_cap, wanted_day_left))
+    wanted_pool = wanted_room + 1 if wanted_room else 0
     draftable: list[Story] = []
     for story in ranked:
         why = day_budget_spent(story) or _tried_recently(state, story, now, settings.tz)
+        if not why and story.source_kind == "wanted" and not story.is_urgent \
+                and sum(1 for s in draftable if s.source_kind == "wanted") >= wanted_pool:
+            why = WANTED_TURN_REASON
         if why:
             report.skipped.append((story, why))
         else:

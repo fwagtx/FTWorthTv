@@ -334,6 +334,35 @@ def test_kinds_whose_daily_share_is_spent_do_not_fill_the_writer_pool(settings, 
     assert "mavs" in seen                                 # written (or judged by the writer), not starved by sixteen stuck candidates
 
 
+def test_wanted_bulletins_the_run_cannot_draft_take_no_writer_pool_slot(settings, now):
+    """Dec 31, render 1490: the run drafted one Arlington bulletin, and the list's eight other bulletins, ranked above a
+    Watauga theft story and WFAA's BB-gun arrest, filled the rest of the twelve-story pool though a run drafts one bulletin:
+    neither local story was written."""
+    from datetime import timedelta
+    from ftworthtv.models import Story
+    from ftworthtv.pipeline import WANTED_TURN_REASON
+    settings.max_posts = 3
+    settings.sources.setdefault("wanted", {}).update({"max_per_day": 2, "max_per_run": 1, "min_hours_between": 3})
+
+    def bulletin(i):
+        return Story(id=f"w{i}", source="Arlington Police Department", source_kind="wanted", title=f"WANTED: Person Number{i}",
+                     summary=f"Person Number{i} is wanted by the Arlington Police Department for Burglary. Crime Stoppers will pay up to "
+                             "$2,000 for information leading to an arrest.", url="https://x/wanted",
+                     published=now - timedelta(minutes=30), category_hint="crime", always_relevant=True, weight=3.0,
+                     extra={"name": f"Person Number{i}", "agency": "Arlington Police Department", "charge": "Burglary", "reward": "$2,000",
+                            "tip_phone": "817-469-TIPS (8477)", "tip_url": "https://469tips.com", "city": "Arlington", "scope": "local"})
+    theft = Story(id="cards", source="WFAA", source_kind="rss", title="Fort Worth police search for man who stole trading cards from a game store",
+                  summary="Fort Worth police are searching for a man who stole about $3,000 in trading cards from a game store on "
+                          "Tuesday, the department said.", url="https://x/cards", published=now - timedelta(hours=1),
+                  category_hint="crime", always_relevant=True, weight=0.5, extra={"scope": "local"})
+    report = run(settings, now=now, stories=[bulletin(i) for i in range(13)] + [theft], publisher_name="dryrun")
+    assert sum(1 for d in report.drafts if d.story.source_kind == "wanted") == 1
+    waiting = [s.id for s, r in report.skipped if r == WANTED_TURN_REASON]
+    assert len(waiting) == 11                             # one drafted, one spare in the pool, the other eleven wait their turn
+    seen = {d.story.id for d in report.drafts} | {s.id for s, r in report.skipped if s.source_kind != "wanted"}
+    assert "cards" in seen                                # written (or judged by the writer), not starved by bulletins the run cannot use
+
+
 def test_last_post_at_keeps_the_latest_time_whatever_order_posts_are_recorded(settings):
     """Nov 22: the 8:10 wanted bulletin was recorded before the 7:45 TCU post, and last_post_at went back to 7:45."""
     from datetime import datetime, timezone
