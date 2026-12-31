@@ -43,7 +43,7 @@
     "2026-12-28": 16,
     "2026-12-29": 20,
     "2026-12-30": 19,
-    "2026-12-31": 12
+    "2026-12-31": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -462,6 +462,7 @@
       "breaking": 1,
       "crime": 4,
       "events": 2,
+      "other": 1,
       "sports": 3,
       "traffic": 1,
       "weather": 1
@@ -677,7 +678,7 @@
     },
     "2026-12-31": {
       "culture": 1,
-      "rss": 7,
+      "rss": 8,
       "video": 2,
       "wanted": 2
     }
@@ -900,7 +901,7 @@
     "2026-12-31": {
       "dfw": 6,
       "local": 5,
-      "texas": 1
+      "texas": 2
     }
   },
   "deferred": {
@@ -1041,7 +1042,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-31T13:26:00-06:00",
+  "last_post_at": "2026-12-31T14:51:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -9127,6 +9128,20 @@
       "title": "Police officer arrested again by Arlington Police Department",
       "url": "https://www.wfaa.com/article/news/crime/police-officer-arrested-again-arlington-police-department/287-9f6b43df-0297-4adb-9c45-8b9700c03fc4"
     },
+    "dc2c3410d45ff007": {
+      "at": "2026-12-31T14:51:00-06:00",
+      "category": "other",
+      "kind": "rss",
+      "lead": "Gina Hinojosa, James Talarico and other Democrats are ushering in a new era of Texas politics.",
+      "mode": "photo",
+      "post_id": "496788137",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2601514929005116409",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "KXAN Austin",
+      "title": "When do Democrats take power in Texas? Here's the inauguration timeline",
+      "url": "https://www.kxan.com/news/texas-politics/when-do-democrats-take-power-in-texas-heres-the-inauguration-timeline/"
+    },
     "dc38e26db37471b8": {
       "at": "2026-12-04T15:18:35-06:00",
       "category": "events",
@@ -13138,6 +13153,11 @@
       "reason": "not Fort Worth news: IGN fan-theory explainer with a spoiler warning (a feature, not the moment); photo was a crowd on a Glasgow film set fo",
       "title": "What Exactly Is Going on With Spider-Man in Avengers: Doomsday?"
     },
+    "bb11ccadb0acd17a": {
+      "at": "2026-12-31T20:17:55.522283+00:00",
+      "reason": "another city's house fire: a fire that spread between two Dallas homes and hurt no one is Dallas's news; the birds it killed are no death th",
+      "title": "Fire damages two homes in Dallas, multiple birds killed"
+    },
     "bb889bf38e2db796": {
       "at": "2026-12-01T13:46:03.933886+00:00",
       "reason": "a YouTube link that is not clearly Fort Worth news: the 7-Eleven attack was in Dallas ('North Texas 7-Eleven', no town in the description)",
@@ -13893,12 +13913,17 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 751,
+  "total_posts": 752,
   "tried": {
     "0e11ced2e1d8b8a7": {
       "at": "2026-12-31T13:42:51.598127+00:00",
       "reason": "retry: the only picture was the library's downtown Fort Worth skyline (Downtown_Fort_Worth_in_2015.jpg, a parking lot under the skyline), no",
       "title": "Toddler who couldn't swallow water finds cure thanks to groundbreaking North Texas technology"
+    },
+    "144ed74dcb5f548b": {
+      "at": "2026-12-31T20:12:16.642246+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Q&A: TCU department chair speaks to expanded study abroad program for future fashion merchandisers"
     },
     "1ead38a706174f52": {
       "at": "2026-12-31T18:12:52.188754+00:00",
@@ -13945,11 +13970,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Amber Crum disappeared from Dallas the day after Christmas in 1983. Forty-three years later, she's still missing"
     },
-    "a879f931057e89b0": {
-      "at": "2026-12-30T20:12:33.425118+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "GATEWAY FIRST BANK TAPS WELLS FARGO VETERAN BRICE KING TO HELP LEAD GROWTH IN OKLAHOMA AND TEXAS"
-    },
     "c79649b4a9f2da17": {
       "at": "2026-12-30T20:42:42.121694+00:00",
       "reason": "no picture of the subject that we may use",
@@ -13971,7 +13991,7 @@
       "title": "Cowboys WR Pickens fined $100K for violating NFL's media policy"
     },
     "dcb63c3afc67d901": {
-      "at": "2026-12-31T18:12:52.188754+00:00",
+      "at": "2026-12-31T20:12:16.642246+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "H Mart is coming to Tarrant County soon"
     },
@@ -13992,7 +14012,6 @@
     }
   },
   "used_photos": [
-    "lib-dell-city-isd-school-bus-jpg",
     "commons-200065247",
     "lib-2026-05-26-texas-state-capitol-09-jpg",
     "lib-2026-05-26-texas-state-capitol-06-jpg",
@@ -14071,7 +14090,8 @@
     "lib-tctx-fireworks-condensed-png",
     "lib-2026-05-26-texas-state-capitol-09-jpg",
     "commons-180685495",
-    "lib-tctx-fireworks-condensed-png"
+    "lib-tctx-fireworks-condensed-png",
+    "lib-lbj-foundation-dig14017-031-32144843083-jpg"
   ],
   "version": 1
 }
