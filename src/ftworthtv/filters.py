@@ -9548,9 +9548,42 @@ def same_theft(title: str, summary: str, posted_title: str) -> bool:
     return bool(items(mine) & items(posted_title)) and bool(places(mine) & places(posted_title))
 
 
+# Dec 31, render 1498: WFAA's "Pool store catches fire, sending smoke billowing in West Fort Worth" ("... a fire that began at a
+# Fort Worth pool supply store") came an hour after CBS's "Fort Worth firefighters are battling a three-alarm fire at a pool
+# supply company" went out, and was held only for a picture: the posted headline's other words were the firefighting
+# ("battling", "three-alarm"), and one business is the same trade whatever an outlet calls it, a company or a store
+_FIRE_SITE_RE = re.compile(r"\b((?:[a-z]+ ){1,3})(?:company|store|shop|business|warehouse|plant|factory|dealership|showroom|"
+                           r"supplier|distributor)\b")
+_FIRE_SITE_STOP = frozenset({"a", "an", "the", "at", "in", "on", "of", "near", "by", "from", "for", "and", "to", "its", "their",
+                             "local", "family", "small", "big", "large", "old", "new", "vacant", "abandoned", "former", "west",
+                             "east", "north", "south", "fire", "fires", "began", "started", "fort", "worth", "city", "texas"})
+
+
+def _fire_sites(text: str) -> list[frozenset[str]]:
+    """The trade a burning business is named for: 'a Fort Worth pool supply store' -> {pool, supply}; 'Pool store' -> {pool}."""
+    sites = []
+    for m in _FIRE_SITE_RE.finditer((text or "").lower()):
+        words = []
+        for w in reversed(m.group(1).split()):
+            if w in _FIRE_SITE_STOP:
+                break
+            words.append(w)
+        if words:
+            sites.append(frozenset(words))
+    return sites
+
+
+def same_fire_site(text: str, posted_title: str) -> bool:
+    """The new story's burning business is the posted one's trade: one names all the other's trade words ('pool' of 'pool
+    supply'), whatever each calls the business (render 1498)."""
+    return any((a <= b or b <= a) and any(len(w) >= 4 for w in a & b)
+               for a in _fire_sites(text) for b in _fire_sites(posted_title))
+
+
 def same_fire(title: str, summary: str, posted_title: str) -> bool:
     """A later story about the fire a post already covered: both are fires in the same city, and most of the posted headline's
-    own words (the home, the workshop, the hour) are in the new story. A death, a cause or an arrest is news (_FOLLOW_UP_RE)."""
+    own words (the home, the workshop, the hour) are in the new story, or both name the business that burns by the same trade.
+    A death, a cause or an arrest is news (_FOLLOW_UP_RE)."""
     if not fire_incident(posted_title) or not (fire_incident(title) or re.search(r"\bfires?\b", title or "", re.I)):
         return False
     if _FIRE_NOT_INCIDENT_RE.search(title or ""):
@@ -9565,6 +9598,8 @@ def same_fire(title: str, summary: str, posted_title: str) -> bool:
         return False
     if _FIRE_ROUNDUP_RE.search(title or "") and _FIRE_ROUNDUP_RE.search(posted_title or ""):
         return True                         # one city's run of fires, counted again: "multiple fires", then "27 fires"
+    if same_fire_site(f"{title or ''} {(summary or '')[:300]}", posted):
+        return True                         # one business burning: "a pool supply company", then "pool store" (render 1498)
     words = {w for w in re.findall(r"[a-z]{4,}", posted) if w not in _FIRE_GENERIC}
     for c in places:
         words -= set(c.split())
@@ -10602,7 +10637,13 @@ _FIRE_TITLE_RE = re.compile(
     r"|(?<![\w-])burning\s+(?:(?!(?:questions?|issues?|desires?|man|love)\b)(?-i:[A-Z])[\w'.-]*\s+){0,3}?"
     r"(?:houses?|homes?|mobile homes?|apartments?|duplex(?:es)?|condos?|townhomes?|townhouses?|motels?|hotels?|rooms?|"
     r"bedrooms?|buildings?|structures?|business(?:es)?|warehouses?|garages?|barns?|sheds?|trailers?|RVs?|campers?|cars?|"
-    r"vehicles?|trucks?|SUVs?|vans?|bus(?:es)?|planes?|church(?:es)?|schools?|restaurants?)\b", re.I)
+    r"vehicles?|trucks?|SUVs?|vans?|bus(?:es)?|planes?|church(?:es)?|schools?|restaurants?)\b"
+    # Dec 31, render 1498: WFAA's "Pool store catches fire, sending smoke billowing in West Fort Worth" was filed as business news
+    # and held for a picture of the store: a store, a home or a car that catches fire is a fire that happened. An offense or a
+    # shooter that "catches fire" is a game
+    r"|\b(?:stores?|shops?|business(?:es)?|buildings?|homes?|houses?|apartments?|warehouses?|restaurants?|church(?:es)?|"
+    r"schools?|garages?|barns?|sheds?|cars?|vehicles?|trucks?|SUVs?|vans?|bus(?:es)?|trailers?|RVs?|motels?|hotels?|plants?|"
+    r"factor(?:y|ies))\s+(?:catch(?:es)?|caught|catching)\s+(?:on\s+)?fire\b", re.I)
 _FIRE_NOT_INCIDENT_RE = re.compile(r"\b(?:training|drills?|exercises?|prevention|safety tips?|awareness|grants?|academy|recruits?)\b", re.I)
 
 

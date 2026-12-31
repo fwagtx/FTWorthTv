@@ -2571,3 +2571,36 @@ def test_render_1143_a_page_unedited_since_the_night_before_is_a_resend_not_news
     assert article.enrich_summary(story()).published == feed_date
     monkeypatch.setattr(article, "fetch_article", page(page_date.replace(tzinfo=None)))
     assert article.enrich_summary(story()).published == feed_date
+
+
+def test_render_1498_a_second_outlets_store_fire_is_the_posted_business_fire():
+    """Dec 31, render 1498: WFAA's "Pool store catches fire, sending smoke billowing in West Fort Worth" came an hour after
+    CBS's "Fort Worth firefighters are battling a three-alarm fire at a pool supply company" went out. It was filed as business
+    news and held only for a picture, so a retry would have posted the same fire twice: a store that catches fire is a fire
+    that happened, and one business burning is the same fire whatever each outlet calls it (a company, a store)."""
+    from datetime import datetime, timezone
+
+    from ftworthtv.filters import fire_incident, infer_category, same_fire
+    from ftworthtv.models import Story
+    posted = "Fort Worth firefighters are battling a three-alarm fire at a pool supply company, officials say"
+    title = "Pool store catches fire, sending smoke billowing in West Fort Worth"
+    summary = "Thick black smoke was seen billowing from a fire that began at a Fort Worth pool supply store."
+    assert same_fire(title, summary, posted)
+    assert same_fire(title, summary, posted.replace("three-alarm", "two-alarm"))
+    # a business of another trade is another fire, and another city's store is another store
+    assert not same_fire("Fire damages auto parts store in west Fort Worth",
+                         "Crews put out a fire at an auto parts store on Thursday.", posted)
+    assert not same_fire("Pool store catches fire in Arlington",
+                         "Smoke rose from a pool supply store in Arlington on Thursday.", posted)
+    # a hurt firefighter or a cause is news of its own
+    assert not same_fire("Firefighter injured battling pool store fire in west Fort Worth", "", posted)
+    # a name with no trade in it ("a Fort Worth business") says nothing about which business
+    assert not same_fire("Smoke pours from a Fort Worth business", "Crews were called to a Fort Worth business.", posted)
+
+    # the store fire is a fire that happened: breaking news, not a business story waiting for a picture
+    assert fire_incident(title)
+    assert fire_incident("Vehicle caught fire in hospital parking lot, fire department says")
+    assert not fire_incident("Mavericks' offense catches fire in win over Kings")
+    story = Story(id="t1498", title=title, summary=summary, url="https://www.wfaa.com/article/news/local/fort-worth-fire/287-x",
+                  source="WFAA", source_kind="rss", published=datetime(2026, 12, 31, 22, 8, tzinfo=timezone.utc))
+    assert infer_category(story) == "breaking"
