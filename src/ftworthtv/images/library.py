@@ -429,6 +429,13 @@ _PEOPLE_SUBJECT_RE = re.compile(r"\b(?:nonprofits?|non-profits?|charit(?:y|ies|a
                                 r"families|teens?|kids|children|veterans?|graduates?|grads?|nurses?|nursing|teachers?|doctors?|"
                                 r"physicians?|caregivers?|food banks?|food pantr(?:y|ies)|pantr(?:y|ies)|food drives?|"
                                 r"food insecur\w*|soup kitchens?)\b", re.I)
+# Dec 31, render 1479: CBS News Texas's "Toddler who couldn't swallow water finds cure thanks to groundbreaking North Texas
+# technology" (a Tarrant County toddler's treatment) was drafted with the library's "Downtown Fort Worth in 2015", the skyline
+# over a parking lot: a child or a patient is a person, and a cure, a treatment or a surgery is the medicine and the people it
+# helps. Their own picture or none, never a city view
+_PATIENT_SUBJECT_RE = re.compile(r"\b(?:toddlers?|bab(?:y|ies)|infants?|newborns?|preemies?|child|boy|girl|patients?|cures?|cured|"
+                                 r"treatments?|therap(?:y|ies)|surger(?:y|ies)|transplants?|diagnos[ei]s|diagnosed|disorders?|"
+                                 r"diseases?|clinical trials?|medical (?:breakthroughs?|devices?|technology|conditions?))\b", re.I)
 _HARM_RE = re.compile(r"\b(?:domestic violence|family violence|dating violence|intimate partner|child abuse|elder abuse|abuse[ds]?|"
                       r"abusive|human trafficking|sex trafficking|trafficking|suicides?|overdoses?|self-harm|sexual assault)\b", re.I)
 _FACILITY_SUBJECT_RE = re.compile(r"\b(?:librar(?:y|ies)|museums?|hospitals?|(?:animal )?shelters?|rec(?:reation)? centers?|"
@@ -631,7 +638,8 @@ def city_view_misfit(title: str, category: str, view_words: tuple[str, ...] = ()
     t = title or ""
     cat = category or "other"
     if _PERSON_PROFILE_RE.search(t) or _PERSON_ROLE_RE.search(t) or _PEOPLE_SUBJECT_RE.search(t) or _HARM_RE.search(t) or \
-            _FACILITY_SUBJECT_RE.search(t) or _SERVICE_SUBJECT_RE.search(t) or bool(person_by_school(t, cat)):   # render 1412
+            _PATIENT_SUBJECT_RE.search(t) or _FACILITY_SUBJECT_RE.search(t) or _SERVICE_SUBJECT_RE.search(t) or \
+            bool(person_by_school(t, cat)):   # renders 1412, 1479
         return True
     if cat in ("crime", "breaking", "traffic"):
         return True
@@ -999,6 +1007,11 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         # Dec 1, render 435: the City of Fort Worth's "Love shouldn't hurt: Help stop family violence" drew the downtown
         # skyline: a story about violence or abuse at home takes the agency's own picture or none, never a city view
         out = [t for t in out if t not in GENERIC_CITY_TOPICS]
+    if title and _PATIENT_SUBJECT_RE.search(title):
+        # Dec 31, render 1479: CBS News Texas's "Toddler who couldn't swallow water finds cure thanks to groundbreaking North
+        # Texas technology" drew the downtown skyline over a parking lot: a child, a patient or their cure takes their own
+        # picture (or the hospital's) or none, and no city's view
+        out = [t for t in out if t not in GENERIC_CITY_TOPICS | OTHER_CITY_SKYLINES]
     if title and _FACILITY_SUBJECT_RE.search(title):
         # Nov 30, render 407: the City of Fort Worth's "Library nets award for boosting accessibility" drew the downtown skyline:
         # a story about a building and the people in it (a library, a museum, a shelter) takes that place or no picture

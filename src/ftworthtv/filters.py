@@ -4378,17 +4378,50 @@ _OLD_CRIME_RE = re.compile(r"\b(?:earlier this year|last year|last month|months 
                            r"on halloween night)\b|^trackdown\b", re.I)
 _MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december")
 _IN_MONTH_RE = re.compile(r"\bin (" + "|".join(_MONTHS) + r")\b", re.I)
+# Dec 31, render 1479: WFAA's "Dallas Police seeking public help identifying hit-and-run suspect who struck a juvenile" came
+# through the feed on Wednesday night and was drafted on Thursday morning. Its only sentence, "The incident happened just after
+# 6 p.m. Friday near Belmont Avenue and Skillman Street when a juvenile was struck", put it on Christmas evening, six days
+# back: the headline names no day, and the lead's day was never read. The weekday the lead gives the happening dates another
+# city's crime as the headline's does. A headline with new news of it (a charge, an arrest, a name, a death) is that news
+_LEAD_INCIDENT_WORDS = (r"(?:happened|occurred|took place|unfolded|struck|run over|hit-and-run|shooting|shot|stabbing|stabbed|"
+                        r"killed|robbed|robbery|carjack\w*|assault(?:ed)?|attack(?:ed)?|kidnapp\w*|abduct(?:ed|ion))")
+_LEAD_INCIDENT_DAY_RE = re.compile(
+    rf"\b{_LEAD_INCIDENT_WORDS}\b[^.!?]{{0,80}}?\b(?:on |last |early |late )?(monday|tuesday|wednesday|thursday|friday|saturday|"
+    rf"sunday)\b|\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: morning| night| afternoon| evening)?"
+    rf"(?:'s|’s)?\s+[^.!?]{{0,40}}?\b{_LEAD_INCIDENT_WORDS}\b", re.I)
+_CRIME_NEWS_TITLE_RE = re.compile(r"\b(?:charged?|charges|arrests?|arrested|indicted|sentenced|convicted|pleads?|pleaded|guilty|"
+                                  r"identified|named|names|in custody|captured|booked|jailed|dies|died|succumbs?|surrender(?:s|ed)?|"
+                                  r"turns? (?:himself|herself|themselves) in)\b", re.I)
+# "6 p.m.", "U.S. 75", "Belmont Ave.": a period inside a time, a highway or a street is no sentence's end
+_LEAD_ABBREVIATION_RE = re.compile(r"\b(?:[ap]\.\s?m|u\.s|st|ave|blvd|dr|rd|hwy|ln|mr|mrs|ms|jr|sr|lt|sgt|det|ofc|no)\.", re.I)
+
+
+def lead_incident_day(summary: str) -> str:
+    """The weekday the lead's first two sentences give the happening ("The incident happened just after 6 p.m. Friday"), but
+    not a day still to come ("a vigil will be held Friday"). '' when it gives none."""
+    text = _LEAD_ABBREVIATION_RE.sub(lambda m: m.group(0)[:-1].replace(".", ""), summary or "")
+    for sentence in re.split(r"(?<=[.!?])\s+", text.strip())[:2]:
+        if _FUTURE_RE.search(sentence):
+            continue
+        m = _LEAD_INCIDENT_DAY_RE.search(sentence)
+        if m:
+            return (m.group(1) or m.group(2)).lower()
+    return ""
 
 
 def another_citys_old_crime(title: str, now_local, summary: str = "") -> str:
-    """When another DFW city's crime happened, if that was two or more days ago: the weekday in the headline, or the time the
-    story gives ("earlier this year", "in June", a Trackdown cold case). '' otherwise."""
+    """When another DFW city's crime happened, if that was two or more days ago: the weekday in the headline or the one its
+    lead gives the happening (render 1479), or the time the story gives ("earlier this year", "in June", a Trackdown cold
+    case). '' otherwise."""
     low = (title or "").lower()
     if any(w in low for w in TARRANT_SIDE_WORDS):
         return ""
     m = _DAY_IN_TITLE_RE.search(title or "")
     if m and (now_local.weekday() - _WEEKDAYS.index(m.group(1).lower())) % 7 >= 2:
         return m.group(1).capitalize()
+    day = "" if m or _CRIME_NEWS_TITLE_RE.search(title or "") else lead_incident_day(summary)
+    if day and (now_local.weekday() - _WEEKDAYS.index(day)) % 7 >= 2:
+        return day.capitalize()
     text = f"{title or ''} {summary or ''}"
     old = _OLD_CRIME_RE.search(text)
     if old:

@@ -20720,3 +20720,57 @@ def test_render_1478_a_worker_stabbed_in_the_same_place_in_the_same_city_is_one_
     kept, dropped = filter_stories([story], settings, state, now)
     why = {s.id: r for s, r in dropped}
     assert not kept and why.get("0a10a8bc299b3e66", "").startswith("another outlet's version of a story the session skipped"), why
+
+
+def test_render_1479_the_day_the_lead_gives_another_citys_crime_dates_it(settings):
+    """Dec 31, render 1479: WFAA's "Dallas Police seeking public help identifying hit-and-run suspect who struck a juvenile"
+    came through the feed on Wednesday night and was drafted on Thursday morning. Its only sentence put the hit-and-run "just
+    after 6 p.m. Friday", Christmas evening, six days back: the headline named no day and the lead's day was never read."""
+    from ftworthtv.filters import another_citys_old_crime, filter_stories, lead_incident_day
+    from ftworthtv.state import State
+
+    thu = datetime(2026, 12, 31, 13, 42, tzinfo=timezone.utc)                    # 7:42 am Central, a Thursday
+    local = thu.astimezone(settings.tz)
+    title = "Dallas Police seeking public help identifying hit-and-run suspect who struck a juvenile"
+    lead = ("The incident happened just after 6 p.m. Friday near Belmont Avenue and Skillman Street when a juvenile was "
+            "struck.")
+    assert lead_incident_day(lead) == "friday"                                  # "p.m." ends no sentence
+    assert another_citys_old_crime(title, local, lead) == "Friday"
+    assert lead_incident_day("A vigil will be held Friday for the victim of the shooting.") == ""     # a day still to come
+    assert lead_incident_day("Police said the shooting happened just after midnight.") == ""
+    assert another_citys_old_crime("Dallas police investigate deadly shooting", local,
+                                   "The shooting happened just after 2 a.m. Thursday on Ross Avenue.") == ""      # today
+    assert another_citys_old_crime("Dallas police investigate deadly shooting", local,
+                                   "The shooting happened late Wednesday on Ross Avenue.") == ""                  # yesterday
+    assert another_citys_old_crime("Dallas police arrest suspect in hit-and-run that struck a juvenile", local, lead) == ""   # new news
+    assert another_citys_old_crime("Fort Worth police seeking help identifying hit-and-run suspect", local, lead) == ""      # ours
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    story = Story(id="54bf3d1d68cdad25", source="WFAA", source_kind="rss", category="crime", title=title, summary=lead,
+                  url="https://www.wfaa.com/article/news/local/dallas-county/dallas-police-hit-and-run-juvenile/287-0000",
+                  published=thu - timedelta(hours=10), extra={"scope": "dfw"})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), thu)
+    why = {s.id: r for s, r in dropped}
+    assert not kept and why.get("54bf3d1d68cdad25") == "another city's crime from Friday, days ago", why
+
+
+def test_render_1479_a_child_a_patient_or_their_cure_takes_no_city_view(settings):
+    """Dec 31, render 1479: CBS News Texas's "Toddler who couldn't swallow water finds cure thanks to groundbreaking North
+    Texas technology" (a Tarrant County toddler's treatment) was drafted with the library's "Downtown Fort Worth in 2015", the
+    skyline over a parking lot: the "other" category falls back to the city views, and a toddler or a cure was no person."""
+    from ftworthtv.images.library import GENERIC_CITY_TOPICS, city_view_misfit, topics_for
+
+    title = "Toddler who couldn't swallow water finds cure thanks to groundbreaking North Texas technology"
+    body = "A Tarrant County toddler who could not swallow liquids is drinking water again after a new treatment."
+    assert not set(topics_for(f"{title} {body}", "other", "local", title=title)) & GENERIC_CITY_TOPICS
+    assert city_view_misfit(title, "other")
+    for t in ("Fort Worth baby born on Christmas morning goes home", "Cook Children's patients get a visit from Santa",
+              "Arlington boy, 6, cured after rare surgery", "New therapy helps Fort Worth girl walk again",
+              "Clinical trial in Fort Worth tests new treatment for rare disease"):
+        assert not set(topics_for(t, "other", "local", title=t)) & GENERIC_CITY_TOPICS, t
+        assert city_view_misfit(t, "other"), t
+    # the city itself is still the subject of a story about the city: a view stays a view
+    for t in ("Downtown Fort Worth skyline lights up for New Year's Eve", "Fort Worth named one of the fastest-growing cities"):
+        assert set(topics_for(t, "other", "local", title=t)) & GENERIC_CITY_TOPICS, t
+    # "Cowboys" is no boy, "childhood" no child
+    assert not city_view_misfit("Cowboys fans pack downtown Fort Worth watch party", "other")
