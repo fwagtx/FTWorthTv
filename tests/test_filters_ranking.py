@@ -3354,6 +3354,64 @@ def test_render_1333_the_blocklist_reaches_the_verb_forms_of_sexual_assault_and_
     assert set(settings.relevance["lead_blocklist"]) <= set(terms)
 
 
+def test_render_1487_an_inappropriate_relationship_with_a_student_is_a_brand_safety_drop(settings, tmp_path):
+    """Dec 31, render 1487: WFAA's "Former North Texas teacher arrested, accused of having an inappropriate relationship with a
+    student" reached the writer as a crime text card. The words are Texas news's name for an educator's sexual misconduct with a
+    student (the "improper relationship between educator and student" charge), the sexual abuse the blocklist keeps out, and no
+    single blocklist word names it. They are asked of the headline, the teaser and the article's lead; a relationship between
+    adults, sexual conduct with no minor named and a teacher's ties with students are no such story."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import child_misconduct_term, lead_blocked
+    terms = settings.relevance["blocklist"]
+    wfaa = "Former North Texas teacher arrested, accused of having an inappropriate relationship with a student"
+    teaser = ("North Richland Hills Police launched an investigation in October. They say the former teacher worked at a high "
+              "school.")
+    assert blocked(_story(wfaa, teaser), terms) == "inappropriate relationship with a student"
+    for title, words in [
+        ("Teacher accused of improper relationship with student", "improper relationship with student"),
+        ("Coach charged with improper relationship between educator and student",
+         "improper relationship between educator and student"),
+        ("Former band director accused of inappropriate relationships with students",
+         "inappropriate relationships with students"),
+        ("Teacher arrested on suspicion of sexual relationship with a 16-year-old", "sexual relationship with a 16-year-old"),
+        ("Man accused of sexual contact with a child at daycare", "sexual contact with a child"),
+        ("Coach accused of having sex with a high school student", "having sex with a high school student"),
+        ("Substitute teacher charged with online solicitation of a minor", "online solicitation of a minor"),
+        ("Former coach accused of an inappropriate relationship with one of his students",
+         "inappropriate relationship with one of his students"),
+        ("Teacher placed on leave over alleged improper teacher-student relationship", "improper teacher-student relationship"),
+        ("Aide accused of inappropriately touching students at elementary school", "inappropriately touching students"),
+        ("Youth pastor arrested for sexual conduct with a minor", "sexual conduct with a minor"),
+    ]:
+        assert child_misconduct_term(title) == words, title
+        assert blocked(_story(title), terms) == words, title
+    # adults, no minor named, a teacher's ties with students, and contact with families are no such story
+    for title in ["Dallas police fire one officer after arrest, another over harassment and on-duty sexual conduct",
+                  "City manager resigns after inappropriate relationship with a staffer",
+                  "Mayor's improper relationship with a vendor under review",
+                  "Teacher of the year shares her relationship with students",
+                  "Accused of having sex with a 25-year-old coworker",
+                  "Students build inappropriate-content filter for school laptops",
+                  "FWISD boosts contact with students' families",
+                  "Fort Worth adds sexual harassment training for city staff"]:
+        assert child_misconduct_term(title) is None, title
+        assert blocked(_story(title), terms) is None, title
+    # a teaser that keeps it back and a lead that says it: the lead check catches it
+    lead = ("A former North Richland Hills teacher was arrested Wednesday. Police said she had an inappropriate relationship "
+            "with a student.")
+    assert lead_blocked(_story("Former North Texas teacher arrested", lead), settings.relevance["lead_blocklist"]) == \
+        "inappropriate relationship with a student"
+    assert lead_blocked(_story("Former North Texas teacher honored", "She taught for 30 years."),
+                        settings.relevance["lead_blocklist"]) is None
+    now = datetime(2026, 12, 31, 17, 42, tzinfo=timezone.utc)
+    story = Story(id="9c95d72cd50bf3cb", source="WFAA", source_kind="rss", title=wfaa, summary=teaser,
+                  url="https://www.wfaa.com/article/news/crime/former-north-texas-teacher-under-investigation/287-1",
+                  published=now - timedelta(minutes=22), extra={"feed_tags": ["crime", "news", "tarrant-county", "local"]})
+    kept, dropped = filter_stories([story], settings, State(tmp_path / "state.json"), now)
+    assert not kept
+    assert [why for _, why in dropped] == ["blocklist: inappropriate relationship with a student"]
+
+
 def test_render_1371_a_persons_milestone_told_again_days_later_is_a_repeat(settings, tmp_path):
     """Dec 27, render 1371: NBC 5's "Brad Sham in elite company, calls 1,000th Dallas Cowboys game" (the Dallas Morning News's
     preview: he "will call his 1,000th NFL game Sunday") was drafted as that game was ending, five days after WFAA Sports' "The

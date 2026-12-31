@@ -10008,6 +10008,34 @@ _DEATH_PENALTY_RE = re.compile(r"\b(?:death row|death penalty|death sentences?|s
                                r"scheduled execution)\b", re.I)
 
 
+# Dec 31, render 1487: WFAA's "Former North Texas teacher arrested, accused of having an inappropriate relationship with a
+# student" reached the writer as a crime text card. In Texas news "an inappropriate (improper) relationship with a student" is the
+# educator's sexual-misconduct charge (Penal Code 21.12, "improper relationship between educator and student"): the sexual abuse
+# of a student the brand-safety blocklist keeps out, in words none of its terms names. Those words are a blocklist subject of their
+# own, asked of the headline, the teaser and the article's lead: an inappropriate, improper, illicit or sexual relationship,
+# sexual or inappropriate contact, sexual conduct, sex or inappropriate touching with a student, a minor, a teen or a child; the
+# statute's words; online solicitation of a minor. A relationship between adults ("with a staffer", "with a vendor"), sexual
+# conduct with no minor named and a teacher's ties with students stay the stories they are. A sweep of the 11,030 headlines on
+# disk: this one is the only hit
+_MINOR_NOUN = (r"(?:students?|pupils?|minors?|juveniles?|teens?|teenagers?|child|children|kids?|girls?|boys?|"
+               r"(?:[1-9]|1[0-7]|thirteen|fourteen|fifteen|sixteen|seventeen)-year-olds?)")
+_MINOR_FILLER = (r"(?:(?:an?|the|his|her|their|its|one|two|three|four|five|several|multiple|some|of|former|then|current|"
+                 r"female|male|teenage|underage|young|high|middle|junior|elementary|school|\d{1,2}-year-old)\s+){0,4}")
+_CHILD_MISCONDUCT_RE = re.compile(
+    r"\b(?:(?:inappropriate|improper|illicit|sexual)\s+relationships?|(?:inappropriate|sexual)\s+contact|sexual\s+conduct|"
+    r"(?:had|having|have|has)\s+sex|inappropriately\s+touch(?:ed|ing|es)?)\s+(?:with\s+)?" + _MINOR_FILLER + _MINOR_NOUN + r"\b"
+    r"|\bimproper\s+relationships?\s+between\s+(?:an?\s+)?educators?\s+and\s+(?:an?\s+)?students?\b"
+    r"|\b(?:inappropriate|improper|sexual)\s+(?:teacher|educator|coach)-student\s+relationships?\b"
+    r"|\bonline\s+solicitation\s+of\s+(?:an?\s+)?minors?\b", re.I)
+
+
+def child_misconduct_term(text: str) -> str | None:
+    """The words for an adult's sexual misconduct with a student or a minor the text carries, if any (render 1487): a
+    brand-safety subject no single blocklist word names ("an inappropriate relationship with a student")."""
+    m = _CHILD_MISCONDUCT_RE.search(text or "")
+    return re.sub(r"\s+", " ", m.group(0)).lower() if m else None
+
+
 def blocked(story: Story, blocklist: list[str]) -> str | None:
     text = story.text()
     for term in blocklist or []:
@@ -10019,6 +10047,9 @@ def blocked(story: Story, blocklist: list[str]) -> str | None:
             seen = _PLAY_EXECUTION_RE.sub(" ", text)
         if blocklist_hit(term, seen):
             return term
+    misconduct = child_misconduct_term(text)
+    if misconduct:
+        return misconduct               # an educator's or adult's sexual misconduct with a student or minor (render 1487)
     if life_dates_title(story.title, story.published) and len(story.title) < 90:
         return "obituary (name + life dates)"
     if re.search(r"/obit", story.url or "", re.I) or re.search(r"\b(passed away|in loving memory|funeral services?)\b", text):
@@ -10034,7 +10065,7 @@ def blocked(story: Story, blocklist: list[str]) -> str | None:
 def lead_blocked(story: Story, terms: list[str]) -> str | None:
     """The brand-safety term the story's text carries once the article's lead has been read, if any."""
     text = story.text()
-    return next((t for t in terms or [] if blocklist_hit(t, text)), None)
+    return next((t for t in terms or [] if blocklist_hit(t, text)), None) or child_misconduct_term(text)   # render 1487
 
 
 _WORD_RE: dict[str, "re.Pattern[str]"] = {}
