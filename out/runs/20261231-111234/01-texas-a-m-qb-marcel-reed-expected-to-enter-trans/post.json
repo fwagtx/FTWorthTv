@@ -1,0 +1,55 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-111234/01-texas-a-m-qb-marcel-reed-expected-to-enter-trans/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-111234/01-texas-a-m-qb-marcel-reed-expected-to-enter-trans/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Texas A&M QB Marcel Reed expected to enter transfer portal after disappointing 2026",
+    "caption": "After three seasons as the starter at Texas A&M, quarterback Marcel Reed is exploring a change of scenery. Sources tell CBS Sports' Matt Zenitz and Chris Hummer that Reed is expected to enter the transfer portal.\n\nThis decision doesn't come as a huge surprise, given how the 2026 season unfolded. Reed took a major step backward under first-year offensive coordinator Holmon Wiggins and posted the worst numbers of his career.",
+    "first_comment": "Source: CBS Sports https://www.cbssports.com/college-football/news/marcel-reed-transfer-portal-texas-a-m/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "6e9c7418e004c95e",
+    "source": "CBS Sports",
+    "source_kind": "rss",
+    "title": "Texas A&M QB Marcel Reed expected to enter transfer portal after disappointing 2026",
+    "summary": "After three seasons as the starter at Texas A&M , quarterback Marcel Reed is exploring a change of scenery. Sources tell CBS Sports' Matt Zenitz and Chris Hummer that Reed is expected to enter the transfer portal. This decision doesn't come as a huge surprise, given how the 2026 season unfolded. Reed took a major step backward under first-year offensive coordinator Holmon Wiggins and posted the worst numbers of his career. He completed just 55.7% of his passes for 1,712 yards, eight touchdowns and nine interceptions. As Reed struggled to find any kind of groove, the Aggies offense floundered from start to finish. Texas A&M averaged 21.2 points per game, which ranked 112th nationally. The team didn't even hit double digits in a single game throughout November. Reed was benched for the final two games of the season as coach Mike Elko gave backup Brady Hart a shot to spark the offense.…",
+    "url": "https://www.cbssports.com/college-football/news/marcel-reed-transfer-portal-texas-a-m/",
+    "published": "2026-12-31T16:59:39+00:00",
+    "category_hint": "sports",
+    "image_url": "https://sportshub.cbsistatic.com/i/2026/12/31/b9120219-b348-437e-95a1-5f91b3608567/gettyimages-2305346281-2.jpg",
+    "image_credit": "Photo: CBS Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.45,
+    "extra": {
+      "feed_title": "CBS Sports Headlines",
+      "national": true,
+      "feed_tags": [],
+      "scope": "texas",
+      "page_published": "2026-12-31T16:59:39+00:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.6625
+  }
+}
