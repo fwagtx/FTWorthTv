@@ -1,0 +1,55 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-31T14:38:15.693579+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-081315/02-2027-new-year-s-resolutions-for-every-nfl-team-s/post.jpg",
+    "credit": "Photo: U.S. Customs and Border Protection via Wikimedia Commons (Public domain)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Allegiant_Stadium_Street_View_on_Super_Bowl_LVIII.jpg",
+    "photo_id": "commons-152968571",
+    "subject": "entity:super bowl"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-081315/02-2027-new-year-s-resolutions-for-every-nfl-team-s/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "2027 New Year's resolutions for every NFL team: Super Bowl or bust for 49ers, Cowboys need overhaul",
+    "caption": "The biggest goal for all 32 franchises as they flip the calendar. Week 17 will continue in 2027, when the rest of the league plays its penultimate regular-season game.\n\nFor teams still in the playoff hunt or already locked into postseason berths, their New Year's resolutions should revolve around making noise on the road to the Super Bowl.",
+    "first_comment": "Source: CBS Sports https://www.cbssports.com/nfl/news/2027-new-years-resolutions-nfl-team-super-bowl-49ers-cowboys/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "a887c05b9313a089",
+    "source": "CBS Sports",
+    "source_kind": "rss",
+    "title": "2027 New Year's resolutions for every NFL team: Super Bowl or bust for 49ers, Cowboys need overhaul",
+    "summary": "The biggest goal for all 32 franchises as they flip the calendar. The \"Thursday Night Football\" clash between the Baltimore Ravens and Cincinnati Bengals should wrap up just ahead of the new year and will put a bow on 2026 in the NFL , a year that featured immense drama from Aaron Rodgers' blowup to a surprising MVP race . Week 17 will continue in 2027, when the rest of the league plays its penultimate regular-season game. For teams still in the playoff hunt or already locked into postseason berths, their New Year's resolutions should revolve around making noise on the road to the Super Bowl . But for some who are not legitimate championship hopefuls and those who will watch the playoffs from home, their biggest goals for 2027 are to fix the issues that held them back this season and gear up for a more promising campaign. Here is one New Year's resolution for every NFL team as 2027…",
+    "url": "https://www.cbssports.com/nfl/news/2027-new-years-resolutions-nfl-team-super-bowl-49ers-cowboys/",
+    "published": "2026-12-31T12:45:58+00:00",
+    "category_hint": "sports",
+    "image_url": "https://sportshub.cbsistatic.com/i/2026/12/30/96ac0cfd-4b95-4eb1-a7fc-090d06962b1a/gettyimages-2309769463-1.jpg",
+    "image_credit": "Photo: CBS Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "CBS Sports Headlines",
+      "national": true,
+      "feed_tags": [],
+      "scope": "local",
+      "page_published": "2026-12-31T12:45:58+00:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.7211
+  }
+}
