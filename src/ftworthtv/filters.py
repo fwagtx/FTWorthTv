@@ -2100,6 +2100,31 @@ _READERS_INTEREST_RE = re.compile(
     r"\b(?:captured|caught|grabbed|held|drew|piqued|commanded)\s+(?:[\w'’.&-]+\s+){0,3}?readers['’]\s+"
     r"(?:interest|attention|imagination)\b", re.I)
 
+# Dec 31, render 1499: the Fort Worth Report's "Eyes from near and far were fixed on Arlington in 2026. Here's what they saw"
+# ("From the World Cup to a milestone birthday and a school closure, here are five notable events the Arlington Report
+# photographed this year.") passed these rules, whose counted list had to open the headline, and was drafted for 5:08 with a
+# photo of a meeting's audience: a lead that offers a counted list of the year's notable events, moments or photos ("here are
+# five notable events ... this year") is the same look back. "Here are five notable events happening this weekend" and "here
+# are the 10 biggest events planned for this year" look ahead and are not
+_COUNTED_LEAD_RE = re.compile(
+    rf"\bhere\s+(?:are|is|['’]s)\s+(?:the\s+)?(?:{_YEAR_LIST_COUNT})\s+(?:of\s+the\s+)?"
+    r"(?:noteworthy|notable|memorable|biggest|defining|unforgettable|remarkable|historic|top|best|standout|major)\s+"
+    r"(?:[\w'’-]+\s+){0,2}?(?:events|moments|stories|photos|pictures|images|videos|headlines|highlights)\b([^.!?]{0,140})", re.I)
+_PLANNED_RE = re.compile(r"\b(?:planned|scheduled|slated|set\s+(?:for|to)|on\s+tap|on\s+the\s+calendar|in\s+store|ahead)\b", re.I)
+
+
+def counted_year_lead(title: str, summary: str) -> bool:
+    """'... here are five notable events the Arlington Report photographed this year': a lead that offers a counted list
+    of the year's events is a look back at the year (render 1499); a list of what is planned or coming is not."""
+    m = _COUNTED_LEAD_RE.search((summary or "")[:400])
+    if not m:
+        return False
+    clause = m.group(1)
+    if _FORWARD_LIST_RE.search(clause) or _COMING_UP_RE.search(clause) or _PLANNED_RE.search(clause):
+        return False
+    return bool(_YEAR_SCOPE_RE.search(clause) or _PAST_YEAR_RE.search(clause)
+                or re.search(r"\b(?:in|of|during)\s+20\d\d\b", title or "", re.I))
+
 
 # Dec 30, render 1469: CultureMap's "Royalty and caviar bump Fort Worth's society scene over the top in 2026" ("Editor's note:
 # From glittering black-tie galas and foodie fetes to royal visitors and Hollywood stars, Fort Worth's 2026 social scene
@@ -2178,6 +2203,8 @@ def year_lookback(title: str, summary: str = "", url: str = "") -> bool:
         return True                         # "Readers followed news about everything from the long-awaited H Mart ..." (1423)
     if (_READERS_MOST_RE.search(t) or _READERS_INTEREST_RE.search(lead)) and _YEAR_WORD_RE.search(f"{t} {lead}"):
         return True                         # "See the stories that mattered the most to Texas Tribune readers in 2026" (1457)
+    if counted_year_lead(t, summary or ""):
+        return True                         # "here are five notable events the Arlington Report photographed this year" (1499)
     from .writer import year_roundup
     if year_roundup(t):
         return True
@@ -9609,6 +9636,116 @@ def same_fire(title: str, summary: str, posted_title: str) -> bool:
     return len(shared) >= 3 and len(shared) >= 0.75 * len(words)
 
 
+# Dec 31, render 1499: CBS Texas's YouTube "Large fire breaks out in southwest Fort Worth" came with the description "REPORTED
+# AT 4 P.M. | DEC. 31, 2026", the newscast's time stamp and nothing else, and was drafted as a text card whose whole caption
+# was that stamp. A stamp of when a report aired says nothing of the news: a description made only of such stamps is none
+_BROADCAST_SLUG_RE = re.compile(
+    r"\b(?:REPORTED|UPDATED|POSTED|PUBLISHED|AIRED|BROADCAST|FILED)\s+(?:AT|ON)\s+\d{1,2}(?::\d{2})?\s*(?:[AP]\.?\s?M\.?)?"
+    r"(?:\s*(?:ET|CT|CST|CDT|EST|EDT)\b)?(?:\s*[|•·,–—-]\s*(?:[A-Z]{3,9}\.?\s+\d{1,2}(?:,\s*\d{4})?|\d{1,2}/\d{1,2}/\d{2,4}))?",
+    re.I)
+
+
+def broadcast_slug_only(text: str) -> bool:
+    """'REPORTED AT 4 P.M. | DEC. 31, 2026': a description that is nothing but a newscast's time stamp (render 1499)."""
+    if not (text or "").strip():
+        return False
+    return not re.search(r"[A-Za-z]{2,}", _BROADCAST_SLUG_RE.sub(" ", text))
+
+
+# Dec 31, render 1499: NBC 5's "Firefighters battle large business fire in southwest Fort Worth" and CBS Texas's video "Large
+# fire breaks out in southwest Fort Worth", out at 4:20 and 4:11 pm, came after CBS's 4:08 pm post of a three-alarm fire at a
+# pool supply company "on the city's southwest side", and were drafted as text cards: neither named the business, so neither
+# shared the posted headline's words or its trade. Within hours, a large or business fire in the same city that names no
+# other kind of place (a home, an apartment, grass, a car, another trade) and no other side of town is the big fire already
+# posted, unless its headline tells what the post's did not (a death, an injury, a cause: _FOLLOW_UP_RE)
+SAME_BIG_FIRE_HOURS = 8
+_LARGE_FIRE_RE = re.compile(r"\b(?:large|massive|huge|major|big|giant|raging|multi-?alarm|(?:two|three|four|five|[2-5])[- ]alarm|"
+                          r"(?:second|third|fourth|fifth)[- ]alarm)\b(?:\s+[\w'’-]+){0,2}?\s+(?:fire|blaze)\b", re.I)
+_FIRE_KIND_RES = {
+    "business": re.compile(r"\b(?:business(?:es)?|commercial|industrial|compan(?:y|ies)|stores?|shops?|warehouses?|plants?|"
+                           r"factor(?:y|ies)|dealerships?|showrooms?|strip\s+(?:mall|center)|shopping\s+center|office\s+building)\b", re.I),
+    "home": re.compile(r"\b(?:homes?|houses?|residences?|residential|duplex(?:es)?|town\s?(?:homes?|houses?)|condo(?:minium)?s?)\b", re.I),
+    "apartment": re.compile(r"\bapartments?\b", re.I),
+    "vehicle": re.compile(r"\b(?:cars?|vehicles?|trucks?|18-wheelers?|semis?|tractor-trailers?|buses|bus|SUVs?|vans?|RVs?|"
+                          r"motorcycles?|trains?|boats?|planes?)\b", re.I),
+    "outdoor": re.compile(r"\b(?:grass|brush|wildfires?|grassfires?|fields?|woods|wooded|hay|pastures?|landfill)\b", re.I),
+    "lodging": re.compile(r"\b(?:hotels?|motels?|inns?)\b", re.I),
+    "school": re.compile(r"\b(?:schools?|campus(?:es)?|elementary|universit(?:y|ies)|college)\b", re.I),
+    "church": re.compile(r"\b(?:church(?:es)?|mosques?|temples?|synagogues?|chapels?)\b", re.I),
+    "restaurant": re.compile(r"\b(?:restaurants?|diners?|cafes?|bars?|taquerias?|eatery|eateries)\b", re.I),
+}
+_FIRE_SIDES = {"northeast": {"north", "east"}, "northwest": {"north", "west"}, "southeast": {"south", "east"},
+               "southwest": {"south", "west"}, "north": {"north"}, "south": {"south"}, "east": {"east"}, "west": {"west"},
+               "downtown": {"central"}}
+_FIRE_SIDE_RE = re.compile(r"\b(northeast|northwest|southeast|southwest|north|south|east|west)(?:ern)?\s+(?:side\b|part\b|end\b|"
+                           r"(?:" + "|".join(re.escape(c) for c in _FIRE_PLACES) + r")\b)|\b(downtown)\b", re.I)
+
+
+def _fire_kinds(text: str) -> set[str]:
+    return {k for k, rx in _FIRE_KIND_RES.items() if rx.search(text or "")}
+
+
+def _fire_side(text: str) -> set[str]:
+    return {d for m in _FIRE_SIDE_RE.finditer(text or "") for d in _FIRE_SIDES[(m.group(1) or m.group(2)).lower()]}
+
+
+def _fire_cities(text: str) -> set[str]:
+    low = (text or "").lower()
+    return {c for c in _FIRE_PLACES if re.search(r"\b" + re.escape(c) + r"\b", low)}
+
+
+def same_big_fire(title: str, summary: str, posted_title: str, posted_lead: str = "") -> bool:
+    """'Firefighters battle large business fire in southwest Fort Worth' is the posted 'three-alarm fire at a pool supply
+    company ... on the city's southwest side' (render 1499): both are large or business fires in one city, and the newer one
+    names no other kind of place, no other trade and no other side of town. Callers keep it to stories hours apart
+    (SAME_BIG_FIRE_HOURS): a city has more than one big fire in a week."""
+    if not fire_incident(posted_title) or not fire_incident(title) or _FIRE_NOT_INCIDENT_RE.search(title or ""):
+        return False
+    new_facts = {w.lower() for w in _FOLLOW_UP_RE.findall(title or "")} - {w.lower() for w in _FOLLOW_UP_RE.findall(posted_title or "")}
+    if new_facts:
+        return False
+    first = (_split_lead(summary or "") or [""])[0][:300]
+    new, old = f"{title or ''} {first}", f"{posted_title or ''} {posted_lead or ''}"
+    old_sites = _fire_sites(old)
+    if not ((_LARGE_FIRE_RE.search(new) or _FIRE_KIND_RES["business"].search(new))
+            and (_LARGE_FIRE_RE.search(old) or "business" in _fire_kinds(old) or old_sites)):
+        return False                        # one large or business fire told twice, not any two fires in one city
+    cities = _fire_cities(title) or _fire_cities(first)
+    if not cities or not cities & _fire_cities(old):
+        return False
+    new_kinds, old_kinds = _fire_kinds(new), _fire_kinds(old)
+    if new_kinds - old_kinds - {"business"}:
+        return False                        # a house, an apartment, a car, grass: another fire
+    if "business" in new_kinds and old_kinds and "business" not in old_kinds:
+        return False                        # a business fire is not the house fire posted
+    new_sites = _fire_sites(new)
+    if new_sites and old_sites and not same_fire_site(new, old):
+        return False                        # another trade: a tire shop is not the pool supply company
+    if new_sites and not old_sites and "business" in old_kinds:
+        return False                        # a named trade against a business the post named only as one
+    sides, old_sides = _fire_side(new), _fire_side(old)
+    return not (sides and old_sides and not sides & old_sides)   # north Fort Worth is not the southwest side
+
+
+def _split_lead(text: str) -> list[str]:
+    return [p for p in re.split(r"(?<=[.!?])\s+(?=[A-Z\"“])", re.sub(r"\s+", " ", text or "").strip()) if p]
+
+
+def big_fire_post_twin(story, info: dict, now) -> bool:
+    """A posted entry (title and kept lead) whose big fire this story tells again, the two hours apart (render 1499)."""
+    from datetime import timezone
+    try:
+        at = datetime.fromisoformat(info.get("at", ""))
+    except Exception:
+        return False
+    if at.tzinfo is None:
+        at = at.replace(tzinfo=timezone.utc)
+    when = story.published or now
+    if abs((when - at).total_seconds()) > SAME_BIG_FIRE_HOURS * 3600:
+        return False
+    return same_big_fire(story.title, story.summary or "", info.get("title", ""), info.get("lead", "") or info.get("summary", ""))
+
+
 # Nov 27, render 296: FOX 4's 7:34 a.m. video "Fort Worth police searching for hit-and-run suspect" ("asking for the public's
 # help identifying a driver") was its 9:22 p.m. story the page had posted ("Fort Worth motorcyclist recovering after
 # hit-and-run", police footage of the driver) told again
@@ -12220,6 +12357,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         twin = state.recent_post(now, hours=SAME_WRECK_HOURS, match=lambda info: same_wreck(
             story.title, story.summary or "", info.get("title", ""), info.get("lead", "") or info.get("summary", "")))  # 1466
+        if twin:
+            dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))
+            continue
+        twin = state.recent_post(now, hours=48, match=lambda info: big_fire_post_twin(story, info, now))   # render 1499
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))
             continue

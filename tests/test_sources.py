@@ -2604,3 +2604,92 @@ def test_render_1498_a_second_outlets_store_fire_is_the_posted_business_fire():
     story = Story(id="t1498", title=title, summary=summary, url="https://www.wfaa.com/article/news/local/fort-worth-fire/287-x",
                   source="WFAA", source_kind="rss", published=datetime(2026, 12, 31, 22, 8, tzinfo=timezone.utc))
     assert infer_category(story) == "breaking"
+
+
+def test_render_1499_other_outlets_big_business_fire_is_the_posted_fire(settings, tmp_path):
+    """Dec 31, render 1499: twelve minutes after the page posted CBS's three-alarm fire at a pool supply company in southwest
+    Fort Worth, NBC 5's "Firefighters battle large business fire in southwest Fort Worth" and CBS's own YouTube "Large fire
+    breaks out in southwest Fort Worth" were both drafted. Neither names the trade, so the store-fire rule (render 1498) had
+    nothing to match: a big fire at a business in the same part of the same city, hours apart, is the same fire."""
+    from datetime import datetime, timezone
+
+    from ftworthtv.filters import big_fire_post_twin, filter_stories, same_big_fire
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    posted = "Fort Worth firefighters are battling a three-alarm fire at a pool supply company, officials say"
+    lead = ("Fort Worth firefighters are battling a three-alarm fire at a pool supply company on the city's southwest side, "
+            "Thursday afternoon.")
+    nbc = "Firefighters battle large business fire in southwest Fort Worth"
+    nbc_summary = "Firefighters are battling a large business fire in southwest Fort Worth on Thursday afternoon."
+    assert same_big_fire(nbc, nbc_summary, posted, lead)
+    assert same_big_fire("Large fire breaks out in southwest Fort Worth", "", posted, lead)
+    assert same_big_fire("Large fire at Fort Worth business", "Crews are fighting a large fire at a business.", posted, lead)
+    # another part of town, another kind of building, another city or another trade is another fire
+    assert not same_big_fire("Large apartment fire in north Fort Worth", "Crews battled a large fire at an apartment complex.",
+                             posted, lead)
+    assert not same_big_fire("Large fire breaks out in north Fort Worth", "", posted, lead)
+    assert not same_big_fire("Large house fire in southwest Fort Worth", "A home was destroyed.", posted, lead)
+    assert not same_big_fire("Large grass fire burns in southwest Fort Worth", "", posted, lead)
+    assert not same_big_fire("Large fire at Arlington warehouse", "Crews fought a large warehouse fire.", posted, lead)
+    assert not same_big_fire("Large fire at tire shop in southwest Fort Worth", "A tire shop burned.", posted, lead)
+    # a hurt firefighter, a cause or a chief's news is news of its own
+    assert not same_big_fire("Firefighter injured in large business fire in southwest Fort Worth", "", posted, lead)
+    assert not same_big_fire("Cause of large business fire in southwest Fort Worth released", "", posted, lead)
+    assert not same_big_fire("Fort Worth fire chief retires after 30 years", "", posted, lead)
+
+    entry = {"at": "2026-12-31T16:08:00-06:00", "title": posted, "lead": lead, "url": "https://example.com/fire"}
+    now = datetime(2026, 12, 31, 22, 42, tzinfo=timezone.utc)
+    story = Story(id="t1499", title=nbc, summary=nbc_summary, url="https://www.nbcdfw.com/news/local/fort-worth-fire/1/",
+                  source="NBC 5 DFW", source_kind="rss", published=datetime(2026, 12, 31, 22, 20, tzinfo=timezone.utc))
+    assert big_fire_post_twin(story, entry, now)
+    # a fire told nine hours after the post is not taken for it
+    later = Story(id="t1499b", title=nbc, summary=nbc_summary, url=story.url, source="NBC 5 DFW", source_kind="rss",
+                  published=datetime(2027, 1, 1, 7, 20, tzinfo=timezone.utc))
+    assert not big_fire_post_twin(later, entry, now)
+
+    state = State(tmp_path / "s.json")
+    state.data["posted"]["p1499"] = entry
+    kept, dropped = filter_stories([story], settings, state, now)
+    assert not kept and "already posted" in dropped[0][1]
+
+
+def test_render_1499_a_counted_year_photo_look_back_is_not_news():
+    """Dec 31, render 1499: the Report's "Eyes from near and far were fixed on Arlington in 2026. Here's what they saw"
+    ("here are five notable events the Arlington Report photographed this year") is a year-end photo look-back, not news.
+    A count of notable events of the year in the lead is one; a count of events coming up is not."""
+    from ftworthtv.filters import year_lookback
+    assert year_lookback("Eyes from near and far were fixed on Arlington in 2026. Here's what they saw",
+                         "From the World Cup to a milestone birthday and a school closure, here are five notable events the "
+                         "Arlington Report photographed this year.", "")
+    assert year_lookback("A look at the year in Tarrant County", "Here are 10 memorable moments from 2026 in Tarrant County.", "")
+    assert not year_lookback("Things to do in Arlington", "Here are five notable events happening this weekend in Arlington.", "")
+    assert not year_lookback("Arlington's calendar", "Here are the 10 biggest events planned for this year in Arlington.", "")
+    assert not year_lookback("Fort Worth council votes on budget",
+                             "The council voted 7-2. Here are the five biggest changes in the budget.", "")
+
+
+def test_render_1499_a_newscast_time_stamp_is_no_video_description(settings):
+    """Dec 31, render 1499: CBS Texas's YouTube "Large fire breaks out in southwest Fort Worth" came with the description
+    "REPORTED AT 4 P.M. | DEC. 31, 2026" and nothing else, and was drafted as a text card whose whole caption was that stamp.
+    A description made only of when a report aired says nothing: no text card from it, and no stamp line in a link share."""
+    from datetime import datetime, timezone
+
+    from ftworthtv.filters import broadcast_slug_only
+    from ftworthtv.models import Story
+    from ftworthtv.pipeline import video_as_text_card
+    from ftworthtv.writer import write_copy
+    slug = "REPORTED AT 4 P.M. | DEC. 31, 2026"
+    assert broadcast_slug_only(slug)
+    assert broadcast_slug_only("UPDATED AT 10:15 A.M. | JAN. 2, 2027")
+    assert not broadcast_slug_only("The fire was reported at 4 p.m. Thursday.")
+    assert not broadcast_slug_only(f"{slug} Firefighters battled a blaze at a business.")
+    assert not broadcast_slug_only("")
+
+    def video(summary):
+        return Story(id="v1499", title="Large fire breaks out in southwest Fort Worth", summary=summary,
+                     url="https://www.youtube.com/watch?v=abc", source="CBS Texas", source_kind="video",
+                     published=datetime(2026, 12, 31, 22, 11, tzinfo=timezone.utc), category="breaking")
+    assert not video_as_text_card(video(slug))
+    assert video_as_text_card(video("Firefighters are battling a large fire at a business in southwest Fort Worth."))
+    copy, _ = write_copy(video(slug), settings, datetime(2026, 12, 31, 22, 42, tzinfo=timezone.utc), force_template=True)
+    assert "REPORTED AT" not in copy.caption and copy.caption.startswith("WATCH: Large fire breaks out")

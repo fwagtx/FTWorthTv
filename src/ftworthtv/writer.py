@@ -3077,10 +3077,13 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
         return [truncate(text, 400, "…"), f"📍 {x.get('where') or city}", f"🎥 {'Photo' if x.get('photo') else 'Video'}: {credit}"]
     if kind == "video":                      # a YouTube link post: WATCH line, the channel's own first sentence, the credit
         channel = x.get("channel") or story.source
-        lead = station_voice(_first_sentence(story.summary or "", 200), channel)     # "our crews" are WFAA's (render 1255)
-        title = video_title(full_video_title(story.title, story.summary or ""))      # a title the feed cut (render 1111)
+        from .filters import broadcast_slug_only
+        # "REPORTED AT 4 P.M. | DEC. 31, 2026", the newscast's time stamp, is no description (render 1499)
+        described = "" if broadcast_slug_only(story.summary or "") else (story.summary or "")
+        lead = station_voice(_first_sentence(described, 200), channel)               # "our crews" are WFAA's (render 1255)
+        title = video_title(full_video_title(story.title, described))                # a title the feed cut (render 1111)
         # a lead that never says the county is ours takes the next sentence that does (render 1457)
-        local = station_voice(local_place_sentence([lead] if lead else [], story.summary or "", title), channel)
+        local = station_voice(local_place_sentence([lead] if lead else [], described, title), channel)
         if x.get("text_card"):
             # a video whose link share is spent goes out as a text card (render 1041): the card carries the headline and
             # there is nothing to watch, so no WATCH line and no "Video:" credit; the station is credited in the first comment
@@ -3415,10 +3418,12 @@ def template_copy(story: Story, settings: Settings, now: datetime) -> PostCopy:
         first_comment = f"🎥 {credit}\n{{photo_credit}}\nDM us your videos & photos 📲"
     elif kind == "video":
         channel = story.extra.get("channel") or story.source
-        lead = station_voice(_first_sentence(story.summary or "", 200), channel)     # "our crews" are WFAA's (render 1255)
-        title = video_title(full_video_title(story.title, story.summary or ""))      # a title the feed cut (render 1111)
+        from .filters import broadcast_slug_only
+        described = "" if broadcast_slug_only(story.summary or "") else (story.summary or "")   # a time stamp (render 1499)
+        lead = station_voice(_first_sentence(described, 200), channel)               # "our crews" are WFAA's (render 1255)
+        title = video_title(full_video_title(story.title, described))                # a title the feed cut (render 1111)
         said = [lead] if lead and not _similar(title, lead) else []
-        local = station_voice(local_place_sentence(said, story.summary or "", title), channel)   # Tarrant County's (render 1457)
+        local = station_voice(local_place_sentence(said, described, title), channel)   # Tarrant County's (render 1457)
         said = [" ".join([*said, local])] if said and local else said
         lines = [f"WATCH: {truncate(title, 140, '')}"] + said + [f"Video: {channel} on YouTube"]
         if story.extra.get("text_card"):

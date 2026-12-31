@@ -116,8 +116,10 @@ VIDEO_CARD_CATEGORIES = ("breaking", "crime", "traffic")
 
 def video_as_text_card(story: Story) -> bool:
     """A local breaking, crime or traffic video whose link share is spent, with a description to tell it: a text card (render 1041)."""
+    from .filters import broadcast_slug_only
     return story.source_kind == "video" and story.extra.get("scope", "local") == "local" and \
-        (story.category or "") in VIDEO_CARD_CATEGORIES and bool((story.summary or "").strip())
+        (story.category or "") in VIDEO_CARD_CATEGORIES and bool((story.summary or "").strip()) and \
+        not broadcast_slug_only(story.summary or "")    # "REPORTED AT 4 P.M. | DEC. 31, 2026" tells nothing (render 1499)
 
 
 def run(settings: Settings, *, now: datetime | None = None, stories: list[Story] | None = None,
@@ -468,6 +470,13 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                         or same_honor(x, story.summary or "", y))                 # one Hall of Fame vote, told again (render 672)
             twin = state.recent_title_like(story.title, now, hours=48, match=_same_news)
             twin = twin or next((d.story.title for d in drafts if _same_news(story.title, d.story.title)), None)
+            # Dec 31, render 1499: two outlets' accounts of one large business fire, both new in one run, hours apart at most
+            from .filters import SAME_BIG_FIRE_HOURS, same_big_fire
+            twin = twin or next((d.story.title for d in drafts
+                                 if abs(((story.published or now) - (d.story.published or now)).total_seconds())
+                                 <= SAME_BIG_FIRE_HOURS * 3600
+                                 and same_big_fire(story.title, story.summary or "", d.story.title,
+                                                   (d.story.summary or "")[:300])), None)
             # a hire reported as expected is the same news when it is made official days later: Nov 30, render 399, NBC 5's
             # "Jeff Traylor named Baylor's coach after building a successful UTSA program" came 48 hours and six minutes after
             # WFAA's "Baylor football expected to hire UTSA head coach" went out. A signing is the same: Dec 1, render 437,
