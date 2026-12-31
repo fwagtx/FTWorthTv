@@ -8766,6 +8766,45 @@ def same_named_incident(title: str, summary: str, posted_title: str) -> bool:
     return bool((_company_names(a) & _company_names(b)) - places - _NAMED_INCIDENT_NOT_NAMES)
 
 
+# Dec 31, render 1478: CBS News Texas's "Fort Worth restaurant employee stabbed in the head over food pickup, police say; suspect
+# charged" (Dec 30, 7:22 pm; its page dates the stabbing "on Saturday" and the arrest the same day) was next in line to be
+# drafted, four days after WFAA's "Woman stabbed in forehead by another woman over DoorDash order, police say" went out (Dec 26,
+# 9:04 pm) and two after the session skipped FOX 4's "Woman pretending to be DoorDash driver stabs Fort Worth employee in the
+# forehead, police say" as that post told again. Its headline names no DoorDash and its feed sentence no day, so neither the
+# named-incident match nor the dated one could see it. A stabbing of a worker in the same job, wounded in the same place, in the
+# same city (or a headline with none) is one incident; a death one headline tells and the other does not is news of its own
+_STABBING_KIND = next(rx for kind, rx in _INCIDENT_KINDS if kind == "stabbing")
+_WORKER_ROLE_RE = re.compile(r"\b(employee|worker|staffer|clerk|cashier|manager|server|waiter|waitress|bartender|cook|"
+                             r"security guard|guard|nurse|teacher|bus driver|delivery driver|rideshare driver|cab driver)s?\b", re.I)
+_WORKER_ROLE_GROUP = {"employee": "worker", "staffer": "worker", "security guard": "guard", "waiter": "server", "waitress": "server"}
+_WOUND_SITE_RE = re.compile(r"\b(?:in|to)\s+(?:the\s+|her\s+|his\s+|their\s+)?(forehead|head|face|eye|neck|throat|chest|back|"
+                            r"stomach|abdomen|torso|arm|hand|leg|thigh)\b", re.I)
+_WOUND_SITE_GROUP = {"forehead": "head", "face": "head", "eye": "head", "throat": "neck", "stomach": "torso", "abdomen": "torso",
+                     "hand": "arm", "thigh": "leg"}
+
+
+def same_wounded_worker(title: str, posted_title: str) -> bool:
+    """'Fort Worth restaurant employee stabbed in the head over food pickup' and 'Woman pretending to be DoorDash driver stabs
+    Fort Worth employee in the forehead': a worker stabbed in the head in Fort Worth, told twice (render 1478). 'Arlington clerk
+    stabbed in the neck' and 'Fort Worth clerk stabbed in the neck' are two: their cities differ."""
+    a, b = title or "", posted_title or ""
+    if not (_STABBING_KIND.search(a) and _STABBING_KIND.search(b)):
+        return False
+    ca, cb = _incident_city(a), _incident_city(b)
+    if ca and cb and ca != cb:
+        return False
+    if bool(_DEATH_RE.search(a)) != bool(_DEATH_RE.search(b)):
+        return False
+
+    def roles(t: str) -> set[str]:
+        return {_WORKER_ROLE_GROUP.get(m.group(1).lower(), m.group(1).lower()) for m in _WORKER_ROLE_RE.finditer(t)}
+
+    def sites(t: str) -> set[str]:
+        return {_WOUND_SITE_GROUP.get(m.group(1).lower(), m.group(1).lower()) for m in _WOUND_SITE_RE.finditer(t)}
+
+    return bool(roles(a) & roles(b)) and bool(sites(a) & sites(b))
+
+
 # Dec 11, render 754: NBC 5's "Police responding to officer-involved shooting in Fort Worth" and CBS News Texas's "Law enforcement
 # investigates shooting involving officers in Fort Worth, officials say" were drafted in one run for 11:54 and 12:19: one shooting,
 # both leads putting it "near the 6700 block of Camp Bowie Boulevard", and the headlines share only the city and the shooting
@@ -11782,7 +11821,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             dropped.append((story, f"a person's milestone already posted: {twin[:60]}"))   # render 1371
             continue
         twin = next((t for t in recent_titles if same_story(story.title, t) or same_event(story.title, story.summary or "", t)
-                     or same_killing(story.title, story.summary or "", t)), None)       # one Dallas murder, four outlets (render 749)
+                     or same_killing(story.title, story.summary or "", t)          # one Dallas murder, four outlets (render 749)
+                     or same_wounded_worker(story.title, t)), None)                # one stabbed worker, three outlets (render 1478)
         if twin:
             dropped.append((story, f"already posted from another outlet: {twin[:60]}"))
             continue
@@ -11792,7 +11832,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         # Nov 24: WFAA's "Texas A&M names Dr. John Thornton as Interim Athletic Director", a day after the session skipped ESPN's
         stwin = next((t for t in skipped_titles if (same_story(story.title, t) or same_event(story.title, story.summary or "", t)
-                                                    or same_hours_guide(story.title, t) or same_safety_appeal(story.title, t))
+                                                    or same_hours_guide(story.title, t) or same_safety_appeal(story.title, t)
+                                                    or same_wounded_worker(story.title, t))
                                                    and not death_since(story.title, t)), None)
         if stwin:
             dropped.append((story, f"another outlet's version of a story the session skipped: {stwin[:60]}"))

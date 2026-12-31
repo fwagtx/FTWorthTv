@@ -20683,3 +20683,40 @@ def test_render_1478_fans_sharing_their_bonds_is_a_fan_feature_not_a_roundup_col
     why = {s.id: r for s, r in dropped}
     assert why.get("f1478a") == "fans' feelings about a team or a game (a fan feature), not news", why
     assert why.get("f1478b") == "a roundup column (winners and losers, takeaways), not news", why
+
+
+def test_render_1478_a_worker_stabbed_in_the_same_place_in_the_same_city_is_one_incident(settings, now):
+    """Dec 31, render 1478: CBS News Texas's "Fort Worth restaurant employee stabbed in the head over food pickup, police say;
+    suspect charged" (Dec 30, 7:22 pm; the stabbing "on Saturday", the arrest the same day) was next in line to be drafted, four
+    days after WFAA's "Woman stabbed in forehead by another woman over DoorDash order, police say" went out and two after the
+    session skipped FOX 4's "Woman pretending to be DoorDash driver stabs Fort Worth employee in the forehead, police say" as
+    that post again. A worker in the same job, stabbed in the same place, in the same city (or a headline with none) is one
+    incident."""
+    from ftworthtv.filters import filter_stories, same_wounded_worker
+    from ftworthtv.state import State
+
+    cbs = "Fort Worth restaurant employee stabbed in the head over food pickup, police say; suspect charged"
+    fox = "Woman pretending to be DoorDash driver stabs Fort Worth employee in the forehead, police say"
+    assert same_wounded_worker(cbs, fox) and same_wounded_worker(fox, cbs)
+    assert same_wounded_worker("Restaurant employee stabbed in the head, police say", fox)      # a headline with no city
+    for a, b in (("Arlington clerk stabbed in the neck during robbery", "Fort Worth clerk stabbed in the neck, police say"),
+                 ("Fort Worth employee stabbed in the leg at warehouse", "Fort Worth employee stabbed in the head at restaurant"),
+                 ("Fort Worth nurse stabbed in the head at hospital", "Fort Worth teacher stabbed in the head at school"),
+                 ("Fort Worth employee stabbed in the head dies at hospital", fox),               # a death is news of its own
+                 ("Fort Worth employee shot in the head outside store", "Fort Worth employee shot in the head, police say"),
+                 # the WFAA post names no worker: the skipped FOX 4 copy carries the match
+                 (cbs, "Woman stabbed in forehead by another woman over DoorDash order, police say")):
+        assert not same_wounded_worker(a, b), (a, b)
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.mark_skipped("a4e3183544bc8fb8", "same news already posted: Woman stabbed in forehead by another woman over DoorDash "
+                       "order (WFAA, Dec 26 9:04 pm)", now - timedelta(hours=45), title=fox)
+    story = Story(id="0a10a8bc299b3e66", source="CBS News Texas", source_kind="rss", category="crime", title=cbs,
+                  summary="A woman has been charged after allegedly stabbing a Fort Worth restaurant employee in the head over a "
+                          "food pickup dispute.",
+                  url="https://www.cbsnews.com/texas/news/fort-worth-restaurant-employee-stabbed-in-the-head-over-food-pickup-police-say-suspect-charged/",
+                  published=now - timedelta(hours=12), extra={"scope": "local"})
+    kept, dropped = filter_stories([story], settings, state, now)
+    why = {s.id: r for s, r in dropped}
+    assert not kept and why.get("0a10a8bc299b3e66", "").startswith("another outlet's version of a story the session skipped"), why
