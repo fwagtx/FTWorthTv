@@ -348,7 +348,9 @@ def cap_held(run_dir: Path) -> list[tuple[str, str, str]]:
 WRITER_RETRY_REASONS = ("no picture of the subject that we may use", "no summary to post: the feed gave only a headline",
                         "older than the window by the article page's own date (the feed's dates are its build time)",
                         "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
-                        "no picture of the moment that we may use")
+                        "no picture of the moment that we may use",
+                        # Dec 31, render 1478: a feed sentence that puts the headline's game in another round waits for an edit
+                        "a sentence puts the headline's game in another round: the source contradicts itself")
 
 
 def writer_failed(run_dir: Path) -> list[tuple[str, str, str]]:

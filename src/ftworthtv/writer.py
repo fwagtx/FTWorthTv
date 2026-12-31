@@ -4731,6 +4731,49 @@ def late_morning_not_early(text: str) -> str:
     return _EARLY_DAY_MORNING_RE.sub(lambda m: m.group(2)[:1].upper() + m.group(2)[1:] if m.group(1) == "E" else m.group(2), text)
 
 
+# Dec 31, render 1478: WFAA's "On this Iowa off day, Hawkeyes arrive for CFP quarterfinal at Cotton Bowl against Notre Dame"
+# came with a feed sentence that put the same game in another round ("The No. 11 Iowa Hawkeyes have arrived in North Texas for
+# their College Football Playoff semifinal against third-ranked Notre Dame."): NBC 5 and ESPN called it the quarterfinal, and
+# the caption would have carried the slip. A sentence that puts the headline's game (the headline's opponent) in another round
+# than the headline's contradicts it, and the story waits for the feed's next edit. A sentence about another game ("the winner
+# advances to the semifinal against Utah or Miami") or about both rounds ("beat Ole Miss in the first round and faces Notre Dame
+# in the quarterfinal") stays
+_ROUND_WORD_RE = re.compile(r"\b(first[- ]round|second[- ]round|quarter-?finals?|semi-?finals?|national championship(?: game)?|"
+                            r"(?:championship|title) game)\b", re.I)
+_ROUND_GAME_OPPONENT_RE = re.compile(r"\s+(?:(?:game|matchup|showdown|clash|meeting|contest|tilt|rematch)\s+)?"
+                                     r"(?:against|vs\.?|versus|with|over|facing)\s+([^.;:!?]{0,48})")
+_ROUND_NOT_TEAM = {"cfp", "college", "football", "playoff", "playoffs", "bowl", "the", "no", "ncaa", "fbs", "game", "big",
+                   "texas"}
+ROUND_CONTRADICTED = "a sentence puts the headline's game in another round: the source contradicts itself"
+
+
+def _round_name(word: str) -> str:
+    w = word.lower()
+    for key in ("quarter", "semi", "first", "second"):
+        if w.startswith(key):
+            return {"quarter": "quarterfinal", "semi": "semifinal", "first": "first round", "second": "second round"}[key]
+    return "championship"
+
+
+def round_contradicted(title: str, summary: str) -> str:
+    """The round a summary sentence gives the headline's game when the headline names another one ('semifinal' under '...
+    arrive for CFP quarterfinal at Cotton Bowl against Notre Dame', render 1478), or ''."""
+    heads = {_round_name(m.group(1)) for m in _ROUND_WORD_RE.finditer(title or "")}
+    if len(heads) != 1:
+        return ""
+    teams = {w.lower() for w in re.findall(r"\b[A-Z][\w'’.&-]{2,}", title or "")} - _ROUND_NOT_TEAM
+    for sentence in re.split(r"(?<=[.!?])\s+", collapse_ws(summary or "")):
+        found = list(_ROUND_WORD_RE.finditer(sentence))
+        if not found or {_round_name(m.group(1)) for m in found} & heads:
+            continue
+        for m in found:
+            o = _ROUND_GAME_OPPONENT_RE.match(sentence, m.end())
+            names = {w.lower() for w in re.findall(r"\b[A-Z][\w'’.&-]{2,}", o.group(1))} if o else set()
+            if names & teams:
+                return _round_name(m.group(1))
+    return ""
+
+
 def write_copy(story: Story, settings: Settings, now: datetime, *, force_template: bool = False) -> tuple[PostCopy, str]:
     story.summary = strip_page_header(story.summary or "", story.title or "")
     story.summary = headline_spelling(story.summary or "", story.title or "")
@@ -4796,6 +4839,11 @@ def write_copy(story: Story, settings: Settings, now: datetime, *, force_templat
         return PostCopy(skip=True, skip_reason="a year-in-review roundup: stories already told, which the caption cannot carry",
                         category=story.category or "other", headline=truncate(story.title, 110, ""), caption="", first_comment="",
                         hashtags=[], image_query="", location=""), "template"
+    if story.source_kind in ("rss", "video") and round_contradicted(story.title or "", story.summary or ""):
+        # Dec 31, render 1478: "... arrived in North Texas for their College Football Playoff semifinal against third-ranked
+        # Notre Dame." under a quarterfinal headline; the feed's next edit is tried again, like a headline-only feed
+        return PostCopy(skip=True, skip_reason=ROUND_CONTRADICTED, category=story.category or "other",
+                        headline=truncate(story.title, 110, ""), caption="", first_comment="", hashtags=[], image_query="", location=""), "template"
     if story.source_kind == "rss" and not story.official and not _sentences(story.summary or ""):
         # the feed gave a headline and nothing to say under it: a post that is its own headline is not a post
         return PostCopy(skip=True, skip_reason="no summary to post: the feed gave only a headline", category=story.category or "other",

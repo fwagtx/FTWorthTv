@@ -2462,6 +2462,21 @@ def roundup_column_link(url: str) -> bool:
     return bool(_COLUMN_ROUNDUP_SLUG_RE.search(slug))
 
 
+# Dec 31, render 1478: CBS News Texas's "Notre Dame and Iowa fans share special team bonds" ("For two families traveling to
+# support the Fighting Irish and Hawkeyes, Friday's College Football Playoff matchup means much more than what's happening on the
+# field.") was dropped as "a roundup column (winners and losers, takeaways)": the roundup rule carries the fans' feelings
+# pattern of render 328 (Cowboys superfans sharing their frustration), and the report named the wrong kind of piece. Fans sharing
+# or sounding off is a fan feature, and the drop says so
+_FANS_FEELINGS_RE = re.compile(r"\b(?:super ?)?fans (?:reacts?|share|sound off|vent|voice|air|express|weigh in|speak out|unload|"
+                               r"lament)\b", re.I)
+
+
+def fans_feelings(title: str) -> bool:
+    """'Notre Dame and Iowa fans share special team bonds', 'Dallas Cowboys superfans share their frustration and angst',
+    'Rangers fans sound off on the offseason': fans' feelings, a fan feature (renders 328, 1478)."""
+    return bool(_FANS_FEELINGS_RE.search(title or ""))
+
+
 def roundup_column(title: str, url: str = "") -> bool:
     """'NFL Week 11 winners and losers: Cowboys offense makes history ...', '3 takeaways from ...': a writer's verdict on
     games the page has already reported, not news (Nov 22, CBS Sports), in the headline or, when given, the link's own words."""
@@ -2818,12 +2833,20 @@ _OWN_REPORTING_RE = r"(?:{o})(?:['’]s)?\s+(?:investigations|investigative (?:t
 def own_reporting_story(title: str, source: str = "") -> bool:
     """A headline whose subject is the outlet's own reporting ("Q&A: How KXAN investigations could shape ..."), render 1112."""
     t = title or ""
-    names = [re.escape(w) for w in re.findall(r"\b[A-Z]{3,5}\b|\b(?:NBC|FOX|CBS|ABC) ?\d+\b", source or "")] + ["our"]
+    # the numbered station first: "FOX 4" read as "FOX" left "FOX 4 investigations" unmatched (render 1478)
+    names = [re.escape(w) for w in re.findall(r"\b(?:NBC|FOX|CBS|ABC) ?\d+\b|\b[A-Z]{3,5}\b", source or "")] + ["our"]
     pat = _OWN_REPORTING_RE.format(o="|".join(names))
+    # Dec 31, render 1478: KXAN's "From Camp Mystic to crime victims' compensation: The KXAN investigations facing Texas
+    # lawmakers in 2027" was drafted as Texas politics with the Capitol, captioned with its intro ("When Texas lawmakers return to
+    # Austin in January 2027, they will face a political landscape dramatically different ..."): the outlet's investigations as
+    # the session's agenda are the same piece as "How KXAN investigations could shape Texas' 2027 legislative session"
     return bool(re.search(rf"^\W*(?:q\s*&\s*a|q and a|explainer)\b.*\b{pat}\b", t, re.I) or
                 re.search(rf"\bhow\s+{pat}\s+(?:could|will|may|might|can|would|helped|shaped|changed)\b", t, re.I) or
                 re.search(rf"\b{pat}\s+(?:could|will|may|might|can|would)\s+(?:shape|change|influence|drive|steer)\b", t, re.I) or
-                re.search(rf"\b(?:year|best|top \d+) (?:in|of) {pat}\b", t, re.I))
+                re.search(rf"\b(?:year|best|top \d+) (?:in|of) {pat}\b", t, re.I) or
+                re.search(rf"\bthe\s+{pat}\s+(?:facing|before|awaiting|ahead\s+of|heading\s+(?:into|to)|going\s+into|"
+                          rf"lawmakers|legislators|that\s+(?:could|will|may|might|can|would|shaped|changed|led|prompted|sparked))\b",
+                          t, re.I))
 
 
 # Dec 23, render 1178: the Texas Tribune's "New college, career prep data has been added to our Texas Public Schools Explorer"
@@ -11589,7 +11612,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             dropped.append((story, "a week's list of events (a listings page), not news"))   # renders 692, 1471
             continue
         if story.source_kind == "rss" and roundup_column(story.title):
-            dropped.append((story, "a roundup column (winners and losers, takeaways), not news"))
+            dropped.append((story, "fans' feelings about a team or a game (a fan feature), not news" if fans_feelings(story.title)
+                            else "a roundup column (winners and losers, takeaways), not news"))   # render 1478
             continue
         if story.source_kind in ("rss", "video") and restaurant_news_roundup(story.title, story.summary or "", story.url or ""):
             dropped.append((story, "a weekly roundup of restaurant news (a column of many items), not one story"))   # render 1118

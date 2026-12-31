@@ -20569,3 +20569,117 @@ def test_render_1475_a_fire_marshal_is_spelled_with_one_l(settings):
     # a marshal already spelled right, the Marshall Fire and a person named Marshall are left alone
     for same in ("Fire Marshal Jones said", "the Marshall Fire in Colorado", "Marshall Thompson scored", "TCU's Marshall Faulk", ""):
         assert office_spelling(same) == same, same
+
+
+def test_render_1478_a_feed_sentence_that_puts_the_headlines_game_in_another_round_waits_for_an_edit(settings, now):
+    """Dec 31, render 1478: WFAA's "On this Iowa off day, Hawkeyes arrive for CFP quarterfinal at Cotton Bowl against Notre Dame"
+    was drafted as a text card captioned "The No. 11 Iowa Hawkeyes have arrived in North Texas for their College Football
+    Playoff semifinal against third-ranked Notre Dame.": NBC 5 ("Notre Dame awaits in CFP quarterfinal") and ESPN called the
+    game the quarterfinal, and the caption would have carried the feed's slip. The story waits for the feed's next edit."""
+    from ftworthtv.session import WRITER_RETRY_REASONS
+    from ftworthtv.writer import ROUND_CONTRADICTED, round_contradicted, write_copy
+
+    title = "On this Iowa off day, Hawkeyes arrive for CFP quarterfinal at Cotton Bowl against Notre Dame"
+    lead = ("The No. 11 Iowa Hawkeyes have arrived in North Texas for their College Football Playoff semifinal against "
+            "third-ranked Notre Dame. Their arrival Wednesday, two...")
+    assert round_contradicted(title, lead) == "semifinal"
+    assert round_contradicted("Notre Dame faces Iowa in CFP quarterfinal at AT&T Stadium",
+                              "The Fighting Irish meet the Hawkeyes in a semifinal matchup with Iowa on Friday.") == "semifinal"
+    assert round_contradicted("TCU heads to Big 12 semifinal against Baylor",
+                              "The Horned Frogs play their quarter-final against Baylor on Friday.") == "quarterfinal"
+    for t, s in (
+            # the next round, another game: the winner's opponent is not the headline's
+            ("Texas would love to get its ground game going as CFP quarterfinal looms against Wake Forest",
+             "The winner advances to the semifinal against Utah or Miami."),
+            # both rounds in one sentence: a team's road, not a slip
+            ("A 1968 rematch & Iowa's first Cotton Bowl; Notre Dame awaits in CFP quarterfinal",
+             "Iowa beat Ole Miss in the first round and faces Notre Dame in the quarterfinal on Friday."),
+            ("Notre Dame awaits in CFP quarterfinal", "Iowa reached the quarterfinal after a first-round win over Ole Miss."),
+            # a round named for a game the headline does not name
+            ("Scalley leads Utah into CFP semifinals 22 years after busting BCS as player",
+             "Utah beat Miami in the quarterfinal at the Fiesta Bowl."),
+            ("TCU women reach Big 12 semifinal against Baylor", "The Horned Frogs beat Iowa State in the quarterfinal."),
+            # the same round, or no round in the headline
+            ("Iowa vs. Notre Dame: CFP quarterfinal preview", "The quarterfinal against Notre Dame kicks off at 7 p.m."),
+            ("Iowa Hawkeyes arrive in Grapevine ahead of Cotton Bowl matchup against Notre Dame",
+             "They play in the semifinal against Notre Dame."),
+            ("Iowa State rallies in the final two seconds of regulation, then beats TCU", "TCU lost in the final seconds.")):
+        assert not round_contradicted(t, s), (t, s)
+
+    story = Story(id="2d72389d205462c3", source="WFAA Sports", source_kind="rss", category="sports", title=title, summary=lead,
+                  url="https://www.wfaa.com/article/sports/ncaa/ncaaf/on-this-iowa-off-day-hawkeyes-arrive-for-cfp-quarterfinal-at-cotton-bowl-against-notre-dame/616-a874031b-90ec-43eb-8a35-0cc5fcb37ff8",
+                  published=now - timedelta(minutes=40), extra={"scope": "texas"})
+    copy, _ = write_copy(story, settings, now, force_template=True)
+    assert copy.skip and copy.skip_reason == ROUND_CONTRADICTED, copy
+    assert ROUND_CONTRADICTED in WRITER_RETRY_REASONS      # tried again after two hours, like a headline-only feed
+    fixed = Story(id="2d72389d205462c3", source="WFAA Sports", source_kind="rss", category="sports", title=title,
+                  summary=lead.replace("semifinal", "quarterfinal"), url=story.url, published=story.published,
+                  extra={"scope": "texas"})
+    copy, _ = write_copy(fixed, settings, now, force_template=True)
+    assert not copy.skip and "quarterfinal" in copy.caption and "semifinal" not in copy.caption, copy
+
+
+def test_render_1478_an_outlets_investigations_as_the_sessions_agenda_are_its_own_reporting(settings, now):
+    """Dec 31, render 1478: KXAN's "From Camp Mystic to crime victims' compensation: The KXAN investigations facing Texas
+    lawmakers in 2027" was drafted as Texas politics with the Capitol, its caption the piece's intro: the outlet's investigations
+    as the session's agenda are the piece of render 1112 ("How KXAN investigations could shape Texas' 2027 legislative session")
+    under another headline. A numbered station's name ("FOX 4") is the outlet too."""
+    from ftworthtv.filters import filter_stories, own_reporting_story
+    from ftworthtv.state import State
+
+    for t, src in (("From Camp Mystic to crime victims' compensation: The KXAN investigations facing Texas lawmakers in 2027",
+                    "KXAN Austin"),
+                   ("The WFAA investigations that changed Texas law in 2026", "WFAA"),
+                   ("The FOX 4 investigations lawmakers will take up in 2027", "FOX 4 Dallas-Fort Worth"),
+                   ("How FOX 4 investigations could shape the session", "FOX 4 Dallas-Fort Worth"),
+                   ("Q&A: How KXAN investigations could shape Texas' 2027 legislative session", "KXAN Austin")):
+        assert own_reporting_story(t, src), t
+    for t, src in (("Lawmakers facing questions after KXAN investigation", "KXAN Austin"),
+                   ("The investigations facing Texas lawmakers in 2027", "Texas Tribune"),
+                   ("KXAN investigation finds state lab backlog", "KXAN Austin"),
+                   ("Agency changes rule after KXAN investigation", "KXAN Austin"),
+                   ("FOX 4 coverage: live updates on the storm", "FOX 4 Dallas-Fort Worth")):
+        assert not own_reporting_story(t, src), t
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    story = Story(id="ec02264eb55fc3f3", source="KXAN Austin", source_kind="rss", category="politics",
+                  title="From Camp Mystic to crime victims' compensation: The KXAN investigations facing Texas lawmakers in 2027",
+                  summary="When Texas lawmakers return to Austin in January 2027, they will face a political landscape dramatically "
+                          "different from the one they left behind in 2025.",
+                  url="https://www.kxan.com/investigations/from-camp-mystic-to-crime-victims-compensation-the-kxan-investigations-facing-texas-lawmakers-in-2027/",
+                  published=now - timedelta(minutes=20), extra={"scope": "texas"})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and "its own reporting" in dict((s.id, r) for s, r in dropped).get("ec02264eb55fc3f3", ""), dropped
+
+
+def test_render_1478_fans_sharing_their_bonds_is_a_fan_feature_not_a_roundup_column(settings, now):
+    """Dec 31, render 1478: CBS News Texas's "Notre Dame and Iowa fans share special team bonds" was dropped as "a roundup
+    column (winners and losers, takeaways)": the roundup rule carries render 328's fans' feelings pattern, and the report named
+    the wrong kind of piece. The drop now says what it is; a real roundup column keeps its own reason."""
+    from ftworthtv.filters import fans_feelings, filter_stories, roundup_column
+    from ftworthtv.state import State
+
+    for t in ("Notre Dame and Iowa fans share special team bonds", "Rangers fans sound off on the offseason",
+              "'It's just pitiful. It's ridiculous.' | Dallas Cowboys superfans share their frustration and angst",
+              "TCU fans react to firing of Sonny Dykes"):
+        assert fans_feelings(t) and roundup_column(t), t
+    for t in ("NFL Week 17 winners and losers: Cowboys offense stalls", "NFL world reacts to the trade",
+              "Fans pack AT&T Stadium for the Cotton Bowl", "Stars fans can buy playoff tickets Friday"):
+        assert not fans_feelings(t), t
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    fans = Story(id="f1478a", source="CBS News Texas", source_kind="rss", category="sports",
+                 title="Notre Dame and Iowa fans share special team bonds",
+                 summary="For two families traveling to support the Fighting Irish and Hawkeyes, Friday's College Football "
+                         "Playoff matchup means much more than what's happening on the field.",
+                 url="https://www.cbsnews.com/texas/news/notre-dame-iowa-fans-special-team-bonds-12-30-26/",
+                 published=now - timedelta(hours=2), extra={"scope": "dfw"})
+    column = Story(id="f1478b", source="CBS Sports", source_kind="rss", category="sports",
+                   title="NFL Week 17 winners and losers: Cowboys offense stalls in loss",
+                   summary="The Cowboys could not move the ball in the second half.",
+                   url="https://www.cbssports.com/nfl/news/nfl-week-17-winners-and-losers/",
+                   published=now - timedelta(hours=2), extra={"scope": "dfw"})
+    kept, dropped = filter_stories([fans, column], settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    assert why.get("f1478a") == "fans' feelings about a team or a game (a fan feature), not news", why
+    assert why.get("f1478b") == "a roundup column (winners and losers, takeaways), not news", why
