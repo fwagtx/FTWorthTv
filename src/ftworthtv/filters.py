@@ -2363,6 +2363,40 @@ def then_story(title: str, summary: str = "") -> bool:
     return not _TODAY_HOOK_RE.search(_HISTORY_QUOTE_RE.sub(" ", f"{t} {summary or ''}"))
 
 
+# Dec 31, render 1485: ESPN's "Texas' Rose Bowl magic, Notre Dame's Cotton Bowl wins: CFP quarterfinal history at sites" ("The
+# College Football Playoff quarterfinals, which kicked off Wednesday, feature matchups full of storylines -- and history for
+# select programs. College football bowl games date back to the early 1900s ...") was drafted as a Texas sports text card for
+# 10:57 am. It names no dated day and no old year, and its lead ties it to this week's games, so the history rules (renders 769,
+# 1132, 1040) never saw it: a headline that ends on a history as its own subject ("CFP quarterfinal history at sites", "Rangers
+# no-hitter history", "a look at TCU's bowl history"), a few words with nothing that happened in them, is a history feature,
+# not news. History made ("makes history", "the first time in franchise history"), a history museum, month or teacher, and "a
+# history of" (render 730) are read elsewhere or stay, and so does a headline with today in it (an anniversary, an honor, a death)
+_HISTORY_HEAD_RE = re.compile(
+    r"^\W*(?:an?\s+(?:(?:quick|brief|closer)\s+)?look(?:\s+back)?\s+at\s+)?(?!(?:an?|the)\s+history\b)(?:the\s+)?"
+    r"(?:[\w'’.&-]+\s+){1,4}?history(?:\s+(?:at|of|in|on|for|with|against|vs\.?)\s+(?:[\w'’.&-]+\s*){1,4})?\W*$", re.I)
+_HISTORY_MADE_RE = re.compile(r"\b(?:mak(?:e|es|ing)|made|rewrit(?:e|es|ing)|rewrote|history-making|"
+                              r"in\s+(?:[\w'’-]+\s+){0,3}history)\b", re.I)
+# a verb among the few words makes the headline say something happened ("Fort Worth celebrates Black history", "... has residents
+# worried"), which is a story and not a history feature
+_HISTORY_HEAD_VERB_RE = re.compile(
+    r"\b(?:is|are|was|were|has|have|had|will|can|gets?|got|takes?|took|brings?|keeps?|celebrat(?:e|es|ed|ing)|honou?rs?|"
+    r"marks?|explores?|teach(?:es)?|shares?|preserves?|remembers?|tells?|recalls?|revisits?|relives?|learns?|discovers?|"
+    r"unveils?|opens?|launch(?:es)?|hosts?|reveals?|chronicles?|documents?|highlights?|showcases?|traces?|uncovers?|"
+    r"examines?|joins?|enters?|reflects?|embraces?|steps?|digs?|dives?|delves?|worries|worried|hurts?|haunts?|repeats?|"
+    r"continues?|ends?|returns?|says?|said)\b", re.I)
+
+
+def history_headline(title: str) -> bool:
+    """'Texas' Rose Bowl magic, Notre Dame's Cotton Bowl wins: CFP quarterfinal history at sites', 'Rangers no-hitter history':
+    a headline whose last part is a history and nothing else (no history made, nothing of today) is a history feature, not news
+    (render 1485)."""
+    t = title or ""
+    tail = re.split(r":\s+|\s+[|–—]\s+", t)[-1]
+    if not _HISTORY_HEAD_RE.search(tail) or _HISTORY_MADE_RE.search(tail) or _HISTORY_HEAD_VERB_RE.search(tail):
+        return False
+    return not _TODAY_HOOK_RE.search(_HISTORY_QUOTE_RE.sub(" ", t))
+
+
 # Dec 11, render 770: WFAA's YouTube "DFW Weather: Chilly and breezy start to the weekend is ahead" was drafted as a link post
 # for 6:41 pm while its own 7-day graphic and the National Weather Service had Friday night at 54 and Saturday at 73-74 and
 # sunny (the front comes Saturday night): a forecast headline that promises cold for days forecast warm, or warmth for days
@@ -11826,6 +11860,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind in ("rss", "video") and then_story(story.title, story.summary or ""):
             dropped.append((story, "a history feature (a headline that tells a finished story), not news"))   # render 1040
+            continue
+        if story.source_kind in ("rss", "video") and history_headline(story.title):
+            dropped.append((story, "a history feature (a headline whose subject is a history), not news"))   # render 1485
             continue
         if story.source_kind in ("rss", "video") and evergreen_explainer(story.title):
             dropped.append((story, "an evergreen explainer (the history of a tradition), not news"))

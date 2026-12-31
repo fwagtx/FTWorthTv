@@ -21061,3 +21061,36 @@ def test_render_1483_a_counted_superlative_list_of_the_years_dining_stories_is_a
     settings.state_path.parent.mkdir(parents=True, exist_ok=True)
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1] == "an outlet's look back at the year, not news", dropped
+
+
+def test_render_1485_a_headline_whose_subject_is_a_history_is_a_history_feature(settings):
+    """Dec 31, render 1485: ESPN's "Texas' Rose Bowl magic, Notre Dame's Cotton Bowl wins: CFP quarterfinal history at sites"
+    (the bowl sites' past games, from the Rose Bowl's 1902 start) was drafted as a Texas sports text card. It names no dated day
+    and no old year, and its lead ("The College Football Playoff quarterfinals, which kicked off Wednesday, ...") ties it to this
+    week, so the history rules never saw it: a headline that ends on a history as its own subject is a history feature."""
+    from ftworthtv.filters import filter_stories, history_headline
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 31, 16, 44, tzinfo=timezone.utc)
+    title = "Texas' Rose Bowl magic, Notre Dame's Cotton Bowl wins: CFP quarterfinal history at sites"
+    lead = ("The College Football Playoff quarterfinals, which kicked off Wednesday, feature matchups full of storylines -- and "
+            "history for select programs. College football bowl games date back to the early 1900s.")
+    assert history_headline(title)
+    for t in ("Rangers no-hitter history", "A look at TCU's bowl history", "A look back at Cowboys playoff history vs. the Packers",
+              "Cowboys vs. Eagles: Series history", "Cotton Bowl's storied history", "Red River Rivalry history"):
+        assert history_headline(t), t
+    # history made, a museum, a month or a teacher, "a history of" (its own rule), a verb, today, and a history question stay
+    for t in ("Texas makes history with Rose Bowl win", "Flagg scores most points in franchise history",
+              "Rose Bowl: Texas, Ohio State meet for first time in history", "History made: TCU wins Big 12",
+              "Black History Month events in Fort Worth", "History museum opens in Fort Worth", "Texas history teacher honored",
+              "A history of flooding has residents worried", "Fort Worth celebrates Black history",
+              "Fort Worth museum explores Black history", "Cowboys' playoff history haunts Dallas again",
+              "Rangers no-hitter history: a pitcher joins the list Tuesday", "TCU coach on bowl history: 'We want to win today'",
+              "DFW Weather: Will North Texas see a white Christmas? A look at history and this year's forecast",
+              "Texas vs. Ohio State: history, odds, prediction"):
+        assert not history_headline(t), t
+    story = Story(id="310183e0075a52c4", source="ESPN College Football", source_kind="rss", title=title, summary=lead,
+                  url="https://www.espn.com/college-football/story/_/id/50924352/college-football-quarterfinals-site-notable-games",
+                  published=now - timedelta(minutes=40), extra={"scope": "texas"})
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "a history feature (a headline whose subject is a history), not news", dropped
