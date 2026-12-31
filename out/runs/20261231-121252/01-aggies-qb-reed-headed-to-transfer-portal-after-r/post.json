@@ -1,0 +1,55 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-121252/01-aggies-qb-reed-headed-to-transfer-portal-after-r/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-121252/01-aggies-qb-reed-headed-to-transfer-portal-after-r/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Aggies QB Reed headed to transfer portal after rough finish to season",
+    "caption": "After a rough end to his season, Texas A&M quarterback Marcel Reed will enter the transfer portal with one year of eligibility remaining. He became Texas A&M's starter as a redshirt freshman in 2024, winning his first three starts and averaging 4.7 yards per rush, tops among SEC quarterbacks.",
+    "first_comment": "Source: ESPN College Football https://www.espn.com/college-football/story/_/id/50930575/after-late-season-slide-qb-marcel-reed-headed-portal\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "865d4479f78fee96",
+    "source": "ESPN College Football",
+    "source_kind": "rss",
+    "title": "Aggies QB Reed headed to transfer portal after rough finish to season",
+    "summary": "After a rough end to his season, Texas A&M quarterback Marcel Reed will enter the transfer portal with one year of eligibility remaining. Texas A&M quarterback Marcel Reed , who started parts of the past three seasons and helped the team to its first College Football Playoff appearance in 2025, is set to enter the transfer portal, his agent told ESPN. Reed will have one year of eligibility left. He became Texas A&M's starter as a redshirt freshman in 2024, winning his first three starts and averaging 4.7 yards per rush, tops among SEC quarterbacks. In 2025, Reed had his most productive season with 3,169 passing yards, 25 touchdown passes, 493 rushing yards and six scores. Texas A&M started 11-0, but the Aggies dropped their regular-season finale against Texas and then fell to Miami in a first-round CFP game, as Reed had no touchdowns and four interceptions over those last two games.…",
+    "url": "https://www.espn.com/college-football/story/_/id/50930575/after-late-season-slide-qb-marcel-reed-headed-portal",
+    "published": "2026-12-31T17:43:11+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: ESPN College Football",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.63,
+    "extra": {
+      "feed_title": "www.espn.com - NCF",
+      "national": true,
+      "feed_tags": [],
+      "scope": "texas",
+      "page_published": "2026-12-31T17:31:59+00:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.8981
+  }
+}
