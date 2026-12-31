@@ -3663,6 +3663,43 @@ def away_game_forecast(title: str, summary: str = "") -> bool:
                 or any(m.group(1).lower() not in _HOME_BOWLS for m in _BOWL_RE.finditer(text)))
 
 
+# Dec 31, render 1477: ESPN's "Rose Parade postponed in historic first; Wake-Texas CFP quarterfinal remains on" was drafted as a
+# Texas sports text card, and KXAN's "Rose Parade postponed due to severe weather; Texas-Wake Forest game still on schedule"
+# waited behind it, while CBS Sports' "2027 Rose Bowl Game weather update: Parade postponed amid severe storm threat, CFP game
+# still on" was dropped as another region's weather (render 1413 rule): a parade in Pasadena called off by a California storm is
+# Pasadena's news, and a game that "remains on" is no news of the game. An event far from here postponed or called off while the
+# game is still on is that city's news. The game itself postponed, moved or delayed is the game's story, and an event of ours
+# called off is ours
+_PARADE_RE = re.compile(r"\b([a-z][\w'’.&-]*)\s+parade\b", re.I)
+# the parades of our own calendar, named without a city: a Christmas or holiday parade, the Stock Show's, Juneteenth's, MLK's,
+# Pride's, the Veterans Day parade
+_HOME_PARADES = ("christmas", "holiday", "show", "stockyards", "juneteenth", "mlk", "pride", "veterans", "a", "the")
+_CALLED_OFF_RE = re.compile(r"\b(?:postpone[sd]?|postponing|postponements?|cancel(?:l)?(?:ed|s)?|cancel(?:l)?ations?|called\s+off|"
+                            r"calls?\s+off|rained\s+out|scrapped|scraps)\b", re.I)
+_GAME_STILL_ON_RE = re.compile(r"\b(?:games?|bowl(?:\s+game)?|quarterfinals?|semifinals?|matchup|kickoff|showdown)\s+"
+                               r"(?:(?:is|will\s+be|will)\s+)?(?:still\s+on\b|remains?\s+on\b|still\s+a\s+go\b|(?:still\s+)?on\s+schedule\b|"
+                               r"still\s+(?:set|scheduled|planned|happening)\b|(?:goes|will\s+go)\s+on\b|unaffected\b|not\s+affected\b|"
+                               r"(?:played\s+)?as\s+(?:scheduled|planned)\b|proceeds?\b|to\s+proceed\b)", re.I)
+
+
+def event_called_off_elsewhere(title: str, summary: str = "") -> bool:
+    """'Rose Parade postponed in historic first; Wake-Texas CFP quarterfinal remains on', 'Rose Parade postponed due to severe
+    weather; Texas-Wake Forest game still on schedule': something called off in the headline, the game still on, and the
+    event far from here, as a forecast for a game played elsewhere is (render 1477)."""
+    t = title or ""
+    on = _GAME_STILL_ON_RE.search(t)
+    off = _CALLED_OFF_RE.search(t)
+    if not on or not off or on.start() <= off.start() < on.end():
+        return False
+    text = f"{t} {summary or ''}"
+    low = text.lower()
+    if any(re.search(r"\b" + re.escape(p) + r"\b", low) for p in _OUR_TITLE_PLACES + TARRANT_SIDE_WORDS + _HOME_GAME_PLACES):
+        return False
+    return bool(_AWAY_GAME_RE.search(text) or _IN_PLACE_RE.search(text)
+                or any(m.group(1).lower() not in _HOME_BOWLS for m in _BOWL_RE.finditer(text))
+                or any(m.group(1).lower() not in _HOME_PARADES for m in _PARADE_RE.finditer(text)))
+
+
 # Nov 26, render 264: FOX 4's "Top Dallas Police spokesperson reinstated after public integrity investigation" (a crime text
 # card): another DFW city's officials, hires, leaves and votes are that city's news. A crime there is still a crime story.
 # Dec 6, render 576: CBS News Texas's "Former Dallas mayors Laura Miller, Tom Leppert weigh in on the Mavericks arena development
@@ -8474,6 +8511,96 @@ def same_rare_incident(title: str, summary: str, posted_title: str) -> bool:
     return not new_facts and not _NEWER_FACT_RE.search(title or "")
 
 
+# Dec 31, render 1477: FOX 4's "'I felt a sharp pain': Teen arrested after dozens of drivers hit by BB gun fire in North Fort
+# Worth" was scheduled for 8:07 am while WFAA's "Juvenile arrested for firing BB gun at vehicles on Fort Worth roadway, police
+# say" waited on its headline-only feed: one teenager's BB-gun shots at passing cars, an arrest in both, and the headlines share
+# only "arrested" and "gun" (a juvenile is the teen, the vehicles are the drivers' cars). Shots from a BB, pellet or airsoft gun
+# are rare enough that two in one city inside the 48-hour window are one, unless the newer headline reports something the first
+# did not (a charge, a name, an injury, a second shooter or another spree). The rare-incident match reads any arrest as news;
+# here the arrest is in both
+_BB_GUN_RE = re.compile(r"\b(?:BB|pellet|airsoft|paintball|gel[- ]?ball|orbeez)\s*[- ]?\s*(?:guns?|rifles?|pistols?|blasters?)\b", re.I)
+_BB_FACT_RE = re.compile(r"\b(?:arrest(?:s|ed)?|charged?|charges|indicted|identif(?:y|ies|ied)|named|names|surrender(?:s|ed)?|"
+                         r"injur(?:y|ies|ed)|hurt|hospitali[sz]ed|blinded|killed|kills|dies|died|dead|death|second|another|again|"
+                         r"more|other|sentenced|pleads?|guilty)\b", re.I)
+_BB_FACT_ROOTS = {"arrests": "arrest", "arrested": "arrest", "charge": "charged", "charges": "charged", "identify": "identified",
+                  "identifies": "identified", "names": "named", "surrenders": "surrender", "surrendered": "surrender",
+                  "injury": "injured", "injuries": "injured", "hospitalised": "hospitalized", "kills": "killed", "died": "dies",
+                  "dead": "dies", "death": "dies", "plead": "pleads"}
+
+
+def _bb_facts(text: str) -> set[str]:
+    return {_BB_FACT_ROOTS.get(w.lower(), w.lower()) for w in _BB_FACT_RE.findall(text or "")}
+
+
+def same_bb_gun_incident(title: str, summary: str, posted_title: str) -> bool:
+    """'Juvenile arrested for firing BB gun at vehicles on Fort Worth roadway, police say' and "'I felt a sharp pain': Teen
+    arrested after dozens of drivers hit by BB gun fire in North Fort Worth": one city, a BB (pellet, airsoft) gun in both, and
+    nothing in the newer headline that the posted one did not have (render 1477)."""
+    city = _incident_city(title)
+    if not city or city != _incident_city(posted_title):
+        return False
+    if not (_BB_GUN_RE.search(title or "") and _BB_GUN_RE.search(posted_title or "")):
+        return False
+    return not (_bb_facts(title) - _bb_facts(posted_title))
+
+
+# Dec 31, render 1477: WFAA's video "North Texas band scheduled to perform in Rose Parade waits after event's first-ever
+# postponement" (the Keller Timber Creek Marching Band) was scheduled for 8:32 am while CBS News Texas's "North Texas high school
+# marching band in limbo as extreme weather postpones Rose Parade" waited for a picture, and NBC 5's "Timber Creek High School
+# band's Rose Parade performance up in the air" was in the same render: one band's trip to one parade told three ways, four
+# shared words of eleven. A band (a drill team, a choir, an orchestra) and the same named parade or bowl in both headlines are
+# one story, unless the two name different schools or towns, or the newer one tells what happened next
+_PERFORMERS_RE = re.compile(r"\b(?:(?:marching\s+)?bands?(?:['’]s?)?|drill\s+teams?|dance\s+teams?|choirs?|orchestras?|"
+                            r"color\s+guards?|mariachis?|cheer\s+(?:squads?|teams?)|cheerleaders)\b", re.I)
+_NAMED_EVENT_RE = re.compile(r"\b([A-Z][\w'’.&-]*)\s+(Parade|Bowl|Festival|Inauguration)\b")
+_EVENT_FILLER = {"the", "a", "an", "in", "at", "of", "to", "for", "and", "on", "its", "this", "year's", "years"}
+_BAND_SCHOOL_RE = re.compile(r"\b([A-Z][\w'’.-]*(?:\s+[A-Z][\w'’.-]*){0,2})\s+(?:High\s+School|High|HS|Middle\s+School|ISD|"
+                        r"University|College)\b")
+
+
+_REGION_NAMES = {"north texas", "texas", "dfw", "metroplex", "local", "area", "the", "a", "one", "this"}
+
+
+def _named_events(title: str) -> set[str]:
+    return {f"{m.group(1).lower()} {m.group(2).lower()}" for m in _NAMED_EVENT_RE.finditer(title or "")
+            if m.group(1).lower() not in _EVENT_FILLER}
+
+
+def _band_places(text: str) -> set[str]:
+    low = _plain(text or "")
+    places = {p for p in _TARRANT_PLACES + _NON_TARRANT_PLACES + DALLAS_NEIGHBORHOODS
+              if re.search(r"(?<![\w])" + re.escape(p) + r"(?![\w])", low)}
+    schools = {m.group(1).lower() for m in _BAND_SCHOOL_RE.finditer(text or "")}
+    return places | {n for n in schools if n not in _REGION_NAMES}
+
+
+# what a later headline can add to the trip: the band marched (or played), came home, pulled out, or the parade has a new date
+_BAND_NEWS = (("performed", r"march(?:es|ed)|perform(?:s|ed)|play(?:s|ed)|shine[sd]|wow(?:s|ed)|dazzle[sd]|steals?\s+the\s+show"),
+              ("home", r"return(?:s|ed)?\s+home|back\s+home|wraps?\s+up|wrapped\s+up"),
+              ("off", r"cancel(?:s|ed|led)|called\s+off|pull(?:s|ed)?\s+out|withdr(?:aws?|ew|awn)"),
+              ("new date", r"rescheduled|new\s+date|moved\s+to"))
+
+
+def _band_news(text: str) -> set[str]:
+    return {k for k, rx in _BAND_NEWS if re.search(r"\b(?:" + rx + r")\b", text or "", re.I)}
+
+
+def same_band_trip(title: str, summary: str, posted_title: str) -> bool:
+    """'North Texas high school marching band in limbo as extreme weather postpones Rose Parade' after 'North Texas band
+    scheduled to perform in Rose Parade waits after event's first-ever postponement': a band in both headlines, the same named
+    parade or bowl, no two different schools or towns named, and nothing the posted headline did not have (the band marched,
+    came home, pulled out, or the parade has a new date) (render 1477)."""
+    a, b = title or "", posted_title or ""
+    if not (_PERFORMERS_RE.search(a) and _PERFORMERS_RE.search(b)):
+        return False
+    if not (_named_events(a) & _named_events(b)):
+        return False
+    if _band_news(a) - _band_news(b):
+        return False
+    pa, pb = _band_places(a), _band_places(b)
+    return not (pa and pb and not (pa & pb))
+
+
 # Dec 12, render 793: WFAA's "Two people shot Friday in White Settlement, officials say" waited behind the crime cap, the
 # repeat check never looking at it, after CBS's "Adult, teen hospitalized after White Settlement shooting, authorities say" went
 # out at 10:26 pm Friday: one Joy Drive shooting, two outlets, and no match joined them (nobody died, "Adult, teen" is no count,
@@ -11562,7 +11689,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                                        or same_ruling(x, y)                  # one court ruling, two outlets (render 1020)
                                        or same_hours_guide(x, y)             # two outlets' Christmas Eve guides (render 1204)
                                        or same_safety_appeal(x, y)           # one police warning, article and video (render 1441)
-                                       or same_travel_crowd(x, y))           # the airport's crowds, another day's count (render 1455)
+                                       or same_travel_crowd(x, y)            # the airport's crowds, another day's count (render 1455)
+                                       or same_band_trip(x, story.summary or "", y))   # one band's parade trip, three outlets (render 1477)
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))   # WFAA's article after WFAA's video of the same reopening
             continue
@@ -11759,6 +11887,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and away_game_forecast(story.title, story.summary or ""):
             dropped.append((story, "another region's weather: the forecast for a game played elsewhere"))   # render 1413
+            continue
+        if story.source_kind in ("rss", "video") and event_called_off_elsewhere(story.title, story.summary or ""):
+            dropped.append((story, "another region's news: an event there called off, the game still on as planned"))   # 1477
             continue
         story.relevance = local_relevance(story, keywords)
         story.extra.setdefault("scope", "local")

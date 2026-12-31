@@ -2191,3 +2191,82 @@ def test_render_1475_one_girls_later_death_told_by_two_outlets_is_one_post(setti
     assert not same_later_death("11-year-old dies days after Mesquite house fire", "Mesquite firefighters ...", nbc_title)
     assert not same_later_death("11-year-old dies days after Forney crash", "Forney police said ...", nbc_title)
     assert not same_later_death("11-year-old hurt in Forney house fire", "Forney firefighters ...", nbc_title)
+
+
+def test_render_1477_another_outlets_story_of_the_posted_band_trip_is_that_story(settings):
+    """Dec 31, render 1477: WFAA's video "North Texas band scheduled to perform in Rose Parade waits after event's first-ever
+    postponement" (Keller's Timber Creek band) was scheduled for 8:32 am while CBS News Texas's "North Texas high school
+    marching band in limbo as extreme weather postpones Rose Parade" waited only for a picture, and NBC 5's "Timber Creek High
+    School band's Rose Parade performance up in the air" was in the same render: one band's trip to one parade, three outlets.
+    Two bands of two schools, or what happened next (the band marched, came home, pulled out), are news."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import same_band_trip
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 31, 13, 15, tzinfo=timezone.utc)
+    posted = "North Texas band scheduled to perform in Rose Parade waits after event's first-ever postponement"
+    cbs_title = "North Texas high school marching band in limbo as extreme weather postpones Rose Parade"
+    nbc_title = "Timber Creek High School band's Rose Parade performance up in the air"
+    stories = [Story(id="cbs", source="CBS News Texas", source_kind="rss", title=cbs_title,
+                     summary=("The Keller ISD's Timber Creek High School was the only marching band from Texas selected to "
+                              "participate in the 138th Rose Parade."),
+                     url="https://www.cbsnews.com/texas/news/north-texas-marching-band-limbo-rose-parade-postponed/",
+                     published=now - timedelta(hours=4), extra={"scope": "local"}),
+               Story(id="nbc", source="NBC 5 DFW", source_kind="rss", title=nbc_title,
+                     summary="The Timber Creek High School band from Keller traveled to Pasadena to march in the Rose Parade.",
+                     url="https://www.nbcdfw.com/news/local/timber-creek-band-rose-parade/4123400/",
+                     published=now - timedelta(hours=3), extra={"scope": "local"})]
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"] = {"band": {"at": (now - timedelta(minutes=5)).isoformat(), "category": "events", "scope": "dfw",
+                                     "title": posted}}
+    state.save()
+    settings.max_posts = 3
+    report = run(settings, now=now, stories=stories, publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+    assert not report.drafts, ([d.story.title for d in report.drafts], why)
+    for sid in ("cbs", "nbc"):
+        assert why.get(sid, "").startswith(("same story already posted (another outlet or format): North Texas band",
+                                            "same news already posted: North Texas band")), why
+    assert same_band_trip(nbc_title, "", cbs_title) and same_band_trip(cbs_title, "", nbc_title)
+    for t in ("Keller ISD band returns home after Rose Parade", "Timber Creek band marches in rescheduled Rose Parade",
+              "Rose Parade gets new date; North Texas band still set to march", "Plano band marches in Macy's Thanksgiving Day Parade",
+              "Rose Parade postponed in historic first; Wake-Texas CFP quarterfinal remains on"):
+        assert not same_band_trip(t, "", posted), t
+    assert not same_band_trip("Allen High School band's Rose Parade performance up in the air", "", nbc_title)
+    assert not same_band_trip("Plano band marches in Rose Parade", "", "Keller band marches in Rose Parade")
+
+
+def test_render_1477_a_second_outlets_bb_gun_arrest_is_the_posted_arrest(settings):
+    """Dec 31, render 1477: FOX 4's "'I felt a sharp pain': Teen arrested after dozens of drivers hit by BB gun fire in North
+    Fort Worth" was scheduled for 8:07 am while WFAA's "Juvenile arrested for firing BB gun at vehicles on Fort Worth roadway,
+    police say" waited on its headline-only feed: one teenager's BB-gun shots at passing cars, an arrest in both, two shared
+    words. A charge, an injury, a second shooter or another city's shots are news."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import same_bb_gun_incident
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 31, 13, 15, tzinfo=timezone.utc)
+    fox = "‘I felt a sharp pain’: Teen arrested after dozens of drivers hit by BB gun fire in North Fort Worth"
+    wfaa = "Juvenile arrested for firing BB gun at vehicles on Fort Worth roadway, police say"
+    story = Story(id="wfaa", source="WFAA", source_kind="rss", title=wfaa,
+                  summary="Police said several drivers reported their vehicles were hit by BB gun fire on a north Fort Worth road.",
+                  url="https://www.wfaa.com/article/news/local/fort-worth-juvenile-arrested-bb-gun-vehicles/287-1/",
+                  published=now - timedelta(hours=5), category_hint="crime", extra={"scope": "local"})
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"] = {"fox": {"at": (now - timedelta(minutes=10)).isoformat(), "category": "crime", "scope": "local",
+                                    "title": fox}}
+    state.save()
+    settings.max_posts = 3
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+    assert not report.drafts, why
+    assert why.get("wfaa", "").startswith(("same news already posted: ‘I felt a sharp pain’",
+                                           "already posted from another outlet: ‘I felt a sharp pain’")), why
+    assert same_bb_gun_incident(wfaa, "", fox) and same_bb_gun_incident(fox, "", wfaa)
+    assert same_bb_gun_incident("Teen arrested for shooting BB gun at moving cars in North Fort Worth", "", fox)
+    for t in ("Teen charged after BB gun shots hit cars in Fort Worth", "Second teen arrested in Fort Worth BB gun shootings",
+              "Driver hurt by BB gun fire in Arlington", "Teen arrested after shooting at cars in Fort Worth",
+              "Driver hurt by BB gun fire in Fort Worth"):
+        assert not same_bb_gun_incident(t, "", fox), t

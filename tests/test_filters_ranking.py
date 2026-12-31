@@ -3765,3 +3765,42 @@ def test_render_1476_a_north_texas_video_about_dallas_police_is_dallas_news(sett
     assert not kept and [r for _, r in dropped] == [
         "a North Texas video about Dallas's police or fire department: a video is shared as a link, and only clear Fort Worth "
         "news is"], dropped
+
+
+def test_render_1477_an_event_called_off_elsewhere_with_the_game_still_on_is_that_citys_news(settings, tmp_path):
+    """Dec 31, render 1477: ESPN's "Rose Parade postponed in historic first; Wake-Texas CFP quarterfinal remains on" would have
+    been drafted as a Texas sports text card, and KXAN's "Rose Parade postponed due to severe weather; Texas-Wake Forest game
+    still on schedule" waited behind it, while CBS Sports' copy of the same news was dropped as another region's weather. A
+    parade in Pasadena called off by a California storm is Pasadena's news, and a game that "remains on" is no news of the
+    game. The game itself postponed, an event of ours called off, or a headline with no game still on is not this rule's."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import event_called_off_elsewhere
+
+    espn = "Rose Parade postponed in historic first; Wake-Texas CFP quarterfinal remains on"
+    kxan = "Rose Parade postponed due to severe weather; Texas-Wake Forest game still on schedule"
+    for t in (espn, kxan, "2027 Rose Bowl Game weather update: Parade postponed amid severe storm threat, CFP game still on",
+              "Fiesta Bowl fan fest canceled, game will be played as scheduled",
+              "Orange Bowl parade called off; Texas Tech game still on"):
+        assert event_called_off_elsewhere(t), t
+    for t in ("Rose Bowl postponed by storm", "Rose Parade postponed in historic first", "Game postponed in Pasadena",
+              "Cotton Bowl parade canceled; game still on", "Christmas parade canceled; game still on",
+              "Arlington parade canceled; Cowboys game still on", "Fort Worth Stock Show parade postponed; TCU game still on",
+              "Texas-Wake Forest game still on schedule despite storms"):
+        assert not event_called_off_elsewhere(t), t
+    # a parade elsewhere with one of our bands in it is ours
+    assert not event_called_off_elsewhere(espn, "Keller's Timber Creek band is waiting to march.")
+
+    now = datetime(2026, 12, 31, 13, 15, tzinfo=timezone.utc)
+    lead = ("The 138th Rose Parade was postponed for the first time in its history because of a severe storm forecast for "
+            "Pasadena. The quarterfinal between Texas and Wake Forest is still set for Thursday.")
+    stories = [Story(id="espn", source="ESPN Top Headlines", source_kind="rss", title=espn, summary=lead,
+                     url="https://www.espn.com/college-football/story/_/id/1/rose-parade-postponed", category_hint="sports",
+                     published=now - timedelta(hours=3), extra={"scope": "texas"}),
+               Story(id="kxan", source="KXAN", source_kind="rss", title=kxan, summary=lead,
+                     url="https://www.kxan.com/sports/rose-parade-postponed-texas-wake-forest/", category_hint="sports",
+                     published=now - timedelta(hours=2), extra={"scope": "texas"})]
+    kept, dropped = filter_stories(stories, settings, State(tmp_path / "state.json"), now)
+    assert not kept, [s.title for s in kept]
+    assert {s.id: r for s, r in dropped} == {
+        "espn": "another region's news: an event there called off, the game still on as planned",
+        "kxan": "another region's news: an event there called off, the game still on as planned"}, dropped
