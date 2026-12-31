@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=4nAxnT4er8o",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "North Texas law enforcement prepares to increase patrols as revelers ring in the new year",
+    "caption": "WATCH: North Texas law enforcement prepares to increase patrols as revelers ring in the new year\n\nA map provided by DPD shows that most, if not all, roads leading downtown will close on Thursday in preparation for fireworks.\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=4nAxnT4er8o\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "police lights street night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "85d387e16292f406",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "North Texas law enforcement prepares to increase patrols as revelers ring in the new year",
+    "summary": "A map provided by DPD shows that most, if not all, roads leading downtown will close on Thursday in preparation for fireworks. Police will start reducing lanes at 9 p.m. Thursday, with full road closures from 11:45 p.m. until 12:10 a.m.",
+    "url": "https://www.youtube.com/watch?v=4nAxnT4er8o",
+    "published": "2026-12-31T12:04:02+00:00",
+    "category_hint": null,
+    "image_url": "https://i1.ytimg.com/vi/4nAxnT4er8o/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "4nAxnT4er8o",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 4,
+      "feed_title": "CBS Texas",
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.7721
+  }
+}
