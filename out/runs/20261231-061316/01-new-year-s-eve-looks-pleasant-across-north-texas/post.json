@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=tja0UGRUqks",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "New Year’s Eve looks pleasant across North Texas as temperatures reach upper-60s",
+    "caption": "WATCH: New Year’s Eve looks pleasant across North Texas as temperatures reach upper-60s\n\nAreas farther west should see highs in the low 70s.\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=tja0UGRUqks\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "d90ff3ca7d4df533",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "New Year’s Eve looks pleasant across North Texas as temperatures reach upper-60s",
+    "summary": "Areas farther west should see highs in the low 70s. Dry and mild conditions are expected for evening celebrations, with temperatures remaining in the low 60s well after sunset.",
+    "url": "https://www.youtube.com/watch?v=tja0UGRUqks",
+    "published": "2026-12-31T12:00:53+00:00",
+    "category_hint": null,
+    "image_url": "https://i1.ytimg.com/vi/tja0UGRUqks/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "tja0UGRUqks",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 7,
+      "feed_title": "CBS Texas",
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.9521
+  }
+}

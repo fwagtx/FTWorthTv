@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-31T12:38:16.013889+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-061316/02-third-girl-11-dies-days-after-forney-christmas-e/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-061316/02-third-girl-11-dies-days-after-forney-christmas-e/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "breaking",
+    "headline": "Third girl, 11, dies days after Forney Christmas Eve house fire",
+    "caption": "An 11-year-old who had been hospitalized in intensive care has died, bringing the death toll to three as investigators work to determine what caused the fire. A third girl has died from injuries sustained in a Christmas Eve house fire in Forney that previously claimed the lives of two other young girls.\n\nA family spokesperson told NBC 5 on Wednesday night that the 11-year-old girl, who had been fighting for her life in intensive care since the fire, died from her injuries. The deadly fire broke out around 12:30 p.m. on Christmas Eve at a home in the 3100 block of Marble Falls Drive.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/third-girl-dies-forney-christmas-eve-house-fire/4123329/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Christmas lights downtown",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "1776d129296d6758",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Third girl, 11, dies days after Forney Christmas Eve house fire",
+    "summary": "An 11-year-old who had been hospitalized in intensive care has died, bringing the death toll to three as investigators work to determine what caused the fire. A third girl has died from injuries sustained in a Christmas Eve house fire in Forney that previously claimed the lives of two other young girls . A family spokesperson told NBC 5 on Wednesday night that the 11-year-old girl, who had been fighting for her life in intensive care since the fire, died from her injuries. The deadly fire broke out around 12:30 p.m. on Christmas Eve at a home in the 3100 block of Marble Falls Drive. According to the Kaufman County Fire Marshal's Office, firefighters arrived to find flames and smoke coming from the single-story brick home. Crews rescued three children from inside and provided emergency medical care before all three were airlifted to area hospitals. Two of the girls later died from their…",
+    "url": "https://www.nbcdfw.com/news/local/third-girl-dies-forney-christmas-eve-house-fire/4123329/",
+    "published": "2026-12-31T03:45:52+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/53723610975-1080pnbcstations.jpg?quality=85&strip=all&fit=1920,1080",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "dfw",
+      "page_published": "2026-12-30T21:45:52-06:00"
+    },
+    "category": "breaking",
+    "relevance": 2,
+    "score": 0.512
+  }
+}
