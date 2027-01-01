@@ -44,7 +44,7 @@
     "2026-12-29": 20,
     "2026-12-30": 19,
     "2026-12-31": 20,
-    "2027-01-01": 14
+    "2027-01-01": 16
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -471,10 +471,10 @@
       "weather": 2
     },
     "2027-01-01": {
-      "crime": 5,
+      "crime": 6,
       "culture": 1,
       "politics": 3,
-      "sports": 4,
+      "sports": 5,
       "weather": 1
     }
   },
@@ -694,7 +694,7 @@
     },
     "2027-01-01": {
       "nws_forecast": 1,
-      "rss": 9,
+      "rss": 11,
       "video": 2,
       "wanted": 2
     }
@@ -921,7 +921,7 @@
     },
     "2027-01-01": {
       "dfw": 4,
-      "local": 6,
+      "local": 8,
       "national": 1,
       "texas": 3
     }
@@ -1034,7 +1034,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2027-01-01T13:56:00-06:00",
+  "last_post_at": "2027-01-01T15:16:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -9336,6 +9336,19 @@
       "title": "Police officer arrested again by Arlington Police Department",
       "url": "https://www.wfaa.com/article/news/crime/police-officer-arrested-again-arlington-police-department/287-9f6b43df-0297-4adb-9c45-8b9700c03fc4"
     },
+    "dbfc24aa4df4e734": {
+      "at": "2027-01-01T15:16:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "498302028",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-136610922347373",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "ESPN Top Headlines",
+      "title": "Cowboys WR Lamb not expected to clear protocol before Giants game",
+      "url": "https://www.espn.com/nfl/story/_/id/50938742/wr-ceedee-lamb-not-expected-clear-concussion-protocol"
+    },
     "dc2c3410d45ff007": {
       "at": "2026-12-31T14:51:00-06:00",
       "category": "other",
@@ -10510,6 +10523,19 @@
       "source": "CBS News Texas",
       "title": "Behind the new \"ONE DFW\" Legislative Caucus working across the aisle for North Texas",
       "url": "https://www.cbsnews.com/texas/news/behind-new-one-dfw-legislative-caucus-working-across-aisle-north-texas-dallas-tarrant-denton-collin-rockwall/"
+    },
+    "f8fb4c66aeaed18c": {
+      "at": "2027-01-01T14:26:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "498301750",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-1956544301419246822",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Fort Worth police deploy pepper balls, SWAT to break up unruly New Year’s Eve crowd of 500",
+      "url": "https://www.fox4news.com/news/fort-worth-police-deploy-pepper-balls-swat-break-up-unruly-new-years-eve-crowd-500"
     },
     "f963447ae521206e": {
       "at": "2026-11-25T17:20:00-06:00",
@@ -13499,6 +13525,11 @@
       "reason": "ESPN's best-uniforms-of-the-week listicle (Houston's all-black look), not news, with the Houston skyline standing in",
       "title": "Houston's all-black threads top best uniforms of college football Week 13"
     },
+    "bd6d7653034f2244": {
+      "at": "2027-01-01T20:22:35.342802+00:00",
+      "reason": "same story as the 2:26 pm FOX 4 post: one New Year's Eve crowd of about 500 in Fort Worth, fireworks thrown toward officers, told by two out",
+      "title": "Fireworks, gunfire and fights reported as large New Year's Eve party forced out of shopping center lot, police say"
+    },
     "bd6dfb68a74b70d3": {
       "at": "2026-12-29T12:53:11.573748+00:00",
       "reason": "a game two days old: Pickens' touchdowns and 1,000-yard season came in Sunday night's 30-24 loss at Jacksonville, posted Monday 7:20 am ('Co",
@@ -14249,7 +14280,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 773,
+  "total_posts": 775,
   "tried": {
     "12b72fe169db2f7a": {
       "at": "2027-01-01T19:12:32.001092+00:00",
