@@ -44,7 +44,7 @@
     "2026-12-29": 20,
     "2026-12-30": 19,
     "2026-12-31": 20,
-    "2027-01-01": 17
+    "2027-01-01": 18
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -476,6 +476,7 @@
       "culture": 1,
       "politics": 3,
       "sports": 5,
+      "traffic": 1,
       "weather": 1
     }
   },
@@ -696,7 +697,7 @@
     "2027-01-01": {
       "nws_forecast": 1,
       "rss": 12,
-      "video": 2,
+      "video": 3,
       "wanted": 2
     }
   },
@@ -922,7 +923,7 @@
     },
     "2027-01-01": {
       "dfw": 5,
-      "local": 8,
+      "local": 9,
       "national": 1,
       "texas": 3
     }
@@ -1018,6 +1019,11 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas police to release body camera video from ambush shooting that wounded officer"
     },
+    "b7c28fa1032e0251": {
+      "at": "2027-01-01T23:47:25.419047+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Child shot during New Year's Eve celebrations in Arlington"
+    },
     "c8b82b47d25da961": {
       "at": "2027-01-01T18:51:52.366139+00:00",
       "reason": "daily cap for politics reached",
@@ -1035,7 +1041,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2027-01-01T17:27:00-06:00",
+  "last_post_at": "2027-01-01T17:56:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -9062,6 +9068,20 @@
       "title": "2027 New Year's Day Closings and Service Schedules in Arlington",
       "url": "https://www.arlingtontx.gov/News-Articles/2026/December/2027-New-Years-Day-Closings-and-Service-Schedules-in-Arlington"
     },
+    "d23a8f4e640c15a3": {
+      "at": "2027-01-01T17:56:00-06:00",
+      "category": "traffic",
+      "kind": "video",
+      "lead": "Road closures and detours in downtown Fort Worth are taking effect to accommodate the Fort Worth Convention Center expansion.",
+      "mode": "photo",
+      "post_id": "498577567",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4938667679266588059",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS Texas",
+      "title": "Fort Worth Convention Center expansion prompts downtown road closures",
+      "url": "https://www.youtube.com/watch?v=ep4ONHVMIzQ"
+    },
     "d272c0da5d5627ea": {
       "at": "2026-12-14T12:56:00-06:00",
       "category": "community",
@@ -14294,7 +14314,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 776,
+  "total_posts": 777,
   "tried": {
     "12b72fe169db2f7a": {
       "at": "2027-01-01T19:12:32.001092+00:00",
@@ -14383,7 +14403,6 @@
     }
   },
   "used_photos": [
-    "lib-dell-city-isd-school-bus-jpg",
     "lib-tarrant-county-courthouse-fort-worth-tx-jpg",
     "lib-bucceedsc05393-05-jpg",
     "commons-183476420",
@@ -14462,7 +14481,8 @@
     "lib-fort-worth-skyline-2025-cropped-jpg",
     "lib-amon-carter-museum-view-jpg",
     "commons-186069923",
-    "lib-2026-05-26-texas-state-capitol-11-jpg"
+    "lib-2026-05-26-texas-state-capitol-11-jpg",
+    "lib-fort-worth-convention-center-24823160844-jpg"
   ],
   "version": 1
 }
