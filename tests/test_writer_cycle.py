@@ -21425,3 +21425,39 @@ def test_render_1519_a_hometown_in_the_headline_does_not_place_the_incident(sett
     copy, _ = write_copy(elsewhere, settings, now)
     assert copy.skip and copy.skip_reason == HEADLINE_ONLY_CAPTION and not copy.caption
     assert HEADLINE_ONLY_CAPTION in session.WRITER_RETRY_REASONS
+
+
+def test_render_1522_a_lede_that_says_the_dek_again_in_another_form_of_its_verb_takes_its_place(settings):
+    """Jan 1, render 1522: FOX 4's dek "A 9-year-old is in critical condition after being struck by what police believe may have
+    been celebratory gunfire on New Year's Day." opened the caption of "Arlington boy injured by possible celebratory gunfire on
+    New Year's Day", ahead of the article's lede "The Arlington Police Department believes a 9-year-old was injured by
+    celebratory gunfire shortly after midnight on New Year's Day.": the same shooting twice. "believe" and "believes" stemmed
+    apart, so the two shared seven stems where eight make a restatement. A final e after a consonant goes from the stems; the
+    lede, which names the department and the headline's city, takes the dek's place. (A made-up story in Kennedale.)"""
+    from ftworthtv.writer import _e_trimmed, _similar, write_copy
+    assert _e_trimmed({"believe", "fracture", "home", "free", "movie", "gunfir"}) == {"believ", "fractur", "hom", "free",
+                                                                                     "movie", "gunfir"}
+    dek = ("A 7-year-old is in critical condition after being struck by what police believe may have been celebratory gunfire "
+           "on New Year's Day.")
+    lede = ("The Kennedale Police Department believes a 7-year-old was injured by celebratory gunfire shortly after midnight on "
+            "New Year's Day.")
+    yard = "Police say the 7-year-old boy was in the backyard of a home in north Kennedale when he was struck by gunfire."
+    assert _similar(lede, dek) and _similar(dek, lede)
+    assert not _similar(yard, dek) and not _similar(yard, lede)      # where it happened is news of its own
+    assert not _similar("The boy was rushed to the hospital with what police called life-threatening injuries.", lede)
+
+    now = datetime(2027, 1, 1, 15, 43, tzinfo=timezone.utc)
+    st = Story(id="kennedale-gunfire", source="FOX 4 Dallas-Fort Worth", source_kind="rss",
+               url="https://www.fox4news.com/news/kennedale-celebratory-gunfire-new-years-day",
+               published=datetime(2027, 1, 1, 15, 16, tzinfo=timezone.utc),
+               title="Kennedale boy injured by possible celebratory gunfire on New Year's Day",
+               summary=dek + " KENNEDALE, Texas - " + lede + " " + yard + " The boy was rushed to the hospital with what police "
+                       "called \"life-threatening\" injuries. At the last update, the 7-year-old was in critical condition. "
+                       "Investigators say the family is cooperating. Kennedale police are working to determine where the shots "
+                       "came from. The Source: Information in this article comes from the Kennedale Police Department.")
+    st.category = "crime"
+    copy, _ = write_copy(st, settings, now, force_template=True)
+    assert copy.caption.startswith("The Kennedale Police Department believes a 7-year-old was injured"), copy.caption
+    assert "may have been celebratory gunfire" not in copy.caption, copy.caption
+    assert copy.caption.count("celebratory gunfire") == 1, copy.caption
+    assert "critical condition" in copy.caption, copy.caption       # the dek's one fact of its own, from the article

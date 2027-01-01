@@ -2604,10 +2604,7 @@ def _restates_clause_by_stem(dek: str, s: str, share: float = 0.8) -> bool:
     with a fracture in his left thumb" is in "... Kyrie Irving has a fractured left thumb but will be day-to-day ..." but for
     "considered"."""
     clause = re.split(r"[,;:—–]|\s-\s", dek or "", maxsplit=1)[0]
-
-    def trim(stems: set[str]) -> set[str]:
-        return {re.sub(r"(?<=[^aeiou])e$", "", w) for w in stems}       # "fracture" and "fractured" are both "fractur"
-    wa, wb = trim(_content_stems(clause)), trim(_content_stems(s))
+    wa, wb = _e_trimmed(_content_stems(clause)), _e_trimmed(_content_stems(s))
     return len(wa) >= 5 and len(wa & wb) >= share * len(wa)
 
 
@@ -2618,6 +2615,18 @@ def shared_run(a: str, b: str, n: int = 7) -> bool:
     wa, wb = re.findall(r"[a-z0-9']+", (a or "").lower()), re.findall(r"[a-z0-9']+", (b or "").lower())
     grams = {tuple(wa[i:i + n]) for i in range(len(wa) - n + 1)}
     return any(tuple(wb[i:i + n]) in grams for i in range(len(wb) - n + 1))
+
+
+# Jan 1, render 1522: FOX 4's dek "A 9-year-old is in critical condition after being struck by what police believe may have
+# been celebratory gunfire on New Year's Day." opened the caption of "Arlington boy injured by possible celebratory gunfire on
+# New Year's Day", and the article's lede came right after it: "The Arlington Police Department believes a 9-year-old was
+# injured by celebratory gunfire shortly after midnight on New Year's Day." The caption said the same shooting twice. The
+# stems missed it by one word: "believe" kept its e and "believes" lost its "es", so the two stemmed apart ("believe",
+# "believ") and the sentences shared seven stems where eight make a restatement. A final e after a consonant goes, so each
+# word's forms meet ("believe"/"believes"/"believed", "fracture"/"fractured", "home"/"homes")
+def _e_trimmed(stems: set[str]) -> set[str]:
+    """{'believe', 'fracture', 'home'} -> {'believ', 'fractur', 'hom'}: the stems 'believes', 'fractured' and 'homes' take."""
+    return {re.sub(r"(?<=[^aeiou])e$", "", w) for w in stems}
 
 
 def _similar(a: str, b: str) -> bool:
@@ -2631,7 +2640,7 @@ def _similar(a: str, b: str) -> bool:
         return False
     if a.lower()[:30] == b.lower()[:30] or len(wa & wb) / len(wa | wb) >= 0.5:
         return True
-    sa, sb = _content_stems(a), _content_stems(b)
+    sa, sb = _e_trimmed(_content_stems(a)), _e_trimmed(_content_stems(b))      # "believe" meets "believes" (render 1522)
     if not sa or not sb:
         return False
     shared = len(sa & sb)
