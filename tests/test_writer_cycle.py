@@ -22028,3 +22028,51 @@ def test_render_1537_a_story_on_the_outlets_business_desk(settings):
                  url="https://www.wfaa.com/article/news/local/loop-820-overnight-closure/287-abc", published=store.published,
                  extra={"feed_tags": ["traffic", "local", "news"]})
     assert infer_category(road) == "traffic"
+
+
+def test_render_1538_a_drowning_is_a_death_that_happened(settings):
+    """Jan 1, render 1538: WFAA's "Boater recovered from Lake Tawakoni identified as beloved Wylie ISD coach" (its lead: the
+    coach "drowned on Dec. 31 while boating at Lake Tawakoni, officials said") was filed as community news for "ISD", the only
+    desk word it names, and dropped as another city's community feature. A person who drowned, or whose body was pulled from
+    the water, is a death that happened: breaking news, as a fire or a collapse is, and no "minor incident" for its city. A
+    drowning's lawsuit or charge, a figure of speech, a water-safety class and a body "found" in the water are not."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import filter_stories, infer_category, water_death
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    now = datetime(2027, 1, 1, 22, 43, tzinfo=timezone.utc)
+    title = "Boater recovered from Lake Tawakoni identified as beloved Wylie ISD coach"
+    lead = ("Coach Pat Doe, who has worked for Wylie ISD since 2009, drowned on Dec. 31 while boating at Lake Tawakoni, "
+            "officials said.")
+    assert water_death(title, lead)
+    assert water_death(title)          # the headline alone: a boater recovered from a lake
+    for t, s in (("Man drowns at Lake Worth after falling from boat", ""),
+                 ("Teen drowned in Mansfield apartment pool, police say", ""),
+                 ("Body of missing swimmer recovered from Benbrook Lake", ""),
+                 ("Divers recover body of missing kayaker at Eagle Mountain Lake", ""),
+                 ("Missing kayaker identified", "Pat Doe, 34, drowned Saturday at Eagle Mountain Lake, the medical examiner said.")):
+        assert water_death(t, s), t
+    for t, s in (("Family files wrongful death lawsuit in drowning of Keller teen", ""),
+                 ("Mother of drowned Burleson teen says justice system failed her family", ""),
+                 ("Burleson man charged after toddler drowns in backyard pool", ""),
+                 ("Cowboys drowned out by Eagles fans at AT&T Stadium", ""),
+                 ("Fort Worth families drowning in medical debt, survey finds", ""),
+                 ("Drowning prevention classes return to Hurst pools this summer", ""),
+                 ("Stolen truck recovered from Trinity River in Fort Worth", ""),
+                 ("Body found in Lake Worth; police investigating", ""),
+                 ("Kayaker wins national title at Lake Lewisville", "Pat Doe, 19, nearly drowned as a child.")):
+        assert not water_death(t, s), t
+
+    boat = Story(id="b1538", source="WFAA", source_kind="rss", title=title, summary=lead,
+                 url="https://www.wfaa.com/article/news/local/body-of-missing-boater-recovered-from-lake-tawakoni/287-24433fd2",
+                 published=now - timedelta(minutes=21), extra={"feed_tags": ["local", "news", "home"]})
+    assert infer_category(boat) == "breaking"
+    suit = Story(id="l1538", source="WFAA", source_kind="rss", title="Family files wrongful death lawsuit in drowning of Keller teen",
+                 summary="The family says the pool had no lifeguard on duty.", url="https://www.wfaa.com/article/news/local/keller-lawsuit/287-1",
+                 published=now - timedelta(minutes=30), extra={"feed_tags": ["local", "news"]})
+    assert infer_category(suit) != "breaking"
+    kept, dropped = filter_stories([boat], settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    assert "b1538" not in why, dropped
+    assert [s.category for s in kept if s.id == "b1538"] == ["breaking"]

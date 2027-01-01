@@ -859,10 +859,14 @@ def unquote_titles(title: str) -> str:
 
 
 # (Dec 24, render 1242: WFAA's "Forney fire sends 3 children to hospitals" read as "no one hurt": people sent or taken to a
-# hospital were hurt)
+# hospital were hurt; Jan 1, render 1538: WFAA's "Boater recovered from Lake Tawakoni identified as beloved Wylie ISD coach",
+# whose lead says he drowned, read as "no one hurt": a person who drowned, or whose body was recovered, is dead)
 _CASUALTY_RE = re.compile(r"\b(?:killed|kills|dead|dies|died|death|deaths|deadly|fatal(?:ly)?|injur\w*|hurt|hospitali[sz]ed|"
                           r"critical condition|critically|life-threatening|(?:severely |badly )burned|airlifted|wounded|shot|"
-                          r"stabbed|missing|trapped|rescued|to (?:a |the |an )?(?:area |local |nearby )?hospitals?)\b", re.I)
+                          r"stabbed|missing|trapped|rescued|drown(?:s|ed|ing)?|"
+                          r"bod(?:y|ies)\s+(?:of|was|were|is|has been|have been|found|recovered|pulled|retrieved)|"
+                          r"(?:recover(?:s|ed)?|retriev(?:e|es|ed)|pull(?:s|ed)?)\s+(?:the\s+)?bod(?:y|ies)|"
+                          r"to (?:a |the |an )?(?:area |local |nearby )?hospitals?)\b", re.I)
 
 
 # words any state's story carries: they count toward the Texas tier only next to a Texas word (Texas, a Texas city, team or company)
@@ -11341,6 +11345,47 @@ def structural_collapse(title: str | None) -> bool:
     return bool(_COLLAPSE_TITLE_RE.search(title or ""))
 
 
+# Jan 1, render 1538: WFAA's "Boater recovered from Lake Tawakoni identified as beloved Wylie ISD coach" (its lead: the coach
+# "drowned on Dec. 31 while boating at Lake Tawakoni, officials said") was filed as community news for "ISD", the only desk word
+# it names, and dropped as another city's community feature: no desk knew a drowning. A person who drowned, or whose body was
+# pulled from a lake, a river or a pool, is a death that happened: breaking news, as a fire or a collapse is. A drowning's
+# lawsuit, charge or sentence stays with the words that name it; "drowned out", "drowning in debt" and a class on water safety
+# are no one's death, and a body "found" in the water is the police's question, left to the desks its words name
+_WATER = (r"(?:lakes?|rivers?|creeks?|ponds?|pools?|reservoirs?|bayous?|canals?|spillways?|gulf|ocean|beach(?:es)?|surf|"
+          r"waters?)")
+_WATER_PEOPLE = (r"(?:boaters?|swimmers?|kayakers?|canoeists?|paddle ?boarders?|jet skiers?|anglers?|fisherm[ae]n|tubers?|"
+                 r"waders?)")
+_DROWN_RE = re.compile(r"\bdrown(?:s|ed|ing|ings)?\b", re.I)
+_DROWN_FIGURE_RE = re.compile(rf"\bdrown(?:s|ed|ing)?\s+(?:out\b|in\s+(?!(?:(?:a|an|the|their|his|her)\s+)?"
+                              rf"(?:[\w'.-]+\s+){{0,3}}?{_WATER}\b))", re.I)
+_WATER_RECOVERY_RE = re.compile(
+    rf"\b(?:bod(?:y|ies)|remains|{_WATER_PEOPLE})\b(?:\s+[\w'.-]+){{0,3}}?\s+(?:(?:was|were|is|are|been)\s+)?"
+    rf"(?:recovered|pulled|retrieved)\s+(?:from|out of)\s+(?:(?:a|an|the)\s+)?(?:[\w'.-]+\s+){{0,3}}?{_WATER}\b"
+    rf"|\b(?:recover(?:s|ed|ing)?|retriev(?:e|es|ed|ing)|pull(?:s|ed|ing)?)\s+(?:the\s+)?bod(?:y|ies)\s+of\b", re.I)
+_WATER_PEOPLE_RE = re.compile(rf"\b{_WATER_PEOPLE}\b", re.I)
+_WATER_IN_TEXT_RE = re.compile(rf"\b{_WATER}\b", re.I)
+_LEAD_DROWNED_RE = re.compile(r"(?<!nearly )(?<!almost )\bdrown(?:s|ed|ing)?\b", re.I)   # not "she nearly drowned as a child"
+_WATER_CASE_RE = re.compile(r"\b(?:lawsuits?|sues|sued|suing|suit|charged?|charges|indicted|indictment|arrest\w*|sentenced|"
+                            r"manslaughter|negligen\w*|trial|verdict|settlements?|justice|court)\b", re.I)
+_WATER_NOT_INCIDENT_RE = re.compile(r"\b(?:prevention|safety|awareness|lessons?|classes|training|tips|drills?|lifeguards?)\b", re.I)
+
+
+def water_death(title: str | None, summary: str | None = "") -> bool:
+    """Someone who drowned, or whose body was recovered from the water: "Man drowns at Lake Worth", "Boater recovered from Lake
+    Tawakoni identified as ...", a missing swimmer whose lead says she drowned (render 1538). Not a drowning's lawsuit or
+    charge, a figure of speech, or a water-safety class."""
+    t = title or ""
+    if _WATER_CASE_RE.search(t) or _WATER_NOT_INCIDENT_RE.search(t):
+        return False
+    lead = re.split(r"(?<=[.!?])\s+", (summary or "").strip(), maxsplit=1)[0]
+    if _DROWN_RE.search(t) and not _DROWN_FIGURE_RE.search(t):
+        return True
+    if _WATER_RECOVERY_RE.search(t) and (_WATER_IN_TEXT_RE.search(t) or _WATER_IN_TEXT_RE.search(lead)
+                                          or _DROWN_RE.search(lead)):
+        return True
+    return bool(_WATER_PEOPLE_RE.search(t) and _LEAD_DROWNED_RE.search(lead) and not _DROWN_FIGURE_RE.search(lead))
+
+
 # Dec 11, render 772: WFAA's "Fort Worth hotel reopens nearly three years after massive explosion" (the Sandman Hotel, January
 # 2024) was filed as breaking news for "explosion" and drafted as a text card: an incident a year or years back is the story's
 # history, and a reopening, a rebuild or an anniversary "after" it is today's news, never breaking news (or a text
@@ -12163,6 +12208,8 @@ def infer_category(story: Story) -> str:
         return "breaking"                   # "Home workshop sparks early morning fire on Thanksgiving in Fort Worth"
     if structural_collapse(story.title) and story.category_hint != "sports" and not aftermath:
         return "breaking"                   # "3 killed, 3 injured in Texas after warehouse under construction collapses" (render 1226)
+    if water_death(story.title, story.summary) and story.category_hint != "sports" and not aftermath:
+        return "breaking"                   # "Boater recovered from Lake Tawakoni identified as ... coach" (render 1538)
     from .images.subject import light_show
     if light_show(story.title):
         return "events"                     # Nov 26, render 288: "Christmas lights bring families to Texas Motor Speedway" was
