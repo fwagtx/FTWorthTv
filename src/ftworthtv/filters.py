@@ -9350,13 +9350,18 @@ def _band_places(text: str) -> set[str]:
 # postponement" (the band can now stay in California for Saturday's parade) was dropped as a repeat of WFAA's 8:32 am video of
 # the band waiting. Someone waiving or covering the trip's costs, or the band now able to stay, is what happened next as well.
 # A band still scrambling to stay, or asking for help, is the same wait.
+# Jan 1, render 1539: FOX 4's "American Airlines adds extra flight to bring Timber Creek High School band home after Rose Parade
+# delay" was dropped as a repeat of the same waiting video. An extra flight added, or a plane or bus chartered, for the band is
+# someone helping, as a waiver is; a band still trying to get home, or asking for help to, is the same wait.
 _BAND_NEWS = (("performed", r"march(?:es|ed)|perform(?:s|ed)|play(?:s|ed)|shine[sd]|wow(?:s|ed)|dazzle[sd]|steals?\s+the\s+show"),
               ("home", r"return(?:s|ed)?\s+home|back\s+home|wraps?\s+up|wrapped\s+up"),
               ("off", r"cancel(?:s|ed|led)|called\s+off|pull(?:s|ed)?\s+out|withdr(?:aws?|ew|awn)"),
               ("new date", r"rescheduled|new\s+date|moved\s+to"),
               ("helped", r"waiv(?:e|es|ed|ing)|(?:cover|foot)(?:s|ed|ing)?\s+(?:the\s+|its\s+|their\s+)?(?:costs?|fees?|expenses?|bills?|tab)|"
                          r"pa(?:ys|id|ying)\s+for|picks?\s+up\s+the\s+(?:tab|bill|costs?)|"
-                         r"(?:can|will|gets?\s+to|got\s+to|able\s+to)\s+(?:now\s+)?stay"))
+                         r"(?:can|will|gets?\s+to|got\s+to|able\s+to)\s+(?:now\s+)?stay|"
+                         r"(?:adds|added|adding)\s+(?:an?\s+)?(?:extra|additional|special|charter(?:ed)?)\s+(?:[\w'’-]+\s+)?flights?|"
+                         r"charter(?:s|ed)\s+(?:an?\s+)?(?:plane|jet|flight|bus(?:es)?)"))
 
 
 def _band_news(text: str) -> set[str]:
@@ -13602,12 +13607,26 @@ def opponents_player_status(title: str) -> bool:
 # lead: "a shooting that killed a 15-year-old boy Friday night") drafted a day after the Friday-night shooting went out: the
 # weekday a story gives its incident dates it, and an incident dated before our post on it is the one we posted
 _WEEKDAY_RE = re.compile(r"\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b", re.I)
+# Jan 1, render 1539: FOX 4's "American Airlines adds extra flight to bring Timber Creek High School band home after Rose Parade
+# delay" (lead: "American Airlines is adding an extra Sunday flight from LAX to DFW ...") was dated to the Sunday before and held
+# as the news of WFAA's Dec 31 video of the band waiting. A weekday that names a kind of thing ("an extra Sunday flight", "a
+# Saturday service") says when that thing is, not when the news was done or said
+_ATTRIBUTIVE_DAY_BEFORE_RE = re.compile(r"\b(?:a|an)\s+(?:(?:extra|additional|special|separate|second|new|late|early|regular|"
+                                        r"rescheduled|makeup|make-up|nonstop|non-stop|charter(?:ed)?|return)\s+){0,2}$", re.I)
+_ATTRIBUTIVE_DAY_AFTER_RE = re.compile(r"\s+(?!(?:nights?|mornings?|afternoons?|evenings?|overnight|at|and|or|in|on|to|of|for|"
+                                       r"after|before|when|while|as|by|the|that|this|with|from|near)\b)[a-z]")
+
+
+def _attributive_day(text: str, m) -> bool:
+    return bool(_ATTRIBUTIVE_DAY_BEFORE_RE.search(text[max(0, m.start() - 40):m.start()])
+                and _ATTRIBUTIVE_DAY_AFTER_RE.match(text, m.end()))
 
 
 def incident_date(text: str, published_local):
-    """The date of the weekday a story's lead names, counted back from its publication (None when it names none)."""
+    """The date of the weekday a story's lead names, counted back from its publication (None when it names none). A weekday
+    that names a kind of thing ("an extra Sunday flight") dates nothing (render 1539)."""
     from datetime import timedelta
-    m = _WEEKDAY_RE.search(text or "")
+    m = next((w for w in _WEEKDAY_RE.finditer(text or "") if not _attributive_day(text, w)), None)
     if not m or published_local is None:
         return None
     days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
@@ -13651,7 +13670,7 @@ def lead_day(text: str, published_local):
     """The date of the first weekday a lead names that dates something done ("said on Wednesday morning"), counted back from
     publication; a weekday the lead looks ahead to ("will coach Sunday") dates nothing. None when it names none."""
     for m in _WEEKDAY_RE.finditer((text or "")[:600]):
-        if _FUTURE_DAY_RE.search(text[max(0, m.start() - 40):m.start()]):
+        if _FUTURE_DAY_RE.search(text[max(0, m.start() - 40):m.start()]) or _attributive_day(text, m):
             continue
         return incident_date(text[m.start():], published_local)
     return None

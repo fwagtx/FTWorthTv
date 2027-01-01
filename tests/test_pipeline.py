@@ -2582,6 +2582,55 @@ def test_render_1509_an_airline_waiving_the_bands_fees_is_what_happened_next(set
     assert same_band_trip("American Airlines waives fees so North Texas band can stay for Rose Parade", "", aa_title)
 
 
+def test_render_1539_an_extra_flight_for_the_band_is_someone_helping(settings):
+    """Jan 1, render 1539: FOX 4's "American Airlines adds extra flight to bring Timber Creek High School band home after Rose
+    Parade delay" was dropped as a repeat of WFAA's Dec 31 video of the band waiting on the postponed parade. An extra flight
+    added, or a plane or bus chartered, for the band is someone helping, as a waiver is; a band still trying to get home, or
+    hoping for a flight, is the same wait, and a second outlet's copy of the extra flight is the flight told twice."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import same_band_trip
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    now = datetime(2027, 1, 1, 23, 43, tzinfo=timezone.utc)
+    posted = "North Texas band scheduled to perform in Rose Parade waits after event's first-ever postponement"
+    fox_title = "American Airlines adds extra flight to bring Timber Creek High School band home after Rose Parade delay"
+    stories = [Story(id="fox", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=fox_title,
+                     summary=("American Airlines is adding an extra Sunday flight from LAX to DFW to bring Keller ISD's Timber "
+                              "Creek Falcon Band home in time for school after severe weather postponed the Rose Parade."),
+                     url="https://www.fox4news.com/news/american-airlines-adds-extra-flight-bring-timber-creek-high-school-band-home",
+                     published=now - timedelta(minutes=53), extra={"scope": "local"})]
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"] = {"band": {"at": (now - timedelta(hours=39)).isoformat(), "category": "events", "scope": "dfw",
+                                     "title": posted}}
+    state.save()
+    settings.max_posts = 3
+    report = run(settings, now=now, stories=stories, publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+    assert not why.get("fox", "").startswith(("same story already posted", "same news already posted")), why
+    assert not same_band_trip(fox_title, "", posted)
+    for t in ("Airline adding a special flight for Keller band after Rose Parade delay",
+              "District charters a plane to bring Mansfield band back from Rose Parade",
+              "Booster club charters buses for Burleson band after Rose Parade delay"):
+        assert not same_band_trip(t, "", posted), t
+    # still the wait: a band trying to get home, asking for help, or hoping an airline will add a flight
+    for t in ("North Texas band asks for help to get home after Rose Parade delay",
+              "Timber Creek band still waiting on flights home after Rose Parade delay",
+              "Band hopes airline will add an extra flight after Rose Parade delay"):
+        assert same_band_trip(t, "", posted), t
+    # another outlet's copy of the extra flight, once it is posted, is the flight again
+    assert same_band_trip("American Airlines adding extra flight for Timber Creek High School band after Rose Parade postponement",
+                          "", fox_title)
+    # the lead's "an extra Sunday flight" is the flight's day, not a day the news was done or said
+    from ftworthtv.filters import incident_date, lead_day
+    pub = (now - timedelta(minutes=53)).astimezone(settings.tz)
+    lead = stories[0].summary
+    assert lead_day(lead, pub) is None and incident_date(lead, pub) is None
+    assert lead_day("The district will hold a Saturday service for the band in Keller.", pub) is None
+    for text in ("A man was shot Sunday night in Mansfield, police said.", "A car hit a pole in a parking lot Sunday, police said.",
+                 "The crash happened on a Sunday afternoon in Burleson.", "Keller ISD announced the agreement on Facebook Sunday."):
+        assert lead_day(text, pub) == incident_date(text, pub) == pub.date() - timedelta(days=(pub.weekday() + 1) % 7 or 7), text
+
 def test_render_1477_a_second_outlets_bb_gun_arrest_is_the_posted_arrest(settings):
     """Dec 31, render 1477: FOX 4's "'I felt a sharp pain': Teen arrested after dozens of drivers hit by BB gun fire in North
     Fort Worth" was scheduled for 8:07 am while WFAA's "Juvenile arrested for firing BB gun at vehicles on Fort Worth roadway,
