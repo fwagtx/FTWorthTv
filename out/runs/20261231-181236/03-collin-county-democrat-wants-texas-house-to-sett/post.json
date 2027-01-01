@@ -1,0 +1,72 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2027-01-01T01:02:36.942615+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-181236/03-collin-county-democrat-wants-texas-house-to-sett/post.jpg",
+    "credit": "Photo: Oleg Yunakov via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2026-05-26_-_Texas_State_Capitol_-_01.jpg",
+    "photo_id": "lib-2026-05-26-texas-state-capitol-01-jpg",
+    "subject": "topic:capitol"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-181236/03-collin-county-democrat-wants-texas-house-to-sett/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Collin County Democrat wants Texas House to settle recount after losing by five votes",
+    "caption": "Democrat Brittany Black announced she is contesting the result of her state legislative election after a recount found she lost to her Republican opponent by five votes. The Democrat filed her election contest with the Texas House of Representatives on Wednesday, making the case that the recount committee misclassified 36 ballots as either overvotes or undervotes.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17579542/texas-house-district-61-brittany-black-keresa-richardson-second-recount\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "f55682d9dbaeb3d1",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "Collin County Democrat wants Texas House to settle recount after losing by five votes",
+    "summary": "Democrat Brittany Black announced she is contesting the result of her state legislative election after a recount found she lost to her Republican opponent by five votes. Black, the Democratic candidate in the Collin County-based House District 61, challenged Republican incumbent Keresa Richardson in the Nov. 3 election, and called for a recount after Richardson finished seven votes ahead. The Democrat filed her election contest with the Texas House of Representatives on Wednesday, making the case that the recount committee misclassified 36 ballots as either overvotes or undervotes. Counting those ballots, Black’s campaign argues, would result in the Democrat winning by 10 votes. “This is more than just one Texas House seat,” Black said during a press conference Thursday. “This is about the integrity of our elections, making sure that voters, when they go to the ballot box or they go to…",
+    "url": "https://feeds.texastribune.org/link/16799/17579542/texas-house-district-61-brittany-black-keresa-richardson-second-recount",
+    "published": "2026-12-31T21:49:01+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/Brittany-Black-FB-TT-scaled.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "feed_tags": [
+        "Politics",
+        "State Government",
+        "2026 elections",
+        "Collin County",
+        "Texas House of Representatives",
+        "Well B Homepage"
+      ],
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "dfw",
+      "page_published": "2026-12-31T21:49:01+00:00",
+      "page_caption": "Democrat Brittany Black is challenging the recount results in the closely contested race for Texas' House District 61 in North Texas. Social media",
+      "page_credit": "",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/Brittany-Black-FB-TT-scaled.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Democrat Brittany Black is challenging the recount results in the closely contested race for Texas' House District 61 in North Texas. Social media"
+        }
+      ]
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.7659
+  }
+}
