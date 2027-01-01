@@ -9610,11 +9610,28 @@ def _fire_sites(text: str) -> list[frozenset[str]]:
     return sites
 
 
+# Dec 31, render 1503: FOX 4's "Fire damages Fort Worth custom pool business showroom" ("a large fire broke out on Thursday
+# afternoon at a custom pool business") was the pool supply company whose three-alarm fire the page had posted at 4:08 pm,
+# drafted again as a text card: "custom pool" and "pool supply" each had a word the other lacked, so neither named all of
+# the other's trade. What a business does with its trade (supplies it, sells it, builds it to order, repairs it) is not
+# which trade it is
+_FIRE_TRADE_GENERIC = frozenset({"supply", "supplies", "custom", "service", "services", "repair", "repairs", "sales", "parts",
+                                 "equipment", "products", "wholesale", "retail", "specialty", "discount", "outlet", "rental",
+                                 "rentals", "installation", "maintenance", "design", "builder", "builders", "construction",
+                                 "contractor", "contracting", "manufacturing", "distribution"})
+
+
+def _fire_trade(site: frozenset[str]) -> frozenset[str]:
+    """'custom pool' and 'pool supply' -> {pool}: the trade without what the business does with it (render 1503)."""
+    return (site - _FIRE_TRADE_GENERIC) or site
+
+
 def same_fire_site(text: str, posted_title: str) -> bool:
     """The new story's burning business is the posted one's trade: one names all the other's trade words ('pool' of 'pool
-    supply'), whatever each calls the business (render 1498)."""
+    supply'), whatever each calls the business (render 1498) and whatever it does with the trade ('custom pool', 'pool
+    supply': render 1503)."""
     return any((a <= b or b <= a) and any(len(w) >= 4 for w in a & b)
-               for a in _fire_sites(text) for b in _fire_sites(posted_title))
+               for a in map(_fire_trade, _fire_sites(text)) for b in map(_fire_trade, _fire_sites(posted_title)))
 
 
 def same_fire(title: str, summary: str, posted_title: str) -> bool:

@@ -2694,6 +2694,40 @@ def test_render_1502_a_strip_mall_fire_is_a_fire_and_the_posted_big_fire(setting
     kept, dropped = filter_stories([story], settings, state, now)
     assert not kept and "already posted" in dropped[0][1], dropped
 
+def test_render_1503_a_custom_pool_business_is_the_posted_pool_supply_company(settings, tmp_path):
+    """Dec 31, render 1503: FOX 4's "Fire damages Fort Worth custom pool business showroom" ("a large fire broke out on
+    Thursday afternoon at a custom pool business") was the pool supply company whose three-alarm fire the page had posted at
+    4:08 pm, drafted again as a text card: "custom pool" and "pool supply" each had a word the other lacked, so the trade
+    rule (render 1498) took them for two trades. What a business does with its trade is not which trade it is."""
+    from datetime import datetime, timezone
+
+    from ftworthtv.filters import filter_stories, same_big_fire, same_fire, same_fire_site
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    posted = "Fort Worth firefighters are battling a three-alarm fire at a pool supply company, officials say"
+    lead = ("Fort Worth firefighters are battling a three-alarm fire at a pool supply company on the city's southwest side, "
+            "Thursday afternoon.")
+    title = "Fire damages Fort Worth custom pool business showroom"
+    summary = ("Fort Worth firefighters are still monitoring hot spots after a large fire broke out on Thursday afternoon at a "
+               "custom pool business. The fire department said the first call came from firefighters who saw the smoke.")
+    assert same_fire_site(title, posted) and same_fire_site("a pool repair shop", posted)
+    assert same_big_fire(title, summary, posted, lead) and same_fire(title, summary, posted)
+    # another trade is another fire, whatever the business does with it
+    for other in ("Fire damages Fort Worth tire repair shop", "Fire damages Fort Worth custom cabinet business showroom",
+                  "Large fire at Fort Worth auto parts store"):
+        assert not same_fire(other, "", posted), other
+        assert not same_big_fire(other, "A large fire broke out on Thursday afternoon.", posted, lead), other
+    assert not same_fire_site("a supply company", "a custom business")
+
+    entry = {"at": "2026-12-31T16:08:00-06:00", "title": posted, "lead": lead, "url": "https://example.com/fire"}
+    now = datetime(2027, 1, 1, 0, 42, tzinfo=timezone.utc)
+    story = Story(id="t1503", title=title, summary=summary, url="https://www.fox4news.com/news/fire-t1503",
+                  source="FOX 4 Dallas-Fort Worth", source_kind="rss", published=datetime(2027, 1, 1, 0, 20, tzinfo=timezone.utc))
+    state = State(tmp_path / "s.json")
+    state.data["posted"]["p1503"] = entry
+    kept, dropped = filter_stories([story], settings, state, now)
+    assert not kept and "already posted" in dropped[0][1], dropped
+
 def test_render_1499_a_counted_year_photo_look_back_is_not_news():
     """Dec 31, render 1499: the Report's "Eyes from near and far were fixed on Arlington in 2026. Here's what they saw"
     ("here are five notable events the Arlington Report photographed this year") is a year-end photo look-back, not news.
