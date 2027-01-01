@@ -1341,6 +1341,71 @@ def test_render_1096_a_game_result_a_day_late_is_not_queued(settings, tmp_path):
     assert not any("a day late" in p for p in row["problems"]), row["problems"]
 
 
+def test_render_1521_a_video_counts_its_age_at_the_time_its_post_goes_out(settings, now, tmp_path):
+    """Jan 1, render 1521: CBS Texas's YouTube "Watching the first weekend of 2027 for rain, thunderstorms in North Texas",
+    posted at 9:37 pm on New Year's Eve, was 11 hours 35 minutes old when the 9:12 am render read it, inside the twelve hours
+    a video stays news, and was queued for 11:11 behind the posts scheduled ahead: 13 hours 34 minutes after it was posted,
+    the day after. A video is news the day it is posted: its age counts at the time its link share goes out."""
+    import json as _json
+    from dataclasses import replace
+    from datetime import datetime, timedelta, timezone
+
+    from ftworthtv.filters import late_video
+    from ftworthtv.models import Story
+    from ftworthtv.session import build_manifest
+    from ftworthtv.state import State
+    title = "Watching the weekend for rain, thunderstorms in North Texas"
+    lead = "Watching the weekend for rain and the possibility of thunderstorms in North Texas."
+    posted = datetime(2027, 1, 1, 3, 37, 27, tzinfo=timezone.utc)                  # 9:37 pm New Year's Eve
+    video = Story(id="v", source="CBS Texas", source_kind="video", title=title, summary=lead,
+                  url="https://www.youtube.com/watch?v=abc", published=posted)
+    eleven_eleven = datetime(2027, 1, 1, 17, 11, tzinfo=timezone.utc)
+    assert round(late_video(video, eleven_eleven, 12), 1) == 13.6
+    assert late_video(video, datetime(2027, 1, 1, 14, 37, tzinfo=timezone.utc), 12) == 0          # 8:37 am: 11 hours on
+    assert late_video(replace(video, published=None), eleven_eleven, 12) == 0
+    assert late_video(replace(video, source_kind="rss"), eleven_eleven, 12) == 0                   # an article has its own rules
+
+    # the render: a video 11 1/2 hours old drafts when its post would go out now, and is held when the posts already
+    # scheduled put its slot past the twelve hours
+    def forecast(n: int) -> Story:
+        return Story(id=f"w{n}", source="CBS Texas", source_kind="video", title=title, summary=lead,
+                     url=f"https://www.youtube.com/watch?v=wx{n}", published=now - timedelta(hours=11, minutes=30),
+                     extra={"video_id": f"wx{n}", "channel": "CBS Texas", "scope": "local"}, always_relevant=True)
+    report = run(settings, now=now, stories=[forecast(1)], publisher_name="dryrun")
+    assert [d.story.id for d in report.drafts] == ["w1"], (report.skipped, report.dropped)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["last_post_at"] = (now + timedelta(hours=1)).isoformat()          # the session's posts run to an hour from now
+    state.save()
+    report = run(settings, now=now, stories=[forecast(2)], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(s.id == "w2" and r.startswith("a video is news the day it is posted") for s, r in report.skipped), report.skipped
+
+    # the queue: the same video drafted at 9:12 goes out at 9:12 with nothing ahead of it, and is a problem at 11:11
+    run_dir = tmp_path / "out" / "runs" / "20270101-091251"
+    folder = run_dir / "01-watching-the-weekend-for-rain"
+    folder.mkdir(parents=True)
+    _json.dump({"story": {"id": "v1", "source": "CBS Texas", "source_kind": "video", "title": title, "summary": lead,
+                          "url": video.url, "published": posted.isoformat(),
+                          "extra": {"video_id": "abc", "channel": "CBS Texas", "scope": "dfw"}},
+                "copy": {"category": "weather", "headline": title, "caption": f"WATCH: {title}\n\nVideo: CBS Texas on YouTube",
+                         "first_comment": f"Source: CBS Texas on YouTube {video.url}"},
+                "writer": "template", "mode": "link", "link": video.url, "image": None},
+               (folder / "post.json").open("w", encoding="utf-8"))
+    render = datetime(2027, 1, 1, 15, 12, tzinfo=timezone.utc)                    # 9:12 am
+    state = State(settings.state_path)
+    state.data["posted"] = {}
+    state.save()
+    row = [r for r in build_manifest(run_dir, settings, branch="renders/t", repo="me/repo", start=render) if not r.get("skip")][0]
+    assert row["at"].startswith("2027-01-01T09:12"), row["at"]
+    assert not any("a video is news the day it is posted" in p for p in row["problems"]), row["problems"]
+    state.data["posted"] = {"earlier": {"at": "2027-01-01T10:46:00-06:00"}}      # the morning's posts scheduled to 10:46
+    state.save()
+    row = [r for r in build_manifest(run_dir, settings, branch="renders/t", repo="me/repo", start=render) if not r.get("skip")][0]
+    assert row["at"].startswith("2027-01-01T11:11"), row["at"]
+    assert any("a video is news the day it is posted" in p for p in row["problems"]), row["problems"]
+
+
 def test_render_1138_a_result_the_article_lead_dates_days_back_is_skipped(settings, now, monkeypatch):
     """Dec 22, render 1138: WFAA's (AP) "Jake Oettinger has NHL-best 6th shutout in Stars' 3-0 win over Maple Leafs" passed the
     filter on its feed teaser, cut at "... beat the Toronto Maple Leafs 3-0 on...", and the lead the page gave put the game on

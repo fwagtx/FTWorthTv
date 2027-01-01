@@ -12134,6 +12134,19 @@ def is_fresh(story: Story, now: datetime, max_age_hours: float) -> bool:
     return story.age_hours(now) <= max_age_hours
 
 
+# Jan 1, render 1521: CBS Texas's YouTube "Watching the first weekend of 2027 for rain, thunderstorms in North Texas", posted at
+# 9:37 pm on New Year's Eve, was 11 hours 35 minutes old when the 9:12 am render read it, inside the twelve hours a video stays
+# news, and was queued for 11:11, behind the posts already scheduled: 13 hours 34 minutes after it was posted, the day after,
+# with the stations' morning forecasts out since 8 am. A video is news the day it is posted: its age counts at the time its
+# link share goes out, not when a render reads the feed
+def late_video(story: Story, at: datetime, max_age_hours: float) -> float:
+    """Hours from a video's posting to `at`, the time its link share would go out, when that passes `max_age_hours`; else 0."""
+    if story.source_kind != "video" or story.published is None or story.published.tzinfo is None or at.tzinfo is None:
+        return 0.0
+    hours = (at - story.published).total_seconds() / 3600.0
+    return hours if hours > max_age_hours else 0.0
+
+
 # Dec 17, render 954: KXAN Austin's copy of the Texas Tribune's "County officials want Texas lawmakers to fix voter registration
 # problems" carried KXAN's own date (Dec 17, 00:43 UTC) and went to the queue as fresh news, while the Tribune's copy of Dec 15
 # (19:02 UTC) in the same run was dropped as older than 14h: a partner's re-run of another outlet's headline is as old as the

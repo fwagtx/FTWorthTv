@@ -317,6 +317,16 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                     report.skipped.append((story, "video share used (a few a day, one a run)"))
                     continue
                 story.extra["text_card"] = True      # its link share is spent: a local fire or crash goes out as a text card (render 1041)
+        if story.source_kind == "video" and not story.extra.get("text_card") and not story.is_urgent:
+            # Jan 1, render 1521: last night's 9:37 pm forecast video, drafted at 9:12 am for 11:11 behind the posts scheduled
+            # ahead: a link share is read at the time it would go out (filters.late_video)
+            from .filters import late_video
+            goes_out = (max(now, last_at + min_gap) if last_at is not None else now) + min_gap * len(drafts)
+            late = late_video(story, goes_out, float((settings.sources.get("youtube", {}) or {}).get("max_age_hours", 12)))
+            if late:
+                report.skipped.append((story, f"a video is news the day it is posted: this one would go out "
+                                              f"{late:.0f} hours after it was posted"))
+                continue
         from .filters import stale_dated_title
         if stale_dated_title(story.title, now.astimezone(settings.tz)):
             report.skipped.append((story, "dated for a day that has passed"))

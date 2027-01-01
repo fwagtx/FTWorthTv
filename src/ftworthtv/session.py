@@ -312,6 +312,14 @@ def build_manifest(run_dir: Path, settings: Settings, *, branch: str, repo: str,
             if late_result(draft.story.title, draft.story.summary or "", draft.story.published, at):
                 problems.append(f"a game's result the feeds carried since {published_local:%A %H:%M} goes out {at:%A %H:%M}, "
                                 f"more than {RESULT_FRESH_HOURS} hours later: a day late")
+        if draft.mode == "link" and published_local is not None:
+            # Jan 1, render 1521: CBS Texas's New Year's Eve forecast video (9:37 pm) queued for 11:11 the next morning
+            # (filters.late_video)
+            from .filters import late_video
+            late = late_video(draft.story, at, float((settings.sources.get("youtube", {}) or {}).get("max_age_hours", 12)))
+            if late:
+                problems.append(f"a video posted {published_local:%A %H:%M} goes out {at:%A %H:%M}, {late:.0f} hours later: "
+                                f"a video is news the day it is posted")
         im = draft.image
         rows.append({
             "folder": str(folder), "story_id": draft.story.id, "headline": draft.copy.headline, "title": draft.story.title,
