@@ -1696,6 +1696,13 @@ _INCIDENT_STEMS = ("shooting", "stabbing", "robbery", "homicide", "murder", "cra
                    "explosion", "carjacking", "burglary", "assault", "standoff", "chase", "pursuit", "attack", "rollover")
 _INCIDENT_IN_RE = re.compile(r"\b(" + "|".join(_INCIDENT_STEMS) + r")s?\s+(?:(?:that|which)\s+(?:occurred|happened|took place)\s+)?"
                              r"(?:in|near)\s+((?:[A-Z][a-z]+)(?:\s+[A-Z][a-z]+){0,2})\b")
+# Jan 1, render 1519: WFAA's "<suburb> man charged with murder after deadly crash, police say" lost the feed's only sentence,
+# which put the crash after a police chase in a neighboring city, and the text card went out with its caption repeating the
+# card word for word. A city named as a person's home ("<city> man", "<city> woman") says where the person lives, never
+# where the incident was: only a city the headline sets the incident in ("Arlington shooting", "crash in Plano") is its place
+_HOMETOWN_NOUN = (r"(?:man|men|woman|women|teens?|teenagers?|boys?|girls?|couple|residents?|mother|mom|father|dad|family|"
+                  r"students?|natives?|grandmother|grandfather|toddler|child|children|kids?|brothers|sisters|pastor|coach|"
+                  r"teacher|officer|firefighter|veteran|driver)")
 
 
 def misplaced_incident(sentence: str, title: str) -> bool:
@@ -1703,7 +1710,7 @@ def misplaced_incident(sentence: str, title: str) -> bool:
     from .filters import _NON_TARRANT_PLACES, _TARRANT_PLACES
     region = tuple(p for p in _TARRANT_PLACES + _NON_TARRANT_PLACES if p not in ("tarrant", "fair park"))
     low_title = (title or "").lower()
-    home = {p for p in region if re.search(r"\b" + re.escape(p) + r"\b", low_title)}
+    home = {p for p in region if re.search(r"\b" + re.escape(p) + r"\b(?!\s+" + _HOMETOWN_NOUN + r"\b)", low_title)}
     if not home:
         return False
     for m in _INCIDENT_IN_RE.finditer(sentence or ""):
@@ -4862,6 +4869,9 @@ _ROUND_GAME_OPPONENT_RE = re.compile(r"\s+(?:(?:game|matchup|showdown|clash|meet
 _ROUND_NOT_TEAM = {"cfp", "college", "football", "playoff", "playoffs", "bowl", "the", "no", "ncaa", "fbs", "game", "big",
                    "texas"}
 ROUND_CONTRADICTED = "a sentence puts the headline's game in another round: the source contradicts itself"
+# Jan 1, render 1519: every sentence the feed gave was set aside by the caption's own reading; the caption would only repeat the
+# headline, so the story waits for the feed's next edit (session.WRITER_RETRY_REASONS)
+HEADLINE_ONLY_CAPTION = "no sentence to post under the headline: the caption would only repeat it"
 
 
 def _round_name(word: str) -> str:
@@ -4964,6 +4974,13 @@ def write_copy(story: Story, settings: Settings, now: datetime, *, force_templat
     if story.source_kind == "rss" and not story.official and not _sentences(story.summary or ""):
         # the feed gave a headline and nothing to say under it: a post that is its own headline is not a post
         return PostCopy(skip=True, skip_reason="no summary to post: the feed gave only a headline", category=story.category or "other",
+                        headline=truncate(story.title, 110, ""), caption="", first_comment="", hashtags=[], image_query="", location=""), "template"
+    if story.source_kind == "rss" and not story.official \
+            and not _sentences(story.summary or "", title=story.title or "", published=story.published):
+        # Jan 1, render 1519: the feed had a sentence, and the caption's own reading (which weighs each sentence against the
+        # headline) set it aside, so the text card went out with a caption that repeated the card word for word. What the
+        # caption will say is read the way the caption reads it; with nothing left, the story waits for the feed's next edit
+        return PostCopy(skip=True, skip_reason=HEADLINE_ONLY_CAPTION, category=story.category or "other",
                         headline=truncate(story.title, 110, ""), caption="", first_comment="", hashtags=[], image_query="", location=""), "template"
     copy, writer = None, "template"
     if settings.writer != "template" and not force_template:

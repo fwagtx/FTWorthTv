@@ -21397,3 +21397,31 @@ def test_render_1517_an_overnight_caption_counts_from_the_articles_own_publishin
     later = Story(**kw, extra={"page_published": "2026-12-31T21:30:00-06:00"})  # a page date after the feed's changes nothing
     assert not _stale_relative_time(state, later, caption, now)
     assert not _stale_relative_time(state, Story(**kw, extra={"page_published": "Thursday"}), caption, now)
+
+
+def test_render_1519_a_hometown_in_the_headline_does_not_place_the_incident(settings, now):
+    """Jan 1, render 1519: a station's "<suburb> man charged with murder after deadly crash, police say" lost the feed's only
+    sentence, which put the crash after a police chase in a neighboring city: the misplaced-incident check read the man's
+    hometown as the headline's incident place, and the text card went out with a caption that only repeated the card. A city
+    named as a person's home ("<city> man", "<city> woman") says where the person lives, never where the incident was; and a
+    story whose every sentence the caption's own reading sets aside waits for the feed's next edit (a writer retry)."""
+    from ftworthtv import session
+    from ftworthtv.models import Story
+    from ftworthtv.writer import HEADLINE_ONLY_CAPTION, misplaced_incident, write_copy
+    title = "Mansfield man charged with murder after deadly crash, police say"
+    lead = ("A 30-year-old Mansfield man faces a murder charge after a police chase ended in a deadly crash in Kennedale, "
+            "killing a 79-year-old Burleson woman.")
+    assert not misplaced_incident(lead, title)
+    assert _sentences(lead, title=title) == [lead]
+    # a city the headline sets the incident in is still its place, with a hometown beside it or not
+    assert misplaced_incident("The crash in Burleson closed the road.", "Mansfield man killed in Kennedale crash")
+    assert misplaced_incident("The crash in Plano closed the tollway for hours.", "Grapevine crash closes SH 114 for hours")
+    settings.writer = "template"
+    told = Story(id="m", source="WFAA", source_kind="rss", title=title, summary=lead, url="https://x/m", category="crime")
+    copy, _ = write_copy(told, settings, now)
+    assert not copy.skip and "Kennedale" in copy.caption
+    elsewhere = Story(id="g", source="WFAA", source_kind="rss", title="Grapevine crash closes SH 114 for hours",
+                      summary="The crash in Plano closed the tollway for hours.", url="https://x/g", category="traffic")
+    copy, _ = write_copy(elsewhere, settings, now)
+    assert copy.skip and copy.skip_reason == HEADLINE_ONLY_CAPTION and not copy.caption
+    assert HEADLINE_ONLY_CAPTION in session.WRITER_RETRY_REASONS
