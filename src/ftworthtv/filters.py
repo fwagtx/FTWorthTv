@@ -883,6 +883,42 @@ def celebrity_outing(title: str) -> bool:
     return bool(_SPECTATOR_RE.search(t) and _SPECTATED_RE.search(t))
 
 
+# Dec 31, render 1513: Variety's "Taylor Swift Delivers Surprise Message to Fans on 'Dick Clark's New Year's Rockin' Eve With Ryan
+# Seacrest'" and Deadline's "Taylor Swift Surprises New Year's Rockin' Eve Audience With Special Message" (a pre-recorded video for
+# ABC's special) waited as a Taylor Swift national moment for New Year's morning. A star's message or video cameo on someone
+# else's broadcast is a greeting, not a moment of hers, as a star in the stands at someone else's game is not (render 510). Only
+# a message, a greeting or a video cameo counts, and only on a named TV broadcast: a song, an album or a performance on the show
+# is still the star's news, and so is a message from her own show or tour
+_GREETING_RE = re.compile(r"\b(?:(?:surprise|special|video|pre-?recorded|taped|heartfelt|sweet|holiday|new\s+year['’]?s?|personal)\s+)+"
+                          r"(?:message|greeting|shout-?out|toast)s?\b|"
+                          r"\b(?:send|sends|sent|deliver|delivers|delivered|share|shares|shared|record|records|recorded)\s+"
+                          r"(?:an?\s+|her\s+|his\s+|their\s+)?(?:message|greeting|shout-?out)s?\b|"
+                          r"\b(?:surprise\s+)?video\s+(?:appearance|cameo)s?\b|"
+                          r"\b(?:makes?|made|making)\s+(?:an?\s+)?(?:surprise\s+)?cameos?\b", re.I)
+_TV_BROADCAST_RE = re.compile(r"rockin['’]?\s+eve|new\s+year['’]?s\s+eve\s+live|"
+                              r"\b(?:countdown|holiday|christmas|new\s+year['’]?s?|tv|television)\s+special\b"
+                              r"(?!\s+(?:video\s+)?(?:message|greeting|shout-?out|toast))|"
+                              r"\b(?:ABC|NBC|CBS|Fox|CNN|Netflix|Hulu|Peacock)['’]?s?\s+(?:[\w'’-]+\s+){0,4}?"
+                              r"(?:special|broadcast|telecast|coverage|show)\b(?!\s+(?:video\s+)?(?:message|greeting|shout-?out|toast))|"
+                              r"\b(?:broadcast|telecast|telethon)\b|\bparade\b|"
+                              r"\b(?:saturday\s+night\s+live|snl|tonight\s+show|late\s+show|late\s+night|jimmy\s+kimmel\s+live|"
+                              r"good\s+morning\s+america|gma|today\s+show)\b", re.I)
+
+
+def broadcast_cameo(title: str) -> bool:
+    """'Taylor Swift Delivers Surprise Message to Fans on New Year's Rockin' Eve': a greeting on someone else's broadcast.
+    Cameos in a clause about others ("... 'SNL' Monologue as Michael B. Jordan, Tina Fey and Jason Momoa Make Cameos") are
+    the host's night, not the headline's subject dropping in."""
+    t = title or ""
+    if not _TV_BROADCAST_RE.search(t):
+        return False
+    for m in _GREETING_RE.finditer(t):
+        if "cameo" in m.group(0).lower() and re.search(r"\b(?:as|while)\b", t[:m.start()], re.I):
+            continue
+        return True
+    return False
+
+
 # Dec 4, render 518: Variety's "Shawn Levy on Breaking 'Star Wars' 'Rules' With 'Starfighter' and How Ryan Gosling's On-Set
 # Improv Shaped His 'Audacious' Character" went out as a national moment: a name, then "on" and what they talk about, is the
 # trades' interview headline ("Hans Zimmer on Scoring 'Dune: Part Three'", "Peter Berg on the 'Two Truths' of War"). A name of
@@ -12696,6 +12732,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                     continue
                 if seen and celebrity_outing(story.title):
                     dropped.append((story, f"{seen} in the stands at someone else's game, not a moment of theirs"))
+                    continue
+                if seen and broadcast_cameo(story.title):
+                    # Dec 31, render 1513: Taylor Swift's pre-recorded message for ABC's New Year's Rockin' Eve
+                    dropped.append((story, f"{seen} sending a greeting on someone else's broadcast, not a moment of theirs"))
                     continue
                 if seen and awards_trade(story.title):
                     dropped.append((story, f"awards-season trade news about {seen}, not the moment itself"))

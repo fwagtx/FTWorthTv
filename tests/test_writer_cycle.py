@@ -2895,6 +2895,47 @@ def test_render_510_rules(settings, now):
     assert not set_in_other_region(ours.title, ours.summary) and statewide(ours)
 
 
+def test_render_1513_a_stars_message_on_someone_elses_broadcast_is_not_her_moment(settings, now):
+    """Dec 31, render 1513: Variety's and Deadline's stories of Taylor Swift's pre-recorded message for ABC's "Dick Clark's New
+    Year's Rockin' Eve" waited as a Taylor Swift national moment for New Year's morning. A greeting on someone else's broadcast
+    is not a moment of hers, as a star in the stands at someone else's game is not (render 510)."""
+    from datetime import timedelta
+    from ftworthtv.filters import broadcast_cameo, celebrity_outing, filter_stories
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    variety = "Taylor Swift Delivers Surprise Message to Fans on ‘Dick Clark’s New Year’s Rockin’ Eve With Ryan Seacrest’"
+    deadline = "Taylor Swift Surprises New Year’s Rockin’ Eve Audience With Special Message"
+    for title in (variety, deadline, "Beyoncé sends video message to Macy's Thanksgiving Day Parade viewers",
+                  "Taylor Swift makes surprise video appearance during CNN's New Year's Eve Live",
+                  "Bad Bunny shares a pre-recorded message on Saturday Night Live",
+                  "Travis Kelce makes surprise cameo on 'SNL'"):
+        assert broadcast_cameo(title), title
+    # the star's own news on someone else's show, her own show or tour, a greeting on no broadcast, or a performance, stays news
+    for title in ("Taylor Swift announces new album on The Tonight Show",
+                  "Taylor Swift delivers emotional message at final Eras Tour show",
+                  "Taylor Swift thanks fans in heartfelt message after Eras Tour ends",
+                  "Taylor Swift shares New Year's special message with fans on Instagram",
+                  "Taylor Swift performs 'Shake It Off' on New Year's Rockin' Eve",
+                  # the host's monologue is the host's night, whoever else drops in
+                  "Timothée Chalamet Addresses Opera, Ballet Controversy in Buzzy ‘SNL’ Monologue as Michael B. Jordan, Tina Fey and "
+                  "Jason Momoa Make Cameos",
+                  "Taylor Swift Hit the Road and Took in a Chiefs Away Game With MGK and Dakota Johnson"):
+        assert not broadcast_cameo(title), title
+    assert celebrity_outing("Taylor Swift Hit the Road and Took in a Chiefs Away Game With MGK and Dakota Johnson")
+
+    def nat(i, source, title, summary):
+        return Story(id=f"c{i}", source=source, source_kind="rss", title=title, summary=summary,
+                     url=f"https://example.com/c{i}", published=now - timedelta(minutes=10 * i), extra={"national": True})
+    stories = [nat(1, "Variety", variety, "Swift delivered a pre-recorded message for the annual ABC broadcast that rings in the "
+                                          "new year with host Seacrest."),
+               nat(2, "Deadline", deadline, "With 30 minutes left in the year, the 14x Grammy winner made a surprise video "
+                                            "appearance, wishing her fans high hopes and good vibes.")]
+    kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
+    assert not kept, kept
+    assert [r for _, r in dropped] == ["taylor swift sending a greeting on someone else's broadcast, not a moment of theirs"] * 2, dropped
+
+
 def test_render_511_rules():
     """Dec 4, render 511: WFAA's "Texas environmental agency, employee retirement system confirm "cyber incidents" but few
     details" (IT outages at TCEQ and ERS) drew the Capitol rotunda as the Texas politics default. The Capitol is the picture of
