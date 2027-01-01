@@ -952,6 +952,11 @@
       "reason": "daily cap for politics reached",
       "title": "How Texas’ biggest policy battles could change under Democratic leadership in 2027"
     },
+    "27fee0c3f80043f6": {
+      "at": "2027-01-01T18:51:52.366129+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas police officer arrested on felony family violence charge, department says"
+    },
     "2b1dabc17707afeb": {
       "at": "2026-12-31T14:17:37.138908+00:00",
       "reason": "daily cap for crime reached",
@@ -1006,6 +1011,11 @@
       "at": "2026-12-31T15:21:19.693184+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas police to release body camera video from ambush shooting that wounded officer"
+    },
+    "c8b82b47d25da961": {
+      "at": "2027-01-01T18:51:52.366139+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "How Texas’ biggest policy battles could change under Democratic leadership in 2027"
     },
     "ce011b0992bc4afd": {
       "at": "2026-12-31T15:21:19.693186+00:00",
@@ -14243,11 +14253,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "North Texas restaurants prepare to ring in the new year in the controlled chaos of the kitchen"
     },
-    "674e4ad25e4c87ed": {
-      "at": "2026-12-31T18:42:24.981162+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "How the U.S.-Mexico border looks heading into 2027"
-    },
     "6d31a85a527b6857": {
       "at": "2027-01-01T01:57:11.465741+00:00",
       "reason": "no picture of the subject that we may use",
@@ -14314,8 +14319,8 @@
       "title": "What to know: Upstart No. 4 Wake Forest faces tested No. 5 Texas in Rose Bowl CFP quarters"
     },
     "f1262ab4d2dcc015": {
-      "at": "2027-01-01T16:42:45.689833+00:00",
-      "reason": "retry: photo shows the Nasdaq tower in Times Square with a TV-upfronts billboard naming Disney, Fox, NBCU, Netflix and Warner Bros. Discover",
+      "at": "2027-01-01T18:42:53.484718+00:00",
+      "reason": "no picture of the subject that we may use",
       "title": "DFW's best — and worst — stock market performances of 2026 revealed"
     },
     "f388e1c888e71e6f": {
