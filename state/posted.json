@@ -43,7 +43,7 @@
     "2026-12-28": 16,
     "2026-12-29": 20,
     "2026-12-30": 19,
-    "2026-12-31": 16
+    "2026-12-31": 18
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -461,8 +461,10 @@
     "2026-12-31": {
       "breaking": 2,
       "crime": 4,
+      "culture": 1,
       "events": 2,
       "other": 1,
+      "politics": 1,
       "sports": 5,
       "traffic": 1,
       "weather": 1
@@ -678,7 +680,7 @@
     },
     "2026-12-31": {
       "culture": 1,
-      "rss": 11,
+      "rss": 13,
       "video": 2,
       "wanted": 2
     }
@@ -899,8 +901,8 @@
       "texas": 1
     },
     "2026-12-31": {
-      "dfw": 6,
-      "local": 8,
+      "dfw": 7,
+      "local": 9,
       "texas": 2
     }
   },
@@ -909,6 +911,11 @@
       "at": "2026-12-31T14:17:37.138898+00:00",
       "reason": "daily cap for crime reached",
       "title": "Suspect arrested weeks after 18-year-old killed in Dallas event hall shooting"
+    },
+    "18597c023f693f50": {
+      "at": "2027-01-01T00:20:42.270669+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas Police release body camera footage, identify officer ambushed by teenage brothers"
     },
     "23e5116906facd82": {
       "at": "2026-12-30T04:54:22.372496+00:00",
@@ -925,6 +932,11 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas police to release body camera video, provide update on officer shot in ‘ambush'"
     },
+    "427b36ffd4cb54f9": {
+      "at": "2027-01-01T00:20:42.270689+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Man charged with murder after fleeing Garland police, killing an 88-year-old woman in a crash"
+    },
     "44c17759683372d0": {
       "at": "2026-12-31T17:49:32.554228+00:00",
       "reason": "daily cap for crime reached",
@@ -940,6 +952,11 @@
       "reason": "daily cap for crime reached",
       "title": "19-year-old arrested in fatal Christmas Eve crash in Collin County"
     },
+    "68e5357da2959879": {
+      "at": "2027-01-01T00:20:42.270684+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Balch Springs man charged with murder after deadly crash, police say"
+    },
     "707dee41954dd7e0": {
       "at": "2026-12-30T00:52:20.692436+00:00",
       "reason": "daily cap for traffic reached",
@@ -949,11 +966,6 @@
       "at": "2026-12-30T14:35:02.497743+00:00",
       "reason": "daily cap for traffic reached",
       "title": "DFW Traffic: Incident on I-30 involving soda bottles shuts down lanes near downtown"
-    },
-    "890d9a51cac699b0": {
-      "at": "2026-12-29T23:56:51.843917+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Fort Worth police urge New Year's revelers to avoid celebratory gunfire amid safety warnings"
     },
     "9ea24d0f4ae7daf9": {
       "at": "2026-12-31T15:21:19.693184+00:00",
@@ -990,11 +1002,6 @@
       "reason": "daily cap for sports reached",
       "title": "At 79, Plano's 'Marathon Man' has run more than 800 marathons — and isn't slowing down"
     },
-    "e319d19dc2b06fe5": {
-      "at": "2026-12-29T23:56:51.843939+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Fort Worth police asking people to enjoy New Year's without gunfire"
-    },
     "f194e7b7641d0a90": {
       "at": "2026-12-30T14:35:02.497723+00:00",
       "reason": "daily cap for traffic reached",
@@ -1012,7 +1019,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-31T16:33:00-06:00",
+  "last_post_at": "2026-12-31T19:16:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3399,6 +3406,19 @@
       "source": "CBS Sports",
       "title": "CFP to forfeit Texas Tech, send Miami to quarterfinals if ineligible QB Thomas Castellanos plays",
       "url": "https://www.cbssports.com/college-football/news/cfp-forfeit-texas-tech-miami-ineligible-thomas-castellanos/"
+    },
+    "43b1b58729272762": {
+      "at": "2026-12-31T18:51:00-06:00",
+      "category": "culture",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "497052205",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7670586993921508034",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Over 100,000 expected to attend Sundance Square for Fort Worth's New Year's Eve festivities",
+      "url": "https://www.fox4news.com/news/fort-worth-expecting-over-100000-attendees-new-years-eve-festivities-sundance-square"
     },
     "43e025b7b01b885e": {
       "at": "2026-12-04T07:10:27-06:00",
@@ -10138,6 +10158,19 @@
       "title": "Why Tarrant County could have clout in the new Democrat-led Texas House",
       "url": "https://fortworthreport.org/2026/12/14/why-tarrant-county-could-have-clout-in-the-new-democrat-led-texas-house/"
     },
+    "f55682d9dbaeb3d1": {
+      "at": "2026-12-31T19:16:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "497052254",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5191955958463021548",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "The Texas Tribune",
+      "title": "Collin County Democrat wants Texas House to settle recount after losing by five votes",
+      "url": "https://feeds.texastribune.org/link/16799/17579542/texas-house-district-61-brittany-black-keresa-richardson-second-recount"
+    },
     "f5811767b01325e7": {
       "at": "2026-11-29T11:34:00-06:00",
       "category": "culture",
@@ -11849,6 +11882,11 @@
       "at": "2026-12-12T12:25:17.977639+00:00",
       "reason": "not clearly Fort Worth news: WFAA's YouTube video \"Doña Maria's final chapter in North Texas\" (a Dominican restaurant's closing) names no pl",
       "title": "Doña Maria's final chapter in North Texas"
+    },
+    "4d334d1625654f55": {
+      "at": "2027-01-01T00:20:42.269807+00:00",
+      "reason": "same fire as the 4:08 pm CBS post (the three-alarm fire at a pool supply company on Fort Worth's southwest side): WFAA's video of the strip ",
+      "title": "Hours of work ahead of responders of Fort Worth strip mall fire"
     },
     "4e49ca387980d372": {
       "at": "2026-12-15T14:20:42.215536+00:00",
@@ -13947,7 +13985,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 755,
+  "total_posts": 757,
   "tried": {
     "0e11ced2e1d8b8a7": {
       "at": "2026-12-31T13:42:51.598127+00:00",
@@ -14051,8 +14089,6 @@
     }
   },
   "used_photos": [
-    "commons-200065247",
-    "lib-2026-05-26-texas-state-capitol-09-jpg",
     "lib-2026-05-26-texas-state-capitol-06-jpg",
     "lib-2026-05-26-texas-state-capitol-11-jpg",
     "commons-199090254",
@@ -14130,7 +14166,9 @@
     "lib-2026-05-26-texas-state-capitol-09-jpg",
     "commons-180685495",
     "lib-tctx-fireworks-condensed-png",
-    "lib-lbj-foundation-dig14017-031-32144843083-jpg"
+    "lib-lbj-foundation-dig14017-031-32144843083-jpg",
+    "openverse-bac41dc6-3ae8-416a-8476-58b69ea8181d",
+    "lib-2026-05-26-texas-state-capitol-01-jpg"
   ],
   "version": 1
 }
