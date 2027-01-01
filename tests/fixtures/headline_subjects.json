@@ -2002,5 +2002,13 @@
    "He"
   ],
   "lesson": "Dec 31 (render 1495): NBC 5's headline went to a photo search for \"He\" and was drafted with a Commons portrait of a stranger whose name contains it: a headline sentence that a period ends after a lowercase word is over, as one a question mark ends, and a personal pronoun that opens the next one names nobody; the mayor is named only in the story's text"
+ },
+ {
+  "title": "Hours of work ahead of responders of Fort Worth strip mall fire",
+  "body": "The now-3 alarm fire has brought out dozens of firefighters and crews to the location. Expectations are for hours more work in containing the fire.",
+  "category": "breaking",
+  "mode": "beat",
+  "happened": true,
+  "lesson": "Dec 31 (render 1502): WFAA's YouTube video of the strip mall fire (the three-alarm fire at a pool supply company posted at 4:08 pm) was drafted as a text card with the library's parked fire truck: \"strip mall fire\" was no fire the headline rule knew, so the fire was no happening and a file photo stood in for it; a mall, strip center, shopping center, store, shop or storage unit fire is a fire that happened (filters._FIRE_TITLE_RE): a picture of it or a text card"
  }
 ]

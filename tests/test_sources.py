@@ -2653,6 +2653,47 @@ def test_render_1499_other_outlets_big_business_fire_is_the_posted_fire(settings
     assert not kept and "already posted" in dropped[0][1]
 
 
+def test_render_1502_a_strip_mall_fire_is_a_fire_and_the_posted_big_fire(settings, tmp_path):
+    """Dec 31, render 1502: WFAA's YouTube "Hours of work ahead of responders of Fort Worth strip mall fire", a video of the
+    three-alarm fire at a pool supply company the page had posted at 4:08 pm, was drafted as a text card with the library's
+    parked fire truck. "strip mall fire" was no fire the headline rule knew, so the big-fire rule never set it beside the post
+    and the planner took it for no happening. A mall, strip center, shopping center, store, shop or storage unit fire is a
+    fire; a fire sale, fire pits, a fire alarm or drill, a shop's fire station or a store that fires its manager is not."""
+    from datetime import datetime, timezone
+
+    from ftworthtv.filters import filter_stories, fire_incident, same_big_fire
+    from ftworthtv.images.subject import happened
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    title = "Hours of work ahead of responders of Fort Worth strip mall fire"
+    summary = ("The now-3 alarm fire has brought out dozens of firefighters and crews to the location. Expectations are for "
+               "hours more work in containing the fire.")
+    assert fire_incident(title) and happened(title)
+    for fire in ("Strip mall fire forces evacuation in Arlington", "Crews battle shopping center fire in Hurst",
+                 "Storage unit fire damages dozens of units", "Pet shop fire kills dozens of animals"):
+        assert fire_incident(fire), fire
+    for not_fire in ("Furniture store fire sale ends Sunday", "Mall fire pits are the new holiday hangout",
+                     "Mall fire alarm sends shoppers outside", "Store fires manager after viral video",
+                     "Black Friday shop fire deals", "Coffee shop fire station opens", "Fort Worth mall fire drill planned",
+                     "Shop fire extinguishers before the holidays"):
+        assert not fire_incident(not_fire), not_fire
+
+    posted = "Fort Worth firefighters are battling a three-alarm fire at a pool supply company, officials say"
+    lead = ("Fort Worth firefighters are battling a three-alarm fire at a pool supply company on the city's southwest side, "
+            "Thursday afternoon.")
+    assert same_big_fire(title, summary, posted, lead)
+    # a strip mall fire in another city is another fire
+    assert not same_big_fire("Hours of work ahead of responders of Arlington strip mall fire", summary, posted, lead)
+
+    entry = {"at": "2026-12-31T16:08:00-06:00", "title": posted, "lead": lead, "url": "https://example.com/fire"}
+    now = datetime(2027, 1, 1, 0, 12, tzinfo=timezone.utc)
+    story = Story(id="t1502", title=title, summary=summary, url="https://www.youtube.com/watch?v=t1502abc",
+                  source="WFAA", source_kind="video", published=datetime(2027, 1, 1, 0, 3, tzinfo=timezone.utc))
+    state = State(tmp_path / "s.json")
+    state.data["posted"]["p1502"] = entry
+    kept, dropped = filter_stories([story], settings, state, now)
+    assert not kept and "already posted" in dropped[0][1], dropped
+
 def test_render_1499_a_counted_year_photo_look_back_is_not_news():
     """Dec 31, render 1499: the Report's "Eyes from near and far were fixed on Arlington in 2026. Here's what they saw"
     ("here are five notable events the Arlington Report photographed this year") is a year-end photo look-back, not news.

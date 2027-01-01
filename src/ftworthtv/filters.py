@@ -10790,7 +10790,15 @@ _FIRE_TITLE_RE = re.compile(
     # shooter that "catches fire" is a game
     r"|\b(?:stores?|shops?|business(?:es)?|buildings?|homes?|houses?|apartments?|warehouses?|restaurants?|church(?:es)?|"
     r"schools?|garages?|barns?|sheds?|cars?|vehicles?|trucks?|SUVs?|vans?|bus(?:es)?|trailers?|RVs?|motels?|hotels?|plants?|"
-    r"factor(?:y|ies))\s+(?:catch(?:es)?|caught|catching)\s+(?:on\s+)?fire\b", re.I)
+    r"factor(?:y|ies))\s+(?:catch(?:es)?|caught|catching)\s+(?:on\s+)?fire\b"
+    # Dec 31, render 1502: WFAA's YouTube "Hours of work ahead of responders of Fort Worth strip mall fire" (the three-alarm fire
+    # at a pool supply company the page had posted at 4:08 pm) read as no fire at all: a mall, a strip center, a store, a shop or
+    # a storage unit before "fire" was no place the list knew, so the big-fire rule never set it beside the post and the planner
+    # gave its text card the library's parked fire truck. One place and "fire", never "fires" ("Store fires manager" is a
+    # dismissal); a fire sale, fire pits, fire extinguishers or a fire alarm is no fire
+    r"|\b(?:(?:strip\s+)?mall|strip\s+cent(?:er|re)|shopping\s+cent(?:er|re)|store|shop|storage\s+unit)\s+fire\b"
+    r"(?!\s+(?:sales?|deals?|finds?|fits?|pits?|places?|extinguishers?|alarms?|trucks?|hydrants?|departments?|stations?|"
+    r"marshals?|fighters?|safety|codes?|drills?)\b)", re.I)
 _FIRE_NOT_INCIDENT_RE = re.compile(r"\b(?:training|drills?|exercises?|prevention|safety tips?|awareness|grants?|academy|recruits?)\b", re.I)
 
 
