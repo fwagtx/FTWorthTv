@@ -21922,3 +21922,109 @@ def test_render_1536_a_brawls_apology_after_the_post_that_told_it(settings):
     assert not kept, kept
     for sid in ("a1536", "k1536"):
         assert why.get(sid, "").startswith("same story already posted (another outlet or format): Missouri-Baylor brawl"), dropped
+
+
+def test_render_1537_a_list_of_what_to_watch_is_the_writers_look_ahead(settings):
+    """Jan 1, render 1537: The Texas Tribune's "How Texas’ biggest policy battles could change under Democratic leadership in
+    2027" ("... here are 10 Texas policy fights to watch as Democrats take power in 2027."), carried by WFAA as well, waited
+    under the day's DFW/Texas share, where a gap fill could take it and the full politics cap hold it for the next day. A
+    counted list of what to watch, in the headline or its lead, is a look ahead, not news; a warning to watch for something,
+    a guide to watching a stream and a forecast's things to watch are not."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import filter_stories, watch_list
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    now = datetime(2027, 1, 1, 22, 12, tzinfo=timezone.utc)
+    title = "How Texas’ biggest policy battles could change under Democratic leadership in 2027"
+    lead = ("From school vouchers and immigration enforcement to data centers and water, here are 10 Texas policy fights to "
+            "watch as Democrats take power in 2027.")
+    assert watch_list(title, lead)
+    assert not watch_list(title)       # the headline alone promises no list: its lead does
+    for t in ("Five education policy battles to watch in 2027", "Here are five storylines to watch as the Legislature convenes",
+              "Storylines to watch as the Legislature convenes", "Key races to watch in Tarrant County's March primary",
+              "The 43 biggest upcoming movies to watch in 2027", "3 things to keep an eye on as TCU hosts Baylor",
+              "Seven players worth watching ahead of the trade deadline", "10 prospect storylines to watch in 2027"):
+        assert watch_list(t), t
+    for t in ("Police ask drivers to watch for stalled cars on I-35W", "Here are five scams to watch out for this season",
+              "Five things to watch out for when buying a used car", "Here's how to watch the swearing-in ceremony",
+              "Bill to watch over Texas nursing homes passes the Senate", "Mansfield council votes 5-2 to widen Main Street",
+              "5 notable events in Tarrant County this weekend", "Where to watch TCU vs. Baylor: TV channel, kickoff time",
+              "Watching the first weekend of 2027 for rain, thunderstorms in North Texas"):
+        assert not watch_list(t), t
+    assert not watch_list("Keller ISD board approves new bus routes",
+                          "The board voted 6-1 on Thursday, and parents were told to watch for new stop times.")
+
+    tt = Story(id="t1537", source="The Texas Tribune", source_kind="rss", title=title, summary=lead,
+               url="https://www.texastribune.org/2027/01/01/texas-policy-battles-democratic-leadership-2027/",
+               published=now - timedelta(hours=2), extra={"feed_tags": ["Politics", "State Government", "Texas Legislature"]})
+    wfaa = Story(id="w1537", source="WFAA", source_kind="rss", title=title, summary=lead,
+                 url="https://www.wfaa.com/article/news/politics/how-texas-biggest-policy-battles-could-change/287-f4656f17",
+                 published=now - timedelta(minutes=50), extra={"feed_tags": ["politics", "news", "texas", "local"]})
+    bills = Story(id="b1537", source="WFAA", source_kind="rss", title="Texas House passes bill to cap Tarrant County appraisal increases",
+                  summary="The bill, filed by a Tarrant County lawmaker, passed 98-44 on Thursday and heads to the Senate.",
+                  url="https://www.wfaa.com/article/news/politics/texas-house-passes-appraisal-cap-bill/287-1b2c3d",
+                  published=now - timedelta(minutes=40), extra={"feed_tags": ["politics", "news", "texas", "local"]})
+    kept, dropped = filter_stories([tt, wfaa, bills], settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    for sid in ("t1537", "w1537"):
+        assert why.get(sid) == "a list of what to watch (the writer's look ahead), not news", (sid, dropped)
+    assert why.get("b1537") != "a list of what to watch (the writer's look ahead), not news", dropped
+
+
+def test_render_1537_a_story_on_the_outlets_business_desk(settings):
+    """Jan 1, render 1537: WFAA's "DFW's best — and worst — stock market performances of 2026 revealed", tagged "business" and
+    "money" in the station's feed and linked under /money/business/, waited as "other" all day: a stock's year is no desk's
+    word. A story whose words name no desk is the desk's its outlet filed it under; a desk its words name still wins."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import infer_category
+    from ftworthtv.models import Story
+    now = datetime(2027, 1, 1, 22, 12, tzinfo=timezone.utc)
+    tags = ["business", "money", "local", "news"]
+    stocks = Story(id="s1537", source="WFAA", source_kind="rss",
+                   title="Tarrant's best — and worst — stock market performances of 2026 revealed",
+                   summary="A Mansfield maker of medical devices was the top performer among Tarrant companies in the stock market in 2026.",
+                   url="https://www.wfaa.com/article/money/business/tarrant-stock-market-performances-2026/287-2f80b5c7",
+                   published=now - timedelta(hours=5), extra={"feed_tags": tags})
+    assert infer_category(stocks) == "business"
+    # the link alone files it on the business desk too
+    linked = Story(id="s1537b", source="WFAA", source_kind="rss", title=stocks.title, summary=stocks.summary, url=stocks.url,
+                   published=stocks.published, extra={"feed_tags": ["local", "news"]})
+    assert infer_category(linked) == "business"
+    # with neither the tags nor the link the words alone name no desk
+    bare = Story(id="s1537c", source="WFAA", source_kind="rss", title=stocks.title, summary=stocks.summary,
+                 url="https://www.wfaa.com/article/news/local/tarrant-stock-market-performances-2026/287-2f80b5c7",
+                 published=stocks.published, extra={"feed_tags": ["local", "news"]})
+    assert infer_category(bare) == "other"
+    # a desk its words name wins over the outlet's business tag
+    bakery = Story(id="k1537", source="WFAA", source_kind="rss", title="Keller bakery opens second location on Main Street",
+                   summary="The bakery's new shop serves kolaches and pastries starting Saturday.",
+                   url="https://www.wfaa.com/article/money/business/keller-bakery-second-location/287-9a8b7c",
+                   published=now - timedelta(hours=1), extra={"feed_tags": tags})
+    assert infer_category(bakery) == "food"
+    arrest = Story(id="a1537", source="WFAA", source_kind="rss", title="Burleson business owner arrested, charged with fraud",
+                   summary="Police said the man was arrested Thursday after a months-long investigation.",
+                   url="https://www.wfaa.com/article/money/business/burleson-business-owner-arrested/287-4d5e6f",
+                   published=now - timedelta(hours=1), extra={"feed_tags": tags})
+    assert infer_category(arrest) == "crime"
+    # a road that only gives a store's address makes no traffic story of it (WFAA's H Mart opening, render 1537)
+    store = Story(id="h1537", source="WFAA", source_kind="rss", title="H Mart is coming to Tarrant County soon",
+                  summary="The 42,500-square-foot supermarket will be located near Loop 820 and Main Street in Haltom City and "
+                          "include a food hall.",
+                  url="https://www.wfaa.com/article/money/business/h-mart-haltom-city-store-opening/287-ddb4f0ab",
+                  published=now - timedelta(hours=2), extra={"feed_tags": tags + ["shopping", "dining", "food"]})
+    assert infer_category(store) == "food"
+    plain = Story(id="h1537b", source="WFAA", source_kind="rss", title="Grocer is coming to Haltom City soon",
+                  summary="The supermarket will be located near Loop 820 and Main Street in Haltom City.", url=store.url,
+                  published=store.published, extra={"feed_tags": tags})
+    assert infer_category(plain) == "business"
+    # a crash by the same store is still the traffic desk's, and so is a road story off the business desk
+    crash = Story(id="h1537c", source="WFAA", source_kind="rss", title="Crash closes Loop 820 lanes near Haltom City H Mart site",
+                  summary="Police said two cars collided Friday morning.", url=store.url, published=store.published,
+                  extra={"feed_tags": tags})
+    assert infer_category(crash) == "traffic"
+    road = Story(id="h1537d", source="WFAA", source_kind="rss", title="Loop 820 to close overnight in Haltom City for bridge work",
+                 summary="TxDOT said the main lanes near Main Street will close from 9 p.m. to 5 a.m.",
+                 url="https://www.wfaa.com/article/news/local/loop-820-overnight-closure/287-abc", published=store.published,
+                 extra={"feed_tags": ["traffic", "local", "news"]})
+    assert infer_category(road) == "traffic"

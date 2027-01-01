@@ -2355,6 +2355,31 @@ def year_lookback(title: str, summary: str = "", url: str = "") -> bool:
                 and _YEAR_SCOPE_RE.search(f"{t} {(summary or '')[:300]}"))
 
 
+# Jan 1, render 1537: The Texas Tribune's "How Texas’ biggest policy battles could change under Democratic leadership in 2027"
+# ("From school vouchers and immigration enforcement to data centers and water, here are 10 Texas policy fights to watch as
+# Democrats take power in 2027."), carried by WFAA as well, waited under the day's DFW/Texas share, where a gap fill could take
+# it and the full politics cap then hold it for the next day. A headline or lead that offers a counted list of fights, races,
+# bills or storylines to watch is the writer's look ahead, not news, and so is a headline that opens on them ("Storylines to
+# watch as the Legislature convenes"). A warning to watch for something ("five scams to watch out for", "drivers told to watch
+# for ice"), a bill to watch over nursing homes and a guide to watching a stream ("here's how to watch the swearing-in") are
+# not lists of what to watch
+_WATCH_LIST_NOUNS = (r"(?:fights?|battles?|issues?|races?|contests?|storylines?|story\s+lines|bills?|debates?|questions?|trends?|"
+                     r"stories|things|topics|priorities|policies|changes|cases|votes|decisions|players|matchups|games|movies|films|"
+                     r"shows|albums|books)")
+_WATCH_TAIL = r"\s+(?:to\s+(?:watch|keep\s+an\s+eye\s+on)|worth\s+watching)\b(?!\s+(?:for|out|over)\b)"
+_WATCH_LIST_RE = re.compile(
+    rf"\b(?:{_YEAR_LIST_COUNT})\s+(?:of\s+the\s+)?(?:[\w'’&.-]+\s+){{0,4}}?{_WATCH_LIST_NOUNS}{_WATCH_TAIL}", re.I)
+_WATCH_HEADLINE_RE = re.compile(
+    rf"^\W*(?:the\s+)?(?:(?:biggest|top|key|major|main)\s+)?(?:[\w'’&.-]+\s+){{0,3}}?{_WATCH_LIST_NOUNS}{_WATCH_TAIL}", re.I)
+
+
+def watch_list(title: str, summary: str = "") -> bool:
+    """'... here are 10 Texas policy fights to watch as Democrats take power in 2027': a counted list of what to watch, in the
+    headline or its lead, is a look ahead, not news (render 1537). 'Five scams to watch out for' is a warning."""
+    t = title or ""
+    return bool(_WATCH_LIST_RE.search(t) or _WATCH_HEADLINE_RE.search(t) or _WATCH_LIST_RE.search((summary or "")[:400]))
+
+
 # Dec 7, render 629: the Fort Worth Report's "A look back at the 1994 MLB work stoppage and its impact on Arlington" (a history
 # feature: "Flash back to spring 1994, if you will. Grunge music is still playing on the radio ...") was drafted as sports for
 # 3:26 with the downtown Fort Worth skyline and a caption that told 1994 in the present tense
@@ -12045,6 +12070,9 @@ def past_crashes_away(text: str, year: int) -> str:
 # picture of the day after Christmas. A story whose words name no desk is the desk the outlet filed it under, when that is
 # the weather desk, before a holiday it names
 _WEATHER_SECTIONS = frozenset({"weather", "local-weather", "forecast"})
+# the traffic words that only name a road, which an address names as well as a crash does (render 1537)
+_ROAD_NAME_WORDS = frozenset({"i-35w", "35w", "i-30", "i-20", "loop 820", "highway", "interstate", "interstates", "i-35", "i-35e",
+                              "i-45", "i-820", "tollway", "frontage road"})
 
 # Dec 29, render 1419: CBS Texas's YouTube "Very cold morning ahead for North Texas" ("Tuesday will be partly cloudy and the
 # coldest day for the rest of the year, with highs topping out in the upper 50s"), made at 10:25 pm, was filed as "other" and
@@ -12256,6 +12284,14 @@ def infer_category(story: Story) -> str:
         # the crime desk's, or the community's (or the feed's own, which wins over a desk no word names)
         rest = [(cat, hits) for cat, hits in scores.items() if cat not in ("breaking", "crime") and hits]
         best, best_hits = max(rest, key=lambda ch: ch[1]) if rest else ("community", 0)
+    if best == "traffic" and outlet_sections(story) & _BUSINESS_SECTIONS and \
+            not any(_has_word(w, text) for w in CATEGORY_KEYWORDS["traffic"] if w not in _ROAD_NAME_WORDS):
+        # Jan 1, render 1537: WFAA's "H Mart is coming to Tarrant County soon" ("The 42,500-square-foot supermarket will be
+        # located near Loop 820 and North Beach Street in Haltom City and include a food hall"), on the station's business
+        # desk, was filed as traffic for the loop its address names, and a traffic story may go out as a text card: a road
+        # that only says where a store will be is no traffic story. The next desk its words name, or the business desk
+        rest = [(cat, hits) for cat, hits in scores.items() if cat != "traffic" and hits]
+        best, best_hits = max(rest, key=lambda ch: ch[1]) if rest else ("business", 1)
     if best not in ("crime", "traffic", "breaking", "weather") and death_on_crime_desk(story):
         best, best_hits = "crime", max(best_hits, 1)    # a killing the outlet filed under crime is the crime desk's (render 948)
     if best in (None, "business", "other", "community", "food", "culture", "events") and story.category_hint != "sports" and \
@@ -12280,6 +12316,11 @@ def infer_category(story: Story) -> str:
         # "sports" and "college" in the station's feed, was filed as "other": a bowl, a safety and a brawl are no desk's words.
         # A story whose words name no desk is the desk's the outlet filed it under, as a forecast on its weather desk is
         return "sports"
+    if not best and outlet_sections(story) & _BUSINESS_SECTIONS:
+        # Jan 1, render 1537: WFAA's "DFW's best — and worst — stock market performances of 2026 revealed" (Addison-based
+        # Concentra topped the region's stocks), tagged "business" and "money" and linked under /money/business/, was filed
+        # as other all day: a stock's year is no desk's word. The outlet's business desk is its desk
+        return "business"
     return best or story.category_hint or "other"
 
 
@@ -12790,6 +12831,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind in ("rss", "video") and year_lookback(story.title, story.summary or "", story.url or ""):
             dropped.append((story, "an outlet's look back at the year, not news"))   # render 597
+            continue
+        if story.source_kind in ("rss", "video") and watch_list(story.title, story.summary or "") \
+                and infer_category(story) != "weather":
+            dropped.append((story, "a list of what to watch (the writer's look ahead), not news"))   # render 1537
             continue
         if story.source_kind in ("rss", "video") and look_back_feature(story.title):
             dropped.append((story, "a look back (a history feature), not news"))   # render 629
