@@ -21669,3 +21669,44 @@ def test_render_1533_a_police_scene_the_headline_dates_to_an_occasion_already_pa
                   published=datetime(2027, 1, 1, 19, 50, tzinfo=timezone.utc))
     kept, dropped = filter_stories([scene], settings, State(settings.state_path), now)
     assert kept and kept[0].category == "breaking" and kept[0].is_urgent, dropped
+
+
+def test_render_1533_a_players_bare_protocol_is_the_concussion_protocol(settings):
+    """Jan 1, render 1533: CBS Sports' "Will Cowboys' CeeDee Lamb play vs. Giants? An update on WR's status in concussion
+    protocol" waited for a retry an hour after ESPN's "Cowboys WR Lamb not expected to clear protocol before Giants game" went
+    out: one player's one concussion, told twice. ESPN's headline named only "protocol", which in a player's headline is the
+    concussion protocol, so the injury check never saw an injury there. A projection that he will not make it, or that he
+    will, and clearing the protocol are developments of their own."""
+    from ftworthtv.filters import same_injury
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    espn = "Cowboys WR Lamb not expected to clear protocol before Giants game"
+    cbs = "Will Cowboys' CeeDee Lamb play vs. Giants? An update on WR's status in concussion protocol"
+    assert same_injury(cbs, "", espn)
+    assert same_injury("Cowboys WR CeeDee Lamb remains in concussion protocol", "", espn)
+    for later, posted in ((espn, cbs),                                        # "not expected to clear" is news after an update
+                          (espn, "Cowboys WR CeeDee Lamb enters concussion protocol after hit"),
+                          ("Cowboys' Lamb not expected to play vs. Giants", "Cowboys WR CeeDee Lamb in concussion protocol"),
+                          ("Cowboys' Lamb expected to clear protocol, play vs. Giants", espn),     # the projection turned
+                          ("Cowboys WR Lamb clears concussion protocol", espn),                    # a return
+                          ("Cowboys rule out WR CeeDee Lamb vs. Giants", espn),                    # ruled out
+                          ("Cowboys' Prescott not expected to clear protocol before Giants game", espn),   # another player
+                          ("Cowboys WR Lamb in COVID protocol", espn)):                            # another protocol
+        assert not same_injury(later, "", posted), (later, posted)
+    # the render 796 reading still holds
+    assert same_injury("Mavs star Kyrie Irving plans to play through fractured thumb on his non-shooting hand, coach says", "",
+                       "Mavericks' Irving has thumb fracture, but considered day-to-day")
+
+    # end to end: CBS Sports' headline-only update two hours after ESPN's went out is the same news
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["dbfc24aa4df4e734"] = {"at": "2027-01-01T15:16:00-06:00", "category": "sports", "scope": "local",
+                                                "kind": "rss", "source": "ESPN Top Headlines", "title": espn}
+    state.save()
+    story = Story(id="7a483508fe535336", source="CBS Sports", source_kind="rss", title=cbs, summary="", category_hint="sports",
+                  url="https://www.cbssports.com/nfl/news/will-cowboys-ceedee-lamb-play-vs-giants-status-update/",
+                  published=datetime(2027, 1, 1, 18, 7, 21, tzinfo=timezone.utc), weight=0.5)
+    report = run(settings, now=datetime(2027, 1, 1, 23, 12, tzinfo=timezone.utc), stories=[story], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(s.id == "7a483508fe535336" and r.startswith("same news already posted: Cowboys WR Lamb not expected to clear")
+               for s, r in report.skipped), report.skipped

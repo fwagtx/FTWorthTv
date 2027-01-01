@@ -8321,7 +8321,8 @@ _INJURY_NEWS_RE = {kind: re.compile(r"\b(?:" + rx + r")\b", re.I) for kind, rx i
     "list": r"injured (?:reserve|list)|ir|il",
     "protocol": r"protocol",
     "lineup": r"(?:to|will) start \w+(?:[ -]\w+)? (?:at (?:qb|quarterback)|in place of|over)|(?:in|takes?) (?:his |the )?place",
-    "return": r"(?<!not )(?<!n't )(?:returns?|returned|returning)|back from|cleared|activated|back at practice|"
+    "return": r"(?<!not )(?<!n't )(?:returns?|returned|returning)|back from|cleared|clears|activated|back at practice|"
+              r"(?<!not )(?<!n't )(?<!un)(?:expected|likely|on track|set|poised) to clear|will clear|"
               r"back in (?:the )?lineup|full practice|practic(?:es|ed) (?:fully|in full)",
     "exit": r"(?:leaves?|left|exits?|exited|leaving|exiting) (?:the |\w+'s |\w+s' )?(?:game|practice|win|loss|contest|matchup|victory|"
             r"defeat)|carted off|helped off|(?:did not|didn't|won't|will not) return",
@@ -8331,6 +8332,9 @@ _INJURY_NEWS_RE = {kind: re.compile(r"\b(?:" + rx + r")\b", re.I) for kind, rx i
               r"expect(?:s|ed)? (?:\w+ ){0,3}to play|not expected to miss|avoid(?:s|ed)? (?:a |an )?(?:serious|major|"
               r"significant|structural|long-term)",
     "diagnosis": r"fractur\w*|broken|breaks?|broke|torn|tears?|sprain\w*|strain\w*|bruis\w*|dislocat\w*|contusion|concussion",
+    # Jan 1, render 1533: a projection that he will not make it ("not expected to clear protocol before Giants game") is news
+    # after a headline that only had him in the protocol, and the reverse ("expected to clear") is a return
+    "doubt": r"(?:not|unlikely) (?:(?:expected|likely|set|on track|going) )?to (?:clear|play|return|suit up|be (?:available|ready))",
 }.items()}
 
 
@@ -8347,9 +8351,25 @@ def _body_regions(text: str) -> set[str]:
     return regions
 
 
+# Jan 1, render 1533: CBS Sports' "Will Cowboys' CeeDee Lamb play vs. Giants? An update on WR's status in concussion protocol"
+# waited for a retry an hour after ESPN's "Cowboys WR Lamb not expected to clear protocol before Giants game" went out (3:16 pm):
+# one player's one concussion, told twice, but ESPN's headline named only "protocol", which in a player's headline is the
+# concussion protocol. A protocol named for something else (COVID, health and safety, testing) is not
+_BARE_PROTOCOL_RE = re.compile(r"(?<!concussion )(?<!concussion-)\bprotocols?\b", re.I)
+_OTHER_PROTOCOL_RE = re.compile(r"\b(?:covid(?:-19)?|coronavirus|health(?: and|-and-| &) ?safety|safety|testing)[ -]protocols?\b", re.I)
+
+
+def _concussion_protocol(text: str) -> str:
+    """A player's headline with a bare "protocol" spelled out as the concussion protocol it is."""
+    if not text or _OTHER_PROTOCOL_RE.search(text):
+        return text or ""
+    return _BARE_PROTOCOL_RE.sub(lambda m: "concussion " + m.group(0), text)
+
+
 def same_injury(title: str, summary: str, posted_title: str) -> bool:
     """One player's one injury, reported twice: both headlines name an injury to the same part of the body, the same team, and
     share the player's name, and the new one brings no development the first did not (surgery, ruled out, a return)."""
+    title, posted_title = _concussion_protocol(title), _concussion_protocol(posted_title)      # render 1533
     if not (_INJURY_RE.search(title or "") and _INJURY_RE.search(posted_title or "")):
         return False
     regions = _body_regions(title)
