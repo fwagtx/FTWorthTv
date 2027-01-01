@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-171247/01-boater-recovered-from-lake-tawakoni-identified-a/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-171247/01-boater-recovered-from-lake-tawakoni-identified-a/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "breaking",
+    "headline": "Boater recovered from Lake Tawakoni identified as beloved Wylie ISD coach",
+    "caption": "Coach John Olford, who has worked for Wylie ISD since 2009, drowned on Dec. 31 while boating at Lake Tawakoni, officials said.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/local/body-of-missing-boater-recovered-from-lake-tawakoni/287-24433fd2-d244-41ae-812c-0e2373d36bf2\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "74a1db9818b6ff55",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "Boater recovered from Lake Tawakoni identified as beloved Wylie ISD coach",
+    "summary": "Coach John Olford, who has worked for Wylie ISD since 2009, drowned on Dec. 31 while boating at Lake Tawakoni, officials said.",
+    "url": "https://www.wfaa.com/article/news/local/body-of-missing-boater-recovered-from-lake-tawakoni/287-24433fd2-d244-41ae-812c-0e2373d36bf2",
+    "published": "2027-01-01T22:22:04+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/d22edefa-257b-47ce-bd55-8c88a28ae33d/20261231T235746/d22edefa-257b-47ce-bd55-8c88a28ae33d_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "local",
+        "news",
+        "home"
+      ],
+      "scope": "dfw"
+    },
+    "category": "breaking",
+    "relevance": 2,
+    "score": 1.2335
+  }
+}
