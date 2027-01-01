@@ -1978,6 +1978,36 @@ def sports_outlook_column(title: str) -> bool:
     return bool(_SPORTS_OUTLOOK_RE.search((title or "").strip()))
 
 
+# Jan 1, render 1532: CBS Sports' "Rose Bowl postponement is a wake-up call: College Football Playoff needs to reclaim
+# Saturdays" ("College football's postseason remains beholden to outdated bowl traditions, creating needless delays and
+# scheduling headaches that common sense could fix") passed every filter as a sports story and waited only for a DFW/Texas
+# share, the hour the page posted the postponement itself: a column on the news, in the writer's own voice. A sports headline
+# that passes its own verdict on an event ("is a wake-up call", "a black eye for", "an embarrassment"), argues why a team or
+# league should or needs to do something, or says what it ought to do is a column; the postponement, the firing or the loss is
+# the post. Words someone said stay news ("Cowboys call blowout loss a 'wake-up call'", "Schottenheimer says Dallas must clean
+# things up"), and so do a rule that binds ("CFP: Texas Tech must forfeit playoff game if quarterback plays"), a projection
+# ("Injury update: CeeDee Lamb should be ready for Giants game") and a what-you-need-to-know explainer
+_SPORTS_VERDICT_RE = re.compile(
+    r"\b(?:is|was|are|were|as|be|becomes?|became|serves? as|served as)\s+(?:a|an|another|the)\s+(?:[\w'’-]+\s+){0,2}?"
+    r"(?:wake[- ]?up call|black eye|embarrassment|disgrace|travesty|indictment|cautionary tale)\b", re.I)
+_SPORTS_ARGUMENT_RE = re.compile(
+    r"(?:^|[:—–]\s*)[Ww]hy\s+(?:[Tt]he\s+)?[A-Z][\w.&'’-]*(?:\s+[A-Z0-9][\w.&'’-]*){0,5}\s+"
+    r"(?:[Ss]hould|[Nn]eeds?\s+[Tt]o)\s+(?![Kk]now\b)[A-Za-z]|"
+    r"\b[A-Z][\w.&'’-]*(?:\s+[A-Z0-9][\w.&'’-]*){0,5}\s+[Oo]ught\s+[Tt]o\s+[A-Za-z]")
+_SPORTS_SAID_RE = re.compile(r"\b(?:says?|said|saying|tells?|told|calls|called|calling|admits?|admitted|insists?|insisted|"
+                             r"warns?|warned|according to)\b", re.I)
+
+
+def sports_verdict_column(title: str) -> bool:
+    """'Rose Bowl postponement is a wake-up call: College Football Playoff needs to reclaim Saturdays': a sports headline that
+    passes its own verdict on an event, or argues what a team or league should do, is a column (render 1532)."""
+    t = title or ""
+    if _SPORTS_SAID_RE.search(t):
+        return False
+    t = _QUOTED_WORDS_RE.sub(" ", t)   # somebody's quoted words (defined with first_person_headline below)
+    return bool(_SPORTS_VERDICT_RE.search(t) or _SPORTS_ARGUMENT_RE.search(t))
+
+
 # Dec 16, render 921: KXAN's "Texas embraces fresh start after grueling SEC stretch ahead of College Football Playoff" (an
 # Austin team's mood between games) was drafted as a sports text card captioned with its lead: "After nine consecutive games
 # against Southeastern Conference opponents, perhaps the most valuable thing Texas gained heading into the College Football
@@ -12514,6 +12544,12 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.source_kind in ("rss", "video") and sports_outlook_column(story.title) \
                 and (story.category_hint == "sports" or infer_category(story) == "sports"):
             dropped.append((story, "a sports analysis piece (what's next for a team, its offseason needs), not news"))   # render 1057
+            continue
+        if story.source_kind in ("rss", "video") and sports_verdict_column(story.title) \
+                and not _GAME_RESULT_RE.search(story.title or "") \
+                and (story.category_hint == "sports" or infer_category(story) == "sports"):
+            dropped.append((story, "a sports column (the headline's own verdict on an event, or what a team or league should "
+                                   "do), not news"))   # render 1532
             continue
         if story.source_kind in ("rss", "video") and sports_musing_lede(story.summary or "") \
                 and not _GAME_RESULT_RE.search(story.title or "") \

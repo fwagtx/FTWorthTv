@@ -21520,3 +21520,41 @@ def test_render_1528_a_video_title_youtube_cut_at_its_limit_keeps_its_last_whole
     art.category = "crime"
     copy, _ = write_copy(art, settings, now, force_template=True)
     assert copy.skip_reason != CUT_VIDEO_TITLE, copy.skip_reason
+
+
+def test_render_1532_a_sports_headlines_own_verdict_on_an_event_is_a_column(settings):
+    """Jan 1, render 1532: CBS Sports' "Rose Bowl postponement is a wake-up call: College Football Playoff needs to reclaim
+    Saturdays" passed every filter and waited only for a DFW/Texas share, the hour the page posted the postponement itself: the
+    writer's verdict on the news. Words someone said, a rule that binds, a projection and an explainer stay news."""
+    from ftworthtv.filters import filter_stories, sports_verdict_column
+    from ftworthtv.state import State
+    for t in ("Rose Bowl postponement is a wake-up call: College Football Playoff needs to reclaim Saturdays",
+              "Blowout loss to Philadelphia should be a wake-up call for the Cowboys' defense",
+              "Texas Bowl brawl is a black eye for both programs",
+              "Why the Cowboys should keep Brian Schottenheimer for a second season",
+              "Ranking Dolphins' options with No. 1 pick in 2027 NFL Draft: Why Miami should take Jeremiah Smith",
+              "The Big 12 ought to move its title game back to Arlington"):
+        assert sports_verdict_column(t), t
+    for t in ("Cowboys call blowout loss to Eagles a 'wake-up call'",
+              "Schottenheimer says Dallas must clean things up after loss",
+              "CFP: Texas Tech must forfeit playoff game if quarterback plays",
+              "Rose Bowl postponed: Texas vs. Wake Forest CFP quarterfinal game moved to Jan. 2 as heavy rainfall floods area",
+              "Texas vs. Wake Forest Rose Bowl game postponed due to New Year's Day storm",
+              "College Football Playoff: What you need to know about all four quarterfinal games",
+              "Injury update: CeeDee Lamb should be ready for Giants game",
+              "Jerry Jones says Bill Parcells-like hire may be 'great idea:' 7 coaches Cowboys should consider",
+              "Why is the Rose Bowl in Pasadena? The history behind the Granddaddy of Them All"):
+        assert not sports_verdict_column(t), t
+
+    now = datetime(2027, 1, 1, 20, 12, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    st = Story(id="79356b3e090cc716", source="CBS Sports", source_kind="rss",
+               title="Rose Bowl postponement is a wake-up call: College Football Playoff needs to reclaim Saturdays",
+               summary="College football's postseason remains beholden to outdated bowl traditions, creating needless delays "
+                       "and scheduling headaches that common sense could fix",
+               url="https://www.cbssports.com/college-football/news/rose-bowl-postponement-wake-up-call-college-football-"
+                   "playoff-reclaim-saturdays/",
+               published=datetime(2027, 1, 1, 19, 28, tzinfo=timezone.utc), category_hint="sports",
+               extra={"feed_title": "CBS Sports Headlines", "national": True, "feed_tags": []})
+    kept, dropped = filter_stories([st], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1].startswith("a sports column (the headline's own verdict"), dropped
