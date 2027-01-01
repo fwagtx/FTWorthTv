@@ -3765,6 +3765,28 @@ def column_label(title: str, url: str = "") -> bool:
                 or _SATIRE_AWARDS_RE.search(t) or _REVIEW_URL_RE.search(url or ""))
 
 
+# Jan 1, render 1534: Texas Monthly's "This Month's Texas Book Club Pick Was Your Call" (the magazine's monthly reading pick,
+# chosen by its readers' vote) waited under the day's Texas share for a gap fill: an outlet's book club pick, selection or
+# choice is its own feature, not news. A book club in the news (a banned title, a board fight, a club's anniversary) stays
+_BOOK_CLUB_PICK_RE = re.compile(r"\bbook club(?:['’]s)?\s+(?:picks?|selections?|choices?)\b|"
+                                r"\b(?:picks?|selections?|choices?)\s+(?:for|of)\s+(?:(?:our|the|this|[\w'’-]+['’]s)\s+)?"
+                                r"(?:[\w'’-]+\s+){0,2}?book club\b|^\W*(?:the\s+)?(?:[\w'’&-]+\s+){0,3}?book club\s*:", re.I)
+_BOOK_CLUB_URL_RE = re.compile(r"/(?:[\w-]*-)?(?:january|february|march|april|may|june|july|august|september|october|november|"
+                               r"december|monthly|month)-book-club\b|\bbook-club-(?:picks?|selections?|choices?)\b", re.I)
+_BOOK_CLUB_NEWS_RE = re.compile(r"\b(?:ban(?:s|ned|ning)?|remov(?:e|es|ed|ing)|pull(?:s|ed|ing)?|challeng(?:e|es|ed|ing)|"
+                                r"lawsuits?|sues?|sued|board|council|district|isd|police|arrest(?:s|ed)?|charged|dies|died|dead|"
+                                r"killed|fire|anniversary|turns \d+|celebrates?|marks?)\b", re.I)
+
+
+def book_club_pick(title: str, url: str = "") -> bool:
+    """'This Month's Texas Book Club Pick Was Your Call', 'Book Club: our February read': an outlet's own reading pick is a
+    feature, not news (render 1534). A book club that makes news (a banned title, a board fight, an anniversary) is not one."""
+    t = title or ""
+    if _BOOK_CLUB_NEWS_RE.search(t):
+        return False
+    return bool(_BOOK_CLUB_PICK_RE.search(t) or _BOOK_CLUB_URL_RE.search(url or ""))
+
+
 # Dec 16, render 938: the Fort Worth Report's "Antique accordion brings Fort Worth musician closer to his roots" carried no
 # column label in its headline, its link or its feed's tags ("Arts & Culture", "music", "The Soundcheck"), but its page opens
 # "Welcome to The Soundcheck, a biweekly music column keeping you in the loop on what's happening across the Tarrant music
@@ -12923,6 +12945,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and column_label(story.title, story.url):
             dropped.append((story, "a column"))
+            continue
+        if story.source_kind == "rss" and book_club_pick(story.title, story.url):
+            dropped.append((story, "the outlet's own book club pick: a feature, not news"))   # render 1534
             continue
         if story.source_kind == "rss" and not story.official and column_intro(story.summary or ""):
             dropped.append((story, "a column: its lead introduces itself as one"))   # render 938

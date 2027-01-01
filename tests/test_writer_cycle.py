@@ -21710,3 +21710,35 @@ def test_render_1533_a_players_bare_protocol_is_the_concussion_protocol(settings
     assert not report.drafts
     assert any(s.id == "7a483508fe535336" and r.startswith("same news already posted: Cowboys WR Lamb not expected to clear")
                for s, r in report.skipped), report.skipped
+
+
+def test_render_1534_an_outlets_own_book_club_pick_is_a_feature_not_news(settings):
+    """Jan 1, render 1534: Texas Monthly's "This Month's Texas Book Club Pick Was Your Call" (the magazine's monthly reading
+    pick, chosen by its readers' vote) waited under the day's Texas share for a gap fill: an outlet's book club pick, selection
+    or choice is its own feature, not news. A book club that makes news (a banned title, a board fight, an anniversary) is
+    not one."""
+    from ftworthtv.filters import book_club_pick, filter_stories
+    from ftworthtv.state import State
+    for title, url in (("This Month's Texas Book Club Pick Was Your Call", ""),
+                       ("February's Book Club Pick Is a Cowtown Classic", ""),
+                       ("The pick for our spring book club is in", ""),
+                       ("Book Club: Our March Read Is a Border Western", ""),
+                       ("Readers chose a Western for January",
+                        "https://www.texasmonthly.com/the-stand-up-desk/january-book-club-border-western/")):
+        assert book_club_pick(title, url), title
+    for title in ("Keller ISD removes book club pick after parent complaints",       # a book club in the news
+                  "Burleson library's senior book club marks 50 years",
+                  "Book club members raise $10,000 for Cook Children's",
+                  "Mansfield council debates library book selections",
+                  "Texas Monthly names its best books of the year"):
+        assert not book_club_pick(title), title
+
+    now = datetime(2027, 1, 1, 20, 42, tzinfo=timezone.utc)
+    story = Story(id="bc1534", source="Texas Monthly", source_kind="rss",
+                  title="This Month's Texas Book Club Pick Was Your Call",
+                  summary="Readers voted, and January's pick is a Western set along the Texas-Mexico border. Here's how to "
+                          "read along with us this month.",
+                  url="https://www.texasmonthly.com/the-stand-up-desk/january-book-club-border-western/",
+                  published=datetime(2027, 1, 1, 17, 0, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "the outlet's own book club pick: a feature, not news", (kept, dropped)
