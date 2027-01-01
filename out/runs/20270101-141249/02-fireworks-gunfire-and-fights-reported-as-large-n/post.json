@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2027-01-01T20:37:49.958257+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-141249/02-fireworks-gunfire-and-fights-reported-as-large-n/post.jpg",
+    "credit": "Photo: The Hendersons Paradox via Wikimedia Commons (CC BY-SA 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:TCTX_Fireworks_Condensed.png",
+    "photo_id": "lib-tctx-fireworks-condensed-png",
+    "subject": "beat:fireworks"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-141249/02-fireworks-gunfire-and-fights-reported-as-large-n/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Fireworks, gunfire and fights reported as large New Year's Eve party forced out of shopping center lot",
+    "caption": "People, including teens, part of a very large New Year's Eve gathering, are accused of setting off fireworks. According to the Fort Worth Police Department, at about 11:30 p.m., officers responded to a New Year's Eve party taking place in a shopping center parking lot in the 3400 block of Altamesa Boulevard.\n\nPolice said the parking lot was full of vehicles and about 500 people, mostly teens, when several individuals started throwing fireworks into the crowd and toward officers.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/fort-worth-new-years-eve-party-altamesa-blvd-guns-fireworks-fights-1-1-27/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "bd6d7653034f2244",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Fireworks, gunfire and fights reported as large New Year's Eve party forced out of shopping center lot, police say",
+    "summary": "People, including teens, part of a very large New Year's Eve gathering, are accused of setting off fireworks, firing guns, and damaging property inside a Fort Worth fast-food restaurant as police tried to disperse them from a shopping center, officials say. According to the Fort Worth Police Department, at about 11:30 p.m., officers responded to a New Year's Eve party taking place in a shopping center parking lot in the 3400 block of Altamesa Boulevard. Police said the parking lot was full of vehicles and about 500 people, mostly teens, when several individuals started throwing fireworks into the crowd and toward officers. Fort Worth PD said the Direct Response Unit, SWAT, Gang, Air One, drones and more officers had all arrived to help disperse the crowd. Law enforcement gave multiple commands to leave the area, but many didn't cooperate, officials said. That's when officers formed…",
+    "url": "https://www.cbsnews.com/texas/news/fort-worth-new-years-eve-party-altamesa-blvd-guns-fireworks-fights-1-1-27/",
+    "published": "2027-01-01T19:47:58+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2019/02/06/9d6b72c8-4d66-4f15-b6d5-56fc13b16dcb/thumbnail/1024x576/39df2d717b4f08888c38821358ecfeac/fw.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Crime",
+        "Syndicated Local"
+      ],
+      "scope": "local",
+      "page_published": "2027-01-01T13:47:58-06:00"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.9592
+  }
+}
