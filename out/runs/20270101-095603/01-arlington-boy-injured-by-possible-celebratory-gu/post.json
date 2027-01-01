@@ -1,0 +1,55 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-095603/01-arlington-boy-injured-by-possible-celebratory-gu/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-095603/01-arlington-boy-injured-by-possible-celebratory-gu/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Arlington boy injured by possible celebratory gunfire on New Year's Day",
+    "caption": "The Arlington Police Department believes a 9-year-old was injured by celebratory gunfire shortly after midnight on New Year's Day. Police say the 9-year-old boy was in the backyard of a home on Harriett Street in East Arlington when he was struck by gunfire.\n\nThe boy was rushed to the hospital with what police called \"life-threatening\" injuries. At the last update, the 9-year-old was in critical condition.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/arlington-celebratory-gunfire-new-years-day\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "5a16a354707cd051",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "Arlington boy injured by possible celebratory gunfire on New Year's Day",
+    "summary": "A 9-year-old is in critical condition after being struck by what police believe may have been celebratory gunfire on New Year's Day. ARLINGTON, Texas - The Arlington Police Department believes a 9-year-old was injured by celebratory gunfire shortly after midnight on New Year's Day. Police say the 9-year-old boy was in the backyard of a home on Harriett Street in East Arlington when he was struck by gunfire. The boy was rushed to the hospital with what police called \"life-threatening\" injuries. At the last update, the 9-year-old was in critical condition. Investigators say the family is cooperating. Arlington police are working to determine where the shots came from and the circumstances around the shooting. The Source: Information in this article comes from the Arlington Police Department.",
+    "url": "https://www.fox4news.com/news/arlington-celebratory-gunfire-new-years-day",
+    "published": "2027-01-01T15:16:32+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2027/01/010127-sh-arl-pd-shooting-harriett-st_kdfw0eba_440_00.02.20.18.jpg",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "local",
+      "page_published": "2027-01-01T00:00:00+00:00"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 1.2047
+  }
+}
