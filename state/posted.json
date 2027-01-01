@@ -43,7 +43,8 @@
     "2026-12-28": 16,
     "2026-12-29": 20,
     "2026-12-30": 19,
-    "2026-12-31": 20
+    "2026-12-31": 20,
+    "2027-01-01": 1
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -468,6 +469,9 @@
       "sports": 5,
       "traffic": 1,
       "weather": 2
+    },
+    "2027-01-01": {
+      "crime": 1
     }
   },
   "daily_by_kind": {
@@ -683,6 +687,9 @@
       "rss": 14,
       "video": 3,
       "wanted": 2
+    },
+    "2027-01-01": {
+      "wanted": 1
     }
   },
   "daily_by_scope": {
@@ -904,6 +911,9 @@
       "dfw": 7,
       "local": 11,
       "texas": 2
+    },
+    "2027-01-01": {
+      "local": 1
     }
   },
   "deferred": {
@@ -984,7 +994,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-31T20:57:00-06:00",
+  "last_post_at": "2027-01-01T06:27:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -10176,6 +10186,20 @@
       "title": "Jubilee Theatre sells out for first time in 10 years with Christmas musical",
       "url": "https://fortworthreport.org/2026/11/29/jubilee-theatre-sells-out-for-first-time-in-10-years-with-christmas-musical/"
     },
+    "f5a9ef6050871d37": {
+      "at": "2027-01-01T06:27:00-06:00",
+      "category": "crime",
+      "kind": "wanted",
+      "lead": "Arlington police are looking for Cherissa Sayles, wanted for theft.",
+      "mode": "photo",
+      "post_id": "497628691",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6291775261359848880",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Arlington Police Department",
+      "title": "WANTED: Cherissa Sayles",
+      "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
+    },
     "f6005c351dbbb80d": {
       "at": "2026-11-19T15:30:00+00:00",
       "category": "traffic",
@@ -13791,6 +13815,11 @@
       "reason": "photo does not fit: the library's 'Big Christmas present', a lit gift-box decoration on a Warsaw square, stands in for Fort Worth restaurant",
       "title": "Best Fort Worth restaurants to dine out on Christmas Day 2026"
     },
+    "eb11da4e525c6bb0": {
+      "at": "2027-01-01T12:20:49.972635+00:00",
+      "reason": "repeat of the 8:57 pm Dec 31 CBS News Texas post (NWS: 2026 the warmest year on record for DFW)",
+      "title": "2026 was the hottest year on record for Dallas-Fort Worth"
+    },
     "eb8f997b2f723a01": {
       "at": "2026-12-24T23:44:22.250943+00:00",
       "reason": "another city's house fire: one home in Forney (Kaufman County), no one killed; NBC 5 and WFAA versions held by the same rule",
@@ -13982,7 +14011,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 759,
+  "total_posts": 760,
   "tried": {
     "0e11ced2e1d8b8a7": {
       "at": "2026-12-31T13:42:51.598127+00:00",
@@ -13999,6 +14028,11 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Iowa Hawkeyes arrive in Grapevine ahead of Cotton Bowl matchup against Notre Dame"
     },
+    "2632ac06ebeab050": {
+      "at": "2027-01-01T12:13:09.852787+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "How Texas’ biggest policy battles could change under Democratic leadership in 2027"
+    },
     "2d72389d205462c3": {
       "at": "2026-12-31T13:13:04.046117+00:00",
       "reason": "retry: the feed's only sentence puts the game in the CFP semifinal; the headline, NBC 5 and ESPN say quarterfinal (writer rule: a sentence t",
@@ -14013,11 +14047,6 @@
       "at": "2026-12-31T19:12:38.852174+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas property tax cap set to expire, potentially leading to higher appraisals in 2027"
-    },
-    "44c17759683372d0": {
-      "at": "2026-12-31T12:13:16.013889+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Juvenile arrested for firing BB gun at vehicles on Fort Worth roadway, police say"
     },
     "674e4ad25e4c87ed": {
       "at": "2026-12-31T18:42:24.981162+00:00",
@@ -14039,10 +14068,20 @@
       "reason": "no picture of the subject that we may use",
       "title": "Arlington mayor fined $1k by ethics commission. He says it's part of campaign “nastiness”"
     },
+    "8af1f7aa3f4184d7": {
+      "at": "2027-01-01T12:13:09.852787+00:00",
+      "reason": "retry: photo shows Fossil Ridge High School (Keller ISD library photo), not the Timber Creek band or American Airlines",
+      "title": "American Airlines to waive flight change fees for Timber Creek band after Rose Parade postponement"
+    },
     "8ee9b6ecf89376c6": {
       "at": "2026-12-31T14:42:31.820197+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Amber Crum disappeared from Dallas the day after Christmas in 1983. Forty-three years later, she's still missing"
+    },
+    "99e0b24172c1acd8": {
+      "at": "2027-01-01T12:13:09.852787+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Cowboys receiver George Pickens breaks silence with cryptic remark about Brian Schottenheimer"
     },
     "b77f94681490e04d": {
       "at": "2027-01-01T01:19:40.484816+00:00",
