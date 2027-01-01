@@ -20428,8 +20428,17 @@ def test_render_1470_a_team_channels_press_conference_is_the_teams_news(settings
     kept, dropped = filter_stories([video("Dallas Cowboys", "dc1")], settings, State(settings.state_path), now)
     assert [s.id for s in kept] == ["dc1"], dropped
     assert kept[0].relevance >= 2 and kept[0].extra.get("scope") == "local"
-    # a channel that is not the team's gets no such reading: the league's upload of the same press conference is not local
+    # since render 1506 the coach's name is a keyword of its own, so the league's upload of the same press conference is the
+    # Cowboys' news too
     kept, dropped = filter_stories([video("NFL", "nfl1")], settings, State(settings.state_path), now)
+    assert [s.id for s in kept] == ["nfl1"] and kept[0].extra.get("scope") == "local", dropped
+    # but a channel that is not the team's gets no reading of its name: a player's press conference, whose title and summary
+    # name no keyword but the team once, is the Cowboys' own channel's local news and the league's "not local enough"
+    title = "CeeDee Lamb: \u201cWe Have to Finish the Right Way\u201d | Press Conference"
+    summary = "Wide receiver CeeDee Lamb previews the Cowboys' season finale against the New York Giants."
+    kept, dropped = filter_stories([video("Dallas Cowboys", "dc2")], settings, State(settings.state_path), now)
+    assert [s.id for s in kept] == ["dc2"] and kept[0].extra.get("scope") == "local", dropped
+    kept, dropped = filter_stories([video("NFL", "nfl2")], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1].startswith("not local enough"), dropped
 
 

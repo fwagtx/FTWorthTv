@@ -10027,6 +10027,9 @@ _PLACE_NAMESAKES = {
     # (render 1473) the Aubreys whose first name is the Denton County town's: the actress, the singer and Drake, born Aubrey
     # Graham ("the return of Aubrey O'Day" is no town's news)
     "aubrey": re.compile(r"\baubrey\s+(?:plaza|o['’]day|graham|drake)\b", re.I),
+    # (render 1506) the Cowboys' head coach is a keyword, as the Cowboys are; his late father Marty (the Browns', Chiefs' and
+    # Chargers' coach) and his uncle Kurt are other teams' history
+    "schottenheimer": re.compile(r"\b(?:marty|kurt)\s+schottenheimer(?:['’]s)?\b", re.I),
     "johnson county": re.compile(r"\bjohnson county(?:\s+community college\b|,?\s+(?:kan\.|ks\b|ia\b|ind\.|mo\.|wyo\.|tenn\.|ky\.|"
                                  r"ga\.|ark\.|ill\.|neb\.|n\.\s?c\.))|"
                                  r"\bjohnson county\b[^.;!?]*?\b(?:kansas|iowa|indiana|missouri|wyoming|tennessee|kentucky|georgia|"

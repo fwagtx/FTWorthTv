@@ -4035,3 +4035,37 @@ def test_render_1501_a_holiday_is_no_subject_and_a_countdown_ends_with_its_year(
     # what happened at midnight, and a year's plans, are New Year's Day news
     assert not stale_dated_title("Fort Worth rings in 2027 with fireworks at Sundance Square", day)
     assert not stale_dated_title("Fort Worth prepares for 2027 legislative session", day)
+
+
+def test_render_1506_a_national_outlets_headline_naming_the_cowboys_coach_is_dfw_news(settings, tmp_path):
+    """Dec 31, render 1506: ESPN's "Pickens applauds support from Dak, Jones but mum on Schottenheimer relationship" (the Cowboys
+    receiver on his quarterback, his owner and his head coach) was dropped as "national outlet, no watchlist or shared big-moment
+    term": the headline calls the quarterback "Dak" and the owner "Jones", and the DFW keywords knew "cowboys", "dak prescott" and
+    "jerry jones" but not the head coach. A headline that names Brian Schottenheimer is the Cowboys' news, as one that names the
+    Cowboys is: local (the team plays in Arlington) and DFW. His late father Marty and his uncle Kurt, coaches of other teams, are
+    no keyword, and the Cowboys' own channel's press conferences stay local (render 1470)."""
+    from datetime import timedelta
+
+    local, dfw = settings.relevance["keywords"], settings.relevance["dfw_keywords"]
+    title = "Pickens applauds support from Dak, Jones but mum on Schottenheimer relationship"
+    for t in (title, "Schottenheimer out after two seasons", "Jones on Schottenheimer's future: 'We'll look at everything'",
+              "Sources: Schottenheimer expected to meet with Jones on Monday"):
+        assert relevance_score(_story(t), local) >= 2 and relevance_score(_story(t), dfw) >= 2, t
+    for t in ("Remembering Marty Schottenheimer, the Chiefs coach who won 200 games",
+              "Kurt Schottenheimer on coaching beside his brother in Kansas City", "Marty Schottenheimer's 'Martyball' explained"):
+        assert relevance_score(_story(t), local) == 0 and relevance_score(_story(t), dfw) == 0, t
+
+    now = datetime(2027, 1, 1, 1, 43, tzinfo=timezone.utc)
+    espn = Story(id="pk", source="ESPN Top Headlines", source_kind="rss", title=title,
+                 summary="The receiver thanked his quarterback and the team's owner for backing him and declined to discuss "
+                         "his coach.", url="https://www.espn.com/nfl/story/_/id/1/pickens-support-dak-jones-schottenheimer",
+                 category_hint="sports", published=now - timedelta(hours=3), extra={"national": True})
+    kept, dropped = filter_stories([espn], settings, State(tmp_path / "state.json"), now)
+    assert len(kept) == 1 and kept[0].extra.get("scope") == "local" and kept[0].category == "sports", dropped
+    # and a national outlet's story of the father is still national news with no local term
+    marty = Story(id="ms", source="ESPN Top Headlines", source_kind="rss",
+                  title="Remembering Marty Schottenheimer, the Chiefs coach who won 200 games", summary="",
+                  url="https://www.espn.com/nfl/story/_/id/2/marty-schottenheimer", category_hint="sports",
+                  published=now - timedelta(hours=3), extra={"national": True})
+    kept, dropped = filter_stories([marty], settings, State(tmp_path / "state2.json"), now)
+    assert not kept, [s.title for s in kept]

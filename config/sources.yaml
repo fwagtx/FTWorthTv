@@ -503,6 +503,7 @@ relevance:
     - sansom park
     - blue mound
     - cowboys
+    - schottenheimer          # the Cowboys' head coach (render 1506; his father Marty and uncle Kurt are read away)
     - texas rangers
     - texas live
     - i-35w
@@ -628,12 +629,16 @@ relevance:
   # crash with train in Cleburne", was local only because its lead sent the driver to a Fort Worth hospital: Johnson County and its
   # seat, Cleburne, are in Fort Worth's own metro division, as Wise County and Decatur are; the Cleburne Counties of Alabama and
   # Arkansas, the general the town is named for and the other states' Johnson Counties are read away (_PLACE_NAMESAKES))
+  # (Dec 31, render 1506: ESPN's "Pickens applauds support from Dak, Jones but mum on Schottenheimer relationship" was dropped as
+  # national news with no local term: the headline names the quarterback and the owner by one name each and the Cowboys by their
+  # head coach, Brian Schottenheimer, who is a keyword here and in the local list, as the Cowboys are; his late father Marty and
+  # uncle Kurt, coaches elsewhere, are read away)
   dfw_keywords: [dallas, dfw, "north texas", "north texans", plano, frisco, denton, irving, grapevine, southlake, keller, mansfield, "grand prairie", burleson, weatherford,
                  coppell, carrollton, lewisville, "flower mound", rowlett, rockwall, "little elm", sachse, "farmers branch", "balch springs",
                  duncanville, waxahachie, garland, mesquite, mckinney, richardson,
                  forney, "kaufman county", "collin county", "ellis county", lancaster, desoto, "cedar hill", "glenn heights", seagoville,
                  midlothian, wylie, "royse city", allen, addison, celina, decatur, "wise county", cleburne, "johnson county", aubrey,
-                 cowboys, "dak prescott", "jerry jones", rangers, "texas rangers", mavericks, mavs, "dallas stars", "fc dallas", "dallas wings", smu, mustangs, "unt", "mean green",
+                 cowboys, "dak prescott", "jerry jones", schottenheimer, rangers, "texas rangers", mavericks, mavs, "dallas stars", "fc dallas", "dallas wings", smu, mustangs, "unt", "mean green",
                  "at&t stadium", "globe life", "american airlines center", "dfw airport", "texas motor speedway"]
   # statewide: teams, the capitol, the brands and places every Texan follows (two keyword hits keep a story at a lower weight)
   texas_keywords: [texas, texans, austin, houston, "san antonio", "el paso", lubbock, waco, galveston, "corpus christi", "college station",
