@@ -2018,5 +2018,25 @@
   "mode": "beat",
   "happened": true,
   "lesson": "Dec 31 (render 1504): WFAA's YouTube sentencing story was drafted for 7:41 pm with the library's Tarrant County Courthouse: a sentence named by its weight (\"gets lighter sentence\") was not a sentence handed down, so the courthouse stood in for what the court did. A sentence handed down is a happening however it is named: a picture of it or a text card, never the courthouse."
+ },
+ {
+  "title": "American Airlines to waive flight change fees for Timber Creek band after Rose Parade postponement",
+  "body": "The Fort Worth-based airline is helping the North Texas high school band extend its stay in California to perform in the rescheduled parade Jan. 2. Keller ISD announced the agreement on Facebook Thursday.",
+  "category": "events",
+  "mode": "search",
+  "not_topics": [
+   "keller-isd"
+  ],
+  "not_search": [
+   "Timber Creek"
+  ],
+  "not_beat_topics": [
+   "keller-isd",
+   "skyline",
+   "downtown",
+   "sundance-square",
+   "skyline-night"
+  ],
+  "lesson": "Jan 1 (render 1514): NBC 5's story was drafted with the library's Keller ISD photo, the front of Fossil Ridge High School: \"timber creek\" reached the district's topic, whose files each show another of its schools. A school's band, choir, orchestra, drumline or drill team is its students (subject.describes_person): their picture or none, never a building of their district or the city; and a district topic's file of one school goes only to a story that names that school, or the district and none of its other schools (library.school_file_mismatch)"
  }
 ]

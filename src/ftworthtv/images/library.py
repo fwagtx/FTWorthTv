@@ -552,6 +552,15 @@ def person_by_school(title: str | None, category: str = "") -> list[str]:
     names = [p.strip() for ps, tp in TOPIC_RULES if tp in CUSTOMER_CAMPUS_TOPICS for p in ps if p.strip() and phrase_in(p, head)]
     names += [n for n in entities(title, "") if _SCHOOL_NAME_RE.search(n) and n not in names]
     return [n for n in dict.fromkeys(names) if describes_person(n, title)]
+
+
+def names_school(name: str | None) -> bool:
+    """'Timber Creek', 'Fort Worth ISD', 'UT Arlington', 'Texas A&M': a school, a college or a district, by a name one of the
+    library's campus or district topics knows, or by its own words ("... High School", "... ISD")."""
+    low = f" {(name or '').lower()} "
+    return bool(_SCHOOL_NAME_RE.search(name or "")) or any(
+        p.strip() and phrase_in(p, low) for ps, tp in TOPIC_RULES if tp in CUSTOMER_CAMPUS_TOPICS - {"schools", "school-bus"}
+        for p in ps)
 # Dec 5, render 545: a thing the headline is about (robots, drones, sidewalks, crosswalks, scooters, accessibility) takes a
 # picture of that thing or none; a city view is a stand-in for it
 # Dec 12, render 799: the Fort Worth Report's "North Texas leads state in awarded funds, sites for electric vehicle charging"
@@ -1290,6 +1299,7 @@ def pick(root: Path, topics: list[str], *, used: set[str] | None = None, recentl
                 and not (closing_file(e.get("title", "")) and not _CLOSING_TEXT_RE.search(low))
                 and not (topic not in WEATHER_LIBRARY_TOPICS and weather_mismatch(e.get("title", ""), low))
                 and not (topic in CAMPUS_TOPICS and shop_file(e.get("title", "")) and not shop_story(low))
+                and not school_file_mismatch(topic, e.get("title", ""), low)                        # render 1514
                 and not (sky and e.get("sky") and e["sky"] != sky)                                   # render 1374
                 and (not title_words or names_any(f"{e.get('title', '')} {e.get('file', '')}", title_words))]
         fresh = [e for e in have if not (recently_used and recently_used(e.get("id")))]
@@ -1426,6 +1436,24 @@ def scene_city_mismatch(title: str, text: str) -> bool:
         if not phrase_in(city, low):
             return True
     return False
+
+
+# Jan 1, render 1514: NBC 5's "American Airlines to waive flight change fees for Timber Creek band after Rose Parade
+# postponement" was drafted with the library's Keller ISD photo, the front of Fossil Ridge High School: the topic's files each
+# show one of the district's schools, and "Timber Creek" reached the topic. A file that shows one school goes to a story that
+# names that school, or the district and none of its other schools; a story about another school takes that school's picture
+def school_file_mismatch(topic: str, file_title: str, text: str) -> bool:
+    """A school topic's file that shows one school ("File:Fossil Ridge High School Main.png") for a story that names another
+    school of the topic ("Timber Creek") and not that one. A district's topic names its schools; the "schools" and "school-bus"
+    beats name only what a school story is about ("students", "high school")."""
+    if topic not in SCHOOL_TOPICS or topic in ("schools", "school-bus"):
+        return False
+    shows = " " + re.sub(r"[_\s]+", " ", (file_title or "").lower()) + " "
+    low = " " + (text or "").lower() + " "
+    schools = [p.strip() for ps, tp in TOPIC_RULES if tp == topic for p in ps
+               if p.strip() and not re.search(r"\b(?:c?isd|district)\b", p)]
+    shown = [n for n in schools if phrase_in(n, shows)]
+    return bool(shown) and not any(phrase_in(n, low) for n in shown) and any(phrase_in(n, low) for n in schools if n not in shown)
 
 
 def brand_mismatch(title: str, text: str) -> bool:

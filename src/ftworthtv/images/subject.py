@@ -16,8 +16,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from .library import (FORT_WORTH_ONLY, OTHER_CITIES, SCHOOL_TOPICS, SPORTS_VARIANTS, TOPIC_RULES, gathering_title, phrase_in,
-                      topic_excluded, venue_fits)
+from .library import (FORT_WORTH_ONLY, OTHER_CITIES, SCHOOL_TOPICS, SPORTS_VARIANTS, TOPIC_RULES, gathering_title, names_school,
+                      phrase_in, topic_excluded, venue_fits)
 
 # topics that depict one specific subject; everything else in TOPIC_RULES is a beat (police, storm, highway, skyline ...)
 ENTITY_TOPICS = {
@@ -1080,14 +1080,27 @@ _SCHOOL_WORK_RE = re.compile(r"\b(?:award(?:s|ed)?|grants?|funding|funded|fellow
                              r"publish(?:es|ed)?|wins?|won|honou?red|named|receiv(?:es|ed)|earn(?:s|ed)|recogni[sz]ed)\b", re.I)
 
 
+# Jan 1, render 1514: NBC 5's "American Airlines to waive flight change fees for Timber Creek band after Rose Parade
+# postponement" took Timber Creek for a subject and drew the library's Keller ISD photo, the front of Fossil Ridge High
+# School: a school's band, choir, orchestra, drumline, drill team or cheer squad is its students, as a district's teen is a
+# teen. Their own picture or none: neither a building of their district nor their city stands in for them
+_SCHOOL_GROUPS = (r"(?:(?:high|middle)\s+school\s+)?(?:(?-i:[A-Z][a-z]+)\s+)?(?:marching\s+|jazz\s+|symphonic\s+|concert\s+|show\s+)?"
+                  r"(?:bands?|band\s+(?:members?|students?|directors?)|choirs?|orchestras?|drum\s?lines?|drill\s+teams?|"
+                  r"dance\s+teams?|color\s+guards?|cheerleaders?|cheer\s+(?:squads?|teams?)|mariachis?|robotics\s+teams?|"
+                  r"debate\s+teams?|theat(?:er|re)\s+(?:troupes?|students?|departments?))")
+
+
 def describes_person(name: str, title: str) -> bool:
-    """'Fort Worth ISD teen', 'TCU student', 'JPS nurse', 'Historian from UT Arlington': the organization names who a person
-    is, not the subject. A scholar's grant, study or award at the school stays the school's news (render 1412)."""
+    """'Fort Worth ISD teen', 'TCU student', 'JPS nurse', 'Historian from UT Arlington', 'Timber Creek band': the organization
+    names who a person (or a school's group of students) is, not the subject. A scholar's grant, study or award at the school
+    stays the school's news (render 1412)."""
     if not name:
         return False
     t, n = title or "", re.escape(name)
     if re.search(n + _DESCRIBES_PERSON, t, re.I) or re.search(r"\b(?:" + _PERSON_ROLES + r")\s+from\s+(?:the\s+)?" + n + r"\b", t, re.I):
         return True
+    if re.search(n + r"(?:'s|’s)?\s+" + _SCHOOL_GROUPS + r"\b", t, re.I) and names_school(name):
+        return True                                           # render 1514: a school's band is its students
     if _SCHOOL_WORK_RE.search(t):
         return False
     return bool(re.search(n + r"(?:'s|’s)?\s+(?:" + _SCHOLAR_ROLES + r")\b", t, re.I)

@@ -9070,6 +9070,47 @@ def same_band_trip(title: str, summary: str, posted_title: str) -> bool:
     return not (pa and pb and not (pa & pb))
 
 
+# Jan 1, render 1514: FOX 4's "2026 was the hottest year on record for Dallas-Fort Worth" was drafted for the morning after CBS
+# News Texas's "2026 is officially the warmest year in Dallas-Fort Worth history, National Weather Service confirms" went out
+# at 8:57 pm: one year's record, two outlets. A year a headline names as the hottest, warmest, coldest, wettest, driest or
+# snowiest on record (in a place's history, ever) is one story for that year, that kind of record and that place; another
+# year, another kind of record, or the planet's or the nation's record is other news
+_YEAR_RECORD_KINDS = (("heat", r"hottest|warmest"), ("cold", r"coldest|coolest"), ("wet", r"wettest|rainiest"), ("dry", r"driest"),
+                      ("snow", r"snowiest"))
+_YEAR_RECORD_MARK_RE = re.compile(r"\b(?:on record|in (?:[\w'’.-]+\s+){0,4}?history|ever(?: recorded)?|all[- ]time|"
+                                  r"since records began|record(?:[- ]breaking|[- ]setting)?)\b", re.I)
+_YEAR_RECORD_PLACES = (("dfw", r"dallas[-–—\s]+fort\s+worth|d-?fw|north\s+texas|fort\s+worth|dallas|metroplex"),
+                       ("world", r"earth(?:'s|’s)?|the\s+planet|the\s+world|world(?:'s|’s)|global(?:ly)?|worldwide"),
+                       ("us", r"(?-i:U\.S\.|US)|united\s+states|the\s+nation|nation(?:'s|’s)|america(?:'s|’s)?|contiguous"),
+                       ("texas", r"texas"))
+
+
+def _year_record(title: str) -> tuple[str, str] | None:
+    """'2026 was the hottest year on record': the year and the kind of record a headline names, or None."""
+    t = title or ""
+    year = re.search(r"\b((?:19|20)\d\d)\b", t)
+    if not year or not _YEAR_RECORD_MARK_RE.search(t):
+        return None
+    kind = next((k for k, rx in _YEAR_RECORD_KINDS if re.search(r"\b(?:" + rx + r")\s+(?:calendar\s+)?year\b", t, re.I)), None)
+    return (year.group(1), kind) if kind else None
+
+
+def _year_record_place(text: str) -> str:
+    return next((k for k, rx in _YEAR_RECORD_PLACES if re.search(r"(?<![\w-])(?:" + rx + r")(?![\w-])", text or "", re.I)), "")
+
+
+def same_record_year(title: str, summary: str, posted_title: str) -> bool:
+    """'2026 was the hottest year on record for Dallas-Fort Worth' after '2026 is officially the warmest year in Dallas-Fort
+    Worth history, National Weather Service confirms': the same year, the same kind of record, the same place (the lead's
+    first sentence says where when the headline does not)."""
+    a = _year_record(title)
+    if not a or a != _year_record(posted_title):
+        return False
+    first = re.split(r"(?<=[.!?])\s+", (summary or "").strip(), maxsplit=1)[0]
+    pa = _year_record_place(title) or _year_record_place(first)
+    return bool(pa) and pa == _year_record_place(posted_title)
+
+
 # Dec 12, render 793: WFAA's "Two people shot Friday in White Settlement, officials say" waited behind the crime cap, the
 # repeat check never looking at it, after CBS's "Adult, teen hospitalized after White Settlement shooting, authorities say" went
 # out at 10:26 pm Friday: one Joy Drive shooting, two outlets, and no match joined them (nobody died, "Adult, teen" is no count,

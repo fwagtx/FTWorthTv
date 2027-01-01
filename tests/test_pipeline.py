@@ -2459,3 +2459,42 @@ def test_render_1477_a_second_outlets_bb_gun_arrest_is_the_posted_arrest(setting
               "Driver hurt by BB gun fire in Arlington", "Teen arrested after shooting at cars in Fort Worth",
               "Driver hurt by BB gun fire in Fort Worth"):
         assert not same_bb_gun_incident(t, "", fox), t
+
+
+def test_render_1514_one_years_heat_record_told_by_a_second_outlet_is_that_story(settings):
+    """Jan 1, render 1514: FOX 4's "2026 was the hottest year on record for Dallas-Fort Worth" was drafted for the morning
+    after CBS News Texas's "2026 is officially the warmest year in Dallas-Fort Worth history, National Weather Service
+    confirms" went out at 8:57 pm. One year's record for one place is one story; another year, another kind of record or the
+    planet's record is other news."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import same_record_year
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    now = datetime(2027, 1, 1, 12, 13, tzinfo=timezone.utc)
+    posted = "2026 is officially the warmest year in Dallas-Fort Worth history, National Weather Service confirms"
+    fox_title = "2026 was the hottest year on record for Dallas-Fort Worth"
+    stories = [Story(id="fox", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=fox_title, category="weather",
+                     summary=("DALLAS - It wasn't just hot in North Texas in 2026, it was record-setting hot. The National Weather "
+                              "Service reports that 2026 was the hottest year on record for the Dallas-Fort Worth metroplex. The "
+                              "average daily temperature in DFW in 2026 came in at 71.2°."),
+                     url="https://www.fox4news.com/weather/2026-was-hottest-year-record-dallas-fort-worth",
+                     published=now - timedelta(hours=6, minutes=30), extra={"scope": "local"})]
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"] = {"warm": {"at": (now - timedelta(hours=9, minutes=16)).isoformat(), "category": "weather",
+                                     "scope": "local", "title": posted}}
+    state.save()
+    settings.max_posts = 3
+    report = run(settings, now=now, stories=stories, publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+    assert not report.drafts, ([d.story.title for d in report.drafts], why)
+    assert why.get("fox", "").startswith(("same news already posted: 2026 is officially the warmest",
+                                          "same story already posted (another outlet or format): 2026 is officially")), why
+    assert same_record_year(fox_title, "", posted)
+    assert same_record_year("2026 was the hottest year on record, NWS says",
+                            "The National Weather Service reports that 2026 was the hottest year on record for the Dallas-Fort "
+                            "Worth metroplex.", posted)
+    for t in ("2025 was the hottest year on record for Dallas-Fort Worth", "2026 was Earth's hottest year on record, scientists say",
+              "2026 was the driest year on record for Dallas-Fort Worth", "Hottest day of the year: 2026 ends warm in DFW",
+              "US had its hottest year on record in 2026"):
+        assert not same_record_year(t, "", posted), t

@@ -1046,3 +1046,40 @@ def test_render_1412_a_person_named_by_their_school_is_the_person_never_the_camp
     # a set-aside name is not searched after the subject either: "WWII veterans" are veterans, and the war is then (render 536)
     vets = plan_subject("WWII veterans travel to Hawaii to commemorate 85th anniversary of Pearl Harbor attack", "", "community")
     assert "WWII" not in vets.search_names and vets.mode == "beat", vets
+
+
+def test_render_1514_a_schools_band_is_its_students_and_one_schools_photo_is_not_anothers():
+    """Jan 1, render 1514: NBC 5's "American Airlines to waive flight change fees for Timber Creek band after Rose Parade
+    postponement" was drafted with the library's Keller ISD photo, the front of Fossil Ridge High School. A school's band is
+    its students (their picture or none, never a district building or the city), and a library file of one school never
+    stands for another school's story."""
+    import random
+    from pathlib import Path
+    from ftworthtv.images.library import names_school, person_by_school, pick, school_file_mismatch, topics_for
+    from ftworthtv.images.subject import describes_person
+    title = "American Airlines to waive flight change fees for Timber Creek band after Rose Parade postponement"
+    body = ("The Fort Worth-based airline is helping the North Texas high school band extend its stay in California to perform "
+            "in the rescheduled parade Jan. 2. Keller ISD announced the agreement on Facebook Thursday.")
+    plan = plan_subject(title, body, "events")
+    assert "keller-isd" not in plan.entity_topics and "Timber Creek" not in plan.search_names, plan
+    got = topics_for(f"{title} {body}", "events", "local", title=title)
+    assert not {"keller-isd", "skyline", "downtown", "sundance-square", "skyline-night"} & set(got), got
+    assert person_by_school(title, "events") == ["timber creek"]
+    assert describes_person("Timber Creek", "Timber Creek High School band's Rose Parade performance up in the air")
+    assert describes_person("Timber Creek", "Timber Creek Falcon Band marches in rescheduled Rose Parade")
+    assert describes_person("TCU", "TCU band to march in Macy's parade")
+    assert not describes_person("Toadies", "Toadies band announces reunion tour")      # a music act, not a school's students
+    assert names_school("Timber Creek") and names_school("Fort Worth ISD") and not names_school("American Airlines")
+    fossil, keller = "File:Fossil Ridge High School Main.png", "File:Keller High School front 2024.jpg"
+    other = "Timber Creek High School evacuated after threat, Keller ISD says"
+    assert school_file_mismatch("keller-isd", fossil, other) and school_file_mismatch("keller-isd", keller, other)
+    assert not school_file_mismatch("keller-isd", fossil, "Fossil Ridge High School senior wins national award")
+    assert not school_file_mismatch("keller-isd", keller, "Keller High School graduate named Rhodes Scholar")
+    assert not school_file_mismatch("keller-isd", fossil, "Keller ISD board approves budget with $10M deficit")
+    assert not school_file_mismatch("skyline", fossil, other)
+    root = Path(__file__).resolve().parents[1]
+    for seed in range(20):
+        assert pick(root, ["keller-isd"], text=other.lower(), rng=random.Random(seed), month=1) is None
+        hit = pick(root, ["keller-isd"], text="fossil ridge high school senior wins national award", rng=random.Random(seed),
+                   month=1)
+        assert hit is not None and "fossil-ridge" in str(hit.path), hit
