@@ -10690,10 +10690,24 @@ _METRO_NAME_RE = re.compile(r"\b(?:dallas\s*(?:[-–—/]|\band\b)?\s*(?:fort|ft
                             r"(?:\s+international\s+airport)?", re.I)
 
 
+# Jan 1, render 1540: FOX 4's "American Airlines adds extra flight to bring Timber Creek High School band home after Rose Parade
+# delay" (its lead: "... to bring Keller ISD's Timber Creek Falcon Band home in time for school ...") scored 1 locally, for Keller
+# in its lead, and waited on the day's spent DFW share as Dallas-area news. A school the headline names where its city would go
+# is read like the region: the Tarrant city or district its story opens with is the headline's. A school in a headline that
+# names its city, or whose lead names none of ours, is read as it always was
+_HEADLINE_SCHOOL_RE = re.compile(rf"\b(?:[A-Z][\w.'’&-]*\s+){{1,4}}{_SCHOOL_TAIL}(?!\w)")
+
+
+def _school_headline(title: str) -> bool:
+    """A headline that names a school ("... Timber Creek High School band ...") and no city (render 1540)."""
+    return not _incident_city(title) and bool(_HEADLINE_SCHOOL_RE.search(title or ""))
+
+
 def lead_city_local_relevance(story: Story, keywords: list[str]) -> int:
-    """The local score of a headline that names the region where its city would go ("North Texas man arrested ..."), with the
-    Tarrant city or county its story's opening names read as the headline's (render 1446). 0 for any other headline."""
-    if not _region_headline(story.title):
+    """The local score of a headline that names the region where its city would go ("North Texas man arrested ...") or a school
+    and no city ("... Timber Creek High School band ..."), with the Tarrant city or county its story's opening names read as the
+    headline's (renders 1446, 1540). 0 for any other headline."""
+    if not (_region_headline(story.title) or _school_headline(story.title)):
         return 0
     lead = _METRO_NAME_RE.sub(" ", (story.summary or "")[:400]).lower()
     places = {kw.lower() for kw in keywords
@@ -13222,7 +13236,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if not story.always_relevant and story.relevance < min_rel and story.source_kind == "rss" and \
                 not story.extra.get("national"):
             # a headline that names the region where its city would go takes the Tarrant city its story opens with: WFAA's
-            # "North Texas man arrested ... following police chase" is Haltom City's, its lead says (render 1446)
+            # "North Texas man arrested ... following police chase" is Haltom City's, its lead says (render 1446), and so does a
+            # school named where the city would go: FOX 4's "Timber Creek High School band" is Keller ISD's (render 1540)
             story.relevance = max(story.relevance, lead_city_local_relevance(story, keywords))
         if not story.always_relevant and story.relevance < min_rel:
             preview = previewed_local_game(state, story, now)

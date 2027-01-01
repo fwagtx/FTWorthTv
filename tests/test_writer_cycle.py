@@ -19566,6 +19566,44 @@ def test_render_1446_a_region_headline_takes_the_tarrant_city_its_lead_names(set
     assert "Haltom City Police Department" in draft.copy.caption
 
 
+def test_render_1540_a_school_headline_takes_the_tarrant_district_its_lead_names(settings):
+    """Jan 1, render 1540: FOX 4's "American Airlines adds extra flight to bring Timber Creek High School band home after Rose
+    Parade delay" (its lead: "American Airlines is adding an extra Sunday flight from LAX to DFW to bring Keller ISD's Timber
+    Creek Falcon Band home in time for school after severe weather postponed the Rose Parade.") scored 1 locally, for Keller in
+    its lead, and waited on the day's spent DFW share as Dallas-area news. A school the headline names where its city would go
+    takes the Tarrant city or district its lead names, as the region does (render 1446)."""
+    from ftworthtv.filters import filter_stories, lead_city_local_relevance
+    from ftworthtv.sources.rss import parse_feed
+    from ftworthtv.state import State
+    title = "American Airlines adds extra flight to bring Timber Creek High School band home after Rose Parade delay"
+    url = "https://www.fox4news.com/news/american-airlines-adds-extra-flight-bring-timber-creek-high-school-band-home"
+    dek = ("American Airlines is adding an extra Sunday flight from LAX to DFW to bring Keller ISD's Timber Creek Falcon Band "
+           "home in time for school after severe weather postponed the Rose Parade.")
+    cfg = next(c for c in settings.sources["rss"] if "fox4news.com/rss/category/local-news" in c.get("url", ""))
+    now = datetime(2027, 1, 1, 23, 43, tzinfo=timezone.utc)
+
+    def item(headline: str, lead: str):
+        feed = f"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>FOX 4</title>
+<item><title>{headline}</title><link>{url}</link><pubDate>Fri, 01 Jan 2027 22:49:53 GMT</pubDate>
+<description>{lead}</description></item></channel></rss>"""
+        [story] = parse_feed(cfg, feed, now)
+        return story
+
+    rel = settings.relevance
+    keywords = rel.get("keywords", [])
+    assert lead_city_local_relevance(item(title, dek), keywords) >= int(rel.get("min_relevance", 2))
+    kept, dropped = filter_stories([item(title, dek)], settings, State(settings.state_path), now)
+    assert [s.extra.get("scope") for s in kept] == ["local"], dropped
+    # another district's school, a school whose lead names none of our places, and a headline that names its city are read
+    # as they always were
+    plano = item("Ridgeview High School band returns from Rose Parade", "The Plano ISD band landed at DFW Airport on Sunday.")
+    assert lead_city_local_relevance(plano, keywords) == 0
+    austin = item("Student hurt at Lake Travis High School", "A student was hurt Tuesday at the Austin-area campus, officials said.")
+    assert lead_city_local_relevance(austin, keywords) == 0
+    allen = item("Allen High School band marches in Rose Parade", "The Allen ISD band joined bands from Keller and Mansfield.")
+    assert lead_city_local_relevance(allen, keywords) == 0
+
+
 def test_render_1451_one_set_of_arrests_in_an_officers_shooting_three_outlets_is_one_story(settings):
     """Dec 29, render 1451: CBS News Texas's '"I'm hit multiple times": 2 teens face charges for ambush shooting of Dallas
     officer' was held by the day's crime cap for the next morning next to WFAA's "Arrests made after Dallas police officer shot
