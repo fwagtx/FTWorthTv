@@ -2380,6 +2380,52 @@ def test_render_1477_another_outlets_story_of_the_posted_band_trip_is_that_story
     assert not same_band_trip("Plano band marches in Rose Parade", "", "Keller band marches in Rose Parade")
 
 
+def test_render_1509_an_airline_waiving_the_bands_fees_is_what_happened_next(settings):
+    """Dec 31, render 1509: NBC 5's "American Airlines to waive flight change fees for Timber Creek band after Rose Parade
+    postponement" (the band can now stay for Saturday's parade) was dropped as a repeat of WFAA's 8:32 am video of the band
+    waiting. The trip's costs waived or covered, or the band now able to stay, is what happened next; FOX 4's band "scrambling
+    to stay" is still the same wait, and a second outlet's copy of the waiver is the waiver told twice."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import same_band_trip
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    now = datetime(2027, 1, 1, 2, 44, tzinfo=timezone.utc)
+    posted = "North Texas band scheduled to perform in Rose Parade waits after event's first-ever postponement"
+    aa_title = "American Airlines to waive flight change fees for Timber Creek band after Rose Parade postponement"
+    fox_title = "North Texas high school band scrambling to stay in California after storm postpones Rose Parade"
+    stories = [Story(id="aa", source="NBC 5 DFW", source_kind="rss", title=aa_title,
+                     summary=("The Timber Creek Falcon Band said they will be able to stay in California to perform in the "
+                              "rescheduled Rose Parade after American Airlines agreed to waive all fees associated with changing "
+                              "the students' flights. Keller ISD announced the agreement on Facebook Thursday."),
+                     url="https://www.nbcdfw.com/news/local/american-airlines-waive-fees-timber-creek-band-rose-parade/4123575/",
+                     published=now - timedelta(hours=1), extra={"scope": "local"}),
+               Story(id="fox", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=fox_title,
+                     summary=("Heavy rain and lightning forced the first-ever weather postponement of the Rose Parade to "
+                              "Saturday, leaving Keller ISD's Timber Creek Falcon Band scrambling for extra lodging and flight "
+                              "costs."),
+                     url="https://www.fox4news.com/news/north-texas-high-school-band-scrambling-stay-california-after-storm",
+                     published=now - timedelta(hours=13), extra={"scope": "local"})]
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"] = {"band": {"at": (now - timedelta(hours=18)).isoformat(), "category": "events", "scope": "dfw",
+                                     "title": posted}}
+    state.save()
+    settings.max_posts = 3
+    report = run(settings, now=now, stories=stories, publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+    assert why.get("fox", "").startswith(("same story already posted (another outlet or format): North Texas band",
+                                          "same news already posted: North Texas band")), why
+    assert not why.get("aa", "").startswith(("same story already posted", "same news already posted")), why
+    assert not same_band_trip(aa_title, "", posted)
+    assert same_band_trip(fox_title, "", posted)
+    assert same_band_trip("North Texas High School band asks for help after Rose Parade weather delay", "", posted)
+    for t in ("Keller band can stay for Rose Parade after airline waives fees", "Donors cover costs so band gets to stay for Rose Parade",
+              "Airline picks up the tab for Keller band's longer Rose Parade trip"):
+        assert not same_band_trip(t, "", posted), t
+    # another outlet's copy of the waiver, once the waiver is posted, is the waiver again
+    assert same_band_trip("American Airlines waives fees so North Texas band can stay for Rose Parade", "", aa_title)
+
+
 def test_render_1477_a_second_outlets_bb_gun_arrest_is_the_posted_arrest(settings):
     """Dec 31, render 1477: FOX 4's "'I felt a sharp pain': Teen arrested after dozens of drivers hit by BB gun fire in North
     Fort Worth" was scheduled for 8:07 am while WFAA's "Juvenile arrested for firing BB gun at vehicles on Fort Worth roadway,

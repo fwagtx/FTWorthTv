@@ -9000,11 +9000,18 @@ def _band_places(text: str) -> set[str]:
     return places | {n for n in schools if n not in _REGION_NAMES}
 
 
-# what a later headline can add to the trip: the band marched (or played), came home, pulled out, or the parade has a new date
+# what a later headline can add to the trip: the band marched (or played), came home, pulled out, or the parade has a new date.
+# Dec 31, render 1509: NBC 5's "American Airlines to waive flight change fees for Timber Creek band after Rose Parade
+# postponement" (the band can now stay in California for Saturday's parade) was dropped as a repeat of WFAA's 8:32 am video of
+# the band waiting. Someone waiving or covering the trip's costs, or the band now able to stay, is what happened next as well.
+# A band still scrambling to stay, or asking for help, is the same wait.
 _BAND_NEWS = (("performed", r"march(?:es|ed)|perform(?:s|ed)|play(?:s|ed)|shine[sd]|wow(?:s|ed)|dazzle[sd]|steals?\s+the\s+show"),
               ("home", r"return(?:s|ed)?\s+home|back\s+home|wraps?\s+up|wrapped\s+up"),
               ("off", r"cancel(?:s|ed|led)|called\s+off|pull(?:s|ed)?\s+out|withdr(?:aws?|ew|awn)"),
-              ("new date", r"rescheduled|new\s+date|moved\s+to"))
+              ("new date", r"rescheduled|new\s+date|moved\s+to"),
+              ("helped", r"waiv(?:e|es|ed|ing)|(?:cover|foot)(?:s|ed|ing)?\s+(?:the\s+|its\s+|their\s+)?(?:costs?|fees?|expenses?|bills?|tab)|"
+                         r"pa(?:ys|id|ying)\s+for|picks?\s+up\s+the\s+(?:tab|bill|costs?)|"
+                         r"(?:can|will|gets?\s+to|got\s+to|able\s+to)\s+(?:now\s+)?stay"))
 
 
 def _band_news(text: str) -> set[str]:
@@ -9015,7 +9022,7 @@ def same_band_trip(title: str, summary: str, posted_title: str) -> bool:
     """'North Texas high school marching band in limbo as extreme weather postpones Rose Parade' after 'North Texas band
     scheduled to perform in Rose Parade waits after event's first-ever postponement': a band in both headlines, the same named
     parade or bowl, no two different schools or towns named, and nothing the posted headline did not have (the band marched,
-    came home, pulled out, or the parade has a new date) (render 1477)."""
+    came home, pulled out, the parade has a new date (render 1477), or someone covered the costs so it can stay (render 1509))."""
     a, b = title or "", posted_title or ""
     if not (_PERFORMERS_RE.search(a) and _PERFORMERS_RE.search(b)):
         return False
