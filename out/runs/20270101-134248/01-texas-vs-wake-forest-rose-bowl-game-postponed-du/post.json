@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-134248/01-texas-vs-wake-forest-rose-bowl-game-postponed-du/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-134248/01-texas-vs-wake-forest-rose-bowl-game-postponed-du/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Texas vs. Wake Forest Rose Bowl game postponed due to New Year's Day storm",
+    "caption": "The Rose Bowl game between Texas and Wake Forest has been postponed due to a damaging storm that delivered hours of steady rain and powerful winds to Southern California. The game, originally scheduled for 5 p.m. PT Friday, would have kicked off just hours after a morning of severe weather warnings in Southern California.\n\nTexas and Wake Forest will meet Saturday in the College Football Playoff quarterfinal in Pasadena.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/ncaaf/texas-wake-forest-rose-bowl-game-pasadena-storm/4123710/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "39038006ea0839ed",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Texas vs. Wake Forest Rose Bowl game postponed due to New Year's Day storm",
+    "summary": "Texas and Wake Forest will meet Saturday in the College Football Playoff quarterfinal in Pasadena. The Rose Bowl game between Texas and Wake Forest has been postponed due to a damaging storm that delivered hours of steady rain and powerful winds to Southern California. The game, part of the College Football Playoff quarterfinals , was rescheduled for 1 p.m. PT Saturday at the historic stadium in Pasadena. The game, originally scheduled for 5 p.m. PT Friday, would have kicked off just hours after a morning of severe weather warnings in Southern California. Parts of the San Gabriel Valley, including Pasadena, were under a tornado warning early Friday. Flash flood and thunderstorm warnings also were issued for the area. In a statement, Rose Bowl organizers said the decision was made because another storm band was expected to move through the San Gabriel Valley between 2 p.m. and 3 p.m.…",
+    "url": "https://www.nbcdfw.com/news/sports/ncaaf/texas-wake-forest-rose-bowl-game-pasadena-storm/4123710/",
+    "published": "2027-01-01T15:58:56+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2027/01/GettyImages-2311800746.jpg?quality=85&strip=all&fit=5766,3844",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.72,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "texas",
+      "page_published": "2027-01-01T09:58:56-06:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.7983
+  }
+}
