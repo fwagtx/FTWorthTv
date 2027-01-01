@@ -2498,3 +2498,56 @@ def test_render_1514_one_years_heat_record_told_by_a_second_outlet_is_that_story
               "2026 was the driest year on record for Dallas-Fort Worth", "Hottest day of the year: 2026 ends warm in DFW",
               "US had its hottest year on record in 2026"):
         assert not same_record_year(t, "", posted), t
+
+
+def test_render_1516_a_games_result_after_a_post_that_gave_its_score_is_that_game(settings):
+    """Jan 1, render 1516: WFAA's "Missouri-Baylor brawl in Texas Bowl leads to 8 players ejected and apologies from both
+    programs" went out at 8:16 am with the caption "The final minute of Missouri's 31-28 win over Baylor in the Texas Bowl was
+    marred by a bench-clearing brawl that ended with eight players ejected.", and another outlet's "Baylor falls to Missouri
+    31-28 in Texas Bowl" read as a game not yet posted: the game check compared the result with the posted headline, which gave
+    no score, and the caption's 25-word first sentence was too long for the record to keep as its lead. A sports post's record
+    keeps its caption's score sentence, and a later result of that game is the game already posted. Another game between the
+    two teams (another score), another bowl, and news of its own (a suspension) are not."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import same_game_told
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.state import State, posted_result
+    now = datetime(2027, 1, 1, 15, 42, tzinfo=timezone.utc)                  # 9:42 am Central
+    posted = "Missouri-Baylor brawl in Texas Bowl leads to 8 players ejected and apologies from both programs"
+    caption = ("The final minute of Missouri's 31-28 win over Baylor in the Texas Bowl was marred by a bench-clearing brawl "
+               "that ended with eight players ejected.")
+    brawl = Story(id="brawl", source="WFAA Sports", source_kind="rss", title=posted, summary=caption,
+                  url="https://www.wfaa.com/article/sports/ncaa/ncaaf/missouri-baylor-brawl-in-texas-bowl/616-1",
+                  category_hint="sports", published=now - timedelta(hours=3, minutes=30), extra={"scope": "texas"})
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.record(PostDraft(story=brawl, copy=PostCopy(category="sports", headline="h", caption=caption, first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="1"), datetime(2027, 1, 1, 8, 16, tzinfo=settings.tz),
+                 "2027-01-01")
+    state.save()
+    rec = State(settings.state_path).data["posted"]["brawl"]
+    assert "lead" not in rec and rec["result"] == caption            # too long for a lead; the score sentence is kept
+
+    result = Story(id="cbs", source="CBS News Texas", source_kind="rss", title="Baylor falls to Missouri 31-28 in Texas Bowl",
+                   summary=("Missouri beat Baylor 31-28 in a fight-filled Texas Bowl that included a late benches-clearing brawl "
+                            "Thursday night."),
+                   url="https://www.cbsnews.com/texas/news/baylor-falls-to-missouri-texas-bowl/", category_hint="sports",
+                   published=now - timedelta(hours=1), extra={"scope": "texas"})
+    settings.max_posts = 3
+    report = run(settings, now=now, stories=[result], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+    assert not report.drafts, ([d.story.title for d in report.drafts], why)
+    assert why.get("cbs", "").startswith("same news already posted: Missouri-Baylor brawl in Texas Bowl"), why
+
+    told = f"{posted} {rec['result']}"
+    assert not same_game_told(result.title, result.summary, posted)          # the headline alone gives no score
+    assert same_game_told(result.title, result.summary, told)
+    assert same_game_told("Missouri holds off Baylor 31-28 in Texas Bowl marred by late brawl",
+                          "Missouri beat Baylor 31-28 on Thursday night in Houston.", told)
+    assert not same_game_told("Baylor beats Missouri 70-65 in men's basketball", "Baylor beat Missouri 70-65 on Saturday.", told)
+    assert not same_game_told("Texas beats Wake Forest 35-21 in Rose Bowl", "Texas beat Wake Forest 35-21 Thursday.", told)
+    assert not same_game_told("Big 12 suspends four Baylor players after Texas Bowl brawl",
+                              "Baylor lost 31-28 to Missouri in the Texas Bowl.", told)
+    assert posted_result(caption, "crime") == ""                              # only a sports post keeps a score sentence
+    assert posted_result("TCU named its new defensive coordinator on Thursday.", "sports") == ""

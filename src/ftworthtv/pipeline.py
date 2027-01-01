@@ -678,11 +678,18 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                         continue
                     if game_day and at.astimezone(settings.tz).date() < game_day:
                         continue
-                    if same_game_told(story.title, story.summary or "", info.get("title", "")):
+                    # Jan 1, render 1516: or with the score sentence its caption gave ("The final minute of Missouri's 31-28 win
+                    # over Baylor in the Texas Bowl was marred by a bench-clearing brawl ..."), when the headline was the brawl
+                    if same_game_told(story.title, story.summary or "", info.get("title", "")) or (info.get("result") and
+                            same_game_told(story.title, story.summary or "", f"{info.get('title', '')} {info['result']}")):
                         twin = info.get("title", "")
                         break
+                from .state import posted_result
                 twin = twin or next((d.story.title for d in drafts if (d.copy.category or d.story.category) == "sports"
-                                     and same_game_told(story.title, story.summary or "", d.story.title)), None)
+                                     and (same_game_told(story.title, story.summary or "", d.story.title)
+                                          or (posted_result(d.copy.caption, "sports") and same_game_told(
+                                              story.title, story.summary or "",
+                                              f"{d.story.title} {posted_result(d.copy.caption, 'sports')}")))), None)
             if twin:                  # the lead the article gave names the departure already posted ("Change in Leadership");
                 report.skipped.append((story, f"same news already posted: {twin[:60]}"))   # Nov 24: a 160-character teaser
                 continue               # skipped the check, so WFAA's copy of a story NBC 5's was skipped for went through

@@ -15,6 +15,12 @@ from .models import PostDraft, PublishResult
 # is the same story. A long lede shares too many stock words to say so, and a link post's "WATCH: <headline>" is the headline
 POSTED_LEAD_MAX_WORDS = 20
 POSTED_SUMMARY_MAX_CHARS = 300   # a link post's summary line, as its record keeps it (render 1211)
+# Jan 1, render 1516: WFAA's "Missouri-Baylor brawl in Texas Bowl leads to 8 players ejected and apologies from both programs"
+# went out at 8:16 am with the caption "The final minute of Missouri's 31-28 win over Baylor in the Texas Bowl was marred by a
+# bench-clearing brawl ...", a 25-word sentence the record could not keep as its lead, and another outlet's "Baylor falls to
+# Missouri 31-28 in Texas Bowl" read as a game not yet posted: the game check compares a result with the posted headline, and
+# that headline gave no score. A sports post keeps the sentence of its caption that gives a game's final score
+POSTED_RESULT_MAX_CHARS = 300
 
 
 def posted_lead(caption: str, title: str) -> str:
@@ -47,6 +53,15 @@ def posted_summary(caption: str, title: str) -> str:
     if norm(first) != norm(title) or re.match(r"(?:https?://|(?:video|photo|source|credit|read more|more)\b)", paras[1], re.I):
         return ""
     return paras[1][:POSTED_SUMMARY_MAX_CHARS]
+
+
+def posted_result(caption: str, category: str) -> str:
+    """A sports post's score sentence: the first sentence of its caption that gives a game's final score (render 1516), else
+    "". Other categories keep none: a crash or a fire has no final score."""
+    if (category or "") != "sports":
+        return ""
+    from .filters import result_sentence
+    return result_sentence(caption or "")[:POSTED_RESULT_MAX_CHARS]
 
 
 PRUNE_DAYS = 45
@@ -303,6 +318,7 @@ class State:
         story = draft.story
         lead = posted_lead(draft.copy.caption, story.title)        # the caption's own first line (render 1056)
         summary = "" if lead else posted_summary(draft.copy.caption, story.title)   # a link post's summary line (render 1211)
+        score = posted_result(draft.copy.caption, draft.copy.category)    # a sports post's score sentence (render 1516)
         self.data["posted"][story.id] = {
             "at": when.isoformat(),
             "title": story.title[:140],
@@ -319,6 +335,7 @@ class State:
             **({"fill": "pace" if story.extra.get("cap_fill") == "pace" else "cap"} if story.extra.get("cap_fill") else {}),
             **({"lead": lead} if lead else {}),
             **({"summary": summary} if summary else {}),
+            **({"result": score} if score else {}),
         }
         prev = self.last_post_at
         if prev is None or when > prev:               # a session records several posts in any order: keep the latest time
