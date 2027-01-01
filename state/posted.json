@@ -44,7 +44,7 @@
     "2026-12-29": 20,
     "2026-12-30": 19,
     "2026-12-31": 20,
-    "2027-01-01": 1
+    "2027-01-01": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -471,7 +471,8 @@
       "weather": 2
     },
     "2027-01-01": {
-      "crime": 1
+      "crime": 1,
+      "sports": 1
     }
   },
   "daily_by_kind": {
@@ -689,6 +690,7 @@
       "wanted": 2
     },
     "2027-01-01": {
+      "rss": 1,
       "wanted": 1
     }
   },
@@ -913,6 +915,7 @@
       "texas": 2
     },
     "2027-01-01": {
+      "dfw": 1,
       "local": 1
     }
   },
@@ -994,7 +997,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2027-01-01T06:27:00-06:00",
+  "last_post_at": "2027-01-01T06:57:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3886,6 +3889,19 @@
       "source": "WFAA Sports",
       "title": "Arch Manning steps up as Longhorns blow out Arkansas",
       "url": "https://www.wfaa.com/article/sports/football/arch-manning-steps-up-as-longhorns-blow-out-arkansas/287-19be6b38-aab2-4370-8fe1-54b94142b9b7"
+    },
+    "544b42c8f0cbef90": {
+      "at": "2027-01-01T06:57:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "497664986",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8008724602421005268",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "No. 15 UCLA rolls to 30-0 Sun Bowl victory over SMU to set school record with 11 wins",
+      "url": "https://www.wfaa.com/article/sports/ncaa/smu/no-15-ucla-rolls-to-30-0-sun-bowl-victory-over-smu-to-set-school-record-with-11-wins/616-13b32a0d-890f-4818-8f8f-00e747c31ea3"
     },
     "5515d2bc929ca25a": {
       "at": "2026-12-03T17:18:33-06:00",
@@ -11695,6 +11711,11 @@
       "reason": "an episode of the Dallas Cowboys channel's Media Mash talk show (its crew breaking down the week's notes), not news; rule b57c55f6",
       "title": "As the Season Hits the Final Stretch... | Media Mash"
     },
+    "3c7bf58a8b329fa6": {
+      "at": "2027-01-01T12:49:42.166267+00:00",
+      "reason": "a New Year's Eve 'where to celebrate' video guide (WFAA on YouTube, 8:43 pm Dec 31) after the night has passed, and a repeat of the 6:51 pm ",
+      "title": "Need a place to celebrate the New Year in DFW?"
+    },
     "3cda4d850bbaabab": {
       "at": "2026-12-03T15:45:13.480174+00:00",
       "reason": "Fort Worth Business Press's own awards feature with a Wikimania meetup in the Philippines as its photo (the search took 'Advocates' as a nam",
@@ -14011,7 +14032,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 760,
+  "total_posts": 761,
   "tried": {
     "0e11ced2e1d8b8a7": {
       "at": "2026-12-31T13:42:51.598127+00:00",
@@ -14037,11 +14058,6 @@
       "at": "2026-12-31T13:13:04.046117+00:00",
       "reason": "retry: the feed's only sentence puts the game in the CFP semifinal; the headline, NBC 5 and ESPN say quarterfinal (writer rule: a sentence t",
       "title": "On this Iowa off day, Hawkeyes arrive for CFP quarterfinal at Cotton Bowl against Notre Dame"
-    },
-    "2f45cc443ef03310": {
-      "at": "2026-12-31T12:30:31.806877+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "First Command Named a Military Times Best for Vets: Employer for 10th Consecutive Year"
     },
     "374349519ccc5c74": {
       "at": "2026-12-31T19:12:38.852174+00:00",
@@ -14077,6 +14093,11 @@
       "at": "2026-12-31T14:42:31.820197+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Amber Crum disappeared from Dallas the day after Christmas in 1983. Forty-three years later, she's still missing"
+    },
+    "9607ac368a2f55ef": {
+      "at": "2027-01-01T12:42:50.681391+00:00",
+      "reason": "retry: photo shows a fireworks display, not the bill (a Texas bill with no named person takes the Capitol); the caption is only an Austin re",
+      "title": "Texas bill could allow year-round fireworks sales"
     },
     "99e0b24172c1acd8": {
       "at": "2027-01-01T12:13:09.852787+00:00",
