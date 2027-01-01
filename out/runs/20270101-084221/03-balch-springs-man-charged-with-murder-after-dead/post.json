@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2027-01-01T15:32:21.842927+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-084221/03-balch-springs-man-charged-with-murder-after-dead/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-084221/03-balch-springs-man-charged-with-murder-after-dead/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Balch Springs man charged with murder after deadly crash, police say",
+    "caption": "A 29-year-old Balch Springs man faces a murder charge after a police chase ended in a deadly crash in Garland, killing an 88-year-old Mesquite woman.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/local/balch-springs-man-charged-with-murder-after-deadly-crash-polic/287-2a557ff4-1d59-4fb2-ac8b-501a830e195b\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "68e5357da2959879",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "Balch Springs man charged with murder after deadly crash, police say",
+    "summary": "A 29-year-old Balch Springs man faces a murder charge after a police chase ended in a deadly crash in Garland, killing an 88-year-old Mesquite woman.",
+    "url": "https://www.wfaa.com/article/news/local/balch-springs-man-charged-with-murder-after-deadly-crash-polic/287-2a557ff4-1d59-4fb2-ac8b-501a830e195b",
+    "published": "2026-12-31T22:00:41+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/e832994d-dfb8-409f-8633-f300b4788398/e832994d-dfb8-409f-8633-f300b4788398_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "local",
+        "news",
+        "crime"
+      ],
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.1235
+  }
+}
