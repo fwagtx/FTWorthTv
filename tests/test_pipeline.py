@@ -625,6 +625,52 @@ def test_a_players_portal_entry_told_again_is_held_as_the_same_news(settings, no
                                      for _, why in report.skipped)
 
 
+def test_one_officials_swearing_in_is_one_story():
+    """Jan 1, render 1520: WFAA's "Tarrant County judges sworn in overnight" was drafted 70 minutes after CBS Texas's "Alisa
+    Simmons sworn in as Tarrant County's first female and Black county judge" went out: its headline names no one, its lead
+    names the judge. A preview is not the ceremony, on either side, and a headline with news of its own is not a repeat."""
+    from ftworthtv.filters import same_swearing_in
+    posted = "Alisa Simmons sworn in as Tarrant County’s first female and Black county judge"
+    lead = "Tarrant County Judge Alisa Simmons was among those sworn into office at midnight on New Year's Day."
+    assert same_swearing_in("Tarrant County judges sworn in overnight", lead, posted)
+    assert same_swearing_in("Tarrant County judges sworn in overnight", "", posted)           # the same county and office
+    assert same_swearing_in("Alisa Simmons takes oath as Tarrant County judge", "", posted)
+    assert same_swearing_in("Simmons takes office as Tarrant County judge", "", posted)
+    assert same_swearing_in("New county judge sworn in at midnight", lead, posted)            # the lead names her
+    assert same_swearing_in(posted, "", "Tarrant County judges sworn in overnight")           # the other way round
+    # a preview is not the ceremony, on either side
+    assert not same_swearing_in(posted, "", "Newly elected North Texas officials to be sworn in to kick off 2027")
+    assert not same_swearing_in("Tarrant County judge-elect Alisa Simmons to be sworn in at midnight", "", posted)
+    assert not same_swearing_in("What to know about Tarrant County's swearing-in ceremony", "", posted)
+    # another office, another county, no swearing-in, news of its own
+    assert not same_swearing_in("Tarrant County sheriff sworn in for a third term", "", posted)
+    assert not same_swearing_in("Dallas County judges sworn in overnight", "", posted)
+    assert not same_swearing_in("Tarrant County sheriff signals fresh start with judge-elect Alisa Simmons", "", posted)
+    assert not same_swearing_in("Alisa Simmons sworn in, names chief of staff on first day", "", posted)
+    assert not same_swearing_in("Protesters interrupt Tarrant County judge's swearing-in", "", posted)
+
+
+def test_a_second_stations_swearing_in_video_is_held_as_the_same_news(settings, now):
+    """Render 1520 end to end: WFAA's video of the midnight swearing-in, drafted after CBS Texas's video of it went out, is
+    held as news already posted."""
+    from datetime import timedelta
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["cbs"] = {"at": (now - timedelta(minutes=70)).isoformat(), "category": "politics", "scope": "local",
+                                   "title": "Alisa Simmons sworn in as Tarrant County’s first female and Black county judge"}
+    state.save()
+    settings.max_posts = 1
+    video = Story(id="wfaa", source="WFAA", source_kind="video", title="Tarrant County judges sworn in overnight",
+                  summary="Tarrant County Judge Alisa Simmons was among those sworn into office at midnight on New Year's Day.",
+                  url="https://www.youtube.com/watch?v=vc1dXbcYdNw", published=now - timedelta(minutes=30),
+                  extra={"video_id": "vc1dXbcYdNw", "channel": "WFAA", "scope": "local"}, always_relevant=True)
+    report = run(settings, now=now, stories=[video], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(why.startswith("same news already posted: Alisa Simmons sworn in") for _, why in report.skipped), report.skipped
+
+
 def test_one_teams_pro_bowl_selections_are_one_story():
     """Dec 31, render 1493: after WFAA's account of the Cowboys' Pro Bowl selections went out, a station telling the same
     announcement by one player's selection is the same news; a change to the roster, the game, another team's selections and

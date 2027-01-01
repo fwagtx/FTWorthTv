@@ -9111,6 +9111,65 @@ def same_record_year(title: str, summary: str, posted_title: str) -> bool:
     return bool(pa) and pa == _year_record_place(posted_title)
 
 
+# Jan 1, render 1520: WFAA's YouTube "Tarrant County judges sworn in overnight" ("Tarrant County Judge Alisa Simmons was among
+# those sworn into office at midnight on New Year's Day") was drafted 70 minutes after CBS Texas's "Alisa Simmons sworn in as
+# Tarrant County's first female and Black county judge" went out: one midnight swearing-in, two stations, and no match joined
+# them (the new headline names no one, and the two share too few words for a twin). A swearing-in reported as done is one piece
+# of news: a headline that reports one (sworn in, takes the oath, takes office) is the same news as a posted one when its
+# headline or lead names the person the posted headline named, or both headlines name the same county and the same office.
+# A preview ("to be sworn in", "will take the oath", "what to know") is not the ceremony, on either side: the Dec 30 CBS
+# preview "Newly elected North Texas officials to be sworn in to kick off 2027" did not hold the 9:31 video. A headline with
+# news the posted one did not have (an appointment, a first order, a lawsuit, a protest) is not a repeat
+_SWORN_RE = re.compile(r"\b(?:sworn|swears?|swearing)[- ]in(?:to)?\b|"
+                       r"\b(?:takes?|took|taking) (?:the |(?:his|her|their) )?oaths?\b|"
+                       r"\b(?:takes?|took|taking|assumes?|assumed) office\b", re.I)
+_SWORN_PREVIEW_RE = re.compile(
+    r"\b(?:to|will|shall|set to|(?:is|are) to|prepar\w* to|ready to|before|ahead of|awaits?|awaiting)\s+(?:be\s+|being\s+)?"
+    r"(?:sworn|swear|swearing|take (?:the |(?:his|her|their) )?oaths?|take office|taking office)\b"
+    r"|\bswearing[- ]in (?:ceremon(?:y|ies) )?(?:set|planned|scheduled)\b|\b(?:what to know|how to watch|where to watch)\b", re.I)
+_SWORN_NEWS_RE = re.compile(r"\b(?:first (?:acts?|orders?|votes?|meetings?|decisions?)|appoint\w*|names?|named|hires?|hired|"
+                            r"fires?|fired|resign\w*|sues?|sued|lawsuit|arrest\w*|indict\w*|protest\w*|boycott\w*|"
+                            r"walk(?:s|ed)? out|walkout|recount|contest\w*|impeach\w*|orders?|ordered|vetoe?s?|vetoed)\b", re.I)
+_SWORN_OFFICES = (("judge", r"judges?"), ("sheriff", r"sheriffs?"), ("commissioner", r"commissioners?"),
+                  ("district attorney", r"district attorneys?|(?-i:DA)"), ("constable", r"constables?"), ("clerk", r"clerks?"),
+                  ("tax assessor", r"tax assessor(?:-collector)?s?"), ("justice of the peace", r"justices? of the peace"),
+                  ("mayor", r"mayors?"), ("council", r"(?:city )?council ?(?:members?|m[ae]n|wom[ae]n)|councilm[ae]n|councilwom[ae]n"),
+                  ("trustee", r"trustees?|school board"), ("police chief", r"police chiefs?"), ("fire chief", r"fire chiefs?"))
+
+
+def _sworn(title: str) -> bool:
+    """A headline that reports a swearing-in as done, not one to come."""
+    t = (title or "").replace("’", "'")
+    return bool(_SWORN_RE.search(t)) and not _SWORN_PREVIEW_RE.search(t)
+
+
+def _sworn_offices(text: str) -> set[str]:
+    return {k for k, rx in _SWORN_OFFICES if re.search(r"\b(?:" + rx + r")\b", text or "", re.I)}
+
+
+def _sworn_counties(text: str) -> set[str]:
+    return {m.lower() for m in re.findall(r"\b([A-Z][a-z]+)\s+County\b", (text or "").replace("’", "'"))}
+
+
+def same_swearing_in(title: str, summary: str, posted_title: str) -> bool:
+    """'Tarrant County judges sworn in overnight' (its lead naming Judge Alisa Simmons) after 'Alisa Simmons sworn in as
+    Tarrant County's first female and Black county judge': one swearing-in, two stations (render 1520). Both headlines report
+    the swearing-in as done; the new one's headline or lead names the person the posted headline named, or both headlines name
+    the same county and office; the new headline has no news the posted one did not."""
+    if not (_sworn(title) and _sworn(posted_title)):
+        return False
+    news = {w.lower() for w in _SWORN_NEWS_RE.findall(title or "")} - {w.lower() for w in _SWORN_NEWS_RE.findall(posted_title or "")}
+    if news:
+        return False
+    from .images.subject import _is_place, looks_like_person
+    posted = (posted_title or "").replace("’", "'")
+    text = f"{title or ''} {(summary or '')[:500]}".replace("’", "'")
+    names = [n for n in _FULL_NAME_RE.findall(posted) if looks_like_person(n) and not _is_place(n)]
+    if any(n in text for n in names):
+        return True
+    return bool(_sworn_counties(title) & _sworn_counties(posted) and _sworn_offices(title) & _sworn_offices(posted))
+
+
 # Dec 12, render 793: WFAA's "Two people shot Friday in White Settlement, officials say" waited behind the crime cap, the
 # repeat check never looking at it, after CBS's "Adult, teen hospitalized after White Settlement shooting, authorities say" went
 # out at 10:26 pm Friday: one Joy Drive shooting, two outlets, and no match joined them (nobody died, "Adult, teen" is no count,
