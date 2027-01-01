@@ -44,7 +44,7 @@
     "2026-12-29": 20,
     "2026-12-30": 19,
     "2026-12-31": 20,
-    "2027-01-01": 10
+    "2027-01-01": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -471,7 +471,7 @@
       "weather": 2
     },
     "2027-01-01": {
-      "crime": 3,
+      "crime": 5,
       "culture": 1,
       "politics": 2,
       "sports": 3,
@@ -694,9 +694,9 @@
     },
     "2027-01-01": {
       "nws_forecast": 1,
-      "rss": 7,
+      "rss": 8,
       "video": 1,
-      "wanted": 1
+      "wanted": 2
     }
   },
   "daily_by_scope": {
@@ -921,7 +921,7 @@
     },
     "2027-01-01": {
       "dfw": 4,
-      "local": 3,
+      "local": 5,
       "national": 1,
       "texas": 2
     }
@@ -936,6 +936,11 @@
       "at": "2027-01-01T00:20:42.270669+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas Police release body camera footage, identify officer ambushed by teenage brothers"
+    },
+    "1c2d70736a859788": {
+      "at": "2027-01-01T15:58:44.580140+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Car crashes through emergency room entrance at Methodist Dallas Medical Center"
     },
     "2b1dabc17707afeb": {
       "at": "2026-12-31T14:17:37.138908+00:00",
@@ -994,7 +999,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2027-01-01T10:46:00-06:00",
+  "last_post_at": "2027-01-01T11:36:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3783,6 +3788,20 @@
       "title": "WANTED: Mattea Ayuk",
       "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
     },
+    "511f4d24da4a8853": {
+      "at": "2027-01-01T11:36:00-06:00",
+      "category": "crime",
+      "kind": "wanted",
+      "lead": "Arlington police are looking for Donald Phillips, wanted for theft.",
+      "mode": "photo",
+      "post_id": "497911554",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-719673410380607888",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Arlington Police Department",
+      "title": "WANTED: Donald Phillips",
+      "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
+    },
     "51dcf5731b66fac5": {
       "at": "2026-12-27T12:26:00-06:00",
       "category": "politics",
@@ -4144,6 +4163,20 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Fort Worth country club expels Bo French after social media controversies",
       "url": "https://www.fox4news.com/news/fort-worth-country-club-expels-bo-french-after-social-media-controversies"
+    },
+    "5a16a354707cd051": {
+      "at": "2027-01-01T11:11:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "lead": "The Arlington Police Department believes a 9-year-old was injured by celebratory gunfire shortly after midnight on New Year's Day.",
+      "mode": "photo",
+      "post_id": "497911249",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=655551645222585516",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Arlington boy injured by possible celebratory gunfire on New Year's Day",
+      "url": "https://www.fox4news.com/news/arlington-celebratory-gunfire-new-years-day"
     },
     "5a1cacf59cc25729": {
       "at": "2026-12-08T07:17:00-06:00",
@@ -14154,7 +14187,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 769,
+  "total_posts": 771,
   "tried": {
     "144ed74dcb5f548b": {
       "at": "2027-01-01T00:42:33.529833+00:00",
