@@ -268,6 +268,24 @@ def without_texas_state_university(text: str, context: str = "") -> str:
     return _TEXAS_STATE_NAME_RE.sub(" ", text or "")
 
 
+# Jan 1, render 1535: KHOU's "Texas EquuSearch asks Spring residents to check cameras for missing 43-year-old man" (a man missing
+# in Spring, north of Houston, filed under the station's "texas-missing" series; "Searchers are asking anyone with surveillance
+# cameras in the area to review footage") waited as Texas news on the "Texas" of the search group's name, where a gap fill could
+# have taken it; the station's other Spring stories that day scored as the Houston news they are. A group's or a company's name
+# that starts with "Texas" places nothing: Texas EquuSearch (the League City search team), Texas Children's and the Texas
+# Medical Center (Houston's), the Texas Roadhouse and Texas de Brazil chains. The word is taken out of those names for the
+# Texas check, so the story stands on its other words. The state's own offices and our own names (Texas Health, Texas
+# Wesleyan, Texas Motor Speedway, the Texas Rangers) keep theirs
+_PLACELESS_TEXAS_NAME_RE = re.compile(r"\b(?:Texas|TEXAS)(?=\s+(?:Equu[Ss]earch|EQUUSEARCH|Children['’]s|Medical Center|Roadhouse|"
+                                      r"de Brazil)\b)")
+
+
+def without_placeless_texas_names(text: str) -> str:
+    """The text with "Texas" taken out of names that place nothing ("Texas EquuSearch", "Texas Children's", "Texas
+    Roadhouse"), for the Texas check (render 1535)."""
+    return _PLACELESS_TEXAS_NAME_RE.sub(" ", text or "")
+
+
 # Dec 9, render 687: NBC 5's "Jalen Brunson named TIME's 2026 Athlete of the Year" (a New York Knicks story, an NBC network
 # exclusive) passed as Texas sports news on its summary's "The Knicks beat the San Antonio Spurs to win their first title":
 # "san antonio" and "spurs" were the two Texas hits, and both were the other team. A Texas team the summary names only as
@@ -1006,6 +1024,27 @@ _PRESS_REACTION_RE = re.compile(r"\breact(?:s|ed|ing)?\s+to\b|\bweigh(?:s|ed|ing
 def reaction_talk(title: str) -> bool:
     """'Avengers: Doomsday Cast React to Kai Cenat's Livestream', 'Dune Stars Weigh in on ...': a reaction, not the moment."""
     return bool(_PRESS_REACTION_RE.search(title or ""))
+
+
+# Jan 1, render 1535: Billboard's "Here's What Anne Hathaway Said About a Potential Taylor Swift Collaboration" ("The Odyssey
+# star has previously cited Swift as an inspiration") waited as a Taylor Swift national moment under the day's non-local share,
+# where a gap fill could have taken it. Someone's word on a collaboration that may never happen (a possible duet, a dream
+# team-up, one they would love to make, the rumors of one) is the press tour's chatter, like a reaction or casting talk, never
+# a moment of the star's. A collaboration announced, released or performed stays news
+_COLLAB_NOUN = r"(?:collab(?:oration)?s?|duets?|team[- ]?ups?|joint (?:albums?|singles?|songs?|tracks?))"
+_COLLAB_TALK_RE = re.compile(
+    r"\b(?:potential|possible|rumou?red|dream|hypothetical|future|would-be|prospective)\s+(?:[\w'’&.-]+\s+){0,3}?"
+    + _COLLAB_NOUN + r"\b|"
+    r"\b(?:would|'d|’d)\s+love\s+to\s+(?:work|collaborate|collab|sing|perform|record|team up)\s+with\b|"
+    r"\b(?:wants?|hopes?|hoping|wish(?:es)?|dreams? of|open to)\s+(?:to\s+)?(?:working|work|collaborating|collaborate|collab|"
+    r"recording|record|teaming up|team up)\s+with\b|"
+    r"\b" + _COLLAB_NOUN + r"\s+(?:rumou?rs?|talk|speculation)\b", re.I)
+
+
+def collaboration_talk(title: str) -> bool:
+    """'Here's What Anne Hathaway Said About a Potential Taylor Swift Collaboration': talk of a collaboration that may never
+    happen, not a moment of the star's (render 1535)."""
+    return bool(_COLLAB_TALK_RE.search(title or ""))
 
 
 # teams that share our teams' nicknames: Nov 25, CBS Sports' "Oklahoma State rewards Eric Morris with contract extension after
@@ -13046,10 +13085,14 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             # like "lawmakers" or "governor" that any state's story carries
             both = f"{story.title} {story.summary or ''}"              # Texas State, the San Marcos university, is not Texas
             linked = f"{both} {story.url or ''}"                        # a high school's Rangers are not the ballclub (render 995)
-            place_in_title = any(w in _plain(without_other_rangers(unquote_titles(story.title), linked)) for w in PLACE_WORDS)
+            place_in_title = any(w in _plain(without_placeless_texas_names(without_other_rangers(unquote_titles(story.title), linked)))
+                                 for w in PLACE_WORDS)
             import dataclasses as _dc
-            scored = _dc.replace(story, title=without_texas_state_university(without_other_rangers(unquote_titles(story.title), linked), both),
-                                 summary=without_texas_state_university(without_other_rangers(story.summary or "", linked), both))
+            # (nor is a search team called Texas EquuSearch, render 1535)
+            scored = _dc.replace(story, title=without_placeless_texas_names(without_texas_state_university(
+                                     without_other_rangers(unquote_titles(story.title), linked), both)),
+                                 summary=without_placeless_texas_names(without_texas_state_university(
+                                     without_other_rangers(story.summary or "", linked), both)))
             # (a song called "Choosin' Texas" is not Texas, nor Power Rangers)
             wire_national = not story.extra.get("national") and national_section_url(story.url)
             for name, mult in (("dfw", 0.85), ("texas", 0.7)):
@@ -13101,6 +13144,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 if seen and reaction_talk(story.title):
                     # Dec 14, render 863: the Avengers: Doomsday cast on Kai Cenat's livestream
                     dropped.append((story, f"a reaction about {seen} (press-tour chatter), not the moment itself"))
+                    continue
+                if seen and collaboration_talk(story.title):
+                    # Jan 1, render 1535: Anne Hathaway on a potential Taylor Swift collaboration
+                    dropped.append((story, f"talk of a possible {seen} collaboration (press-tour chatter), not the moment itself"))
                     continue
                 if seen and celebrity_outing(story.title):
                     dropped.append((story, f"{seen} in the stands at someone else's game, not a moment of theirs"))

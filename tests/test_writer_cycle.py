@@ -21742,3 +21742,67 @@ def test_render_1534_an_outlets_own_book_club_pick_is_a_feature_not_news(setting
                   published=datetime(2027, 1, 1, 17, 0, tzinfo=timezone.utc))
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1] == "the outlet's own book club pick: a feature, not news", (kept, dropped)
+
+
+def test_render_1535_a_texas_name_that_places_nothing_and_talk_of_a_possible_collaboration(settings):
+    """Jan 1, render 1535: KHOU's "Texas EquuSearch asks Spring residents to check cameras for missing 43-year-old man" (a man
+    missing north of Houston) waited as Texas news on the "Texas" of the search team's name, and Billboard's "Here's What Anne
+    Hathaway Said About a Potential Taylor Swift Collaboration" waited as a Taylor Swift national moment: both under the day's
+    non-local share, where a gap fill could have taken them. A group's or a chain's name that starts with "Texas" places
+    nothing, and someone's word on a collaboration that may never happen is the press tour's chatter."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import collaboration_talk, filter_stories, without_placeless_texas_names
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    now = datetime(2027, 1, 1, 21, 13, tzinfo=timezone.utc)
+    for text in ("Texas EquuSearch asks Spring residents to check cameras for missing 43-year-old man",
+                 "Texas Equusearch volunteers comb Galveston Bay shoreline",
+                 "Texas Children's Hospital opens new tower", "Texas Medical Center adds biotech campus",
+                 "Texas Roadhouse opens in Burleson", "Texas de Brazil closes Addison location"):
+        assert "texas" not in without_placeless_texas_names(text).lower(), text
+    # the state's own offices and our own Texas names keep the word
+    for text in ("Texas Medical Board suspends Keller doctor's license", "Texas Health Harris Methodist opens Kennedale clinic",
+                 "Texas Wesleyan names new president", "Texas Rangers sign reliever", "Texas Motor Speedway sets 2027 dates",
+                 "Texas EMS crews head to the coast", "Children's advocates rally at the Texas Capitol"):
+        assert "Texas" in without_placeless_texas_names(text), text
+
+    for title in ("Here’s What Anne Hathaway Said About a Potential Taylor Swift Collaboration",
+                  "Dua Lipa says she'd love to collaborate with Taylor Swift",
+                  "Post Malone Teases Possible Duet With Taylor Swift",
+                  "Taylor Swift and Ed Sheeran collaboration rumors swirl",
+                  "Lady Gaga Hopes to Work With Taylor Swift Someday",
+                  "Taylor Swift Hints at Future Collaborations With Ed Sheeran"):
+        assert collaboration_talk(title), title
+    # a collaboration announced, released or performed is news; so is a team-up that happened
+    for title in ("Taylor Swift and Ed Sheeran release new collaboration 'Run It Back'",
+                  "Taylor Swift announces duet with Post Malone on new album",
+                  "Taylor Swift performs surprise duet with Sabrina Carpenter in London",
+                  "Beyoncé and Jay-Z announce joint tour", "Kelce brothers team up for new podcast deal"):
+        assert not collaboration_talk(title), title
+
+    khou = Story(id="k1535", source="KHOU 11 Houston", source_kind="rss",
+                 title="Texas EquuSearch asks Spring residents to check cameras for missing 43-year-old man",
+                 summary="Searchers are asking anyone with surveillance cameras in the area to review footage dating back to "
+                         "Dec. 30.",
+                 url="https://www.khou.com/article/news/local/texas-missing/missing-man-spring-texas/285-e80959f3",
+                 published=now - timedelta(minutes=11))
+
+    def nat(i, source, title, summary):
+        return Story(id=f"n{i}", source=source, source_kind="rss", title=title, summary=summary,
+                     url=f"https://example.com/n{i}", published=now - timedelta(minutes=20 * i), extra={"national": True})
+    billboard = nat(1, "Billboard", "Here’s What Anne Hathaway Said About a Potential Taylor Swift Collaboration",
+                    "The Odyssey star has previously cited Swift as an inspiration.")
+    # Variety's copy of the same interview made it a story two outlets carry; it went as the magazine feature it is
+    variety = Story(id="n2", source="Variety", source_kind="rss",
+                    title="Anne Hathaway on ‘The Odyssey’ Awards Buzz, What She Knows About ‘Devil Wears Prada 3’ and Adding "
+                          "Taylor Swift to Her Wish List of Directors",
+                    summary="In case you missed it, Anne Hathaway had a massive 2026 at the movies.",
+                    url="https://variety.com/2027/film/features/anne-hathaway-the-odyssey-devil-wears-prada-3-taylor-swift-1236987303/",
+                    published=now - timedelta(minutes=40), extra={"national": True})
+    kept, dropped = filter_stories([khou, billboard, variety], settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    assert not kept, kept
+    assert why.get("k1535") == "not local enough (relevance 0 < 2)", dropped
+    assert why.get("n1") == "talk of a possible taylor swift collaboration (press-tour chatter), not the moment itself", dropped
+    assert why.get("n2") == "a national outlet's magazine feature or explainer, not news", dropped
