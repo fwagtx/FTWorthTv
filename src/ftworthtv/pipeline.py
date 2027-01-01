@@ -1433,12 +1433,24 @@ _RELATIVE_TIME_RE = re.compile(r"\b(?:overnight|last night|this morning|early th
 def _stale_relative_time(state, story, caption: str, now) -> bool:
     """Nov 23: NBC 5's 'Driver arrested after car crashes into Bedford business following pursuit' (published 2 a.m.
     Monday) said 'The crash happened overnight'; FOX 4 had reported the same crash Sunday morning, and a cap held both.
-    A caption that dates the event relative to today cannot run once the event is more than 14 hours old."""
+    A caption that dates the event relative to today cannot run once the event is more than 14 hours old.
+    Jan 1, render 1517: CBS News Texas's "DeSoto firefighter killed in early morning accident on Highway 67 in Dallas, officials
+    say" ("died in an overnight accident", a crash just before 5 a.m. Thursday) was drafted for 9:06 am Friday: the feed dated
+    it by its 5:54 pm update, 13 hours 48 minutes before the render, while the page itself says it was published at 2:39 pm.
+    The event counts from the page's own publishing time when that is earlier than the feed's."""
     if not _RELATIVE_TIME_RE.search(caption or ""):
         return False
     from datetime import datetime as _dt, timezone as _tz
     from .filters import same_story
     first = story.published
+    try:
+        page = _dt.fromisoformat(str((story.extra or {}).get("page_published"))) if (story.extra or {}).get("page_published") else None
+    except ValueError:
+        page = None
+    if page is not None:
+        if page.tzinfo is None:
+            page = page.replace(tzinfo=_tz.utc)
+        first = page if first is None or page < first else first
     for bucket in ("deferred", "posted", "skipped"):
         for info in (state.data.get(bucket, {}) or {}).values():
             if not isinstance(info, dict) or not info.get("title") or not same_story(story.title, info["title"]):

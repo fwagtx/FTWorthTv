@@ -21360,3 +21360,40 @@ def test_render_1515_a_bill_headline_opens_a_reaction_and_another_regions_local_
                   published=datetime(2027, 1, 1, 11, 0, tzinfo=timezone.utc), category_hint="politics", extra={"scope": "texas"})
     copy = template_copy(named, settings, datetime(2027, 1, 1, 12, 42, tzinfo=timezone.utc))
     assert copy.caption.startswith("A bill filed Monday"), copy.caption
+
+
+def test_render_1517_two_teams_and_a_result_word_are_a_game_with_no_score():
+    """Jan 1, render 1517: NBC 5 DFW's "Tye Kartye and Alexis Lafreniere each score twice as Rangers rally past Stars" (the
+    Stars' 5-4 loss to the New York Rangers on Thursday night) was drafted with Commons' Stars warmup at American Airlines
+    Center from another night, as the game: the headline named two teams and a result word but no score, and no player led a
+    team past the other. Two named teams and a result word are a game's result: a picture of it or none."""
+    from ftworthtv.images.subject import happened
+    assert happened("Tye Kartye and Alexis Lafreniere each score twice as Rangers rally past Stars")
+    for game in ("Mavericks top Suns behind Flagg's late 3", "Stars edge Jets in shootout", "Cowboys hold on to beat Eagles",
+                 "Rangers stun Astros with ninth-inning rally"):
+        assert happened(game), game
+    for other in ("Stars sign Johnston to an eight-year extension", "Rangers trade for Stars prospect",
+                  "Mavericks and Suns meet Friday in Dallas", "Stars, Rangers renew rivalry Thursday at American Airlines Center"):
+        assert not happened(other), other
+
+
+def test_render_1517_an_overnight_caption_counts_from_the_articles_own_publishing_time():
+    """Jan 1, render 1517: CBS News Texas's "DeSoto firefighter killed in early morning accident on Highway 67 in Dallas,
+    officials say" ("died in an overnight accident", a crash just before 5 a.m. Thursday) was drafted for 9:06 am Friday: the
+    feed dated the story by its 5:54 pm update, 13 hours 48 minutes before the render, while the page says it was published at
+    2:39 pm. A caption that dates its event relative to today counts from the page's publishing time when that is earlier."""
+    from datetime import datetime, timezone
+    from ftworthtv.models import Story
+    from ftworthtv.pipeline import _stale_relative_time
+    from ftworthtv.state import State
+    state = State.__new__(State)
+    state.data = {}
+    caption = "A DeSoto firefighter died in an overnight accident in Dallas, police and officials said."
+    now = datetime(2027, 1, 1, 13, 42, tzinfo=timezone.utc)
+    kw = dict(id="d", title="DeSoto firefighter killed in early morning accident on Highway 67 in Dallas, officials say", url="u",
+              source="CBS News Texas", source_kind="rss", summary="", published=datetime(2026, 12, 31, 23, 54, tzinfo=timezone.utc))
+    assert _stale_relative_time(state, Story(**kw, extra={"page_published": "2026-12-31T14:39:00-06:00"}), caption, now)
+    assert not _stale_relative_time(state, Story(**kw), caption, now)          # the feed's update alone is under 14 hours
+    later = Story(**kw, extra={"page_published": "2026-12-31T21:30:00-06:00"})  # a page date after the feed's changes nothing
+    assert not _stale_relative_time(state, later, caption, now)
+    assert not _stale_relative_time(state, Story(**kw, extra={"page_published": "Thursday"}), caption, now)

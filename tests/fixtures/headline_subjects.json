@@ -2049,5 +2049,18 @@
    "fireworks"
   ],
   "lesson": "Jan 1 (render 1515): KXAN's story was drafted with the library's fireworks display, the beat of what the bill would allow: a headline's \"fireworks\" reached the fireworks topic ahead of the Capitol. A Texas bill with no named person takes the Capitol (library.texas_bill_headline in topics_for), and the pre-publish check refuses any other beat for it (subject_fits); a bill in Congress or another state's legislature does not"
+ },
+ {
+  "title": "Tye Kartye and Alexis Lafreniere each score twice as Rangers rally past Stars",
+  "body": "Tye Kartye and Alexis Lafreniere each scored his second goal of the game in the first 3 1/2 minutes of the third period as the New York Rangers rallied past the Dallas Stars 5-4 on Thursday night.",
+  "category": "sports",
+  "scope": "dfw",
+  "mode": "search",
+  "search": [
+   "Rangers",
+   "Stars"
+  ],
+  "happened": true,
+  "lesson": "Jan 1 (render 1517): NBC 5 DFW's recap of the Stars' 5-4 loss to the New York Rangers was drafted with Commons' Stars warmup at American Airlines Center from another night, because the headline named two teams and a result word (\"rally past\") but no score, and no player led a team past the other, so it was not read as a game; two named teams and a result word are a game's result: a picture of that game or none"
  }
 ]

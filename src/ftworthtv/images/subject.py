@@ -1855,8 +1855,8 @@ def happened(title: str, kind: str = "rss") -> bool:
     events, the calendar, viewer clips) bring their own pictures and are not affected."""
     if kind not in ("rss", "video"):
         return False
-    from ..filters import (PUSHED_PAST_RE, _final_scores, _named_teams, break_in, charged, fire_incident, handed_loss,
-                           space_launch_title, vehicle_hit, vehicle_strike, wedding)
+    from ..filters import (PUSHED_PAST_RE, _RESULT_RE, _final_scores, _named_teams, break_in, charged, fire_incident,
+                           handed_loss, space_launch_title, vehicle_hit, vehicle_strike, wedding)
     if vehicle_strike(title):
         return True                       # Dec 30, render 1455: "18-wheeler hauling Pepsi strikes bridge on I-30" drew Commons'
                                           # Pepsi-Cola sign in New York: a vehicle that strikes or slams into something is a
@@ -1867,6 +1867,12 @@ def happened(title: str, kind: str = "rss") -> bool:
                                           # Stars warmup at American Airlines Center from another night: players who lead a
                                           # team past another, or two teams and a score, are a game's result, a picture of that
                                           # game or none
+    if len(teams) >= 2 and _RESULT_RE.search(title or ""):
+        return True                       # Jan 1, render 1517: NBC 5 DFW's "Tye Kartye and Alexis Lafreniere each score twice as
+                                          # Rangers rally past Stars" drew the same Stars warmup from another night: it named
+                                          # two teams and a result word but no score, and no player led a team past the other.
+                                          # Two named teams and a result word ("rally past", "top", "edge", "stun") are a game's
+                                          # result, a picture of that game or none
     if _STABS_RE.search(title or ""):
         return True                       # Dec 29, render 1423: FOX 4's "Woman pretending to be DoorDash driver stabs Fort Worth
                                           # employee in the forehead, police say" drew "Jail cells at the former police
