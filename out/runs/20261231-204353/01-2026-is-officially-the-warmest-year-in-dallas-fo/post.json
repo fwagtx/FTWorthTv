@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-204353/01-2026-is-officially-the-warmest-year-in-dallas-fo/post.jpg",
+    "credit": "Photo: Bob 123ehhdee via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fort_Worth_Skyline_2025_(cropped).jpg",
+    "photo_id": "lib-fort-worth-skyline-2025-cropped-jpg",
+    "subject": "beat:sunshine"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261231-204353/01-2026-is-officially-the-warmest-year-in-dallas-fo/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "2026 is officially the warmest year in Dallas-Fort Worth history, National Weather Service confirms",
+    "caption": "Dallas-Fort Worth is closing out 2026 with a historic temperature record. The annual average temperature for the metroplex reached 71.2° in 2026, making it the warmest year since recordkeeping began in 1898, according to the National Weather Service.\n\nWhat makes this record particularly remarkable is the margin by which it was broken. The previous record of 69.8°, set just two years ago in 2024, was surpassed by 1.4°.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/2026-officially-warmest-year-dallas-fort-worth-history-national-weather-service-confirms/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "edac601433b07e4f",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "2026 is officially the warmest year in Dallas-Fort Worth history, National Weather Service confirms",
+    "summary": "Dallas-Fort Worth is closing out 2026 with a historic temperature record. The annual average temperature for the metroplex reached 71.2° in 2026, making it the warmest year since recordkeeping began in 1898, according to the National Weather Service. What makes this record particularly remarkable is the margin by which it was broken. The previous record of 69.8°, set just two years ago in 2024, was surpassed by 1.4°. This also marks the first time in DFW's recorded history that the average temperature for an entire year has been in the 70s. August was the warmest month of 2026, with an average temperature of 91.3°. January was the coldest month in 2026, with an average temperature of 46.4°. The unusual warmth will continue into the new year, with springlike temperatures in the 70s expected across North Texas during the first several days of 2027. © 2026 CBS Broadcasting Inc. All Rights…",
+    "url": "https://www.cbsnews.com/texas/news/2026-officially-warmest-year-dallas-fort-worth-history-national-weather-service-confirms/",
+    "published": "2027-01-01T02:24:22+00:00",
+    "category_hint": null,
+    "image_url": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/06/30/f6ab1039-caf9-45eb-bdc5-40e140188767/thumbnail/1024x576/f8b220d782dbb7051ee578ad1eba0397/gettyimages-2274601689.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local",
+        "Weather",
+        "Local News"
+      ],
+      "scope": "local",
+      "page_published": "2026-12-31T20:24:22-06:00"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 1.0113
+  }
+}
