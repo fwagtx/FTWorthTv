@@ -44,7 +44,7 @@
     "2026-12-29": 20,
     "2026-12-30": 19,
     "2026-12-31": 20,
-    "2027-01-01": 16
+    "2027-01-01": 17
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -471,6 +471,7 @@
       "weather": 2
     },
     "2027-01-01": {
+      "breaking": 1,
       "crime": 6,
       "culture": 1,
       "politics": 3,
@@ -694,7 +695,7 @@
     },
     "2027-01-01": {
       "nws_forecast": 1,
-      "rss": 11,
+      "rss": 12,
       "video": 2,
       "wanted": 2
     }
@@ -920,7 +921,7 @@
       "texas": 2
     },
     "2027-01-01": {
-      "dfw": 4,
+      "dfw": 5,
       "local": 8,
       "national": 1,
       "texas": 3
@@ -1034,7 +1035,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2027-01-01T15:16:00-06:00",
+  "last_post_at": "2027-01-01T17:27:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -5327,6 +5328,19 @@
       "source": "CBS News Texas",
       "title": "Weatherford \"Meth Monster\" sentenced to life in prison, testified he began using meth at age 9, prosecutors say",
       "url": "https://www.cbsnews.com/texas/news/weatherford-meth-monster-tattoo-methamphetamine-life-sentence-parker-county-december-2026/"
+    },
+    "74a1db9818b6ff55": {
+      "at": "2027-01-01T17:27:00-06:00",
+      "category": "breaking",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "498536028",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4940071063592324338",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "Boater recovered from Lake Tawakoni identified as beloved Wylie ISD coach",
+      "url": "https://www.wfaa.com/article/news/local/body-of-missing-boater-recovered-from-lake-tawakoni/287-24433fd2-d244-41ae-812c-0e2373d36bf2"
     },
     "74bd230d3811f177": {
       "at": "2026-12-04T07:35:27-06:00",
@@ -14280,7 +14294,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 775,
+  "total_posts": 776,
   "tried": {
     "12b72fe169db2f7a": {
       "at": "2027-01-01T19:12:32.001092+00:00",
@@ -14363,7 +14377,7 @@
       "title": "What to know: Upstart No. 4 Wake Forest faces tested No. 5 Texas in Rose Bowl CFP quarters"
     },
     "f1262ab4d2dcc015": {
-      "at": "2027-01-01T18:42:53.484718+00:00",
+      "at": "2027-01-01T23:12:47.518086+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "DFW's best — and worst — stock market performances of 2026 revealed"
     }
