@@ -44,7 +44,7 @@
     "2026-12-29": 20,
     "2026-12-30": 19,
     "2026-12-31": 20,
-    "2027-01-01": 5
+    "2027-01-01": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -471,9 +471,9 @@
       "weather": 2
     },
     "2027-01-01": {
-      "crime": 1,
+      "crime": 2,
       "culture": 1,
-      "sports": 2,
+      "sports": 3,
       "weather": 1
     }
   },
@@ -693,7 +693,7 @@
     },
     "2027-01-01": {
       "nws_forecast": 1,
-      "rss": 3,
+      "rss": 5,
       "wanted": 1
     }
   },
@@ -918,7 +918,7 @@
       "texas": 2
     },
     "2027-01-01": {
-      "dfw": 1,
+      "dfw": 3,
       "local": 2,
       "national": 1,
       "texas": 1
@@ -1002,7 +1002,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2027-01-01T08:16:00-06:00",
+  "last_post_at": "2027-01-01T09:06:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1883,6 +1883,19 @@
       "source": "Arlington Police Department",
       "title": "WANTED: Anas Al-Homsi",
       "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
+    },
+    "18597c023f693f50": {
+      "at": "2027-01-01T09:06:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "497751847",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5904693615180661017",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "Dallas Police release body camera footage, identify officer ambushed by teenage brothers",
+      "url": "https://www.cbsnews.com/texas/news/dallas-police-release-body-camera-footage-identify-officer-ambushed-by-teenage-brothers/"
     },
     "18b81cfc760f13cc": {
       "at": "2026-12-12T18:25:00-06:00",
@@ -5857,6 +5870,20 @@
       "source": "WFAA",
       "title": "5 North Texas police officers among 30 nationwide honored by Justice Department",
       "url": "https://www.wfaa.com/article/news/national/military-news/5-north-texas-police-officers-among-30-nationwide-honored-by-justice-department/287-acbc6501-0934-4ac0-a159-75e0164e81a7"
+    },
+    "87e6b9e8b5f83c02": {
+      "at": "2027-01-01T08:41:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "497751527",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=966819290338053330",
+      "publisher": "metricool-session",
+      "result": "Tye Kartye and Alexis Lafreniere each scored his second goal of the game in the first 3 1/2 minutes of the third period as the New York Rangers rallied past the Dallas Stars 5-4 on Thursday night.",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "Tye Kartye and Alexis Lafreniere each score twice as Rangers rally past Stars",
+      "url": "https://www.nbcdfw.com/news/sports/stars-central/tye-kartye-and-alexis-lafreniere-each-score-twice-as-rangers-rally-past-stars/4123626/"
     },
     "87f224b24f412467": {
       "at": "2026-12-30T06:51:00-06:00",
@@ -14084,7 +14111,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 764,
+  "total_posts": 766,
   "tried": {
     "144ed74dcb5f548b": {
       "at": "2027-01-01T00:42:33.529833+00:00",
