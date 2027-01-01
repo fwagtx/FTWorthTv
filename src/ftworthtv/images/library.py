@@ -925,6 +925,28 @@ def capitol_for_city_body(title: str | None, text: str) -> bool:
     return title is not None and bool(_CITY_BODY_RE.search(text or "")) and not _LEGISLATURE_RE.search(title)
 
 
+# Jan 1, render 1515: KXAN's "Texas bill could allow year-round fireworks sales" was drafted with the library's collage of
+# fireworks bursts, picked through the headline's "fireworks", and the Capitol came second. A bill is the Legislature's work:
+# what it would allow or ban (fireworks sales, lottery payouts, balloon releases) has not happened, and a picture of it shows
+# something the bill has not done. A Texas bill with no named person takes the Capitol, as render 1141's campus speech bill
+# did, and nothing the bill is about stands in. The headline must name the bill as one ("Texas bill", "proposed bill", "House
+# Bill 410", "HB 1625", "lawmaker files bill"): a utility bill, "foot the bill" or the Buffalo Bills are not bills of the
+# Legislature, and a bill in Congress or another state's legislature is not the Texas Capitol (`topic_excluded`)
+_TEXAS_BILL_RE = re.compile(
+    r"\b(?:texas|state|proposed|legislative)\s+(?:house\s+|senate\s+)?bills?\b"
+    r"|\b(?:house|senate)\s+bills?\s+\d+|\b[hs]b\s?\d+\b"
+    r"|\b(?:lawmakers?|legislators?|reps?\.?|representatives?|senators?|sen\.|democrats?|republicans?|gop)\s+"
+    r"(?:[\w.'’-]+\s+){0,3}?(?:files?|filed|filing|introduces?|introduced|proposes?|proposed)\s+(?:a\s+|the\s+|new\s+)?bills?\b"
+    r"|\blawmakers?(?:['’]s?)?\s+(?:new\s+)?bills?\b|\bbills?\s+(?:filed|proposed)\b", re.I)
+
+
+def texas_bill_headline(title: str | None, text: str, category: str, scope: str) -> bool:
+    """A politics headline about a bill in the Texas Legislature ("Texas bill could allow year-round fireworks sales"): not a
+    bill in Congress or another state, not a national story's bill (render 1515)."""
+    return (category == "politics" and scope != "national" and bool(_TEXAS_BILL_RE.search(title or ""))
+            and not topic_excluded("capitol", f"{title or ''} {text or ''}"))
+
+
 def topics_for(text: str, category: str, scope: str, title: str | None = None) -> list[str]:
     """Ordered library topics worth trying for a story: specific subject first, then category and scope defaults.
     A story set in another city never gets a Fort Worth landmark (its own city's skyline, a generic subject, or nothing)."""
@@ -958,6 +980,8 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
             out.append(topic)
             if len(out) >= 2:
                 break
+    if title is not None and texas_bill_headline(title, text, category, scope):
+        return ["capitol"]           # a Texas bill takes the Capitol, never what it would allow or ban (render 1515)
     if out and out[0] in SUBJECT_ONLY:
         return out[:1]               # a gas-price story gets a gas pump or nothing, never the skyline or the Capitol
     for t in CATEGORY_DEFAULTS.get(category, []) + SCOPE_DEFAULTS.get(scope, SCOPE_DEFAULTS["local"]):

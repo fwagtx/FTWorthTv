@@ -12988,6 +12988,33 @@ _AHEAD_OF_HOLIDAY_RE = re.compile(r"\b(?:ahead of|before|leading up to|in the le
 # the next morning's render: a countdown to a year, or getting ready to ring it in, is over once that year has begun
 _YEAR_COUNTDOWN_RE = re.compile(r"\b(?:counting down|counts? down|countdown)\s+to\s+(?:the\s+new\s+year,?\s+)?(20\d\d)\b|"
                                 r"\b(?:ready|prepares?|preparing|gets? set|getting set)\s+to\s+ring\s+in\s+(20\d\d)\b", re.I)
+# Jan 1, render 1515: WFAA's YouTube "Need a place to celebrate the New Year in DFW?" (uploaded at 8:43 pm on New Year's Eve:
+# "Sundance Square in Fort Worth will have live music, food trucks, and fireworks") reached the next morning's render as a
+# video to share. A guide to where or how to ring in the new year, or to the eve's events and parties, is over once the night
+# has passed (3 am on New Year's Day); a report of the night ("Thousands ring in 2027 at Sundance Square") and a guide to
+# New Year's Day itself ("Where to eat black-eyed peas on New Year's Day") are not, and neither is a guide to a year still ahead
+_NYE_GUIDE_RE = re.compile(
+    r"\b(?:place|places|spots?|where|ways?|things|how)\s+to\s+(?:do\s+(?:on|for)\s+)?"
+    r"(?:celebrate|ring\s+in|spend|welcome|party\s+(?:on|for)|watch\s+(?:the\s+)?fireworks\s+(?:on|for))\s+"
+    r"(?:the\s+)?(?:new\s+year(?![’']?s\s+day)(?:[’']?s\s+eve)?|nye|(?P<year>20\d\d))\b"
+    r"|(?<!lunar\s)(?<!chinese\s)\b(?:new\s+year[’']?s\s+eve|nye)\s+(?:events|parties|celebrations|guide|plans|"
+    r"fireworks\s+shows)\s+(?:happening\s+)?(?:tonight|in|around|across|near|throughout)\b"
+    r"|\bthings\s+to\s+do\s+(?:on|for)\s+(?:new\s+year[’']?s\s+eve|nye)\b", re.I)
+# what happened on the night is news of its own, whatever words it shares with a guide ("New Year's Eve celebrations in Fort
+# Worth draw thousands", "New Year's Eve parties in Dallas end in gunfire")
+_NYE_NIGHT_NEWS_RE = re.compile(r"\b(?:draw|draws|drew|drawn|packs?|packed|ends?|ended|turns?|turned|brought|lit\s+up|"
+                                r"shoot\w*|shot|stabb\w*|killed|dead|deaths?|dies|died|injur\w*|hurt|arrest\w*|crash\w*|"
+                                r"fires?|blaze|gunfire|police\s+(?:say|said)|recap|rang\s+in)\b", re.I)
+
+
+def passed_nye_guide(title: str, now_local) -> bool:
+    """'Need a place to celebrate the New Year in DFW?' on New Year's morning: the night it offers has passed (render 1515)."""
+    m = _NYE_GUIDE_RE.search(title or "")
+    if not m or _NYE_NIGHT_NEWS_RE.search(title or ""):
+        return False
+    if now_local.month != 1 or now_local.day > 7 or (now_local.day == 1 and now_local.hour < 3):
+        return False
+    return not (m.group("year") and int(m.group("year")) > now_local.year)
 
 
 # Nov 29, render 362: NBC 5's video "North Texas shops hope personal touch wins over shoppers on Small Business Saturday"
@@ -13216,6 +13243,8 @@ def stale_dated_title(title: str, now_local) -> bool:
         return True
     y = _YEAR_COUNTDOWN_RE.search(title or "")
     if y and now_local.year >= int(y.group(1) or y.group(2)):
+        return True
+    if passed_nye_guide(title, now_local):        # a guide to ringing in the year, read on New Year's morning (render 1515)
         return True
     m = _DATED_TITLE.search(title or "")
     if not m:

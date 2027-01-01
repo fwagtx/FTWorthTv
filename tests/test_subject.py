@@ -1083,3 +1083,43 @@ def test_render_1514_a_schools_band_is_its_students_and_one_schools_photo_is_not
         hit = pick(root, ["keller-isd"], text="fossil ridge high school senior wins national award", rng=random.Random(seed),
                    month=1)
         assert hit is not None and "fossil-ridge" in str(hit.path), hit
+
+
+def test_render_1515_a_texas_bill_takes_the_capitol_not_what_it_would_allow():
+    """Jan 1, render 1515: KXAN's "Texas bill could allow year-round fireworks sales" was drafted with the library's fireworks
+    display: the beat of what the bill would allow, not the bill. A Texas bill with no named person takes the Capitol; a bill
+    in Congress or another state's legislature does not, and a story about fireworks themselves still takes fireworks."""
+    import random
+    from pathlib import Path
+    from ftworthtv.images.library import pick, texas_bill_headline, topics_for
+    title = "Texas bill could allow year-round fireworks sales"
+    body = ("A local fireworks retailer said the proposal would give businesses and customers more flexibility without "
+            "necessarily requiring stores to remain open every day.")
+    assert texas_bill_headline(title, body, "politics", "texas")
+    assert topics_for(f"{title} {body}", "politics", "texas", title=title) == ["capitol"]
+    for t in ("Texas bill would raise lottery prize payouts", "Texas lawmaker files bill to legalize casinos",
+              "HB 1625 makes stealing tips a felony", "Proposed Texas bill would ban THC sales statewide",
+              "State rep files bill on balloon releases"):
+        assert topics_for(t, "politics", "texas", title=t) == ["capitol"], t
+    plan = plan_subject(title, body, "politics")
+    assert plan.mode == "beat" and plan.primary is None, plan
+    # the pre-publish check holds what the bill would allow; the Capitol passes
+    assert subject_fits(title, body, "politics", "beat:capitol")[0]
+    ok, why = subject_fits(title, body, "politics", "beat:fireworks")
+    assert not ok and "Capitol" in why, why
+    # not a Texas bill: Congress's, a national story's, a bill to pay, or no bill at all
+    assert "capitol" not in topics_for("Congress passes bill to ban TikTok The U.S. House voted.", "politics", "national",
+                                       title="Congress passes bill to ban TikTok")
+    assert "capitol" not in topics_for("Senate bill would cap insulin costs nationwide", "politics", "national",
+                                       title="Senate bill would cap insulin costs nationwide")
+    assert "capitol" not in topics_for("Fort Worth residents foot the bill for water repairs", "community", "local",
+                                       title="Fort Worth residents foot the bill for water repairs")
+    assert not texas_bill_headline("Trump vetoes Epstein files bill minutes before midnight deadline", "", "politics", "texas")
+    assert texas_bill_headline("Democrats file bills to repeal state abortion ban", "", "politics", "texas")
+    fireworks = "Can you legally shoot off fireworks in DFW?"
+    assert "fireworks" in topics_for(fireworks, "events", "local", title=fireworks)
+    assert subject_fits(fireworks, "", "events", "beat:fireworks")[0]
+    root = Path(__file__).resolve().parents[1]
+    for seed in range(10):
+        hit = pick(root, ["capitol"], text=f"{title} {body}".lower(), rng=random.Random(seed), month=1)
+        assert hit is not None and "capitol" in str(hit.path), hit

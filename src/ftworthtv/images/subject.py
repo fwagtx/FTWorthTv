@@ -1365,6 +1365,13 @@ def subject_fits(title: str, body: str, category: str, subject: str | None, kind
         return ok, "" if ok else f"a beat photo ({value}) is not one the moment calls for ({moment_query!r})"
     if kind == "beat":
         ok = plan.mode == "beat" or value in plan.fallback_topics
+        if ok and value != "capitol":
+            # Jan 1, render 1515: KXAN's "Texas bill could allow year-round fireworks sales" passed here with the library's
+            # fireworks display: a Texas bill with no named person takes the Capitol (library.texas_bill_headline), never a
+            # picture of what it would allow or ban
+            from .library import texas_bill_headline
+            if texas_bill_headline(title, body, category, "texas"):
+                return False, f"a Texas bill takes the Capitol, never a picture of what it would allow or ban ({value})"
         if ok and value in ("school-bus", "schools"):
             # Dec 24, render 1230: NBC 5's car-surfing survivor home for Christmas passed here with the Dell City ISD school bus,
             # because any beat photo passed a story with no named subject. A school beat must be one the story still calls for

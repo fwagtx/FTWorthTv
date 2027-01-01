@@ -2038,5 +2038,16 @@
    "skyline-night"
   ],
   "lesson": "Jan 1 (render 1514): NBC 5's story was drafted with the library's Keller ISD photo, the front of Fossil Ridge High School: \"timber creek\" reached the district's topic, whose files each show another of its schools. A school's band, choir, orchestra, drumline or drill team is its students (subject.describes_person): their picture or none, never a building of their district or the city; and a district topic's file of one school goes only to a story that names that school, or the district and none of its other schools (library.school_file_mismatch)"
+ },
+ {
+  "title": "Texas bill could allow year-round fireworks sales",
+  "body": "A local fireworks retailer said the proposal would give businesses and customers more flexibility without necessarily requiring stores to remain open every day.",
+  "category": "politics",
+  "scope": "texas",
+  "mode": "beat",
+  "not_beat_topics": [
+   "fireworks"
+  ],
+  "lesson": "Jan 1 (render 1515): KXAN's story was drafted with the library's fireworks display, the beat of what the bill would allow: a headline's \"fireworks\" reached the fireworks topic ahead of the Capitol. A Texas bill with no named person takes the Capitol (library.texas_bill_headline in topics_for), and the pre-publish check refuses any other beat for it (subject_fits); a bill in Congress or another state's legislature does not"
  }
 ]

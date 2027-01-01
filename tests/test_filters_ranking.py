@@ -4069,3 +4069,32 @@ def test_render_1506_a_national_outlets_headline_naming_the_cowboys_coach_is_dfw
                   published=now - timedelta(hours=3), extra={"national": True})
     kept, dropped = filter_stories([marty], settings, State(tmp_path / "state2.json"), now)
     assert not kept, [s.title for s in kept]
+
+
+def test_render_1515_a_new_years_eve_guide_is_over_once_the_year_begins():
+    """Jan 1, render 1515: WFAA's YouTube "Need a place to celebrate the New Year in DFW?" (uploaded at 8:43 pm on New Year's
+    Eve) reached the next morning's render as a video to share. A guide to where or how to ring in the new year, or to the
+    eve's events, is over once the night has passed; a report of the night, a guide to New Year's Day itself and a guide to a
+    year still ahead are not."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from ftworthtv.filters import passed_nye_guide, stale_dated_title
+    tz = ZoneInfo("America/Chicago")
+    eve, midnight, morning = (datetime(2026, 12, 31, 20, 0, tzinfo=tz), datetime(2027, 1, 1, 0, 30, tzinfo=tz),
+                              datetime(2027, 1, 1, 7, 0, tzinfo=tz))
+    for t in ("Need a place to celebrate the New Year in DFW?", "Where to ring in 2027 in Fort Worth",
+              "Best places to watch fireworks on New Year's Eve in DFW", "New Year's Eve events happening tonight in Fort Worth",
+              "Things to do on New Year's Eve in Fort Worth", "How to spend New Year's Eve in Tarrant County"):
+        assert stale_dated_title(t, morning) and passed_nye_guide(t, datetime(2027, 1, 3, 12, 0, tzinfo=tz)), t
+        assert not stale_dated_title(t, eve) and not passed_nye_guide(t, midnight), t
+    for t in ("Thousands ring in 2027 at Sundance Square", "Where to eat black-eyed peas on New Year's Day in Fort Worth",
+              "Ways to celebrate New Year's Day in Fort Worth", "Crowds celebrate the new year in downtown Fort Worth",
+              "Where to ring in 2028"):
+        assert not stale_dated_title(t, morning), t
+    # what happened on the night, a history piece and another new year are no guide
+    for t in ("New Year's Eve celebrations in Fort Worth draw thousands", "New Year's Eve party in Dallas ends in shooting",
+              "The first New Year's Eve event in Times Square didn't have a ball drop, but something more dangerous",
+              "Where to celebrate Lunar New Year in Fort Worth"):
+        assert not passed_nye_guide(t, morning) and not passed_nye_guide(t, datetime(2027, 1, 25, 12, 0, tzinfo=tz)), t
+    # a guide read in another month is no New Year's morning
+    assert not passed_nye_guide("Where to ring in the new year", datetime(2026, 12, 1, 12, 0, tzinfo=tz))

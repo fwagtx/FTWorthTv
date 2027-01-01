@@ -21312,3 +21312,51 @@ def test_render_1496_an_events_calendar_teaser_is_a_listings_page(settings):
                   published=datetime(2026, 12, 31, 20, 0, tzinfo=timezone.utc))
     kept, dropped = filter_stories([story], settings, State(settings.state_path), datetime(2026, 12, 31, 21, 44, tzinfo=timezone.utc))
     assert not kept and dropped[0][1] == "a list of upcoming events (a listings page), not news", dropped
+
+
+def test_render_1515_a_bill_headline_opens_a_reaction_and_another_regions_local_is_not_ours(settings):
+    """Jan 1, render 1515: KXAN's "Texas bill could allow year-round fireworks sales" was captioned with its one sentence, "Local
+    fireworks retailer ... said the proposal would give businesses and customers more flexibility ...": an Austin retailer
+    called "local" on a Fort Worth page, in a caption that never says there is a bill, nor what it would do. Another region's
+    station's "local" is dropped, never turned into a place the text does not name, and a headline that says what a bill would
+    do opens a caption whose sentences never name a bill."""
+    from ftworthtv.checks import caption_problems
+    from ftworthtv.writer import bill_sentence, outlet_local
+    title = "Texas bill could allow year-round fireworks sales"
+    lead = ("Local fireworks retailer Pat Doe said the proposal would give businesses and customers more flexibility without "
+            "necessarily requiring stores to remain open every day.")
+    story = Story(id="t1515", source="KXAN Austin", source_kind="rss", title=title, summary=lead,
+                  url="https://www.kxan.com/news/texas-politics/texas-bill-could-allow-year-round-fireworks-sales/",
+                  published=datetime(2027, 1, 1, 11, 0, tzinfo=timezone.utc), category_hint="politics", extra={"scope": "texas"})
+    copy = template_copy(story, settings, datetime(2027, 1, 1, 12, 42, tzinfo=timezone.utc))
+    assert not copy.skip and copy.caption == (
+        "A Texas bill could allow year-round fireworks sales. Fireworks retailer Pat Doe said the proposal would give "
+        "businesses and customers more flexibility without necessarily requiring stores to remain open every day."), copy.caption
+    assert caption_problems(copy, story, writer="template") == []
+    # another region's station: "local" goes, the article follows the next word, quoted words stay as said
+    assert outlet_local("A local business owner said prices will rise.", "KHOU 11 Houston") == \
+        "A business owner said prices will rise."
+    assert outlet_local("It helps, a local owner said.", "KVUE Austin") == "It helps, an owner said."
+    assert outlet_local("Local police said no one was hurt.", "KXAN Austin") == "Police said no one was hurt."
+    assert outlet_local('"Local stores will love it," a local retailer said.', "KENS 5 San Antonio") == \
+        '"Local stores will love it," a retailer said.'
+    assert outlet_local("Local governments would keep local control.", "KXAN Austin") == \
+        "Local governments would keep local control."
+    assert outlet_local("The measure would affect local elections.", "KXAN Austin") == "The measure would affect local elections."
+    # our own region's outlets are local to us
+    assert outlet_local(lead, "WFAA") == lead and outlet_local(lead, "Fort Worth Report") == lead
+    # the bill's own sentence, in the headline's words
+    assert bill_sentence("Texas bill to ban THC sales statewide") == "A Texas bill would ban THC sales statewide."
+    assert bill_sentence("Proposed Texas bill would ban THC sales") == "A proposed Texas bill would ban THC sales."
+    assert bill_sentence("HB 1625 would make stealing tips a felony") == "HB 1625 would make stealing tips a felony."
+    assert bill_sentence("State bill aims to cap property taxes") == "A state bill aims to cap property taxes."
+    for t in ("Congress passes bill to ban TikTok", "Fort Worth residents foot the bill for water repairs",
+              "Texas Bill Could Allow Year-Round Fireworks Sales", "Bill would let cities ban fireworks"):
+        assert bill_sentence(t) == "", t
+    # a lead that names the bill keeps its own opening
+    named = Story(id="t1515b", source="KXAN Austin", source_kind="rss", title=title,
+                  summary="A bill filed Monday would let fireworks stands sell all year.",
+                  url="https://www.kxan.com/news/texas-politics/fireworks-bill/",
+                  published=datetime(2027, 1, 1, 11, 0, tzinfo=timezone.utc), category_hint="politics", extra={"scope": "texas"})
+    copy = template_copy(named, settings, datetime(2027, 1, 1, 12, 42, tzinfo=timezone.utc))
+    assert copy.caption.startswith("A bill filed Monday"), copy.caption

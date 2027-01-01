@@ -2877,6 +2877,40 @@ def station_voice(text: str, outlet: str) -> str:
                    for part in _QUOTE_SPLIT_RE.split(text))
 
 
+# Jan 1, render 1515: KXAN Austin's "Texas bill could allow year-round fireworks sales" came with one sentence, "Local fireworks
+# retailer <name> said the proposal would give businesses and customers more flexibility ...", and the caption carried it as
+# written: on a Fort Worth page, "local" is Fort Worth, and the retailer is the Austin station's. In the text of another
+# region's station (filters.OTHER_METRO_STATIONS), "local" before a person, a business or an agency ("Local fireworks
+# retailer", "a local business owner", "local police") is that station's town, and the word goes; "local governments", "local
+# control" and "local elections" are no one town's and stay, and so does anything inside quotation marks, which someone said
+_LOCAL_ROLES = (r"retailers?|sellers?|vendors?|merchants?|shops?|stores?|stands?|restaurants?|bars?|bakery|bakeries|brewery|"
+                r"breweries|business(?:es)?|owners?|compan(?:y|ies)|firms?|residents?|neighbors?|parents?|famil(?:y|ies)|"
+                r"m[ae]n|wom[ae]n|teens?|students?|leaders?|officials?|experts?|advocates?|organizers?|pastors?|doctors?|"
+                r"nurses?|farmers?|ranchers?|homeowners?|landlords?|tenants?|drivers?|fans?|shoppers?|customers?|workers?|"
+                r"employees?|teachers?|veterans?|artists?|musicians?|chefs?|police|firefighters?|deputies|authorities")
+_OUTLET_LOCAL_RE = re.compile(r"\b(?P<art>[Aa]n?\s+)?(?P<local>[Ll]ocal)\s+(?=(?:[\w'’-]+\s+){0,2}?(?:" + _LOCAL_ROLES + r")\b)")
+
+
+def outlet_local(text: str, source: str) -> str:
+    """In another region's station's text, 'Local fireworks retailer X said' -> 'Fireworks retailer X said' and 'a local
+    owner said' -> 'an owner said' (render 1515); any other outlet's text, and quoted words, are left as they are."""
+    from .filters import OTHER_METRO_STATIONS
+    src = (source or "").lower()
+    if not text or not any(re.search(r"\b" + s + r"\b", src) for s in OTHER_METRO_STATIONS):
+        return text or ""
+
+    def fix(part: str) -> str:
+        def repl(m: re.Match) -> str:
+            nxt = part[m.end():m.end() + 1].lower()
+            art = (m.group("art") or "").strip()
+            if art:
+                an = bool(nxt) and nxt in "aeiou"
+                return ("An" if an else "A") + " " if art[0] == "A" else ("an" if an else "a") + " "
+            return "\x00" if m.group("local")[0] == "L" else ""    # "Local fireworks retailer" opens "Fireworks retailer"
+        return re.sub("\x00(.)", lambda c: c.group(1).upper(), _OUTLET_LOCAL_RE.sub(repl, part))
+    return "".join(part if _QUOTE_SPLIT_RE.fullmatch(part) else fix(part) for part in _QUOTE_SPLIT_RE.split(text))
+
+
 # Dec 25, render 1261: WFAA's "Fort Worth police investigating fatal shooting, authorities say" came with one sentence, "A meeting
 # between two men Thursday afternoon turned violent, according to police, who believe it was an isolated incident.", which never
 # says anyone was shot: every run from Christmas Eve on held its caption as off its subject (`checks.off_subject`), and the page
@@ -2964,6 +2998,36 @@ def casualty_sentence(title: str) -> str:
             or (head and head[-1].lower().endswith("s") and not head[-1].lower().endswith("ss"))):
         what = ("an " if what[0].lower() in "aeiou" else "a ") + what
     return f"{out} {m.group('prep').lower()} {what}."
+
+
+# Jan 1, render 1515: KXAN's "Texas bill could allow year-round fireworks sales" came with one sentence, a retailer's reaction
+# ("... said the proposal would give businesses and customers more flexibility without necessarily requiring stores to remain
+# open every day."), which never says there is a bill, nor what it would do. A headline that says what a bill would do is the
+# news in a sentence of its own, in the headline's words ("A Texas bill could allow year-round fireworks sales."), and it opens
+# a caption whose sentences never name a bill, like an investigation's (render 1261)
+_BILL_HEADLINE_RE = re.compile(
+    r"^(?P<who>(?:(?:a|the)\s+)?(?:(?:new|proposed)\s+)?(?:Texas|state|proposed|new)\s+(?:House\s+|Senate\s+)?bills?|"
+    r"(?:House|Senate)\s+Bill\s+\d+|[HS]B\s?\d+)\s+"
+    r"(?P<verb>would|could|may|might|aims?\s+to|seeks?\s+to|wants?\s+to|to)\s+(?P<what>[^:;?!]{6,140}?)\s*\.?$", re.I)
+_BILL_TOLD_RE = re.compile(r"\b(?:bills?|legislation|measures?|[HS]B\s?\d+)\b", re.I)
+
+
+def bill_sentence(title: str) -> str:
+    """'Texas bill could allow year-round fireworks sales' -> 'A Texas bill could allow year-round fireworks sales.';
+    'Texas bill to ban THC sales' -> 'A Texas bill would ban THC sales.'; '' for a headline of any other shape."""
+    m = _BILL_HEADLINE_RE.match(collapse_ws(title or ""))
+    if not m or m.group("verb")[0].isupper():                    # a Title Case headline is no sentence to copy
+        return ""
+    who, verb, what = m.group("who"), m.group("verb").lower(), m.group("what").strip()
+    verb = "would" if verb == "to" else verb
+    if re.match(r"(?:a|the)\s", who, re.I):
+        who = who[0].upper() + who[1:]
+    elif not re.search(r"bills$|\d$", who, re.I):                    # "Texas bill" -> "A Texas bill", never "A HB 1625"
+        first, _, rest = who.partition(" ")
+        if first.lower() in ("state", "proposed", "new"):
+            first = first.lower()
+        who = f"A {first} {rest}"
+    return f"{who} {verb} {what}."
 
 
 # Dec 28, render 1374: WFAA's "Second person arrested in connection to fatal Dallas shooting, police say" came with one sentence,
@@ -3178,6 +3242,9 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
     arrest = arrest_sentence(story.title or "") if told and not opener else ""
     if arrest and not _ARREST_TOLD_RE.search(" ".join(sents)):
         sents = [arrest] + sents[:3]      # the lead tells the shooting and never the arrest the headline is about (render 1374)
+    bill = bill_sentence(story.title or "") if told and not opener and not arrest else ""
+    if bill and not _BILL_TOLD_RE.search(" ".join(sents)):
+        sents = [bill] + sents[:3]        # the lead is a reaction and never says there is a bill, nor what it does (render 1515)
     if sents:
         pool = sents                      # the article lead tells the story; the headline is already on the card
     else:
@@ -3186,6 +3253,7 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
     tip = _missing_person_tip(story, pool) if sents else ""
     if tip:
         pool.append(tip)
+    pool = [outlet_local(s, story.source) for s in pool]   # another region's "local retailer" is not ours (render 1515)
     p1, p2 = " ".join(pool[:2]), " ".join(pool[2:])
     listed, cut = promised_list(story.title, story.summary or "")
     if listed:                            # the headline promised the dates: the caption carries them
