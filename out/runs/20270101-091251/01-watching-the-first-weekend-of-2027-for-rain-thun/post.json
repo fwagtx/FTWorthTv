@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=wzfG-ihYSfs",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Watching the first weekend of 2027 for rain, thunderstorms in North Texas",
+    "caption": "WATCH: Watching the first weekend of 2027 for rain, thunderstorms in North Texas\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=wzfG-ihYSfs\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "dff098c739774e0c",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "Watching the first weekend of 2027 for rain, thunderstorms in North Texas",
+    "summary": "Watching the first weekend of 2027 for rain and the possibility of thunderstorms in North Texas.",
+    "url": "https://www.youtube.com/watch?v=wzfG-ihYSfs",
+    "published": "2027-01-01T03:37:27+00:00",
+    "category_hint": null,
+    "image_url": "https://i4.ytimg.com/vi/wzfG-ihYSfs/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "wzfG-ihYSfs",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 666,
+      "feed_title": "CBS Texas",
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.2222
+  }
+}
