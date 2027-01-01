@@ -44,7 +44,7 @@
     "2026-12-29": 20,
     "2026-12-30": 19,
     "2026-12-31": 20,
-    "2027-01-01": 8
+    "2027-01-01": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -471,9 +471,9 @@
       "weather": 2
     },
     "2027-01-01": {
-      "crime": 2,
+      "crime": 3,
       "culture": 1,
-      "politics": 1,
+      "politics": 2,
       "sports": 3,
       "weather": 1
     }
@@ -694,7 +694,7 @@
     },
     "2027-01-01": {
       "nws_forecast": 1,
-      "rss": 5,
+      "rss": 7,
       "video": 1,
       "wanted": 1
     }
@@ -920,10 +920,10 @@
       "texas": 2
     },
     "2027-01-01": {
-      "dfw": 3,
+      "dfw": 4,
       "local": 3,
       "national": 1,
-      "texas": 1
+      "texas": 2
     }
   },
   "deferred": {
@@ -977,11 +977,6 @@
       "reason": "daily cap for crime reached",
       "title": "Watauga police search for 'Pokémon Bandit' after allegedly stealing from GameStop"
     },
-    "88849f0c6de491c6": {
-      "at": "2026-12-30T14:35:02.497743+00:00",
-      "reason": "daily cap for traffic reached",
-      "title": "DFW Traffic: Incident on I-30 involving soda bottles shuts down lanes near downtown"
-    },
     "9ea24d0f4ae7daf9": {
       "at": "2026-12-31T15:21:19.693184+00:00",
       "reason": "daily cap for crime reached",
@@ -992,11 +987,6 @@
       "reason": "daily cap for crime reached",
       "title": "Investigation underway after woman shot, killed in Dallas, police say"
     },
-    "f194e7b7641d0a90": {
-      "at": "2026-12-30T14:35:02.497723+00:00",
-      "reason": "daily cap for traffic reached",
-      "title": "Tarrant County medical examiner identifies 29-year-old pedestrian killed in Mansfield crash"
-    },
     "f4564fc872ca8538": {
       "at": "2026-12-31T15:21:19.693167+00:00",
       "reason": "daily cap for crime reached",
@@ -1004,7 +994,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2027-01-01T09:31:00-06:00",
+  "last_post_at": "2027-01-01T10:46:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4716,6 +4706,19 @@
       "title": "Dallas Marathon runners enjoy warm weather Saturday before cold front",
       "url": "https://www.nbcdfw.com/news/local/dallas-marathon-runners-warm-weather-before-cold-front/4117918/"
     },
+    "68e5357da2959879": {
+      "at": "2027-01-01T10:46:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "497820549",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1558900513435110078",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "Balch Springs man charged with murder after deadly crash, police say",
+      "url": "https://www.wfaa.com/article/news/local/balch-springs-man-charged-with-murder-after-deadly-crash-polic/287-2a557ff4-1d59-4fb2-ac8b-501a830e195b"
+    },
     "694efbc36190fa70": {
       "at": "2026-12-16T15:52:00-06:00",
       "category": "politics",
@@ -6565,6 +6568,20 @@
       "source": "Fort Worth Report",
       "title": "Federal air quality standards could loosen for North Texas despite no improvement",
       "url": "https://fortworthreport.org/2026/12/11/federal-air-quality-standards-could-loosen-for-north-texas-despite-no-improvement/"
+    },
+    "9607ac368a2f55ef": {
+      "at": "2027-01-01T10:21:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "lead": "A Texas bill could allow year-round fireworks sales.",
+      "mode": "photo",
+      "post_id": "497820273",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8277378547524678053",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "KXAN Austin",
+      "title": "Texas bill could allow year-round fireworks sales",
+      "url": "https://www.kxan.com/news/texas-politics/texas-bill-could-allow-year-round-fireworks-sales/"
     },
     "96b2c45c3640f0dd": {
       "at": "2026-12-09T10:20:00-06:00",
@@ -13534,6 +13551,11 @@
       "at": "2026-11-23T16:51:43.124763+00:00",
       "reason": "Variety's Justin Timberlake documentary trailer with a Fort Worth Stockyards beat photo: the planner read a lowercased text and lost every n"
     },
+    "c973cdc6641f6d46": {
+      "at": "2027-01-01T14:51:59.003512+00:00",
+      "reason": "same news already posted: the 9:31 CBS Texas video of Alisa Simmons sworn in as Tarrant County judge (the same midnight swearing-in)",
+      "title": "Tarrant County judges sworn in overnight"
+    },
     "c9ce5269ce875c5e": {
       "at": "2026-12-10T19:47:57.312111+00:00",
       "reason": "ESPN's 'Is Cowboys' defense worse since Pettine replaced Parker as playcaller?': the beat writer's analysis piece (FRISCO dateline, 'Whateve",
@@ -14127,7 +14149,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 767,
+  "total_posts": 769,
   "tried": {
     "144ed74dcb5f548b": {
       "at": "2027-01-01T00:42:33.529833+00:00",
@@ -14178,11 +14200,6 @@
       "at": "2027-01-01T14:12:30.207811+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "American Airlines to waive flight change fees for Timber Creek band after Rose Parade postponement"
-    },
-    "8ee9b6ecf89376c6": {
-      "at": "2026-12-31T14:42:31.820197+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Amber Crum disappeared from Dallas the day after Christmas in 1983. Forty-three years later, she's still missing"
     },
     "9607ac368a2f55ef": {
       "at": "2027-01-01T12:42:50.681391+00:00",
@@ -14236,7 +14253,6 @@
     }
   },
   "used_photos": [
-    "lib-2026-05-26-texas-state-capitol-09-jpg",
     "lib-dell-city-isd-school-bus-jpg",
     "lib-tarrant-county-courthouse-fort-worth-tx-jpg",
     "lib-bucceedsc05393-05-jpg",
@@ -14315,7 +14331,8 @@
     "lib-2026-05-26-texas-state-capitol-01-jpg",
     "lib-fort-worth-skyline-2025-cropped-jpg",
     "lib-amon-carter-museum-view-jpg",
-    "commons-186069923"
+    "commons-186069923",
+    "lib-2026-05-26-texas-state-capitol-11-jpg"
   ],
   "version": 1
 }
