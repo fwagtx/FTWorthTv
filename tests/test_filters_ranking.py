@@ -4098,3 +4098,32 @@ def test_render_1515_a_new_years_eve_guide_is_over_once_the_year_begins():
         assert not passed_nye_guide(t, morning) and not passed_nye_guide(t, datetime(2027, 1, 25, 12, 0, tzinfo=tz)), t
     # a guide read in another month is no New Year's morning
     assert not passed_nye_guide("Where to ring in the new year", datetime(2026, 12, 1, 12, 0, tzinfo=tz))
+
+
+def test_render_1531_violence_the_police_investigate_is_crime_whatever_crashes_share_the_headline():
+    """Jan 1, render 1531: FOX 4's "Dallas police investigate busy night of New Year's violence and crashes that left at least 2
+    dead" (the department's morning report: multiple shootings, a stabbing and several major crashes overnight) was drafted as a
+    traffic text card while the crime cap held every account of the same night's shooting: "police" and "crashes" tied two to
+    two, and the traffic desk is counted first. Violence the police investigate is crime, whatever crashes share the headline;
+    a violent crash is a crash, and a program to prevent violence is no crime."""
+    from ftworthtv.filters import police_violence
+
+    fox = _story("Dallas police investigate busy night of New Year’s violence and crashes that left at least 2 dead",
+                 "Dallas police are investigating a busy night of New Year’s violence and crashes that left at least two dead, "
+                 "alongside 132 celebratory gunfire calls and 273 fireworks complaints.")
+    assert police_violence(fox.title) and infer_category(fox) == "crime"
+    for title in ("Fort Worth police investigating weekend of violence across the city",
+                  "Arlington police respond to violence outside Entertainment District bar",
+                  "Sheriff’s office investigates violence at Tarrant County jail",
+                  "Police looking into domestic violence call that turned deadly in Keller"):
+        assert police_violence(title) and infer_category(_story(title)) == "crime", title
+    # a violent crash is a crash; violence prevention, interrupters and awareness are no crime; crashes alone stay traffic
+    for title in ("Police investigate violent crash that killed 2 on I-35W",
+                  "Fort Worth police looking into violence prevention grant",
+                  "Dallas police respond to violence interrupters program cuts",
+                  "Police investigate crashes on Loop 820 overnight"):
+        assert not police_violence(title), title
+    for title in ("Police investigate violent crash that killed 2 on I-35W", "Police investigate crashes on Loop 820 overnight"):
+        assert infer_category(_story(title)) == "traffic", title
+    # the feed's sports desk keeps a game's story its own
+    assert infer_category(_story("Police investigate violence after Mansfield playoff game", category_hint="sports")) == "sports"

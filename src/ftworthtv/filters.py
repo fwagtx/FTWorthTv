@@ -10799,6 +10799,25 @@ def violent_death(title: str | None, summary: str | None) -> bool:
     return bool(_KILLED_TITLE_RE.search(t)) and not _OTHER_DEATH_TITLE_RE.search(t) and bool(_SHOT_LEAD_RE.search(summary or ""))
 
 
+# Jan 1, render 1531: FOX 4's "Dallas police investigate busy night of New Year's violence and crashes that left at least 2 dead"
+# (the department's morning report: multiple shootings, a stabbing and several major crashes overnight, and 132 celebratory
+# gunfire calls) was drafted as a traffic text card while the crime cap held every outlet's account of the same night's East Oak
+# Cliff shooting: "police" and "crashes" tied two to two, and the traffic desk is counted first. Violence the police investigate
+# is the crime desk's, whatever crashes share the headline. A "violent crash" is a crash, and a violence prevention program, an
+# interrupters' budget or an awareness month is no crime
+_POLICE_VIOLENCE_RE = re.compile(
+    r"\b(?:police|officers|deputies|troopers|authorities|investigators|detectives|sheriff(?:'s|’s)? office)\s+"
+    r"(?:(?:are|were|is|was)\s+)?(?:investigat\w*|prob(?:e|es|ed|ing)|respond(?:s|ed|ing)? to|look(?:s|ed|ing)? into)\s"
+    r"[^.;:]{0,80}?\bviolence\b(?!\s+(?:prevention|interrupt\w*|intervention|reduction|awareness|task force|summit|forum|"
+    r"programs?|initiatives?|grants?|strateg\w*|plans?)\b)", re.I)
+
+
+def police_violence(title: str | None) -> bool:
+    """'Dallas police investigate busy night of New Year's violence and crashes that left at least 2 dead': violence the police
+    investigate is crime, whatever crashes share the headline (render 1531)."""
+    return bool(_POLICE_VIOLENCE_RE.search(title or ""))
+
+
 # Nov 22: "North Texas traffic stop leads to arrest of armed man accused of soliciting 15-year-old on Snapchat" was filed as traffic
 # Nov 24: "Georgia prison inmates charged in $1 million jury duty scam targeting North Texans" was filed as "other"
 # Nov 26, render 278: "Man attempts to set fire to Dallas Family Dollar, DFR says" was filed as "other": someone setting a fire is crime
@@ -11866,6 +11885,8 @@ def infer_category(story: Story) -> str:
         return "culture"                    # a film about the JFK assassination takes its star's picture or none, never a crime card
     if violent_death(story.title, story.summary) and story.category_hint != "sports":
         return "crime"                      # parents "killed days apart" whose lead says they were shot (render 1077)
+    if police_violence(story.title) and story.category_hint != "sports":
+        return "crime"                      # a night's violence the police investigate, crashes or not (render 1531)
     if re.search(r"\bmenus?\b", story.title or "", re.I):
         return "food"                       # Nov 25: NBC 5's "Annual Dallas Cowboys Thanksgiving Day game menu revealed" is food, not
                                             # sports: a menu takes a picture of the food, never a text card
