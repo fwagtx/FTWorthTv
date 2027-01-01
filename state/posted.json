@@ -44,7 +44,7 @@
     "2026-12-29": 20,
     "2026-12-30": 19,
     "2026-12-31": 20,
-    "2027-01-01": 2
+    "2027-01-01": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -472,7 +472,9 @@
     },
     "2027-01-01": {
       "crime": 1,
-      "sports": 1
+      "culture": 1,
+      "sports": 2,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -690,7 +692,8 @@
       "wanted": 2
     },
     "2027-01-01": {
-      "rss": 1,
+      "nws_forecast": 1,
+      "rss": 3,
       "wanted": 1
     }
   },
@@ -916,7 +919,9 @@
     },
     "2027-01-01": {
       "dfw": 1,
-      "local": 1
+      "local": 2,
+      "national": 1,
+      "texas": 1
     }
   },
   "deferred": {
@@ -997,7 +1002,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2027-01-01T06:57:00-06:00",
+  "last_post_at": "2027-01-01T08:16:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -8480,6 +8485,20 @@
       "title": "Cowboys TE Ferguson undergoes season-ending surgery, sources say",
       "url": "https://www.espn.com/nfl/story/_/id/50867378/sources-cowboys-te-jake-ferguson-season-ending-surgery"
     },
+    "c8a70e1d42f33e05": {
+      "at": "2027-01-01T07:51:00-06:00",
+      "category": "culture",
+      "kind": "rss",
+      "lead": "The Grammys are going back to the future with the host of the 2027 ceremony.",
+      "mode": "photo",
+      "post_id": "497698972",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6903733313639501124",
+      "publisher": "metricool-session",
+      "scope": "national",
+      "source": "The Hollywood Reporter",
+      "title": "Alicia Keys to Return as Host of the 2027 Grammys",
+      "url": "https://www.hollywoodreporter.com/music/music-news/grammys-2027-host-alicia-keys-1236788483/"
+    },
     "c8bd6f14a64a728b": {
       "at": "2026-12-09T06:52:00-06:00",
       "category": "weather",
@@ -10572,6 +10591,19 @@
       "title": "Study finds North Texas could see billions in flood damages. Here’s what can help mitigate",
       "url": "https://fortworthreport.org/2026/11/20/study-finds-north-texas-could-see-billions-in-flood-damages-heres-what-can-help-mitigate/"
     },
+    "fcf7c8cb69200ee3": {
+      "at": "2027-01-01T08:16:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "497699284",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7918848188400908694",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "WFAA Sports",
+      "title": "Missouri-Baylor brawl in Texas Bowl leads to 8 players ejected and apologies from both programs",
+      "url": "https://www.wfaa.com/article/sports/ncaa/ncaaf/missouri-baylor-brawl-in-texas-bowl-leads-to-8-players-ejected-and-apologies-from-both-programs/616-98bf44e5-beb8-4527-98d0-378b6202fc8e"
+    },
     "fd6e323935258aec": {
       "at": "2026-12-09T18:56:00-06:00",
       "category": "crime",
@@ -10935,6 +10967,20 @@
       "scope": "local",
       "source": "National Weather Service Fort Worth",
       "title": "Fort Worth forecast for Tuesday, December 29",
+      "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
+    },
+    "forecast-2027-01-01": {
+      "at": "2027-01-01T07:26:00-06:00",
+      "category": "weather",
+      "kind": "nws_forecast",
+      "lead": "Mostly sunny and a high of 78 in Fort Worth today.",
+      "mode": "photo",
+      "post_id": "497698022",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5050280497204999708",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "National Weather Service Fort Worth",
+      "title": "Fort Worth forecast for Friday, January 1",
       "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
     },
     "manual-anthropic-ipo-2026-11-19": {
@@ -14032,7 +14078,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 761,
+  "total_posts": 764,
   "tried": {
     "0e11ced2e1d8b8a7": {
       "at": "2026-12-31T13:42:51.598127+00:00",
@@ -14054,15 +14100,15 @@
       "reason": "no picture of the subject that we may use",
       "title": "How Texas’ biggest policy battles could change under Democratic leadership in 2027"
     },
-    "2d72389d205462c3": {
-      "at": "2026-12-31T13:13:04.046117+00:00",
-      "reason": "retry: the feed's only sentence puts the game in the CFP semifinal; the headline, NBC 5 and ESPN say quarterfinal (writer rule: a sentence t",
-      "title": "On this Iowa off day, Hawkeyes arrive for CFP quarterfinal at Cotton Bowl against Notre Dame"
-    },
     "374349519ccc5c74": {
       "at": "2026-12-31T19:12:38.852174+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas property tax cap set to expire, potentially leading to higher appraisals in 2027"
+    },
+    "5f663286bc80b641": {
+      "at": "2027-01-01T13:12:16.728578+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "North Texas restaurants prepare to ring in the new year in the controlled chaos of the kitchen"
     },
     "674e4ad25e4c87ed": {
       "at": "2026-12-31T18:42:24.981162+00:00",
@@ -14104,6 +14150,11 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Cowboys receiver George Pickens breaks silence with cryptic remark about Brian Schottenheimer"
     },
+    "b53b8d3c17af3dcc": {
+      "at": "2027-01-01T13:12:16.728578+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "New Congress brings big changes, new faces to Texas Congressional delegation"
+    },
     "b77f94681490e04d": {
       "at": "2027-01-01T01:19:40.484816+00:00",
       "reason": "no picture of the subject that we may use",
@@ -14129,15 +14180,15 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "H Mart is coming to Tarrant County soon"
     },
+    "e65d88015cd81dae": {
+      "at": "2027-01-01T13:12:16.728578+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "What to know: Upstart No. 4 Wake Forest faces tested No. 5 Texas in Rose Bowl CFP quarters"
+    },
     "f388e1c888e71e6f": {
       "at": "2026-12-31T19:42:41.886889+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "DART offers free New Year’s Eve rides across North Texas"
-    },
-    "fd1a2c933ee4cb18": {
-      "at": "2026-12-31T13:13:04.046117+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Arlington mayor hit with campaign finance, ethics violations"
     },
     "fd2982cbeaf34d05": {
       "at": "2026-12-31T19:12:38.852174+00:00",
@@ -14146,8 +14197,6 @@
     }
   },
   "used_photos": [
-    "lib-2026-05-26-texas-state-capitol-11-jpg",
-    "commons-199090254",
     "lib-2026-05-26-texas-state-capitol-09-jpg",
     "lib-dell-city-isd-school-bus-jpg",
     "lib-tarrant-county-courthouse-fort-worth-tx-jpg",
@@ -14225,7 +14274,9 @@
     "lib-lbj-foundation-dig14017-031-32144843083-jpg",
     "openverse-bac41dc6-3ae8-416a-8476-58b69ea8181d",
     "lib-2026-05-26-texas-state-capitol-01-jpg",
-    "lib-fort-worth-skyline-2025-cropped-jpg"
+    "lib-fort-worth-skyline-2025-cropped-jpg",
+    "lib-amon-carter-museum-view-jpg",
+    "commons-186069923"
   ],
   "version": 1
 }
