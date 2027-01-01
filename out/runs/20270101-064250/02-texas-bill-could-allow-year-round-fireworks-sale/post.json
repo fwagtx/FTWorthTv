@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2027-01-01T13:07:50.681391+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-064250/02-texas-bill-could-allow-year-round-fireworks-sale/post.jpg",
+    "credit": "Photo: The Hendersons Paradox via Wikimedia Commons (CC BY-SA 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:TCTX_Fireworks_Condensed.png",
+    "photo_id": "lib-tctx-fireworks-condensed-png",
+    "subject": "beat:fireworks"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-064250/02-texas-bill-could-allow-year-round-fireworks-sale/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Texas bill could allow year-round fireworks sales",
+    "caption": "Local fireworks retailer Austin McDavid said the proposal would give businesses and customers more flexibility without necessarily requiring stores to remain open every day.",
+    "first_comment": "Source: KXAN Austin https://www.kxan.com/news/texas-politics/texas-bill-could-allow-year-round-fireworks-sales/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "9607ac368a2f55ef",
+    "source": "KXAN Austin",
+    "source_kind": "rss",
+    "title": "Texas bill could allow year-round fireworks sales",
+    "summary": "Local fireworks retailer Austin McDavid said the proposal would give businesses and customers more flexibility without necessarily requiring stores to remain open every day.",
+    "url": "https://www.kxan.com/news/texas-politics/texas-bill-could-allow-year-round-fireworks-sales/",
+    "published": "2027-01-01T12:03:53+00:00",
+    "category_hint": null,
+    "image_url": "https://www.kxan.com/wp-content/uploads/sites/40/2026/12/GettyImages-2160778447.jpg?w=900",
+    "image_credit": "Photo: KXAN Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KXAN Austin",
+      "national": false,
+      "feed_tags": [
+        "Texas Politics",
+        "News",
+        "Texas",
+        "Top Stories"
+      ],
+      "scope": "texas"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.5358
+  }
+}

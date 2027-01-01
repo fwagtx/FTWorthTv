@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=r2yhb2BKzUA",
+  "scheduled_at": "2027-01-01T13:32:50.681391+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Need a place to celebrate the New Year in DFW?",
+    "caption": "WATCH: Need a place to celebrate the New Year in DFW?\n\nSundance Square in Fort Worth will have live music, food trucks, and fireworks.\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=r2yhb2BKzUA\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "3c7bf58a8b329fa6",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "Need a place to celebrate the New Year in DFW?",
+    "summary": "Sundance Square in Fort Worth will have live music, food trucks, and fireworks.",
+    "url": "https://www.youtube.com/watch?v=r2yhb2BKzUA",
+    "published": "2027-01-01T02:43:02+00:00",
+    "category_hint": null,
+    "image_url": "https://i3.ytimg.com/vi/r2yhb2BKzUA/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "r2yhb2BKzUA",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 1094,
+      "feed_title": "WFAA",
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.3012
+  }
+}

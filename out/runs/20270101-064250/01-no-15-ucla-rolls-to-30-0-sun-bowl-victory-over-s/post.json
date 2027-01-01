@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-064250/01-no-15-ucla-rolls-to-30-0-sun-bowl-victory-over-s/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-064250/01-no-15-ucla-rolls-to-30-0-sun-bowl-victory-over-s/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "No. 15 UCLA rolls to 30-0 Sun Bowl victory over SMU to set school record with 11 wins",
+    "caption": "Ty Dieffenbach ran for a touchdown, Madden Iamaleava threw for a score and No. 15 UCLA rolled to a 30-0 victory over SMU in the Sun Bowl.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/ncaa/smu/no-15-ucla-rolls-to-30-0-sun-bowl-victory-over-smu-to-set-school-record-with-11-wins/616-13b32a0d-890f-4818-8f8f-00e747c31ea3\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "544b42c8f0cbef90",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "No. 15 UCLA rolls to 30-0 Sun Bowl victory over SMU to set school record with 11 wins",
+    "summary": "Ty Dieffenbach ran for a touchdown, Madden Iamaleava threw for a score and No. 15 UCLA rolled to a 30-0 victory over SMU in the Sun Bowl. Diffenbach left the game...",
+    "url": "https://www.wfaa.com/article/sports/ncaa/smu/no-15-ucla-rolls-to-30-0-sun-bowl-victory-over-smu-to-set-school-record-with-11-wins/616-13b32a0d-890f-4818-8f8f-00e747c31ea3",
+    "published": "2027-01-01T12:12:24+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/AssociatedPress/images/1b775a89-c942-428b-b2f7-2422bed2b1fe/20261231T231521/1b775a89-c942-428b-b2f7-2422bed2b1fe_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "smu",
+        "syndication",
+        "associatedpress",
+        "sports",
+        "ncaa"
+      ],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.1586
+  }
+}
