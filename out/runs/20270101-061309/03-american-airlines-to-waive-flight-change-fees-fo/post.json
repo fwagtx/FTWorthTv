@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2027-01-01T13:03:09.852787+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-061309/03-american-airlines-to-waive-flight-change-fees-fo/post.jpg",
+    "credit": "Photo: Smarty9108 via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fossil_Ridge_High_School_Main.png",
+    "photo_id": "lib-fossil-ridge-high-school-main-png",
+    "subject": "topic:keller-isd"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-061309/03-american-airlines-to-waive-flight-change-fees-fo/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "events",
+    "headline": "American Airlines to waive flight change fees for Timber Creek band after Rose Parade postponement",
+    "caption": "The Fort Worth-based airline is helping the North Texas high school band extend its stay in California to perform in the rescheduled parade Jan. 2. Keller ISD announced the agreement on Facebook Thursday, thanking the Fort Worth-based airline for helping the band adjust its travel plans following the parade's postponement due to severe weather.\n\nThe Timber Creek Falcon Band said they will be able to stay in California to perform in the rescheduled Rose Parade after American Airlines agreed to waive all fees associated with changing the students' flights.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/american-airlines-waive-fees-timber-creek-band-rose-parade/4123575/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "holiday parade downtown night",
+    "location": "Keller, TX"
+  },
+  "story": {
+    "id": "8af1f7aa3f4184d7",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "American Airlines to waive flight change fees for Timber Creek band after Rose Parade postponement",
+    "summary": "The Fort Worth-based airline is helping the North Texas high school band extend its stay in California to perform in the rescheduled parade Jan. 2. The Timber Creek Falcon Band said they will be able to stay in California to perform in the rescheduled Rose Parade after American Airlines agreed to waive all fees associated with changing the students' flights. Keller ISD announced the agreement on Facebook Thursday, thanking the Fort Worth-based airline for helping the band adjust its travel plans following the parade's postponement due to severe weather. The Rose Parade, originally scheduled for New Year's Day, was postponed for the first time in its history and is now set to take place Saturday at 8 a.m. Pacific time in Pasadena, California. According to the district, Keller ISD administrators worked directly with American Airlines to secure the arrangement, with help from parents and…",
+    "url": "https://www.nbcdfw.com/news/local/american-airlines-waive-fees-timber-creek-band-rose-parade/4123575/",
+    "published": "2027-01-01T01:44:54+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/08/american-airlines-plane-getty-8-14-e1798768231337.jpg?quality=85&strip=all&fit=1200,676",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local",
+      "page_published": "2026-12-31T19:44:54-06:00"
+    },
+    "category": "events",
+    "relevance": 2,
+    "score": 0.3281
+  }
+}

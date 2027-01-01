@@ -1,0 +1,55 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2027-01-01T12:38:09.852787+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-061309/02-2026-was-the-hottest-year-on-record-for-dallas-f/post.jpg",
+    "credit": "Photo: DerekAyala27 via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth.jpg",
+    "photo_id": "lib-downtown-fort-worth-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-061309/02-2026-was-the-hottest-year-on-record-for-dallas-f/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "2026 was the hottest year on record for Dallas-Fort Worth",
+    "caption": "It wasn't just hot in North Texas in 2026, it was record-setting hot. The National Weather Service reports that 2026 was the hottest year on record for the Dallas-Fort Worth metroplex.\n\nThe average daily temperature in DFW in 2026 came in at 71.2°. The NWS says August 2026 was the hottest month of the year, with an average temperature of 91.3°.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/weather/2026-was-hottest-year-record-dallas-fort-worth\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "eb11da4e525c6bb0",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "2026 was the hottest year on record for Dallas-Fort Worth",
+    "summary": "DALLAS - It wasn't just hot in North Texas in 2026, it was record-setting hot. The National Weather Service reports that 2026 was the hottest year on record for the Dallas-Fort Worth metroplex. The average daily temperature in DFW in 2026 came in at 71.2°. That's almost 2° warmer than the previous record, which was in 2024 when the average DFW daily temperature was 69.8°. The NWS says August 2026 was the hottest month of the year, with an average temperature of 91.3°. January 2026, when the winter storm rocked North Texas, was the coldest month of 2026, with an average daily temperature of 46.4°. FOX 4 meteorologist Josh Johns notes that all but one of the top 10 hottest years in DFW history have come since 2000. The population in DFW has increased by 62% since 2000. Expect the weather to stay warm in North Texas as 2027 begins. The FOX 4 weather team expects highs in the mid 70s on…",
+    "url": "https://www.fox4news.com/weather/2026-was-hottest-year-record-dallas-fort-worth",
+    "published": "2027-01-01T05:42:44+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2024/05/hot-weather-orlando.jpg",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "local",
+      "page_published": "2026-01-01T00:00:00+00:00"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.6507
+  }
+}
