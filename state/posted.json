@@ -43,7 +43,7 @@
     "2026-12-28": 16,
     "2026-12-29": 20,
     "2026-12-30": 19,
-    "2026-12-31": 18
+    "2026-12-31": 19
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -460,7 +460,7 @@
     },
     "2026-12-31": {
       "breaking": 2,
-      "crime": 4,
+      "crime": 5,
       "culture": 1,
       "events": 2,
       "other": 1,
@@ -681,7 +681,7 @@
     "2026-12-31": {
       "culture": 1,
       "rss": 13,
-      "video": 2,
+      "video": 3,
       "wanted": 2
     }
   },
@@ -902,7 +902,7 @@
     },
     "2026-12-31": {
       "dfw": 7,
-      "local": 9,
+      "local": 10,
       "texas": 2
     }
   },
@@ -957,10 +957,10 @@
       "reason": "daily cap for crime reached",
       "title": "Balch Springs man charged with murder after deadly crash, police say"
     },
-    "707dee41954dd7e0": {
-      "at": "2026-12-30T00:52:20.692436+00:00",
-      "reason": "daily cap for traffic reached",
-      "title": "Fort Worth firefighters respond to about 145 crashes into structures this year | NBC DFW"
+    "6a0e2be6203c129e": {
+      "at": "2027-01-01T01:22:23.993402+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Watauga police search for 'Pokémon Bandit' after allegedly stealing from GameStop"
     },
     "88849f0c6de491c6": {
       "at": "2026-12-30T14:35:02.497743+00:00",
@@ -972,20 +972,10 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas police to release body camera video from ambush shooting that wounded officer"
     },
-    "aa084cc522d14b12": {
-      "at": "2026-12-30T00:52:20.692440+00:00",
-      "reason": "daily cap for traffic reached",
-      "title": "Car crashes into Fort Worth home day after Christmas | NBC DFW"
-    },
     "bf12c68ba3685ce6": {
       "at": "2026-12-30T02:53:04.413644+00:00",
       "reason": "daily cap for crime reached",
       "title": "Arrests made after Dallas police officer shot early Tuesday"
-    },
-    "cbb8ef3e02033fac": {
-      "at": "2026-12-30T01:17:34.457559+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Murder suspect called family, hid phone after shooting 16-year-old Dallas teen, docs show"
     },
     "ce011b0992bc4afd": {
       "at": "2026-12-31T15:21:19.693186+00:00",
@@ -1019,7 +1009,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-31T19:16:00-06:00",
+  "last_post_at": "2026-12-31T19:41:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -6905,6 +6895,19 @@
       "source": "Fort Worth Report",
       "title": "A fond farewell: East Fort Worth community print shop closes after 45 years",
       "url": "https://fortworthreport.org/2026/11/27/a-fond-farewell-east-fort-worth-community-print-shop-closes-after-50-years/"
+    },
+    "a1db5209ae173f71": {
+      "at": "2026-12-31T19:41:00-06:00",
+      "category": "crime",
+      "kind": "video",
+      "mode": "photo",
+      "post_id": "497114478",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2279835168988052726",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Woman in Tarrant County gets lighter sentence for elder abuse versus stealing from elderly",
+      "url": "https://www.youtube.com/watch?v=72yKhZSDSsQ"
     },
     "a27617efbf517518": {
       "at": "2026-12-07T14:03:00-06:00",
@@ -13990,7 +13993,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 757,
+  "total_posts": 758,
   "tried": {
     "0e11ced2e1d8b8a7": {
       "at": "2026-12-31T13:42:51.598127+00:00",
@@ -14053,7 +14056,7 @@
       "title": "Amber Crum disappeared from Dallas the day after Christmas in 1983. Forty-three years later, she's still missing"
     },
     "b77f94681490e04d": {
-      "at": "2026-12-31T23:12:44.110686+00:00",
+      "at": "2027-01-01T01:19:40.484816+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Q&A: Tarrant County domestic violence prevention leader explains state recommendations"
     },
