@@ -7058,6 +7058,54 @@ def same_wreck(title: str, summary: str, posted_title: str, posted_lead: str = "
             or any(re.search(rf"\b{re.escape(w)}\b", t, re.I) for w in loads_p - _WRECK_VEHICLE_WORDS))
 
 
+# Jan 1, render 1533: CBS News Texas's "Fireworks, gunfire and fights reported as large New Year's Eve party forced out of
+# shopping center lot, police say" (its page: "about 500 people, mostly teens") was drafted for 2:51 pm, the hour FOX 4's "Fort
+# Worth police deploy pepper balls, SWAT to break up unruly New Year's Eve crowd of 500" went out at 2:26: one crowd, but the
+# headlines share only "New Year's Eve", so no headline rule saw it. Two police accounts of a crowd that give it the same head
+# count (within a tenth), in no two cities, are one incident within two days; a death, an arrest or a charge, or a name on the
+# newer headline only is news of its own
+SAME_CROWD_HOURS = 48
+_CROWD_WORD_RE = re.compile(r"\b(?:crowds?|part(?:y|ies)|gatherings?|takeovers?|partygoers|party-goers|revelers|revellers|"
+                            r"mobs?|throngs?)\b", re.I)
+_CROWD_COUNT_RE = re.compile(r"\b(?:crowds?|gatherings?|part(?:y|ies))\s+of\s+(?:about|around|roughly|nearly|almost|more than|"
+                             r"over|at least|an estimated|some|up to|close to)?\s*(\d[\d,]*)\b|"
+                             r"\b(\d[\d,]*)\s+(?:people|persons|teens|teenagers|youths|juveniles|partygoers|party-goers|revelers|"
+                             r"attendees|spectators|students|kids|adults|individuals|guests)\b|"
+                             r"\b(\d[\d,]*)-(?:person|people|strong)\s+(?:crowd|party|gathering)\b", re.I)
+_CROWD_POLICE_RE = re.compile(r"\b(?:police|officers?|swat|deput(?:y|ies)|troopers?|dispers(?:e[ds]?|al|ing)|broke up|"
+                              r"break(?:s|ing)? up|unruly|fights?|brawls?|gunfire|shots|fireworks|pepper balls?|tear gas|"
+                              r"arrests?|arrested|riot(?:s|ing)?|melee)\b", re.I)
+_CROWD_NEWS_RE = re.compile(r"\b(?:killed|kills|dead|dies|died|death|deadly|fatal(?:ly)?|arrest(?:s|ed)?|charged|charges|"
+                            r"indicted|identif(?:y|ies|ied)|named)\b", re.I)
+
+
+def _crowd_counts(text: str) -> set[int]:
+    """The head counts a text gives a crowd: "crowd of about 500", "about 500 people, mostly teens", "a 300-person party"."""
+    out = set()
+    for m in _CROWD_COUNT_RE.finditer(text or ""):
+        n = int((m.group(1) or m.group(2) or m.group(3)).replace(",", ""))
+        if n >= 50:
+            out.add(n)
+    return out
+
+
+def same_crowd_incident(title: str, summary: str, posted_title: str, posted_lead: str = "") -> bool:
+    """One crowd police broke up, told twice (render 1533): a crowd and the police in each account (its headline and first
+    three sentences), the same head count within a tenth, and no two cities in the headlines; a death, an arrest, a charge
+    or a name in the newer headline only is news of its own."""
+    t, p = title or "", posted_title or ""
+    text = " ".join([t, *re.split(r"(?<=[.!?])\s+(?=[\"“A-Z])", (summary or "").strip())[:3]])
+    posted = " ".join([p, *re.split(r"(?<=[.!?])\s+(?=[\"“A-Z])", (posted_lead or "").strip())[:3]])
+    if not all(_CROWD_WORD_RE.search(x) and _CROWD_POLICE_RE.search(x) for x in (text, posted)):
+        return False
+    ct, cp = _headline_cities(t), _headline_cities(p)
+    if ct and cp and not ct & cp:
+        return False
+    if _CROWD_NEWS_RE.search(t) and not _CROWD_NEWS_RE.search(p):
+        return False
+    return any(abs(a - b) <= max(a, b) / 10 for a in _crowd_counts(text) for b in _crowd_counts(posted))
+
+
 _PERSONNEL_RE = re.compile(r"\b(?:fires|fired|firing|relieved of|dismiss(?:es|ed|al)?|part(?:s|ed)? ways|parting ways|"
                            r"change in leadership|leadership change|coaching change|out as|ousts?|ousted|let go|"
                            r"resign(?:s|ed|ation)?|steps? down|stepping down)\b", re.I)
@@ -11357,6 +11405,38 @@ def stale_scene(story: Story, now: datetime, tz) -> str:
     return f"{clock} {began.strftime('%A')}"
 
 
+# Jan 1, render 1533: FOX 4's "Fort Worth police deploy pepper balls, SWAT to break up unruly New Year's Eve crowd of 500",
+# told at 1:27 pm on New Year's Day, was filed as breaking news (its "SWAT" a police scene under way) and drafted as urgent,
+# past the caps and the spacing: police broke the crowd up at 11:30 the night before. A police scene the headline dates to an
+# occasion over SCENE_MAX_AGE_HOURS or more before the story was told (New Year's Eve, told the next afternoon) happened then:
+# it is the day's crime news, not a scene under way. "Standoff that began Christmas Eve enters second day" still goes on, and
+# "Police in standoff after Thanksgiving shooting" dates the shooting, not the standoff
+_OCCASION_RE = re.compile(rf"\b({_HOLIDAYS})(\s+eve)?\b", re.I)
+_SCENE_GOES_ON_RE = re.compile(r"\b(?:continues?|continuing|still|enters?|entered|drags?|stretches|ongoing|going on|under ?way|"
+                               r"(?:second|third|2nd|3rd) day|day (?:two|three|2|3))\b", re.I)
+_OCCASION_OF_ANOTHER_RE = re.compile(r"\b(?:after|following|since|before)\s+(?:(?:the|a|an|his|her|their)\s+)?(?:\S+\s+)?$", re.I)
+
+
+def scene_on_past_occasion(title: str, published: datetime | None, tz) -> bool:
+    """A police-scene headline dated to an occasion (a holiday or its eve) whose day ended SCENE_MAX_AGE_HOURS to a week
+    before the story was told (render 1533)."""
+    text = (title or "").replace("’", "'")
+    if published is None or _SCENE_GOES_ON_RE.search(text):
+        return False
+    told = published.astimezone(tz)
+    for m in _OCCASION_RE.finditer(text):
+        if _OCCASION_OF_ANOTHER_RE.search(text[:m.start()]):
+            continue                          # the occasion dates something before the scene
+        for year in (told.year - 1, told.year):
+            day = _holiday_date(m.group(1), year)
+            if day is None:
+                continue
+            ended = day.replace(tzinfo=told.tzinfo) + timedelta(days=0 if m.group(2) else 1)   # midnight after its day
+            if SCENE_MAX_AGE_HOURS <= (told - ended).total_seconds() / 3600 <= 7 * 24:
+                return True
+    return False
+
+
 _CHARITY_DRIVE_RE = re.compile(r"\b(?:food (?:bank|pantry|distribution|drive|giveaway)|(?:toy|coat|blood|canned food|school supply|gift) drives?|"
                                r"(?:turkey|meal|backpack|toy) (?:giveaway|distribution)|"
                                # Dec 14, render 851: WFAA's "Fort Worth bar owner gives away hundreds of presents to families" tied
@@ -12708,6 +12788,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))
             continue
+        twin = state.recent_post(now, hours=SAME_CROWD_HOURS, match=lambda info: same_crowd_incident(
+            story.title, story.summary or "", info.get("title", ""), info.get("lead", "") or info.get("summary", "")))  # 1533
+        if twin:
+            dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))
+            continue
         twin = state.recent_post(now, hours=48, match=lambda info: big_fire_post_twin(story, info, now))   # render 1499
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))
@@ -13146,7 +13231,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 story.weight = min(story.weight / tier[1] * 0.9, story.weight * 1.3)
             story.relevance = min_rel
         story.category = infer_category(story)
-        if story.category == "crime" and story.extra.get("scope", "local") == "local" and active_scene(story.title):
+        if story.category == "crime" and story.extra.get("scope", "local") == "local" and active_scene(story.title) \
+                and not scene_on_past_occasion(story.title, story.published, settings.tz):     # render 1533
             story.category = "breaking"
         if story.category == "sports" and story.source_kind == "rss" and \
                 stale_result(story.title, story.summary or "", now.astimezone(settings.tz)):

@@ -21558,3 +21558,114 @@ def test_render_1532_a_sports_headlines_own_verdict_on_an_event_is_a_column(sett
                extra={"feed_title": "CBS Sports Headlines", "national": True, "feed_tags": []})
     kept, dropped = filter_stories([st], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1].startswith("a sports column (the headline's own verdict"), dropped
+
+
+def test_render_1533_one_crowd_police_broke_up_told_by_two_outlets_is_one_story(settings):
+    """Jan 1, render 1533: CBS News Texas's "Fireworks, gunfire and fights reported as large New Year's Eve party forced out
+    of shopping center lot, police say" was drafted for 2:51 pm, the hour FOX 4's "Fort Worth police deploy pepper balls, SWAT
+    to break up unruly New Year's Eve crowd of 500" went out: one crowd of about 500, told twice, whose headlines share only
+    "New Year's Eve". Two police accounts of a crowd with the same head count, in no two cities, are one incident; a death or
+    an arrest on the newer side only is news of its own."""
+    from ftworthtv.filters import filter_stories, same_crowd_incident, same_story
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    fox = "Fort Worth police deploy pepper balls, SWAT to break up unruly New Year’s Eve crowd of 500"
+    fox_lead = ("Fort Worth police deployed SWAT, drones and pepper balls to disperse an unruly New Year's Eve crowd of about "
+                "500 people after fireworks were thrown at officers and shots were reported.")
+    cbs = "Fireworks, gunfire and fights reported as large New Year's Eve party forced out of shopping center lot, police say"
+    cbs_lead = ("People, including teens, part of a very large New Year's Eve gathering, are accused of setting off fireworks, "
+                "firing guns and damaging property inside a Fort Worth fast-food restaurant as police tried to disperse them "
+                "from a shopping center, officials say. According to the Fort Worth Police Department, officers responded at "
+                "about 11:30 p.m. to a New Year's Eve party in a shopping center parking lot. Police said the lot was full of "
+                "vehicles and about 500 people, mostly teens, when several people started throwing fireworks into the crowd "
+                "and toward officers.")
+    assert not same_story(cbs, fox)
+    assert same_crowd_incident(cbs, cbs_lead, fox)                  # the posted side: its headline alone
+    assert same_crowd_incident(fox, fox_lead, cbs, cbs_lead)
+    assert same_crowd_incident("Police break up 300-person party at Keller park after fights", "",
+                               "Keller officers disperse crowd of about 300 partygoers after fireworks thrown")
+    for new in ("Police break up crowd of 200 after fights at New Year's Eve party",                  # another head count
+                "Arlington police disperse New Year's Eve crowd of 500 after fireworks thrown at officers",   # another city
+                "Crowd of 500 fills church for New Year's Eve concert",                                # no police
+                "Teen arrested after police break up New Year's Eve crowd of 500",                     # an arrest of its own
+                "Police: 2 dead after shots fired into New Year's Eve crowd of 500"):                  # a death
+        assert not same_crowd_incident(new, "", fox), new
+
+    now = datetime(2027, 1, 1, 20, 12, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    stories = {
+        "fox": Story(id="f8fb4c66aeaed18c", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=fox, summary=fox_lead,
+                     url="https://www.fox4news.com/news/fort-worth-police-new-years-eve-crowd-pepper-balls",
+                     published=datetime(2027, 1, 1, 19, 27, 12, tzinfo=timezone.utc)),
+        "cbs": Story(id="bd6d7653034f2244", source="CBS News Texas", source_kind="rss", title=cbs, summary=cbs_lead,
+                     url="https://www.cbsnews.com/texas/news/fort-worth-new-years-eve-party-fireworks-gunfire-police/",
+                     published=datetime(2027, 1, 1, 19, 47, 58, tzinfo=timezone.utc)),
+    }
+    kept, dropped = filter_stories([stories["cbs"]], settings, State(settings.state_path), now)
+    assert len(kept) == 1, dropped                                   # alone, CBS's account is news
+    # ... but FOX 4's account of the same crowd went out at 2:26
+    state = State(settings.state_path)
+    state.data["posted"]["f8fb4c66aeaed18c"] = {"at": "2027-01-01T14:26:00-06:00", "category": "crime", "scope": "local",
+                                                "kind": "rss", "source": "FOX 4 Dallas-Fort Worth", "title": fox}
+    state.save()
+    kept, dropped = filter_stories([stories["cbs"]], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1].startswith("same story already posted (another outlet or format): Fort Worth police "
+                                                 "deploy"), dropped
+    # ... and the two accounts in one run are one draft, whichever comes first
+    state = State(settings.state_path)
+    state.data["posted"], state.data["deferred"] = {}, {}
+    state.save()
+    settings.max_posts = 3
+    for order in (("fox", "cbs"), ("cbs", "fox")):
+        report = run(settings, now=now, stories=[stories[k] for k in order], publisher_name="dryrun")
+        assert len(report.drafts) == 1, (order, [d.story.title for d in report.drafts], report.skipped)
+        assert any(r == "same story as one already chosen this run" for _, r in report.skipped), (order, report.skipped)
+        state = State(settings.state_path)
+        state.data["posted"], state.data["deferred"] = {}, {}
+        state.save()
+
+
+def test_render_1533_a_police_scene_the_headline_dates_to_an_occasion_already_past_is_not_breaking(settings):
+    """Jan 1, render 1533: FOX 4's "Fort Worth police deploy pepper balls, SWAT to break up unruly New Year's Eve crowd of
+    500", told at 1:27 pm on New Year's Day, was filed as breaking news (its "SWAT" read as a scene under way) and drafted as
+    urgent, past the caps and the spacing: police broke the crowd up at 11:30 the night before. A police scene the headline
+    dates to an occasion over six hours before the story was told is the day's crime news."""
+    from zoneinfo import ZoneInfo
+    from ftworthtv.filters import active_scene, filter_stories, scene_on_past_occasion
+    from ftworthtv.state import State
+    tz = ZoneInfo("America/Chicago")
+    fox = "Fort Worth police deploy pepper balls, SWAT to break up unruly New Year’s Eve crowd of 500"
+    told = datetime(2027, 1, 1, 19, 27, 12, tzinfo=timezone.utc)
+    assert active_scene(fox) and scene_on_past_occasion(fox, told, tz)
+    for title, at in (("SWAT standoff on Christmas Eve at Keller home", datetime(2026, 12, 25, 16, 0, tzinfo=timezone.utc)),
+                      ("SWAT called to New Year's Day party in Hurst", datetime(2027, 1, 2, 15, 0, tzinfo=timezone.utc))):
+        assert scene_on_past_occasion(title, at, tz), title
+    for title, at in (
+            ("SWAT standoff on Christmas Eve at Keller home", datetime(2026, 12, 25, 3, 0, tzinfo=timezone.utc)),   # that night
+            ("SWAT standoff on Christmas Eve at Keller home", datetime(2026, 12, 25, 9, 0, tzinfo=timezone.utc)),   # 3 h later
+            ("Standoff that began on Christmas Eve enters second day in Kennedale",
+             datetime(2026, 12, 25, 20, 0, tzinfo=timezone.utc)),                                                 # goes on
+            ("Police in standoff after Thanksgiving shooting in Burleson",
+             datetime(2026, 11, 27, 20, 0, tzinfo=timezone.utc)),                                                 # dates the shooting
+            ("SWAT on scene ahead of New Year's Eve in Hurst", datetime(2026, 12, 30, 20, 0, tzinfo=timezone.utc)),    # to come
+            ("SWAT standoff at Mansfield apartments", datetime(2027, 1, 1, 19, 0, tzinfo=timezone.utc)),         # no occasion
+            ("SWAT standoff on Christmas Eve at Keller home", None)):
+        assert not scene_on_past_occasion(title, at, tz), (title, at)
+
+    now = datetime(2027, 1, 1, 20, 12, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    st = Story(id="f8fb4c66aeaed18c", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=fox,
+               summary="Fort Worth police deployed SWAT, drones and pepper balls to disperse an unruly New Year's Eve crowd "
+                       "of about 500 people after fireworks were thrown at officers and shots were reported.",
+               url="https://www.fox4news.com/news/fort-worth-police-new-years-eve-crowd-pepper-balls", published=told)
+    kept, dropped = filter_stories([st], settings, State(settings.state_path), now)
+    assert kept and kept[0].category == "crime" and not kept[0].is_urgent, (dropped, kept and kept[0].category)
+    # a scene still under way stays breaking news
+    scene = Story(id="scene", source="FOX 4 Dallas-Fort Worth", source_kind="rss",
+                  title="Fort Worth police, SWAT respond to barricaded man in east Fort Worth home",
+                  summary="Fort Worth police and SWAT officers are at a home in east Fort Worth where a man has barricaded "
+                          "himself, police said Friday afternoon.",
+                  url="https://www.fox4news.com/news/fort-worth-swat-barricaded-man",
+                  published=datetime(2027, 1, 1, 19, 50, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([scene], settings, State(settings.state_path), now)
+    assert kept and kept[0].category == "breaking" and kept[0].is_urgent, dropped
