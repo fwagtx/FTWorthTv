@@ -1,0 +1,65 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2027-01-01T13:37:16.728578+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-071216/02-alicia-keys-to-return-as-host-of-the-2027-grammy/post.jpg",
+    "credit": "Photo: Tessa Bury via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Alicia_Keys_at_Apple_kickoff.jpg",
+    "photo_id": "commons-186069923",
+    "subject": "entity:alicia keys"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-071216/02-alicia-keys-to-return-as-host-of-the-2027-grammy/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Alicia Keys to Return as Host of the 2027 Grammys",
+    "caption": "The Grammys are going back to the future with the host of the 2027 ceremony. Alicia Keys is set to emcee music’s biggest night after her turns as host in 2019 and 2020.\n\nAfter Keys’ two years hosting the Grammys, Trevor Noah emceed the awards show from 2021-2026. In addition to her hosting gigs, she’s a 17-time Grammy winner who won five Grammys in a single night at the age of 21 and performed on the Grammy stage nine times.",
+    "first_comment": "Source: The Hollywood Reporter https://www.hollywoodreporter.com/music/music-news/grammys-2027-host-alicia-keys-1236788483/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "c8a70e1d42f33e05",
+    "source": "The Hollywood Reporter",
+    "source_kind": "rss",
+    "title": "Alicia Keys to Return as Host of the 2027 Grammys",
+    "summary": "The Grammys are going back to the future with the host of the 2027 ceremony. Alicia Keys is set to emcee music’s biggest night after her turns as host in 2019 and 2020. After Keys’ two years hosting the Grammys, Trevor Noah emceed the awards show from 2021-2026. Keys is no stranger to the Grammys. In addition to her hosting gigs, she’s a 17-time Grammy winner who won five Grammys in a single night at the age of 21 and performed on the Grammy stage nine times. When she hosted the Grammys in 2020, Keys had the difficult task of presiding over the Staples Center ceremony just hours after Kobe Bryant died . Related Stories TV Ryan Seacrest and Rita Ora on 'Dick Clark's New Year's Rockin' Eve's' Disney+ Expansion, Competing Broadcasts and \"Big Global Plans\" for Show's Future TV Chopard Will Honor Two Rising Stars and Host a Green Room Under New Golden Globes Partnership. The announcement…",
+    "url": "https://www.hollywoodreporter.com/music/music-news/grammys-2027-host-alicia-keys-1236788483/",
+    "published": "2027-01-01T05:21:24+00:00",
+    "category_hint": null,
+    "image_url": null,
+    "image_credit": "Photo: The Hollywood Reporter",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "The Hollywood Reporter",
+      "national": true,
+      "feed_tags": [
+        "Music",
+        "Music News",
+        "ABC",
+        "Alicia Keys",
+        "Awards",
+        "Grammy Awards",
+        "Grammys",
+        "Grammys 2027"
+      ],
+      "scope": "national",
+      "national_term": "grammys",
+      "page_published": "2027-01-01T05:21:24+00:00"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.1515
+  }
+}
