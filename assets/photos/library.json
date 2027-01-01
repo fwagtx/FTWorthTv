@@ -2047,7 +2047,12 @@
   "licence_name": "Public domain",
   "source_url": "https://commons.wikimedia.org/wiki/File:NASA_Mars_Perseverance_on_Nasdaq_MarketSite_(NHQ202102180119).jpg",
   "width": 1280,
-  "height": 1872
+  "height": 1872,
+  "only_when": [
+   "nasa",
+   "perseverance rover",
+   "mars 2020"
+  ]
  },
  {
   "id": "lib-nasdaq-marketsite-51494550508-jpg",
@@ -2059,7 +2064,11 @@
   "licence_name": "CC BY 2.0",
   "source_url": "https://commons.wikimedia.org/wiki/File:Nasdaq_MarketSite_(51494550508).jpg",
   "width": 1280,
-  "height": 1280
+  "height": 1280,
+  "only_when": [
+   "outset medical",
+   "tablo"
+  ]
  },
  {
   "id": "lib-nasdaq-tower-may-2026-jpg",
@@ -2071,7 +2080,10 @@
   "licence_name": "CC BY 4.0",
   "source_url": "https://commons.wikimedia.org/wiki/File:Nasdaq_Tower_May_2026.jpg",
   "width": 1280,
-  "height": 1920
+  "height": 1920,
+  "only_when": [
+   "upfronts"
+  ]
  },
  {
   "id": "lib-cowboy-fort-worth-stockyards-jpg",

@@ -2062,5 +2062,19 @@
   ],
   "happened": true,
   "lesson": "Jan 1 (render 1517): NBC 5 DFW's recap of the Stars' 5-4 loss to the New York Rangers was drafted with Commons' Stars warmup at American Airlines Center from another night, because the headline named two teams and a result word (\"rally past\") but no score, and no player led a team past the other, so it was not read as a game; two named teams and a result word are a game's result: a picture of that game or none"
+ },
+ {
+  "title": "DFW's best — and worst — stock market performances of 2026 revealed",
+  "body": "Addison-based Concentra, an operator of occupational health centers and worksite clinics, was the top performer among DFW companies in the stock market in 2026.",
+  "category": "other",
+  "scope": "dfw",
+  "mode": "beat",
+  "not_beat_topics": [
+   "stock-market",
+   "skyline",
+   "downtown",
+   "dallas-skyline"
+  ],
+  "lesson": "Jan 1 (render 1525): WFAA's year-end ranking of DFW companies' stocks was drafted with the library's Nasdaq tower in Times Square, its screen a TV upfronts billboard naming Disney, Fox, NBCU, Netflix and Warner Bros. Discovery: the headline's \"stock market\" reached the stock-market beat. New York's exchange tower stands for the market itself, never for a region's companies (library.regional_stocks in topics_for, and subject_fits), and each tower photo whose screen shows another's message carries only_when phrases for that message (library.json)"
  }
 ]

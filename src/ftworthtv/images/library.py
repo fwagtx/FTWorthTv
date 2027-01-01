@@ -947,6 +947,22 @@ def texas_bill_headline(title: str | None, text: str, category: str, scope: str)
             and not topic_excluded("capitol", f"{title or ''} {text or ''}"))
 
 
+# Jan 1, render 1525: WFAA's "DFW's best — and worst — stock market performances of 2026 revealed" (Addison-based Concentra the
+# top performer among DFW companies) was drafted with the library's Nasdaq tower in Times Square, its screen filled with a TV
+# upfronts billboard naming Disney, Fox, NBCU, Netflix and Warner Bros. Discovery, and sewer trucks below. The stock-market beat
+# is New York's exchange tower. It can stand for the market itself (the Nasdaq, the NYSE, Wall Street, the Dow), never for a
+# region's companies: a headline that puts the stocks in the Metroplex, North Texas, Texas or one of its cities, or calls them
+# local, is about those companies, which take their own picture or none, and another city's landmark never stands in
+_REGIONAL_STOCKS_RE = re.compile(r"\b(?:dfw|d-fw|dallas-fort worth|north texas|texas|texans?|fort worth|dallas|tarrant|metroplex|"
+                                 r"arlington|irving|plano|frisco|addison|local|area|hometown|north texans?)(?:['’]s?)?(?!\w)", re.I)
+
+
+def regional_stocks(title: str | None) -> bool:
+    """A headline about a region's companies in the stock market ("DFW's best — and worst — stock market performances of 2026
+    revealed"), not about the market itself (render 1525)."""
+    return bool(_REGIONAL_STOCKS_RE.search(title or ""))
+
+
 def topics_for(text: str, category: str, scope: str, title: str | None = None) -> list[str]:
     """Ordered library topics worth trying for a story: specific subject first, then category and scope defaults.
     A story set in another city never gets a Fort Worth landmark (its own city's skyline, a generic subject, or nothing)."""
@@ -982,6 +998,10 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
                 break
     if title is not None and texas_bill_headline(title, text, category, scope):
         return ["capitol"]           # a Texas bill takes the Capitol, never what it would allow or ban (render 1515)
+    if "stock-market" in out and regional_stocks(title):
+        if out[0] == "stock-market":
+            return []                # a region's companies are never New York's exchange tower (render 1525)
+        out = [t for t in out if t != "stock-market"]
     if out and out[0] in SUBJECT_ONLY:
         return out[:1]               # a gas-price story gets a gas pump or nothing, never the skyline or the Capitol
     for t in CATEGORY_DEFAULTS.get(category, []) + SCOPE_DEFAULTS.get(scope, SCOPE_DEFAULTS["local"]):

@@ -1372,6 +1372,12 @@ def subject_fits(title: str, body: str, category: str, subject: str | None, kind
             from .library import texas_bill_headline
             if texas_bill_headline(title, body, category, "texas"):
                 return False, f"a Texas bill takes the Capitol, never a picture of what it would allow or ban ({value})"
+        if ok and value == "stock-market":
+            # Jan 1, render 1525: WFAA's "DFW's best — and worst — stock market performances of 2026 revealed" passed here with
+            # the Nasdaq tower in Times Square: New York's exchange tower stands for the market, never for a region's companies
+            from .library import regional_stocks
+            if regional_stocks(title):
+                return False, "the Nasdaq tower in Times Square cannot stand in for a region's companies"
         if ok and value in ("school-bus", "schools"):
             # Dec 24, render 1230: NBC 5's car-surfing survivor home for Christmas passed here with the Dell City ISD school bus,
             # because any beat photo passed a story with no named subject. A school beat must be one the story still calls for

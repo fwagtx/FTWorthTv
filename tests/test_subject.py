@@ -1123,3 +1123,41 @@ def test_render_1515_a_texas_bill_takes_the_capitol_not_what_it_would_allow():
     for seed in range(10):
         hit = pick(root, ["capitol"], text=f"{title} {body}".lower(), rng=random.Random(seed), month=1)
         assert hit is not None and "capitol" in str(hit.path), hit
+
+
+def test_render_1525_a_regions_companies_are_not_the_nasdaq_tower_and_its_ads():
+    """Jan 1, render 1525: WFAA's "DFW's best — and worst — stock market performances of 2026 revealed" was drafted with the
+    library's Nasdaq tower in Times Square, its screen a TV upfronts billboard naming Disney, Fox, NBCU, Netflix and Warner
+    Bros. Discovery. New York's exchange tower never stands for a region's companies, and a tower photo whose screen shows
+    someone else's message (the upfronts, NASA's Mars rover, a medical company's ad) goes only to a story about that message."""
+    import random
+    from pathlib import Path
+    from ftworthtv.images.library import pick, regional_stocks, topics_for
+    title = "DFW's best — and worst — stock market performances of 2026 revealed"
+    body = ("Addison-based Concentra, an operator of occupational health centers and worksite clinics, was the top performer "
+            "among DFW companies in the stock market in 2026.")
+    assert regional_stocks(title)
+    for scope in ("dfw", "local", "texas"):
+        assert topics_for(f"{title} {body}", "other", scope, title=title) == [], scope
+    plan = plan_subject(title, body, "other")
+    assert plan.mode == "beat" and plan.primary is None, plan
+    ok, why = subject_fits(title, body, "other", "beat:stock-market")
+    assert not ok and "Nasdaq tower" in why, why
+    for t in ("North Texas companies' shares soar after strong earnings", "Fort Worth stocks lead the Dow's rally",
+              "Texas companies lose $40 billion in market cap as oil slides", "Local IPO: Keller company lists on the Nasdaq"):
+        assert regional_stocks(t), t
+        assert "stock-market" not in topics_for(t, "business", "dfw", title=t), t
+    # the market itself still reads as the stock-market beat
+    for t in ("Dow jumps 800 points as stock market rallies", "Nasdaq closes at a record high", "Wall Street slides on rate fears"):
+        assert not regional_stocks(t), t
+        assert topics_for(t, "business", "national", title=t) == ["stock-market"], t
+    for t in ("Dow jumps 800 points as stock market rallies", "Nasdaq closes at a record high"):
+        assert subject_fits(t, "", "business", "beat:stock-market")[0], t
+    # each tower photo shows another's message on its screen: none stands in for a story that does not name that message
+    root = Path(__file__).resolve().parents[1]
+    tower = "Dow jumps 800 points as stock market rallies".lower()
+    for seed in range(20):
+        assert pick(root, ["stock-market"], text=tower, rng=random.Random(seed), month=1) is None
+        assert pick(root, ["stock-market"], text=f"{title} {body}".lower(), rng=random.Random(seed), month=1) is None
+    hit = pick(root, ["stock-market"], text="nbcuniversal and netflix pitch advertisers at the upfronts", month=5)
+    assert hit is not None and hit.id == "lib-nasdaq-tower-may-2026-jpg", hit
