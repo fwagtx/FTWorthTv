@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-174237/01-fort-worth-convention-center-expansion-prompts-d/post.jpg",
+    "credit": "Photo: Nicolas Henderson from Coppell, Texas via Wikimedia Commons (CC BY 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fort_Worth_Convention_Center_(24823160844).jpg",
+    "photo_id": "lib-fort-worth-convention-center-24823160844-jpg",
+    "subject": "topic:convention-center"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-174237/01-fort-worth-convention-center-expansion-prompts-d/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "Fort Worth Convention Center expansion prompts downtown road closures",
+    "caption": "Road closures and detours in downtown Fort Worth are taking effect to accommodate the Fort Worth Convention Center expansion.",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=ep4ONHVMIzQ\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Texas highway traffic night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "d23a8f4e640c15a3",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "Fort Worth Convention Center expansion prompts downtown road closures",
+    "summary": "Road closures and detours in downtown Fort Worth are taking effect to accommodate the Fort Worth Convention Center expansion. Northbound Houston Street traffic will be diverted onto westbound 12th Street, with closures expected to remain in place through the end of 2029.",
+    "url": "https://www.youtube.com/watch?v=ep4ONHVMIzQ",
+    "published": "2027-01-01T23:24:08+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/ep4ONHVMIzQ/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "ep4ONHVMIzQ",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 10,
+      "feed_title": "CBS Texas",
+      "scope": "local",
+      "text_card": true
+    },
+    "category": "traffic",
+    "relevance": 2,
+    "score": 0.9225
+  }
+}
