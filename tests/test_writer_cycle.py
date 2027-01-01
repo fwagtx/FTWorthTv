@@ -13292,6 +13292,41 @@ def test_review_dec19_a_sentence_handed_down_is_a_happening(settings, tmp_path, 
     assert asked == [] and (asset is None or asset.provider == "card"), (asked, asset)
 
 
+def test_render_1504_a_sentence_named_by_its_weight_is_handed_down(settings, tmp_path, monkeypatch):
+    """Dec 31, render 1504: WFAA's YouTube "Woman in Tarrant County gets lighter sentence for elder abuse versus stealing from
+    elderly" was drafted for 7:41 pm with the library's Tarrant County Courthouse: the Dec 19 rule knew a sentence told by its
+    term ("gets life", "gets 20 years", "gets probation") but not one named by its weight or its kind ("gets lighter
+    sentence", "receives reduced sentence", "handed prison sentence", "judge gives woman maximum sentence"). A sentence handed
+    down is a happening however it is named: a picture of it or a text card, never the courthouse. Sentencing law (reform,
+    guidelines, options) is no sentence."""
+    from ftworthtv import images
+    from ftworthtv.images.subject import happened
+    from ftworthtv.models import PostCopy, PostDraft
+    from ftworthtv.state import State
+    title = "Woman in Tarrant County gets lighter sentence for elder abuse versus stealing from elderly"
+    body = ("Woman sentenced to two years for injuring an elderly woman but was given longer sentence for stealing at least "
+            "$300k from another elderly person.")
+    for t in (title, "Man receives reduced sentence after appeal in Fort Worth killing",
+              "Ex-officer handed prison sentence for assault", "Man gets harsher sentence than co-defendant in Arlington robbery",
+              "Judge gives woman maximum sentence in fraud case", "Jury imposes harsher sentence on former coach",
+              "Man gets new sentence after appeal"):
+        assert happened(t, "video") and happened(t), t
+    for t in ("Judge gives update on sentence reform", "Lawmakers given new sentence options in bail bill",
+              "Texas bill would give judges new sentence options", "Judge issues sentence guidelines memo",
+              "Student gets perfect score on sentence diagramming test"):
+        assert not happened(t), t
+    # end to end: no library stand-in is asked for, and the crime video goes out as a text card
+    asked = []
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: None)
+    monkeypatch.setattr("ftworthtv.images.library.pick", lambda root, topics, **k: asked.append(list(topics)) or None)
+    story = Story(id="t1504", source="WFAA", source_kind="video", title=title, summary=body,
+                  url="https://www.youtube.com/watch?v=t1504", category="crime",
+                  extra={"scope": "local", "video_id": "t1504", "channel": "WFAA", "text_card": True})
+    copy = PostCopy(category="crime", headline=title, caption=body, image_query="courthouse")
+    asset = images.plan_image(PostDraft(story=story, copy=copy, writer="template"), settings, State(tmp_path / "s.json"),
+                              tmp_path / "w")
+    assert asked == [] and (asset is None or asset.provider == "card"), (asked, asset)
+
 def test_render_1028_a_reservoir_story_is_water_news_not_weather(settings):
     """Dec 19, render 1028: the Fort Worth Report's "How did Tarrant-tapped reservoirs hold up after a drought-stricken year?"
     (filed under Environment) was held as weather by the six-hour weather spacing: its one-sentence summary's "lack of rain" was

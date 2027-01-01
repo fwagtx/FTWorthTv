@@ -1803,7 +1803,17 @@ _SENTENCE_GIVEN_RE = re.compile(
     r"|(?=\s*(?:$|[,;:!?—–])))|"
     r"\b(?:jury|jurors)\s+(?:recommends?|recommended|chooses|chose|votes?\s+for|voted\s+for)\s+(?:the\s+)?death\b|"
     # "Judge sentences Fort Worth man to life", "sentences him to 40 years"
-    r"\bsentences\s+(?:[\w'’-]+\s+){0,4}?to\s+(?:life|death|prison|probation|jail|" + _SENTENCE_NUMBER + r")\b",
+    r"\bsentences\s+(?:[\w'’-]+\s+){0,4}?to\s+(?:life|death|prison|probation|jail|" + _SENTENCE_NUMBER + r")\b|"
+    # Dec 31, render 1504: WFAA's "Woman in Tarrant County gets lighter sentence for elder abuse versus stealing from
+    # elderly" drew the library's Tarrant County Courthouse: a sentence named by its weight or its kind rather than its term
+    # ("gets lighter sentence", "receives reduced sentence", "given maximum sentence", "handed prison sentence") is a sentence
+    # handed down all the same ("judge gives woman maximum sentence", "jury imposes harsher sentence" too); sentencing law
+    # ("sentence reform", "sentence guidelines", "an update on sentence options") is no sentence
+    r"\b" + _SENTENCE_VERBS + r"\s+(?:a\s+|an\s+|the\s+)?(?:(?!(?:on|about|of|update)\b)[\w'’-]+\s+){0,2}?sentences?\b"
+    r"(?!\s+(?:reform|guidelines?|options?|laws?|rules?|review|reduction\s+(?:bill|law)|structure)\b)|"
+    r"\b(?:jury|jurors|judge)\s+(?:gives?|gave|hands?|handed|imposes?|imposed)\s+"
+    r"(?:(?!(?:on|about|of|update)\b)[\w'’-]+\s+){0,4}?sentences?\b"
+    r"(?!\s+(?:reform|guidelines?|options?|laws?|rules?|review|reduction\s+(?:bill|law)|structure)\b)",
     re.I)
 
 
