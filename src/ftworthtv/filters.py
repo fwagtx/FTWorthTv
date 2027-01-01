@@ -1057,7 +1057,32 @@ _OUR_FULL_TEAM_RE = re.compile(r"\b(?:dallas (?:stars|mavericks|mavs|cowboys|win
                                r"smu mustangs|north texas mean green|uta mavericks)\b", re.I)
 
 
-def other_teams_nickname(text: str, source: str = "", url: str = "") -> str:
+# Jan 1, render 1530: WFAA Sports' "Tye Kartye and Alexis Lafreniere each score twice as Rangers rally past Stars 5-4" was
+# dropped as the New York Rangers' story. Its feed lead stops at "as the New York Rangers rallied for a 5-4..." and never names
+# the Dallas Stars in full (NBC 5's copy of the AP recap did, and went out at 8:41 am). A headline that tells a game, with a
+# score or a result, against one of ours by its team name is our team's game: "past Stars", capitalized, is the team, not
+# "stars" as a word. "Stars great's son signs with the New York Rangers" tells no game and stays theirs. The city is no team
+# name ("former Dallas defenseman"), and Detroit's Red Wings are not the Dallas Wings
+_NICK_ALIASES = {"mavericks": ("mavericks", "mavs")}
+
+
+def _game_against_ours(title: str, nick: str) -> bool:
+    """The headline tells a game between the team that shares our nickname and another of ours: our team's name, capitalized,
+    with a score or a result in the same headline ('Rangers rally past Stars 5-4')."""
+    t = title or ""
+    if not (_SCORE_RE.search(t) or _RESULT_RE.search(t) or handed_loss(t)):
+        return False
+    for m in _DFW_TEAM_RE.finditer(t):
+        word = m.group(0)
+        if word.lower() in (*_NICK_ALIASES.get(nick, (nick,)), "dallas") or not word[0].isupper():
+            continue
+        if word.lower() == "wings" and re.search(r"\bred\s+$", t[:m.start()], re.I):
+            continue
+        return True
+    return False
+
+
+def other_teams_nickname(text: str, source: str = "", url: str = "", title: str = "") -> str:
     """Another team named like one of ours, with nothing in the story about ours: the other team's marker, or ''."""
     low = f" {(text or '').lower()} "
     for nick, others in _OTHER_NICKNAME_TEAMS.items():
@@ -1065,7 +1090,7 @@ def other_teams_nickname(text: str, source: str = "", url: str = "") -> str:
             continue
         hit = next((o for o in others if o in low), "")
         if hit and not any(re.search(rf"\b{re.escape(m)}\b", low) for m in _OUR_TEAM_MARKERS[nick]) and \
-                not _OUR_FULL_TEAM_RE.search(low):
+                not _OUR_FULL_TEAM_RE.search(low) and not _game_against_ours(title, nick):
             return hit
     league = story_league(source, url, low)
     for nick, twins in _LEAGUE_TWINS.items():
@@ -12343,7 +12368,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if not story.official and _RECIPE_RE.search(story.title or ""):
             dropped.append((story, "a recipe feature, not news"))          # Fort Worth Weekly's salsa brand's leftovers recipes
             continue
-        twin_team = other_teams_nickname(story.text(), story.source, story.url)
+        twin_team = other_teams_nickname(story.text(), story.source, story.url, story.title or "")
         if twin_team:
             dropped.append((story, f"another team with our team's nickname ({twin_team})"))   # the Oklahoma State Cowboys
             continue

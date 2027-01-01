@@ -494,6 +494,42 @@ def test_render_1450_our_team_named_in_full_is_ours_whoever_it_plays_next(settin
     assert kept[0].extra.get("scope") == "dfw"
 
 
+def test_render_1530_a_game_against_ours_told_in_the_headline_is_ours(settings, tmp_path):
+    """Jan 1, render 1530: WFAA Sports' "Tye Kartye and Alexis Lafreniere each score twice as Rangers rally past Stars 5-4" was
+    dropped as the New York Rangers' story: its feed lead stops before it names the Dallas Stars in full."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import _game_against_ours, filter_stories, other_teams_nickname
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    title = "Tye Kartye and Alexis Lafreniere each score twice as Rangers rally past Stars 5-4"
+    summary = ("Tye Kartye and Alexis Lafreniere each scored his second goal of the game in the first 3 1/2 minutes of the third "
+               "period as the New York Rangers rallied for a 5-4...")
+    url = ("https://www.wfaa.com/article/sports/nhl/stars/tye-kartye-and-alexis-lafreniere-each-score-twice-as-rangers-rally-"
+           "past-stars-5-4/616-1de684a6-6ecc-4e0b-8a6b-17644cdbd81f")
+    text = f"{title} {summary}".lower()
+    assert other_teams_nickname(text, "WFAA Sports", url) == "new york rangers"          # no headline: as before
+    assert other_teams_nickname(text, "WFAA Sports", url, title) == ""
+    assert _game_against_ours("Stars fall 4-1 to the New York Rangers at Madison Square Garden", "rangers")
+    assert _game_against_ours("New York Rangers hand Stars third straight loss", "rangers")
+    assert _game_against_ours("Oklahoma State Cowboys edge Texas Tech in Stillwater", "cowboys")
+    # no game, the word not the team, the city, Detroit's Red Wings, or our own nickname
+    assert not _game_against_ours("Stars great's son signs with the New York Rangers", "rangers")
+    assert other_teams_nickname("Stars great's son signs with the New York Rangers", "", "",
+                                "Stars great's son signs with the New York Rangers") == "new york rangers"
+    assert not _game_against_ours("Panarin stars as the New York Rangers beat the Devils 4-2", "rangers")
+    assert not _game_against_ours("Former Dallas defenseman scores twice as New York Rangers beat Islanders 3-2", "rangers")
+    assert not _game_against_ours("New York Rangers beat the Red Wings 4-1 at Madison Square Garden", "rangers")
+    assert not _game_against_ours("Rangers beat Islanders 3-2 at Madison Square Garden", "rangers")
+    assert not _game_against_ours("Omaha Mavericks beat the Mavs' G League affiliate 101-99", "mavericks")
+    wfaa = Story(id="1de684a66ecc4e0b", source="WFAA Sports", source_kind="rss", title=title, summary=summary, url=url,
+                 category_hint="sports", published=datetime(2027, 1, 1, 12, 12, 28, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([wfaa], settings, State(tmp_path / "state.json"),
+                                   datetime(2027, 1, 1, 12, 40, tzinfo=timezone.utc))
+    assert not any("nickname" in reason for _, reason in dropped), dropped
+    assert [k.id for k in kept] == [wfaa.id], dropped
+    assert kept[0].extra.get("scope") == "dfw"
+
+
 def test_a_recipe_feature_and_a_menu_reveal_are_not_text_card_news(settings, now):
     """Nov 25: Fort Worth Weekly's "Ate Days of Thanksgiving Leftovers" (a salsa brand's recipes) and NBC 5's "Annual Dallas
     Cowboys Thanksgiving Day game menu revealed" (a concessionaire's menu, drafted as a sports text card)."""
