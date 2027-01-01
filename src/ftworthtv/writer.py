@@ -3162,6 +3162,7 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
         described = "" if broadcast_slug_only(story.summary or "") else (story.summary or "")
         lead = station_voice(_first_sentence(described, 200), channel)               # "our crews" are WFAA's (render 1255)
         title = video_title(full_video_title(story.title, described))                # a title the feed cut (render 1111)
+        title = whole_video_title(title, story.title) or title                        # one YouTube cut at 100 (render 1528)
         # a lead that never says the county is ours takes the next sentence that does (render 1457)
         local = station_voice(local_place_sentence([lead] if lead else [], described, title), channel)
         if x.get("text_card"):
@@ -3506,6 +3507,7 @@ def template_copy(story: Story, settings: Settings, now: datetime) -> PostCopy:
         described = "" if broadcast_slug_only(story.summary or "") else (story.summary or "")   # a time stamp (render 1499)
         lead = station_voice(_first_sentence(described, 200), channel)               # "our crews" are WFAA's (render 1255)
         title = video_title(full_video_title(story.title, described))                # a title the feed cut (render 1111)
+        title = whole_video_title(title, story.title) or title                        # one YouTube cut at 100 (render 1528)
         said = [lead] if lead and not _similar(title, lead) else []
         local = station_voice(local_place_sentence(said, described, title), channel)   # Tarrant County's (render 1457)
         said = [" ".join([*said, local])] if said and local else said
@@ -4742,6 +4744,63 @@ def full_video_title(title: str, summary: str, limit: int = 200) -> str:
     return out if len(stem) < len(out) <= limit else (title or "")
 
 
+# Jan 1, render 1528: WFAA's YouTube title "New Tarrant County Judge raises alarms over county's budget situation, says revenue
+# has been 'cut to" is 100 characters, the most YouTube takes: the channel's own title ran past the limit and was cut inside a
+# quote, and the link post read "WATCH: ... says revenue has been 'cut to". A title at the limit that stops mid-phrase (a quote
+# left open, or a last word that needs what follows it) keeps its last whole clause; one with none is not shared (write_copy)
+YOUTUBE_TITLE_LIMIT = 100
+CUT_VIDEO_TITLE = "the video's title stops mid-phrase: YouTube cut it at its 100-character limit, with no whole clause before the cut"
+# an apostrophe that stands for dropped letters ("Start 'Em", "rock 'n' roll", "the '90s") opens no quote
+_QUOTE_OPEN_RE = re.compile(r"(?:^|(?<=[\s(\[]))(?:[\"“]|['‘](?!(?:em|n|til|cause|bout|round|tis|twas|\d\ds?)\b))(?=\w)", re.I)
+# a quote closes before a space, punctuation, a dash ("a 'Ne Zha 2'-sized hit") or a possessive ("'RHOBH's"), after any
+# mark ("may be 'great idea:'", "score 'A-'")
+_QUOTE_CLOSE_RE = re.compile(r"(?<=\S)[\"'”’](?=$|[\s,.;:!?)\]\-–—]|s\b)")
+_TITLE_CLAUSE_BREAKS = (", ", " — ", " – ", "; ", ": ")
+# words no whole headline ends on: "what happened to her", "what fans have been begging for" and "here's why" end whole
+_CUT_LAST_WORDS = frozenset(("a", "an", "the", "and", "or", "but", "nor", "of", "to", "its", "their", "our", "your", "my"))
+
+
+def open_quote(text: str) -> bool:
+    """A quotation the text opens and never closes: "... says revenue has been 'cut to". An apostrophe inside a word
+    ("county's") opens nothing."""
+    marks = sorted([(m.start(), 1) for m in _QUOTE_OPEN_RE.finditer(text or "")]
+                   + [(m.start(), -1) for m in _QUOTE_CLOSE_RE.finditer(text or "")])
+    depth = 0
+    for _, step in marks:
+        depth = max(0, depth + step)
+    return depth > 0
+
+
+def cut_video_title(title: str) -> bool:
+    """A YouTube title at the platform's 100-character limit that stops mid-phrase: the channel's own title ran past it. A
+    title the feed cut with an ellipsis is full_video_title's."""
+    t = collapse_ws(title or "")
+    if not YOUTUBE_TITLE_LIMIT - 5 <= len(t) <= YOUTUBE_TITLE_LIMIT or t.endswith(
+            (".", "!", "?", "…", "...", '"', "”", "’", "'", ")")):
+        return False
+    return open_quote(t) or t.split()[-1].lower() in _CUT_LAST_WORDS
+
+
+def whole_video_title(title: str, raw: str | None = None) -> str:
+    """The title as it is, or for one YouTube cut at its limit (`raw`: the title as the feed gave it, when `title` has been
+    tidied) its last whole clause: "New Tarrant County Judge raises alarms over county's budget situation". "" when nothing
+    before the cut reads whole."""
+    from .textutil import _dangles
+    if not cut_video_title(raw if raw is not None else title):
+        return title or ""
+    t = collapse_ws(title or "")
+    best = ""
+    for sep in _TITLE_CLAUSE_BREAKS:
+        idx = t.rfind(sep)
+        while idx > 0:
+            head = t[:idx].rstrip(" ,;:–—")
+            if len(head.split()) >= 5 and not open_quote(head) and not _dangles(head):
+                best = head if len(head) > len(best) else best
+                break
+            idx = t.rfind(sep, 0, idx)
+    return best
+
+
 # Dec 31, render 1496: CBS's "Fort Worth firefighters are battling a two-alarm fire at a pool supply company, officials say" led
 # "Fort Worth firefighters are battling a three-alarm fire at a pool supply company ...": the fire had grown since the headline
 # was written, and the card would have said two alarms over a caption that says three. A lead that restates the headline's fire
@@ -4979,6 +5038,11 @@ def write_copy(story: Story, settings: Settings, now: datetime, *, force_templat
         # Dec 31, render 1478: "... arrived in North Texas for their College Football Playoff semifinal against third-ranked
         # Notre Dame." under a quarterfinal headline; the feed's next edit is tried again, like a headline-only feed
         return PostCopy(skip=True, skip_reason=ROUND_CONTRADICTED, category=story.category or "other",
+                        headline=truncate(story.title, 110, ""), caption="", first_comment="", hashtags=[], image_query="", location=""), "template"
+    if story.source_kind == "video" and cut_video_title(story.title or "") and not whole_video_title(story.title or ""):
+        # Jan 1, render 1528: a title YouTube cut at its 100-character limit, with nothing whole before the cut, would go out as
+        # "WATCH: ... 'cut to"; the channel may fix its title, and the video is tried again next run
+        return PostCopy(skip=True, skip_reason=CUT_VIDEO_TITLE, category=story.category or "other",
                         headline=truncate(story.title, 110, ""), caption="", first_comment="", hashtags=[], image_query="", location=""), "template"
     if story.source_kind == "rss" and not story.official and not _sentences(story.summary or ""):
         # the feed gave a headline and nothing to say under it: a post that is its own headline is not a post

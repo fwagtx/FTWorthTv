@@ -21461,3 +21461,62 @@ def test_render_1522_a_lede_that_says_the_dek_again_in_another_form_of_its_verb_
     assert "may have been celebratory gunfire" not in copy.caption, copy.caption
     assert copy.caption.count("celebratory gunfire") == 1, copy.caption
     assert "critical condition" in copy.caption, copy.caption       # the dek's one fact of its own, from the article
+
+
+def test_render_1528_a_video_title_youtube_cut_at_its_limit_keeps_its_last_whole_clause(settings):
+    """Jan 1, render 1528: WFAA's YouTube "New Tarrant County Judge raises alarms over county's budget situation, says revenue
+    has been 'cut to" is 100 characters, the most YouTube takes: the channel's title ran past the limit and was cut inside the
+    judge's quote, and the link post read "WATCH: ... says revenue has been 'cut to". A title at the limit that stops mid-phrase
+    keeps its last whole clause; one with nothing whole before the cut is not shared."""
+    from ftworthtv.writer import CUT_VIDEO_TITLE, cut_video_title, open_quote, whole_video_title, write_copy
+    title = "New Tarrant County Judge raises alarms over county’s budget situation, says revenue has been 'cut to"
+    whole = "New Tarrant County Judge raises alarms over county’s budget situation"
+    assert len(title) == 100 and cut_video_title(title) and open_quote(title)
+    assert whole_video_title(title) == whole
+    # WFAA's Christmas forecast (Dec 25) was cut on "the", with nothing whole after its section tag
+    xmas = "DFW Weather: Christmas morning forecast calls for a bright and cool holiday ahead of the end of the"
+    assert len(xmas) == 99 and cut_video_title(xmas) and whole_video_title(xmas) == ""
+
+    # an apostrophe inside a word, an elision or a closed quote opens nothing; a short, whole or ellipsis-cut title is not cut
+    for t in ("county’s budget", "Start 'Em & Sit 'Em", "Rock 'n' roll in the '90s", "a 'Ne Zha 2'-sized hit", "'cut to the bone'",
+              "may be 'great idea:' 7 coaches", "Seahawks score 'A-' on Christmas"):
+        assert not open_quote(t), t
+    for t in ("Judge says revenue has been 'cut to the bone' as budget talks begin at the Tarrant County courthouse",
+              "Rock 'n' roll night at Billy Bob's Texas brings the '90s back to the Stockyards for one more weekend",
+              "Fort Worth City Council approves a new plan for the Stockyards district after months of public talks",
+              "Crews battle a fire in north Fort Worth", "Judge says revenue has been 'cut to",
+              "Casa Manana in Fort Worth is performing a brand new holiday show this December and tickets are going…"):
+        assert not cut_video_title(t), t
+        assert whole_video_title(t) == t, t
+    assert len("Judge says revenue has been 'cut to the bone' as budget talks begin at the Tarrant County courthouse") == 100
+
+    now = datetime(2027, 1, 1, 18, 13, tzinfo=timezone.utc)
+    summary = ("County Judge Alisa Simmons also discusses restoring some of the closed polling locations as well as changes to "
+               "Commissioners Court meetings.")
+    st = Story(id="v1528", source="WFAA", source_kind="video", url="https://www.youtube.com/watch?v=GNjmaetCgTw",
+               published=datetime(2027, 1, 1, 18, 4, tzinfo=timezone.utc), title=title, summary=summary,
+               extra={"channel": "WFAA", "scope": "local"})
+    st.category = "politics"
+    copy, _ = write_copy(st, settings, now, force_template=True)
+    assert not copy.skip, copy.skip_reason
+    assert copy.caption.startswith(f"WATCH: {whole}\n"), copy.caption
+    assert "'cut to" not in copy.caption and "says revenue" not in copy.caption, copy.caption
+    assert summary in copy.caption and copy.caption.endswith("Video: WFAA on YouTube"), copy.caption
+
+    # a cut title with no whole clause is not shared (the story is tried again next run)
+    cut = "Mansfield police say a driver who ran from officers near the Walnut Creek exit then crashed into the"
+    assert len(cut) == 100 and cut_video_title(cut) and whole_video_title(cut) == ""
+    bad = Story(id="v1528b", source="WFAA", source_kind="video", url="https://www.youtube.com/watch?v=mansfield",
+                published=datetime(2027, 1, 1, 18, 4, tzinfo=timezone.utc), title=cut,
+                summary="Mansfield police say the driver was taken into custody after the crash.",
+                extra={"channel": "WFAA", "scope": "local"})
+    bad.category = "crime"
+    copy, _ = write_copy(bad, settings, now, force_template=True)
+    assert copy.skip and copy.skip_reason == CUT_VIDEO_TITLE, (copy.skip, copy.skip_reason)
+    # an article's headline is the outlet's own, whatever its length: the rule is YouTube's
+    art = Story(id="a1528", source="WFAA", source_kind="rss", url="https://www.wfaa.com/article/news/mansfield-crash",
+                published=datetime(2027, 1, 1, 18, 4, tzinfo=timezone.utc), title=cut,
+                summary="Mansfield police say the driver was taken into custody after the crash.", extra={"scope": "local"})
+    art.category = "crime"
+    copy, _ = write_copy(art, settings, now, force_template=True)
+    assert copy.skip_reason != CUT_VIDEO_TITLE, copy.skip_reason
