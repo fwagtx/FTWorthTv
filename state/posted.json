@@ -44,7 +44,7 @@
     "2026-12-29": 20,
     "2026-12-30": 19,
     "2026-12-31": 20,
-    "2027-01-01": 7
+    "2027-01-01": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -473,6 +473,7 @@
     "2027-01-01": {
       "crime": 2,
       "culture": 1,
+      "politics": 1,
       "sports": 3,
       "weather": 1
     }
@@ -694,6 +695,7 @@
     "2027-01-01": {
       "nws_forecast": 1,
       "rss": 5,
+      "video": 1,
       "wanted": 1
     }
   },
@@ -919,7 +921,7 @@
     },
     "2027-01-01": {
       "dfw": 3,
-      "local": 2,
+      "local": 3,
       "national": 1,
       "texas": 1
     }
@@ -1002,7 +1004,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2027-01-01T09:06:00-06:00",
+  "last_post_at": "2027-01-01T09:31:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2013,6 +2015,20 @@
       "source": "WFAA Sports",
       "title": "Capitals surge to a fifth straight win, beating the Stars 3-1 behind Protas and Ovechkin",
       "url": "https://www.wfaa.com/article/sports/nhl/stars/capitals-surge-to-a-fifth-straight-win-beating-the-stars-3-1-behind-protas-and-ovechkin/616-69e9aa04-371d-402e-a2a2-d42d90d1dd51"
+    },
+    "1d18ad37a3d46daf": {
+      "at": "2027-01-01T09:31:00-06:00",
+      "category": "politics",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "497778909",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-1928380550781187334",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS Texas",
+      "summary": "“I’m proud to be the first, so that folks can see that this is something they can attain,” Simmons said.",
+      "title": "Alisa Simmons sworn in as Tarrant County’s first female and Black county judge",
+      "url": "https://www.youtube.com/watch?v=J9yudzQtfU4"
     },
     "1e05b7307f8d2a32": {
       "at": "2026-12-23T07:41:00-06:00",
@@ -14111,7 +14127,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 766,
+  "total_posts": 767,
   "tried": {
     "144ed74dcb5f548b": {
       "at": "2027-01-01T00:42:33.529833+00:00",
@@ -14124,7 +14140,7 @@
       "title": "Iowa Hawkeyes arrive in Grapevine ahead of Cotton Bowl matchup against Notre Dame"
     },
     "2632ac06ebeab050": {
-      "at": "2027-01-01T12:13:09.852787+00:00",
+      "at": "2027-01-01T14:12:30.207811+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "How Texas’ biggest policy battles could change under Democratic leadership in 2027"
     },
@@ -14159,8 +14175,8 @@
       "title": "Arlington mayor fined $1k by ethics commission. He says it's part of campaign “nastiness”"
     },
     "8af1f7aa3f4184d7": {
-      "at": "2027-01-01T12:13:09.852787+00:00",
-      "reason": "retry: photo shows Fossil Ridge High School (Keller ISD library photo), not the Timber Creek band or American Airlines",
+      "at": "2027-01-01T14:12:30.207811+00:00",
+      "reason": "no picture of the subject that we may use",
       "title": "American Airlines to waive flight change fees for Timber Creek band after Rose Parade postponement"
     },
     "8ee9b6ecf89376c6": {
@@ -14174,7 +14190,7 @@
       "title": "Texas bill could allow year-round fireworks sales"
     },
     "99e0b24172c1acd8": {
-      "at": "2027-01-01T12:13:09.852787+00:00",
+      "at": "2027-01-01T14:12:30.207811+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Cowboys receiver George Pickens breaks silence with cryptic remark about Brian Schottenheimer"
     },
@@ -14187,11 +14203,6 @@
       "at": "2027-01-01T01:19:40.484816+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Q&A: Tarrant County domestic violence prevention leader explains state recommendations"
-    },
-    "culture-nye-2026-0": {
-      "at": "2026-12-31T14:13:15.693579+00:00",
-      "reason": "no picture of the moment that we may use",
-      "title": "Happy New Year Fort Worth 🎆"
     },
     "d82e7a79722c91c7": {
       "at": "2026-12-31T17:12:34.718924+00:00",
