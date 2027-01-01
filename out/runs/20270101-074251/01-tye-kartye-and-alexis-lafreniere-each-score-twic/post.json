@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-074251/01-tye-kartye-and-alexis-lafreniere-each-score-twic/post.jpg",
+    "credit": "Photo: Cass via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dallas_Stars_warmups.jpg",
+    "photo_id": "commons-148694890",
+    "subject": "entity:dallas stars"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-074251/01-tye-kartye-and-alexis-lafreniere-each-score-twic/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Tye Kartye and Alexis Lafreniere each score twice as Rangers rally past Stars",
+    "caption": "Tye Kartye and Alexis Lafreniere each scored his second goal of the game in the first 3 1/2 minutes of the third period as the New York Rangers rallied past the Dallas Stars 5-4 on Thursday night. Kartye scored 36 seconds into the period followed by Lafreniere at 3:11 with his team-leading 20th of the season.\n\nGabe Perreault had a power-play goal and two assists for the Rangers, who have won four consecutive games to match their longest winning streak this season.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/stars-central/tye-kartye-and-alexis-lafreniere-each-score-twice-as-rangers-rally-past-stars/4123626/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "87e6b9e8b5f83c02",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Tye Kartye and Alexis Lafreniere each score twice as Rangers rally past Stars",
+    "summary": "Tye Kartye and Alexis Lafreniere scored twice as the Rangers rallied past the Stars 5-4. See how the lead changed in the third period. Tye Kartye and Alexis Lafreniere each scored his second goal of the game in the first 3 1/2 minutes of the third period as the New York Rangers rallied past the Dallas Stars 5-4 on Thursday night. Kartye scored 36 seconds into the period followed by Lafreniere at 3:11 with his team-leading 20th of the season. Gabe Perreault had a power-play goal and two assists for the Rangers, who have won four consecutive games to match their longest winning streak this season. Joonas Korpisalo made 28 saves in his third straight win. Wyatt Johnston had two goals and an assist, setting a franchise record by scoring six consecutive Dallas goals, but the Stars lost for the first time in regulation after leading through two periods (15-1-1). Roope Hintz and Thomas Harley…",
+    "url": "https://www.nbcdfw.com/news/sports/stars-central/tye-kartye-and-alexis-lafreniere-each-score-twice-as-rangers-rally-past-stars/4123626/",
+    "published": "2027-01-01T07:01:44+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2027/01/2027-01-01T034042Z_341391570_MT1USATODAY30695578_RTRMADP_3_NHL-NEW-YORK-RANGERS-AT-DALLAS-STARS.jpg?quality=85&strip=all&fit=5856,3294",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "dfw",
+      "page_published": "2027-01-01T01:01:44-06:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.4365
+  }
+}

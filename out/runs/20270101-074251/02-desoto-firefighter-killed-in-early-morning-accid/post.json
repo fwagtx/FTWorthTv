@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2027-01-01T14:07:51.648705+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-074251/02-desoto-firefighter-killed-in-early-morning-accid/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-074251/02-desoto-firefighter-killed-in-early-morning-accid/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "DeSoto firefighter killed in early morning accident on Highway 67 in Dallas, officials say",
+    "caption": "A DeSoto firefighter died in an overnight accident in Dallas, police and officials said. Tyrus Poe was driving southbound on U.S. Highway 67 just before 5 a.m., when his vehicle left the roadway and struck a guardrail and concrete barrier, Dallas Police said.\n\nDeSoto officials confirmed Poe was the one killed in the crash. Dallas Police did not release any information on what might have caused the accident.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/desoto-firefighter-killed-early-morning-accident-highway-67-dallas/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "3ca404478232744a",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "DeSoto firefighter killed in early morning accident on Highway 67 in Dallas, officials say",
+    "summary": "A DeSoto firefighter died in an overnight accident in Dallas, police and officials said. Tyrus Poe was driving southbound on U.S. Highway 67 just before 5 a.m., when his vehicle left the roadway and struck a guardrail and concrete barrier, Dallas Police said. DeSoto officials confirmed Poe was the one killed in the crash. Dallas Police did not release any information on what might have caused the accident. \"Tryus was a valued member of our department and fire service family since June of 2022,\" DeSoto Fire Rescue said in a statement posted to Facebook. \"His loss will be deeply felt by all who knew and served alongside him.\" DeSoto City Councilwoman Crystal Chism said the city lost one of its finest. \"I will never forget the many ways you blessed me on this journey,\" Chism said in a post on Facebook. \"You always had the biggest smile. Always volunteering to help. Just always present…",
+    "url": "https://www.cbsnews.com/texas/news/desoto-firefighter-killed-early-morning-accident-highway-67-dallas/",
+    "published": "2026-12-31T23:54:31+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/31/d76491e9-3741-4836-b323-0b267a4a0dac/thumbnail/1024x576/8484b8cf86a5195d5aaa0e8a7bb58090/desoto-firefighter-tyrus-poe.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "dfw",
+      "page_published": "2026-12-31T14:39:00-06:00"
+    },
+    "category": "traffic",
+    "relevance": 2,
+    "score": 0.1736
+  }
+}
