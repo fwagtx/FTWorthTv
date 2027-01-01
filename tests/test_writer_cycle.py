@@ -21806,3 +21806,119 @@ def test_render_1535_a_texas_name_that_places_nothing_and_talk_of_a_possible_col
     assert why.get("k1535") == "not local enough (relevance 0 < 2)", dropped
     assert why.get("n1") == "talk of a possible taylor swift collaboration (press-tour chatter), not the moment itself", dropped
     assert why.get("n2") == "a national outlet's magazine feature or explainer, not news", dropped
+
+
+def test_render_1536_a_story_on_the_stations_sports_desk_and_a_teams_staff_hire(settings):
+    """Jan 1, render 1536: KHOU's "Baylor safety ... apologizes for actions during Texas Bowl brawl", tagged "sports" and
+    "college" in the station's feed, waited as "other" (a bowl, a safety and a brawl are no desk's words), where a gap fill
+    would have counted it against the wrong cap; and ESPN's "Sources: UTEP to hire ..., as football GM" was dropped as "a hire
+    announcement, not news", the rule for a company's staffing release, which would have dropped an SMU coordinator or a
+    Wings GM too. A story whose words name no desk is the desk's its outlet filed it under, and a team's GM, AD, coordinators
+    and position coaches are public roles."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import filter_stories, infer_category, personnel_move
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    now = datetime(2027, 1, 1, 21, 45, tzinfo=timezone.utc)
+    tags = ["local", "sports", "college", "baylor", "news", "home"]
+    apology = Story(id="k1536", source="KHOU 11 Houston", source_kind="rss",
+                    title="Baylor safety apologizes for actions during Texas Bowl brawl",
+                    summary="The safety said he has “work to do” after a Texas Bowl brawl that led to his ejection.",
+                    url="https://www.khou.com/article/news/local/baylor-safety-apologizes-texas-bowl-brawl/500-8ec97f44",
+                    published=now - timedelta(minutes=5), extra={"feed_tags": tags})
+    assert infer_category(apology) == "sports"
+    # without the station's sports tag the words alone name no desk
+    untagged = Story(id="k1536b", source="KHOU 11 Houston", source_kind="rss", title=apology.title, summary=apology.summary,
+                     url=apology.url, published=apology.published, extra={"feed_tags": ["local", "news"]})
+    assert infer_category(untagged) == "other"
+    # a feature the link files on a feature desk stays off the sports desk, whatever the feed tags
+    feature = Story(id="w1536", source="WFAA", source_kind="rss", title="Mansfield neighbors surprise retired crossing guard",
+                    summary="Neighbors lined the street with signs on her last day.",
+                    url="https://www.wfaa.com/article/life/heartwarming/mansfield-crossing-guard/287-1a2b3c",
+                    published=now - timedelta(minutes=30), extra={"feed_tags": ["sports", "local"]})
+    assert infer_category(feature) != "sports"
+    # a desk's own words still decide: a crime the sports desk tagged is the crime desk's
+    arrest = Story(id="k1536c", source="KHOU 11 Houston", source_kind="rss",
+                   title="Former Baylor player arrested, charged with robbery in Waco",
+                   summary="Police said the man was arrested Friday.", url="https://www.khou.com/article/news/crime/x/285-1",
+                   published=now - timedelta(minutes=9), extra={"feed_tags": tags})
+    assert infer_category(arrest) == "crime"
+
+    for title in ("Sources: UTEP to hire Pat Doe as football GM", "SMU hires Pat Doe as offensive coordinator",
+                  "UNT names Pat Doe as football GM", "Dallas Wings hire Pat Doe as GM",
+                  "North Texas hires Pat Doe as defensive coordinator", "Keller ISD hires Pat Doe as AD",
+                  "Arlington High hires Pat Doe as offensive line coach", "SMU names Pat Doe director of athletics"):
+        assert not personnel_move(title), title
+    # a company's or a nonprofit's staffing is still a release
+    for title in ("Unbound Now names Pat Doe to executive leadership team", "Acme Bank promotes Pat Doe to chief lending officer",
+                  "Tarrant Area Food Bank names Pat Doe as volunteer coordinator", "Keller firm hires Pat Doe as marketing manager"):
+        assert personnel_move(title), title
+
+    utep = Story(id="u1536", source="ESPN College Football", source_kind="rss", category_hint="sports",
+                 title="Sources: UTEP to hire Pat Doe as football GM",
+                 summary="UTEP is set to hire Pat Doe as the football program's new general manager, sources said.",
+                 url="https://www.espn.com/college-football/story/_/id/50938233/sources-utep-hire-football-gm",
+                 published=now - timedelta(minutes=35), extra={"national": True})
+    smu = Story(id="s1536", source="WFAA Sports", source_kind="rss", category_hint="sports",
+                title="SMU hires Pat Doe as offensive coordinator",
+                summary="The Mustangs hired Pat Doe as offensive coordinator on Friday, the school said.",
+                url="https://www.wfaa.com/article/sports/college/smu-hires-offensive-coordinator/287-abc",
+                published=now - timedelta(minutes=20))
+    kept, dropped = filter_stories([apology, utep, smu], settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    got = {s.id: (s.category, (s.extra or {}).get("scope")) for s in kept}
+    assert got.get("k1536") == ("sports", "texas"), (got, dropped)
+    assert got.get("s1536") == ("sports", "dfw"), (got, dropped)
+    # UTEP's hire is El Paso's news: it goes as a national outlet's story with no tie here, never as a company's release
+    assert why.get("u1536") == "national outlet, no watchlist or shared big-moment term", dropped
+
+
+def test_render_1536_a_brawls_apology_after_the_post_that_told_it(settings):
+    """Jan 1, render 1536: ESPN's "Baylor's ... apologizes: 'Fell short' with apparent kick of Missouri WR" and KHOU's "Baylor
+    safety ... apologizes for actions during Texas Bowl brawl" waited under the day's non-local share, where a gap fill could
+    have taken them, after "Missouri-Baylor brawl in Texas Bowl leads to 8 players ejected and apologies from both programs"
+    went out at 8:16 am. An apology for a brawl or for remarks, once a post has told the same kind of incident and its
+    apologies and named a party to it, is the story already posted."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import filter_stories, same_apology
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    now = datetime(2027, 1, 1, 21, 45, tzinfo=timezone.utc)
+    posted = "Missouri-Baylor brawl in Texas Bowl leads to 8 players ejected and apologies from both programs"
+    espn_title = "Baylor's safety apologizes: 'Fell short' with apparent kick of Missouri WR"
+    espn_lead = ("Baylor's safety posted an apology after he was seen appearing to kick a Missouri wide receiver in the head "
+                 "during a bowl brawl, as sources say the safety is entering the transfer portal.")
+    khou_title = "Baylor safety apologizes for actions during Texas Bowl brawl"
+    khou_lead = "The safety said he has “work to do” after a Texas Bowl brawl that led to his ejection."
+    assert same_apology(espn_title, espn_lead, posted)
+    assert same_apology(khou_title, khou_lead, posted)
+    # a post that told the brawl alone leaves the apology news of its own
+    assert not same_apology(khou_title, khou_lead, "Missouri-Baylor brawl in Texas Bowl leads to 8 players ejected")
+    # another bowl's brawl and its apologies is another story, and so is an apology for something else
+    assert not same_apology("Pat Doe apologizes for Sun Bowl brawl", "The UCLA lineman apologized on Friday.", posted)
+    assert not same_apology("Baylor coach apologizes for missed team flight", "The coach said he overslept.", posted)
+    # remarks and their apologies are one story too; a remark's apology is no brawl's
+    assert same_apology("Keller council member Pat Doe apologizes for remarks at meeting", "",
+                        "Pat Doe's remarks draw criticism, apology")
+    assert not same_apology("Keller council member Pat Doe apologizes for remarks at meeting", "", posted)
+    # a city both headlines name is no party to it: two officials' remarks in one city are two stories
+    assert not same_apology("Fort Worth council member apologizes for remarks at meeting", "",
+                            "Fort Worth mayor apologizes for comments on budget")
+
+    state = State(settings.state_path)
+    state.data["posted"]["fcf7c8cb69200ee3"] = {"at": "2027-01-01T08:16:00-06:00", "category": "sports", "scope": "texas",
+                                                "kind": "rss", "source": "ESPN Top Headlines", "title": posted}
+    state.save()
+    espn = Story(id="a1536", source="ESPN Top Headlines", source_kind="rss", category_hint="sports", title=espn_title,
+                 summary=espn_lead, url="https://www.espn.com/college-football/story/_/id/50939551/baylor-apologizes-role-brawl",
+                 published=now - timedelta(minutes=16), extra={"national": True})
+    khou = Story(id="k1536", source="KHOU 11 Houston", source_kind="rss", title=khou_title, summary=khou_lead,
+                 url="https://www.khou.com/article/news/local/baylor-safety-apologizes-texas-bowl-brawl/500-8ec97f44",
+                 published=now - timedelta(minutes=5), extra={"feed_tags": ["local", "sports", "college", "baylor", "news"]})
+    kept, dropped = filter_stories([espn, khou], settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    assert not kept, kept
+    for sid in ("a1536", "k1536"):
+        assert why.get(sid, "").startswith("same story already posted (another outlet or format): Missouri-Baylor brawl"), dropped

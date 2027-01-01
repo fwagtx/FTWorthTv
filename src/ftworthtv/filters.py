@@ -368,13 +368,22 @@ _MOVE_RE = re.compile(r"\b(names? [A-Z][\w.'-]+ (?:[A-Z][\w.'-]+ )?(?:to|as)\b|j
 _PUBLIC_ROLES = ("police chief", "fire chief", "superintendent", "city manager", "head coach", "athletic director", "mayor", "sheriff",
                  "judge", "chancellor", "university president", "county administrator", "district attorney", "commissioner", "general manager",
                  "ceo of", "tcu", "texas rangers", "cowboys", "mavericks", "stars")
+# Jan 1, render 1536: ESPN's "Sources: UTEP to hire Brandon Boone, son of Yankees manager, as football GM" was dropped as "a hire
+# announcement, not news", a company's staffing press release: a team's GM, athletic director (AD), coordinators and position
+# coaches are the public roles a sports page posts, at any school, so an SMU offensive coordinator or a Wings GM would have gone
+# the same way; whether another city's school is news here is the local and national checks' to say
+_SPORTS_STAFF_RE = re.compile(r"\b(?:GM|AD)\b|\b(?i:director of athletics|(?:offensive|defensive|special teams) coordinator|"
+                              r"(?:assistant|associate|interim|pitching|hitting|bench|strength|quarterbacks?|running backs?|"
+                              r"wide receivers?|receivers|tight ends?|linebackers?|offensive line|defensive line|secondary|"
+                              r"special teams) coach(?:es)?)\b")
 
 
 def personnel_move(title: str) -> bool:
     """'Unbound Now names Andrea Sparks to executive leadership team': a press release about a hire. The page posts the
-    public roles people would notice (a police chief, a superintendent, a head coach), not corporate and nonprofit staffing."""
+    public roles people would notice (a police chief, a superintendent, a head coach, a team's GM or coordinator), not
+    corporate and nonprofit staffing."""
     low = (title or "").lower()
-    if any(r in low for r in _PUBLIC_ROLES):
+    if any(r in low for r in _PUBLIC_ROLES) or _SPORTS_STAFF_RE.search(title or ""):
         return False
     return bool(_MOVE_RE.search(title or ""))
 
@@ -6636,6 +6645,46 @@ def same_standoff(title: str, posted_title: str) -> bool:
     return bool(ka & kb)
 
 
+# Jan 1, render 1536: ESPN's "Baylor's Gifford apologizes: 'Fell short' with apparent kick of Missouri WR" and KHOU's "Baylor
+# safety Micah Gifford apologizes for actions during Texas Bowl brawl" waited under the day's non-local share, where a gap fill
+# could have taken them, seven hours after "Missouri-Baylor brawl in Texas Bowl leads to 8 players ejected and apologies from
+# both programs" went out: the headlines share a team's name or two and the bowl's, under same_story's four words. A brawl's or
+# a remark's apologies are that story's: an apology for one, once a post has told the same kind of incident and its apologies
+# and named a party to it (a name both headlines write with a capital, a city's name not one), is the story already posted.
+# A post that told the brawl alone leaves the apology news of its own
+_APOLOGY_RE = re.compile(r"\bapolog(?:i[sz](?:e|es|ed|ing)|y|ies)\b", re.I)
+_APOLOGY_INCIDENTS = (
+    ("brawl", "brawls", "fight", "fights", "fighting", "melee", "fracas", "scuffle", "scuffles", "altercation", "skirmish"),
+    ("remarks", "remark", "comments", "comment", "slur", "slurs", "rant", "outburst", "tweet", "tweets"),
+)
+_APOLOGY_STOCK_NAMES = {"texas", "north", "bowl", "game", "player", "players", "coach", "team", "program", "programs", "fans",
+                        "police", "city", "county", "the", "a", "an", "after", "during", "over", "for", "with"}
+
+
+def _capital_parts(text: str) -> set[str]:
+    """The words a headline writes with a capital, lowercased, a hyphenated pair split ("Missouri-Baylor") and a possessive
+    dropped ("Baylor's")."""
+    names = set()
+    for tok in re.findall(r"\b[A-Z][\w'’.]*(?:[-–][A-Z][\w'’.]*)*", text or ""):
+        for part in re.split(r"[-–]", tok):
+            part = re.sub(r"['’]s$", "", part).strip(".'’").lower()
+            if part:
+                names.add(part)
+    return names
+
+
+def same_apology(title: str, summary: str, posted_title: str) -> bool:
+    """An apology for a brawl or for remarks, after a post that told the same kind of incident and its apologies and that
+    names a party to it (render 1536)."""
+    if not (_APOLOGY_RE.search(title or "") and _APOLOGY_RE.search(posted_title or "")):
+        return False
+    text, posted = f"{title or ''} {summary or ''}".lower(), (posted_title or "").lower()
+    if not any(any(_has_word(w, text) for w in kind) and any(_has_word(w, posted) for w in kind) for kind in _APOLOGY_INCIDENTS):
+        return False
+    places = {w for c in _headline_cities(title) | _headline_cities(posted_title) for w in re.findall(r"[a-z0-9']+", c.lower())}
+    return bool((_capital_parts(title) & _capital_parts(posted_title)) - _APOLOGY_STOCK_NAMES - places)   # a city is no party
+
+
 # Dec 15, render 905: the Fort Worth Report's "Frida Kahlo ballet leaps into North Texas in spring 2028" went out at 4:26 pm, and
 # CultureMap's "Texas Ballet Theater to premiere Frida Kahlo ballet in Fort Worth" (the same announcement) came back to the queue
 # an hour later: the headlines share only "Frida", "Kahlo" and "ballet", under every other repeat check. A work named for a
@@ -12226,6 +12275,11 @@ def infer_category(story: Story) -> str:
         return "weather"                    # "Very cold morning ahead for North Texas": the forecast, before a holiday it names (render 1419)
     if not best and any(_has_word(w, title) for w in OCCASION_WORDS):
         return "community"                  # "Happy Thanksgiving, Fort Worth": the holiday itself
+    if not best and sports_desk(story) and not feature_link_in_sports_feed(story):
+        # Jan 1, render 1536: KHOU's "Baylor safety Micah Gifford apologizes for actions during Texas Bowl brawl", tagged
+        # "sports" and "college" in the station's feed, was filed as "other": a bowl, a safety and a brawl are no desk's words.
+        # A story whose words name no desk is the desk's the outlet filed it under, as a forecast on its weather desk is
+        return "sports"
     return best or story.category_hint or "other"
 
 
@@ -12830,7 +12884,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                                        or same_hours_guide(x, y)             # two outlets' Christmas Eve guides (render 1204)
                                        or same_safety_appeal(x, y)           # one police warning, article and video (render 1441)
                                        or same_travel_crowd(x, y)            # the airport's crowds, another day's count (render 1455)
-                                       or same_band_trip(x, story.summary or "", y))   # one band's parade trip, three outlets (render 1477)
+                                       or same_band_trip(x, story.summary or "", y)   # one band's parade trip, three outlets (render 1477)
+                                       or same_apology(x, story.summary or "", y))    # a brawl's apologies, already told (render 1536)
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))   # WFAA's article after WFAA's video of the same reopening
             continue
