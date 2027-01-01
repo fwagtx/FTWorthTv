@@ -8915,6 +8915,53 @@ def same_dwi_murder(title: str, summary: str, posted_title: str) -> bool:
     return not _CRASH_CASE_NEWER_RE.search(_CO_VICTIM_RE.sub(" ", title or ""))
 
 
+# Jan 1, render 1520: CBS News Texas's "Man charged with murder after fleeing <city> police, killing an 88-year-old woman in a
+# crash", held overnight by the crime cap, would have gone out after WFAA's "<suburb> man charged with murder after deadly crash,
+# police say" (10:46 am) on the same chase: one headline names the police who gave chase, the other the man's home town, so no
+# city match joined them. A murder charge over a crash death is rare enough that two inside the same-news window are one, unless
+# the headlines tell two cases apart: two places it happened, two home towns, another kind of person charged, victims of other
+# ages, drunk driving in one only, a shooting, or something newer (an indictment, a name, a second crash)
+_CRASH_CHARGE_RE = re.compile(r"\b(?:charged|charges?|accused|arrested|faces|facing)\b", re.I)
+_CRASH_SHOOTING_RE = re.compile(r"\b(?:shot|shoots?|shooting|gunfire|gunman|stabb(?:ed|ing)|stabs?)\b", re.I)
+
+
+def _crash_case_places(title: str) -> tuple[set[str], set[str]]:
+    """(home towns, other places) a headline names: a city before "man", "woman" or "teen" is where someone lives; any other
+    city is where it happened, or whose police were there."""
+    low = _plain(title or "")
+    homes = {m.group(1) for m in _RESIDENT_RE.finditer(low)}
+    rest, places = _RESIDENT_RE.sub(" ", low), set()
+    for c in sorted(_INCIDENT_CITIES, key=len, reverse=True):
+        rx = re.compile(r"(?<![\w])" + re.escape(c) + r"(?![\w])")
+        if rx.search(rest):
+            places.add(c)
+            rest = rx.sub(" ", rest)
+    return homes, places
+
+
+def same_crash_murder_charge(title: str, summary: str, posted_title: str) -> bool:
+    """One crash death charged as murder, told by another outlet: a murder charge and a crash in both headlines, no shooting,
+    and nothing that tells two cases apart (two places or home towns, another kind of person charged, other victims' ages,
+    drunk driving in one headline only, a newer fact in the newer headline)."""
+    a, b = title or "", posted_title or ""
+    for t in (a, b):
+        if not (_CRASH_MURDER_RE.search(t) and _CRASH_WORD_RE.search(t) and _CRASH_CHARGE_RE.search(t)) or \
+                _CRASH_SHOOTING_RE.search(t):
+            return False
+    if bool(_DRUNK_DRIVING_RE.search(a)) != bool(_DRUNK_DRIVING_RE.search(b)):
+        return False
+    (homes_a, at_a), (homes_b, at_b) = _crash_case_places(a), _crash_case_places(b)
+    if (homes_a and homes_b and not homes_a & homes_b) or (at_a and at_b and not at_a & at_b):
+        return False
+    who_a, who_b = _accused_groups(a), _accused_groups(b)
+    if who_a and who_b and not who_a & who_b:
+        return False
+    ages_a, ages_b = _victim_ages(a), _victim_ages(b)
+    if ages_a and ages_b and not ages_a & ages_b:
+        return False
+    return not _CRASH_CASE_NEWER_RE.search(_CO_VICTIM_RE.sub(" ", a))
+
+
 # Dec 11, render 749: WFAA's "Two teenage girls beat Dallas mother to death, dumped body before attempting to flee Texas, affidavit
 # says" went out at 8:34 am while NBC 5's "Dallas teen accused of killing her mother, police searching for second suspect", FOX 4's
 # "17-year-old arrested, another teen wanted in murder of missing Dallas woman" and CBS's "17-year-old charged with murder after

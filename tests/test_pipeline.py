@@ -671,6 +671,51 @@ def test_a_second_stations_swearing_in_video_is_held_as_the_same_news(settings, 
     assert any(why.startswith("same news already posted: Alisa Simmons sworn in") for _, why in report.skipped), report.skipped
 
 
+def test_one_crash_death_charged_as_murder_is_one_story():
+    """Jan 1, render 1520: a station's "<city> man charged with murder after deadly crash, police say" went out while another
+    station's account of the same chase, naming the police who gave chase instead of the man's home town, waited on the crime
+    cap. A murder charge over a crash death is one case across outlets unless the headlines tell two apart."""
+    from ftworthtv.filters import same_crash_murder_charge as same
+    posted = "Mansfield man charged with murder after deadly crash, police say"
+    chase = "Man charged with murder after fleeing Kennedale police, killing a 79-year-old woman in a crash"
+    assert same(chase, "", posted) and same(posted, "", chase)
+    assert same("Driver faces murder charge after deadly Mansfield crash", "", posted)
+    assert not same("Burleson man charged with murder after deadly crash", "", posted)                 # two home towns
+    assert not same("Man charged with murder after deadly crash in Keller", "", "Man charged with murder after deadly crash in Hurst")
+    assert not same("Teen charged with murder after deadly crash, police say", "", posted)             # another person
+    assert not same("Man charged with murder after crash kills 79-year-old woman", "",
+                    "Man charged with murder after crash kills 30-year-old man")                       # other victims
+    assert not same("Third DWI-related arrest leads to murder charge in Fort Worth after deadly head-on crash", "", posted)
+    assert not same("Mansfield man indicted on murder charge in deadly crash", "", posted)             # newer: an indictment
+    assert not same("Man charged with murder after shooting driver following crash", "", posted)
+    assert not same("Man charged with murder after fleeing Kennedale police", "", posted)              # no crash
+    assert not same("Mansfield man killed in crash after fleeing police", "", posted)                  # no charge
+
+
+def test_a_second_stations_crash_murder_charge_is_held_as_the_same_news(settings, now):
+    """Render 1520 end to end: the second station's account of the chase that ended in a deadly crash, drafted after the first
+    went out, is held as news already posted."""
+    from datetime import timedelta
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["wfaa"] = {"at": (now - timedelta(minutes=10)).isoformat(), "category": "crime", "scope": "dfw",
+                                    "title": "Mansfield man charged with murder after deadly crash, police say"}
+    state.save()
+    settings.max_posts = 1
+    told = Story(id="cbs", source="CBS News Texas", source_kind="rss",
+                 title="Man charged with murder after fleeing Kennedale police, killing a 79-year-old woman in a crash",
+                 summary="A man is charged with murder after police say he fled a Kennedale officer and crashed into another car, "
+                         "killing a 79-year-old woman.",
+                 url="https://www.cbsnews.com/texas/news/man-charged-murder-after-fleeing-police-crash/",
+                 published=now - timedelta(hours=1), category_hint="crime", always_relevant=True)
+    report = run(settings, now=now, stories=[told], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(why.startswith("same news already posted: Mansfield man charged with murder") for _, why in report.skipped), \
+        report.skipped
+
+
 def test_one_teams_pro_bowl_selections_are_one_story():
     """Dec 31, render 1493: after WFAA's account of the Cowboys' Pro Bowl selections went out, a station telling the same
     announcement by one player's selection is the same news; a change to the roster, the game, another team's selections and
