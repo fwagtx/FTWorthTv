@@ -5615,6 +5615,28 @@ def event_epithet(title: str, term: str) -> bool:
     return bool(re.search(_EPITHET_BEFORE + name, t) or re.search(name + _EPITHET_AFTER, t))
 
 
+# Dec 31, render 1508: Billboard's "Lainey Wilson Announces New Album 'Golden West' & Single 'Ride All Night' Ahead of New
+# Year's Eve Performance" reached the national gate as a New Year's Eve story and was dropped as a moment the page had already
+# covered: a second outlet's story about the singer's show would have made her album the day's national moment. A moment
+# named as the time of someone's own show ("ahead of ... New Year's Eve performance", "before her Super Bowl halftime show")
+# is that act's news: an album, a single, an interview. The moment is the night itself, the ball drop, the game. The show
+# word ends the headline or a clause of it, so "Survey ahead of New Year's Eve shows most Americans stay home" is no one's show
+_MOMENT_TIMING_LEAD = r"\b(?:ahead of|before|in time for|leading up to|prior to)\s+(?:(?:his|her|their|its|the|a|an)\s+)?"
+_MOMENT_TIMING_SHOW = (r"(?:\s+[a-z0-9'&.-]+){0,2}?\s+(?:performances?|shows?|concerts?|gigs?|sets?|appearances?|specials?|"
+                       r"broadcasts?)(?=\s*(?:$|[:;,|(\"“”'‘’!?.]|\s[-–—]\s))")
+
+
+def moment_as_timing(title: str, term: str) -> bool:
+    """The headline names the moment only as the time of someone's own show: "Lainey Wilson Announces New Album ... Ahead of
+    New Year's Eve Performance" is the singer's news, not New Year's Eve."""
+    if not term:
+        return False
+    t = re.sub(r"\s+", " ", unicodedata.normalize("NFKC", title or "")).replace("’", "'").replace("‘", "'").lower().strip()
+    name = r"[\s-]+".join(re.escape(w) for w in term.lower().split())
+    # (the term may run on: "new year" in "ahead of New Year's Eve performance")
+    return bool(re.search(_MOMENT_TIMING_LEAD + r"(?:[a-z0-9'&.-]+\s+){0,2}?" + name + r"(?:'s)?" + _MOMENT_TIMING_SHOW, t))
+
+
 # Dec 29, render 1445: CBS Sports' "Darian Mensah calls NFL Draft vs. Miami decision 'added stress' as Hurricanes push for QB's
 # return" waited in the pool for the morning as a national moment on "nfl draft", four months before the draft, because ESPN's
 # "Miami QB Mensah, a projected top-10 pick, weighing a 5th season vs. NFL draft" made a second outlet. A college player choosing
@@ -5674,6 +5696,8 @@ def term_is_subject(term: str, title: str) -> bool:
     headline names only as someone's title ("Heisman Trophy winner Weinke"), or "recall" for someone remembering."""
     if event_epithet(title, term):
         return False
+    if moment_as_timing(title, term):
+        return False                       # "... New Album ... Ahead of New Year's Eve Performance" (render 1508)
     if term == "recall" and not product_recall(title):
         return False                       # "Brother ... Recalls Final Moments ...": a memory, not a product (render 1420)
     if term not in PLATFORM_TERMS:
@@ -12633,6 +12657,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                     hit = None                    # "building a World Series contender?": a feature that names the event, not the event
                 if hit and event_epithet(story.title, hit):
                     hit = None                    # "Heisman Trophy winner Weinke returning to FSU": the man's title (render 699)
+                if hit and moment_as_timing(story.title, hit):
+                    hit = None                    # "... New Album ... Ahead of New Year's Eve Performance": the singer's news (render 1508)
                 if hit in DRAFT_TERMS and draft_decision(story.title):
                     dropped.append((story, "a player's draft decision: the school's news, not the draft itself"))   # render 1445
                     continue

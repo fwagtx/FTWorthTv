@@ -18987,6 +18987,54 @@ def test_render_1420_a_star_remembering_is_no_product_recall(settings, now):
     assert reasons["valli"] == "national outlet, no watchlist or shared big-moment term", reasons
 
 
+def test_render_1508_an_album_ahead_of_a_new_years_eve_show_is_not_the_moment(settings, now):
+    """Dec 31, render 1508: Billboard's "Lainey Wilson Announces New Album 'Golden West' & Single 'Ride All Night' Ahead of
+    New Year's Eve Performance" reached the national gate as a New Year's Eve story ("national moment already covered: new
+    year's eve"): a second outlet's story about the singer's show would have made her album the day's national moment. A
+    moment named as the time of someone's own show is that act's news."""
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, moment_as_timing, term_is_subject
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    album = ("Lainey Wilson Announces New Album ‘Golden West’ & Single ‘Ride All Night’ Ahead of New Year’s Eve "
+             "Performance")
+
+    # 1. the moment as the time of someone's own show, on the watchlist term and on the shorter big-moment term
+    for title, term in ((album, "new year's eve"), (album, "new year"),
+                        ("Pop star drops surprise single ahead of Super Bowl halftime show", "super bowl"),
+                        ("Band shares new video before their New Year's Eve concert", "new year's eve"),
+                        ("Singer teases tour in time for New Year's Eve special: 'It's going to be big'", "new year's eve"),
+                        ("Rapper releases deluxe album ahead of Thanksgiving halftime performance", "thanksgiving")):
+        assert moment_as_timing(title, term), (title, term)
+        assert not term_is_subject(term, title), (title, term)
+    # ... and the moment itself, or something timed to it that is no one's show
+    for title, term in (("Times Square ball drop: What to know ahead of New Year's Eve", "new year's eve"),
+                        ("Survey ahead of New Year's Eve shows most Americans will stay home", "new year's eve"),
+                        ("Crowds pack Times Square ahead of New Year's Eve ball drop", "new year's eve"),
+                        ("New Year's Eve performance draws record crowd to Times Square", "new year's eve"),
+                        ("Chiefs arrive in Las Vegas ahead of Super Bowl", "super bowl"),
+                        ("Super Bowl halftime show: Kendrick Lamar's setlist, guests and more", "super bowl")):
+        assert not moment_as_timing(title, term), (title, term)
+        assert term_is_subject(term, title), (title, term)
+
+    # 2. end to end (a made-up band): with a second outlet on the band's show, the album is still no national moment
+    stories = [Story(id="album", source="Billboard", source_kind="rss",
+                     title="The Juniper Lanes Announce New Album ‘Harbor Lights’ Ahead of New Year’s Eve Performance",
+                     summary="The Juniper Lanes announced their third album and released its first single on Wednesday.",
+                     url="https://www.billboard.com/music/rock/juniper-lanes-new-album-harbor-lights/",
+                     published=now - timedelta(minutes=30), extra={"national": True}),
+               Story(id="show", source="Variety", source_kind="rss",
+                     title="The Juniper Lanes to Headline New Year’s Eve Countdown Concert in Times Square",
+                     summary="The Juniper Lanes will headline the countdown concert in Times Square on New Year's Eve.",
+                     url="https://variety.com/2026/music/news/juniper-lanes-new-years-eve-times-square/",
+                     published=now - timedelta(minutes=40), extra={"national": True})]
+    kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
+    reasons = {s.id: why for s, why in dropped}
+    assert "album" not in {s.id for s in kept}, [(s.title, s.extra) for s in kept]
+    assert reasons["album"] == "national outlet, no watchlist or shared big-moment term", reasons
+
+
 def test_render_1423_what_topped_the_years_news_is_a_look_back(settings, now):
     """Dec 29, render 1423: CultureMap's "Alice Walton, H Mart, and Convention Center top 2026 Fort Worth city news" ("Editor's
     note: Billionaires, buzzy developments, and cost of living all made headlines in Fort Worth in 2026. Readers followed news
