@@ -4269,3 +4269,58 @@ def test_render_1552_an_out_of_market_stations_watch_party_is_that_citys_event(s
     now = datetime(2027, 1, 2, 12, 13, tzinfo=timezone.utc)
     kept, dropped = filter_stories([st(title, lead)], settings, State(tmp_path / "state.json"), now)
     assert not kept and [r for _, r in dropped] == ["another metro's event: a watch party or fan fest held there"], dropped
+
+
+def test_render_1561_a_campus_discipline_of_its_fraternity_is_that_campuss_news(settings, tmp_path):
+    """Jan 2, render 1561: KENS 5's "Hazing report reveals why cease-and-desist notice was issued to Baylor fraternity" (a story
+    from the station's Waco sister, carried by WFAA the day before) waited as Texas news, held only for a picture, on "Baylor",
+    the one Texas word in its headline. The Texas tier counts the state's universities for their teams: a campus's discipline of
+    its own fraternity, sorority or student group, and the hazing behind it, is that campus's news. A hazing law, the state's
+    campuses as a whole, a team's hazing and the school's games are not touched, and a DFW campus's story keeps its tier."""
+    from ftworthtv.filters import campus_group_discipline
+
+    title = "Hazing report reveals why cease-and-desist notice was issued to Baylor fraternity"
+    lead = ("Baylor University's Hazing Transparency Report details why one of its fraternities was ordered to stop chapter "
+            "operations.")
+    url = "https://www.kens5.com/article/news/local/hazing-report-cease-and-desist-issued-baylor-fraternity/500-1"
+
+    def st(t, summary="", source="KENS 5 San Antonio", link=url):
+        return Story(id=t, source=source, source_kind="rss", title=t, summary=summary, url=link,
+                     published=datetime(2027, 1, 2, 16, 2, tzinfo=timezone.utc),
+                     extra={"feed_tags": ["local", "news", "education", "home"]})
+
+    assert campus_group_discipline(title, lead)
+    for t in ("Baylor University orders fraternity to halt operations over hazing allegations",
+              "Texas A&M suspends sorority chapter after hazing investigation",
+              "Texas Tech student organization banned from campus for two years",
+              "UT Austin fraternity loses recognition over hazing allegations"):
+        assert campus_group_discipline(t), t
+    for t, summary in (
+            # a hazing law or bill, and the state's campuses as a whole, are statewide news
+            ("Texas lawmakers file bill to toughen hazing penalties", ""),
+            ("New state law requires universities to publish hazing reports", ""),
+            ("Texas universities report rise in hazing cases", ""),
+            ("Hazing report reveals why notice was issued to Baylor fraternity",
+             "A state law passed in 2019 requires every public and private college to publish its hazing violations."),
+            # a team's hazing is the sports beat's
+            ("Baylor football players suspended over hazing allegations", ""),
+            ("Texas A&M baseball team investigated for hazing", ""),
+            # no campus group
+            ("Baylor beats Missouri in Texas Bowl", ""),
+            ("Texas Tech cuts women's and gender studies degree", ""),
+            ("Fraternal Order of Police endorses candidate for sheriff", "")):
+        assert not campus_group_discipline(t, summary), t
+
+    now = datetime(2027, 1, 2, 16, 20, tzinfo=timezone.utc)
+    reason = ("another campus's news: a university's discipline of its own fraternity, sorority or student group, and the "
+              "hazing behind it, is that campus's story")
+    for t, src, link in ((title, "KENS 5 San Antonio", url),
+                         ("Baylor University orders fraternity to halt operations over hazing allegations", "WFAA",
+                          "https://www.wfaa.com/article/news/local/baylor-fraternity-halt-operations-hazing/287-1")):
+        kept, dropped = filter_stories([st(t, lead, source=src, link=link)], settings, State(tmp_path / "state.json"), now)
+        assert not kept and [r for _, r in dropped] == [reason], (t, dropped)
+    # a DFW campus's fraternity is scored on the DFW tier, which this rule leaves alone
+    smu = st("SMU fraternity suspended over hazing allegations", "", source="WFAA",
+             link="https://www.wfaa.com/article/news/local/smu-fraternity-suspended-hazing/287-2")
+    kept, dropped = filter_stories([smu], settings, State(tmp_path / "state.json"), now)
+    assert reason not in [r for _, r in dropped], dropped

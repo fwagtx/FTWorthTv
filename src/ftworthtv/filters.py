@@ -5139,6 +5139,33 @@ def other_metro_fan_event(story) -> bool:
     return not any(w in f"{story.title or ''} {lead}".lower() for w in _OUR_TITLE_PLACES)
 
 
+# Jan 2, render 1561: KENS 5's "Hazing report reveals why cease-and-desist notice was issued to Baylor fraternity" ("Baylor
+# University's Hazing Transparency Report details why Baylor's Phi Kappa Chi fraternity was ordered to stop chapter operations",
+# a story from the station's Waco sister that WFAA had carried the day before as "Baylor University orders Phi Kappa Chi
+# fraternity to halt operations over hazing allegations") waited as Texas news, held only for a picture, on "Baylor", the one
+# Texas word in its headline. The Texas tier counts the state's universities for their teams; a campus's discipline of its own
+# fraternity, sorority or student group, and the hazing behind it, is that campus's news (Waco's here), as a San Marcos rabid
+# dog is San Marcos's (render 283). A hazing law or bill, the state's campuses as a whole and a team's hazing (the sports
+# beat's) are not touched
+_CAMPUS_GROUP_RE = re.compile(r"\b(?:fraternit(?:y|ies)|sororit(?:y|ies)|greek life|hazing|hazed|"
+                              r"(?:student|campus) (?:organi[sz]ations?|groups?|clubs?))\b", re.I)
+_CAMPUS_STATEWIDE_RE = re.compile(r"\b(?:bills?|laws?|legislat\w*|lawmakers|statewide|governor|abbott|across (?:texas|the state)|"
+                                  r"universities|colleges|campuses)\b", re.I)
+_CAMPUS_TEAM_RE = re.compile(r"\b(?:football|basketball|baseball|softball|volleyball|soccer|hockey|athletes?|athletics|teams?|"
+                             r"players?|coach(?:es)?|bowl)\b", re.I)
+
+
+def campus_group_discipline(title: str, summary: str = "") -> bool:
+    """'Hazing report reveals why cease-and-desist notice was issued to Baylor fraternity': a campus's discipline of its own
+    fraternity, sorority or student group, or the hazing behind it, is that campus's news (render 1561). Not a hazing law or
+    bill, the state's campuses as a whole ("universities", "colleges") or a team's hazing, in the headline or the first line."""
+    t = title or ""
+    if not _CAMPUS_GROUP_RE.search(t) or _CAMPUS_TEAM_RE.search(t):
+        return False
+    lead = re.split(r"(?<=[.!?])\s+", (summary or "").strip(), maxsplit=1)[0]
+    return not _CAMPUS_STATEWIDE_RE.search(f"{t} {lead}")
+
+
 # Dec 21, render 1099: KVUE's "Fire causes closure of Whataburger near SH 130 in Hutto" (kvue.com/article/news/local/<slug>/...)
 # passed as Texas news: the station's links no longer carry the county folder the URL check reads (render 442), but its feed
 # still tags the item with the county ("williamson-county"), and a county outside the Metroplex is another region's local news
@@ -13711,6 +13738,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 continue
             if tier[0] == "texas" and other_metro_fan_event(story):
                 dropped.append((story, "another metro's event: a watch party or fan fest held there"))   # render 1552
+                continue
+            if tier[0] == "texas" and cat != "sports" and campus_group_discipline(story.title, story.summary or "") \
+                    and not statewide(story):
+                dropped.append((story, "another campus's news: a university's discipline of its own fraternity, sorority or "
+                                       "student group, and the hazing behind it, is that campus's story"))   # render 1561
                 continue
             if tier[0] == "texas" and cat not in ("sports", "politics", "business") and other_metro_title(story.title) \
                     and not statewide(story):
