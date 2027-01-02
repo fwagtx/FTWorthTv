@@ -993,11 +993,6 @@
       "reason": "daily cap for politics reached",
       "title": "Tarrant County swears in first Democratic county and district clerks in decades"
     },
-    "3af89dca4f83b1e4": {
-      "at": "2026-12-31T15:21:19.693181+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas police to release body camera video, provide update on officer shot in ‘ambush'"
-    },
     "427b36ffd4cb54f9": {
       "at": "2027-01-01T00:20:42.270689+00:00",
       "reason": "daily cap for crime reached",
@@ -1043,11 +1038,6 @@
       "reason": "daily cap for crime reached",
       "title": "Victims' vehicle crashes into Methodist Hospital after deadly Dallas shooting on New Year's, police say"
     },
-    "9ea24d0f4ae7daf9": {
-      "at": "2026-12-31T15:21:19.693184+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas police to release body camera video from ambush shooting that wounded officer"
-    },
     "b7c28fa1032e0251": {
       "at": "2027-01-01T23:47:25.419047+00:00",
       "reason": "daily cap for crime reached",
@@ -1057,16 +1047,6 @@
       "at": "2027-01-01T18:51:52.366139+00:00",
       "reason": "daily cap for politics reached",
       "title": "How Texas’ biggest policy battles could change under Democratic leadership in 2027"
-    },
-    "ce011b0992bc4afd": {
-      "at": "2026-12-31T15:21:19.693186+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Investigation underway after woman shot, killed in Dallas, police say"
-    },
-    "f4564fc872ca8538": {
-      "at": "2026-12-31T15:21:19.693167+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Woman shot, killed near southern Dallas golf course, police say"
     }
   },
   "flags": {},
@@ -14462,14 +14442,9 @@
       "title": "American Airlines adds extra flight to bring Timber Creek High School band home after Rose Parade delay"
     },
     "5760e77754fd6eb0": {
-      "at": "2027-01-02T13:00:21.877873+00:00",
-      "reason": "no picture of the subject that we may use",
+      "at": "2027-01-02T15:12:17.879691+00:00",
+      "reason": "retry: photo is a summer aerial of Barton Springs Pool (the venue), not the New Year's Day swearing-in or plunge",
       "title": "Texas Democrats usher in 2027 with New Year’s Day swearing-in ceremonies — and a plunge at Barton Springs"
-    },
-    "5f663286bc80b641": {
-      "at": "2027-01-01T15:12:51.675664+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "North Texas restaurants prepare to ring in the new year in the controlled chaos of the kitchen"
     },
     "7a483508fe535336": {
       "at": "2027-01-01T19:12:32.001092+00:00",
