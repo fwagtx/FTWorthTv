@@ -4071,6 +4071,37 @@ def test_render_1506_a_national_outlets_headline_naming_the_cowboys_coach_is_dfw
     assert not kept, [s.title for s in kept]
 
 
+def test_render_1541_a_headline_naming_tcus_hall_of_fame_coach_is_tcu_news(settings, tmp_path):
+    """Jan 1, render 1541: CBS Sports' "Gary Patterson retires after one season at USC, as Lincoln Riley seeks third DC in four
+    years" (its lead: "Patterson, the College Football Hall of Fame coach, announced his retirement Friday ...") was dropped as
+    "national outlet, no watchlist or shared big-moment term": neither line names TCU, whose head coach he was for 21 seasons. The
+    man who made his name at TCU is TCU's news wherever he coaches, as the Cowboys' coach is the Cowboys' (render 1506); another
+    man of the name is not, so the name counts only in a story about football, and not as the man another is hired to replace."""
+    from datetime import timedelta
+
+    local = settings.relevance["keywords"]
+    title = "Gary Patterson retires after one season at USC, as Lincoln Riley seeks third DC in four years"
+    lead = ("Patterson, the College Football Hall of Fame coach, announced his retirement Friday, as the Trojans start over once "
+            "again on defense")
+    assert relevance_score(_story(title, lead), local) >= 2
+    for t, s in (("Gary Patterson retires", "The Hall of Fame coach announced his retirement Friday."),
+                 ("Gary Patterson returns to TCU as a special assistant", ""),
+                 ("Gary Patterson statue unveiled outside Amon G. Carter Stadium", "The former Horned Frogs coach was honored.")):
+        assert relevance_score(_story(t, s), local) >= 2, t
+    # another man of the name, and the man hired in his place
+    for t, s in (("Gary Patterson, 52, charged in Ohio fraud case", "A Columbus man was charged Friday with wire fraud."),
+                 ("Gary Patterson named new CEO of Ohio credit union", "The credit union named its new chief executive Friday."),
+                 ("USC hires Pat Doe to replace Gary Patterson as defensive coordinator", "The Trojans named a new coordinator.")):
+        assert relevance_score(_story(t, s), local) == 0, t
+
+    now = datetime(2027, 1, 2, 0, 13, tzinfo=timezone.utc)
+    cbs = Story(id="gp", source="CBS Sports", source_kind="rss", title=title, summary=lead,
+                url="https://www.cbssports.com/college-football/news/gary-patterson-retires-usc-defensive-coordinator-lincoln-riley/",
+                category_hint="sports", published=now - timedelta(minutes=30), extra={"national": True})
+    kept, dropped = filter_stories([cbs], settings, State(tmp_path / "state.json"), now)
+    assert len(kept) == 1 and kept[0].extra.get("scope") == "local" and kept[0].category == "sports", dropped
+
+
 def test_render_1515_a_new_years_eve_guide_is_over_once_the_year_begins():
     """Jan 1, render 1515: WFAA's YouTube "Need a place to celebrate the New Year in DFW?" (uploaded at 8:43 pm on New Year's
     Eve) reached the next morning's render as a video to share. A guide to where or how to ring in the new year, or to the

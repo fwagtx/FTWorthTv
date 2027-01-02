@@ -2161,6 +2161,19 @@ _RANKED_YEAR_LIST_RE = re.compile(
     r"(?:\d{1,2}\s+)?(?:[\w'’&.-]+\s+){0,4}?(?:stories|photos|pictures|images|videos|moments|events|headlines)\b"
     r"[^.:;!?]{0,60}?\b(?:of|in|from|during)\s+(?:the\s+year\b|20\d\d\b)", re.I)
 _FORWARD_LIST_RE = re.compile(r"\b(?:to watch|to expect|ahead|upcoming|coming|next year|preview|predictions?|will)\b", re.I)
+# Jan 1, render 1541: Fort Worth Weekly's "The Best Supporting Performances of 2026" (its film critic's year-end list) passed
+# these rules, whose ranked list of the year wanted its stories, photos or moments ("the top stories of 2026"), and reached the
+# writer, whose caption check held it for speaking in the critic's own voice; the Weekly's "The Best Filmmaking Debuts of 2026"
+# went the same way on Dec 31. A headline that is nothing but the year's best or worst of something ("The Best Movie Dialogue
+# of 2026", "The 30 Best K-pop Songs of 2026", "Best and Worst Viral Social Media Moments of 2026", "Our favorite albums of
+# 2026", "Best of UFC 2026: ...") is an outlet's year-end list, whatever it ranks. The year ends the headline or its main
+# clause: "Best Buy to close stores in 2027" (a company), "Best Friends shelter opens in 2027" and "Fort Worth named one of
+# the best cities of 2026" are news, and a list of what is coming ("The best concerts coming to Fort Worth in 2027") is not one
+_BEST_OF_YEAR_RE = re.compile(
+    rf"^\W*(?:the\s+)?(?:(?:{_YEAR_LIST_COUNT})\s+)?(?!best\s+(?:buy|western|friends)\b)"
+    r"(?:(?:best|worst)(?:\s+(?:and|&)\s+(?:best|worst))?|(?:our|my)\s+(?:\d{1,2}\s+)?favou?rites?)\s+"
+    r"(?:of\s+(?:[\w'’&.-]+\s+){0,3}?|(?:[\w'’&.-]+\s+){1,6}?of\s+)"
+    r"(?:the\s+year\b|20\d\d\b)\s*(?:$|[:|—–-]\s)", re.I)
 _LOOKBACK_LEAD_RE = re.compile(
     r"\blook(?:ing|s|ed)?\s+back\s+(?:at|on)\s+(?:the\s+|our\s+)?(?:\d{1,2}\s+)?"
     r"(?:top|best|biggest|most[- ](?:read|popular|viewed)|defining|memorable|notable|noteworthy)\s+"
@@ -2333,6 +2346,8 @@ def year_lookback(title: str, summary: str = "", url: str = "") -> bool:
         return True                         # "Trinity Metro 2026 Recap" (render 1476)
     if _RANKED_YEAR_LIST_RE.search(t) and not _COMING_UP_RE.search(t) and not _FORWARD_LIST_RE.search(t):
         return True
+    if _BEST_OF_YEAR_RE.search(t) and not _COMING_UP_RE.search(t) and not _FORWARD_LIST_RE.search(t):
+        return True                         # "The Best Supporting Performances of 2026" (render 1541)
     if _YEAR_STORIES_RE.search(t) and not _COMING_UP_RE.search(t) and not _FORWARD_LIST_RE.search(t):
         return True                         # "Fort Worth's 2026 entertainment stories" (render 1231)
     if _LOOKBACK_LEAD_RE.search((summary or "")[:300]):
@@ -10511,6 +10526,10 @@ _PLACE_NAMESAKES = {
     # (render 1506) the Cowboys' head coach is a keyword, as the Cowboys are; his late father Marty (the Browns', Chiefs' and
     # Chargers' coach) and his uncle Kurt are other teams' history
     "schottenheimer": re.compile(r"\b(?:marty|kurt)\s+schottenheimer(?:['’]s)?\b", re.I),
+    # (render 1541) TCU's old coach as the man another is hired to replace ("USC hires X to replace Gary Patterson"): that is
+    # the other man's news and his new team's
+    "gary patterson": re.compile(r"\b(?:replac\w*|succe(?:ed\w*|ssors?\s+(?:to|of))|fills?\s+in\s+for)\s+(?:[\w'’.-]+\s+){0,4}?"
+                                 r"gary patterson(?:['’]s)?\b", re.I),
     "johnson county": re.compile(r"\bjohnson county(?:\s+community college\b|,?\s+(?:kan\.|ks\b|ia\b|ind\.|mo\.|wyo\.|tenn\.|ky\.|"
                                  r"ga\.|ark\.|ill\.|neb\.|n\.\s?c\.))|"
                                  r"\bjohnson county\b[^.;!?]*?\b(?:kansas|iowa|indiana|missouri|wyoming|tennessee|kentucky|georgia|"
@@ -10587,6 +10606,18 @@ def headline_company_is_another_park(kw: str, title: str, summary: str) -> bool:
         and not _ARLINGTON_PARK_RE.search(title) and not _ARLINGTON_PARK_RE.search(summary)
 
 
+# Jan 1, render 1541: CBS Sports' "Gary Patterson retires after one season at USC, as Lincoln Riley seeks third DC in four
+# years" (its lead: "Patterson, the College Football Hall of Fame coach, announced his retirement Friday, as the Trojans start
+# over once again on defense") was dropped as a national outlet's story with no local term: it never names TCU, whose head
+# coach he was for 21 seasons. The man who made his name at TCU is TCU's news wherever he coaches, as the Cowboys' coach is
+# the Cowboys' (render 1506); another man of the name is not, so the name counts only in a story whose headline or lead is
+# about football (a coach, a team, a defense, a bowl)
+_PERSON_KEYWORD_CONTEXT = {
+    "gary patterson": re.compile(r"\b(?:coach\w*|football|coordinators?|dc|defen[cs]\w*|tcu|horned frogs|frogs|hall of fame|"
+                                 r"usc|trojans|bowls?|sidelines?|linebackers?|nfl|ncaa|big 12)\b", re.I),
+}
+
+
 def relevance_score(story: Story, keywords: list[str]) -> int:
     title = story.title.lower()
     summary = story.summary.lower()
@@ -10599,6 +10630,8 @@ def relevance_score(story: Story, keywords: list[str]) -> int:
         names = (kw,) + PLACE_ALIASES.get(kw, ())          # a Dallas neighborhood counts as "dallas" (render 1077)
         if headline_company_is_another_park(kw, title, summary):
             continue                                        # another park's story names its owner, not Arlington (render 1447)
+        if kw in _PERSON_KEYWORD_CONTEXT and not _PERSON_KEYWORD_CONTEXT[kw].search(f"{title} {summary}"):
+            continue                                        # another man of the name: no football in the story (render 1541)
         if any(_place_hit(n, title) for n in names) or (tagged and any(_place_hit(n, tagged) for n in names)) \
                 or (dateline and dateline in names):
             score += 2

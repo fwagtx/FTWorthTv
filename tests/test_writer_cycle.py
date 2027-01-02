@@ -21234,6 +21234,34 @@ def test_render_1483_a_counted_superlative_list_of_the_years_dining_stories_is_a
     assert not kept and dropped[0][1] == "an outlet's look back at the year, not news", dropped
 
 
+def test_render_1541_a_best_of_the_year_headline_is_a_year_end_list(settings):
+    """Jan 1, render 1541: Fort Worth Weekly's "The Best Supporting Performances of 2026" (its film critic's year-end list) passed
+    the year-end rules, whose ranked lists wanted the year's stories, photos or moments, and reached the writer, whose caption
+    check held it for the critic's own voice; the Weekly's "The Best Filmmaking Debuts of 2026" went the same way on Dec 31. A
+    headline that is nothing but the year's best or worst of something is an outlet's year-end list, whatever it ranks; a
+    company named Best, a city named among the best, and a list of what is coming are not."""
+    from ftworthtv.filters import filter_stories, year_lookback
+    from ftworthtv.state import State
+    now = datetime(2027, 1, 2, 0, 13, tzinfo=timezone.utc)
+    title = "The Best Supporting Performances of 2026"
+    for t in (title, "The Best Filmmaking Debuts of 2026", "The Best Movie Dialogue of 2026", "The 30 Best K-pop Songs of 2026",
+              "Best and Worst Viral Social Media Moments of 2026", "Our favorite albums of 2026",
+              "Best of UFC 2026: Looking back at the year's best submissions", "Best of the year"):
+        assert year_lookback(t), t
+    for t in ("Best Buy to close stores in 2027", "Best Friends shelter opens in 2027", "Best Western to open new hotel in 2027",
+              "Fort Worth named one of the best cities of 2026", "The best concerts coming to Fort Worth in 2027",
+              "Best places to watch fireworks in 2027", "Worst traffic of 2026 expected on I-35W tonight",
+              "The best of Fort Worth's New Year's Eve: what to know"):
+        assert not year_lookback(t), t
+    story = Story(id="d4fc305113ecb055", source="Fort Worth Weekly", source_kind="rss", title=title,
+                  summary="A scene-stealing turn can make a movie. Here are the supporting players who did it this year.",
+                  url="https://www.fwweekly.com/2027/01/01/the-best-supporting-performances-of-2026/",
+                  published=now - timedelta(minutes=19), extra={"scope": "local"})
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "an outlet's look back at the year, not news", dropped
+
+
 def test_render_1485_a_headline_whose_subject_is_a_history_is_a_history_feature(settings):
     """Dec 31, render 1485: ESPN's "Texas' Rose Bowl magic, Notre Dame's Cotton Bowl wins: CFP quarterfinal history at sites"
     (the bowl sites' past games, from the Rose Bowl's 1902 start) was drafted as a Texas sports text card. It names no dated day
