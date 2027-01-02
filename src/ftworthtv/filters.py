@@ -6965,6 +6965,17 @@ _POLICE_SHOT_RE = re.compile(
     r"\bshot\s+(?:after|while|when|as)\s+(?:(?:she|he|they)\s+)?(?:[\w'’-]+\s+){0,2}?(?:threaten\w*|attack\w*|confront\w*|lung\w*|"
     r"advanc\w*|charg(?:ed|ing)\s+(?:at|toward)|point\w*|swing\w*|assault\w*|fight\w*|struggl\w*|(?:shoot\w*|fir\w*)\s+at)\s+"
     r"(?:[\w'’-]+\s+){0,3}?(?:police|officers?|cops?|deput(?:y|ies)|troopers?)\b", re.I)
+# Jan 2, render 1563: CBS News Texas's "Police fatally shoot man in Crowley who drove water pump truck in chase, officials
+# say" went out at 9:56 am while WFAA's "Man killed by police in Tarrant County after armed standoff in tanker truck" ("Mansfield
+# police say the initial pursuit began because the suspect was driving recklessly in a tanker truck.") waited on the day's crime
+# cap, to be deferred to the next morning: one chase, one police shooting. same_police_shooting never read WFAA's headline as a
+# police shooting, since "killed by police" is neither "police shoot" nor "shot by police". The pair rule now reads "killed,
+# slain or gunned down by (the) police, an officer, a deputy, a trooper" as one too; "killed by a police car" or "by a police
+# chase" is a crash, not a shooting, and police_shot() itself keeps its narrower reading
+_POLICE_KILLED_RE = re.compile(
+    r"\b(?:killed|slain|gunned\s+down)\s+by\s+(?:an?\s+|the\s+)?(?:[\w'’-]+\s+){0,3}?(?:police|officers?|cops?|deput(?:y|ies)|"
+    r"troopers?)\b(?!['’]s\b)(?!\s+(?:cars?|vehicles?|cruisers?|suvs?|trucks?|units?|squad\s+cars?|patrol\s+cars?|horses?|dogs?|"
+    r"k-?9s?|chases?|pursuits?)\b)", re.I)
 _SHOT_PERSON_RE = re.compile(r"\b(wom[ae]n|m[ae]n|teen(?:ager)?s?|boys?|girls?)\b", re.I)
 _SHOT_FATAL_RE = re.compile(r"\b(?:kill\w*|fatal\w*|dies|died|dead|deadly|death)\b", re.I)
 _SHOT_FOLLOWUP_RE = re.compile(r"\b(?:arrest\w*|charged|charges|indict\w*|identif\w*|named|names|sentenc\w*|convict\w*|guilty|"
@@ -6997,6 +7008,12 @@ def police_shot(text: str) -> bool:
     return bool(_POLICE_SHOOTERS_RE.search(text or "") or _POLICE_SHOT_RE.search(text or ""))
 
 
+def police_killed(text: str) -> bool:
+    """'Man killed by police in Tarrant County after armed standoff in tanker truck' (render 1563): the police killing someone,
+    told without "shoot" or "shot". Not "killed by a police car" or "by a police chase", which is a crash."""
+    return bool(_POLICE_KILLED_RE.search(text or ""))
+
+
 def _shot_city_roles(text: str) -> tuple[set[str], set[str]]:
     """(where it happened, home towns) among the cities a police-shooting headline or lead names: "Fort Worth woman", "a driver
     of Fort Worth" and "a man from Arlington" are home towns; "Decatur police", "in Decatur", "Decatur traffic stop" the scene."""
@@ -7017,7 +7034,9 @@ def same_police_shooting(title: str, summary: str, posted_title: str) -> bool:
     an uncommon weapon or the scene (the new account's first sentences may supply those). "North Texas police officer shoots
     Fort Worth woman" withholds the officer's city, so it is not "Fort Worth police shoot woman"."""
     t, p = title or "", posted_title or ""
-    if not (police_shot(t) and police_shot(p)) or _SHOT_FOLLOWUP_RE.search(t) or _SHOT_FOLLOWUP_RE.search(p):
+    if not ((police_shot(t) or police_killed(t)) and (police_shot(p) or police_killed(p))):   # "killed by police" (render 1563)
+        return False
+    if _SHOT_FOLLOWUP_RE.search(t) or _SHOT_FOLLOWUP_RE.search(p):
         return False
     who = _shot_words(_SHOT_PERSON_RE, t)
     if not who or who != _shot_words(_SHOT_PERSON_RE, p):

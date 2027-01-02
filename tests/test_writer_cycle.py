@@ -17742,6 +17742,57 @@ def test_render_1326_one_police_shooting_four_outlets_is_one_story(settings):
     assert all(r.startswith("same story already posted (another outlet or format): North Texas police officer") for _, r in dropped), dropped
 
 
+def test_render_1563_killed_by_police_is_a_police_shooting(settings):
+    """Jan 2, render 1563: CBS News Texas's "Police fatally shoot man in Crowley who drove water pump truck in chase, officials
+    say" went out at 9:56 am while WFAA's "Man killed by police in Tarrant County after armed standoff in tanker truck" waited on
+    the crime cap, to be deferred to the next morning: one chase, one police shooting. "Killed by police" is a police killing for
+    the pair rule as "police shoot" and "shot by police" are, but a police car or a police chase that kills someone is a crash,
+    and another person, another outcome, another city or a follow-up is still another story."""
+    from ftworthtv.filters import filter_stories, police_killed, police_shot, same_police_shooting
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    from ftworthtv.state import State
+    cbs = "Police fatally shoot man in Crowley who drove water pump truck in chase, officials say"
+    cbs_lead = "A man who led officers on a chase in a water pump truck was shot and killed by police in Crowley, officials said."
+    wfaa = "Man killed by police in Tarrant County after armed standoff in tanker truck"
+    wfaa_lead = "Mansfield police say the initial pursuit began because the suspect was driving recklessly in a tanker truck."
+    assert police_shot(cbs) and not police_shot(wfaa) and police_killed(wfaa)
+    for title in ("Man killed by a Fort Worth police officer after chase", "Teen slain by deputies during Crowley standoff",
+                  "Man killed by Mansfield police after chase ends in Crowley"):
+        assert police_killed(title), title
+    for title in ("Pedestrian killed by police car in Crowley", "Bystander killed by police chase in Mansfield",
+                  "Man killed by officer's patrol car on I-35W", "Man killed in police chase crash",
+                  "Police investigating shooting in Decatur"):
+        assert not police_killed(title), title
+    assert same_police_shooting(wfaa, wfaa_lead, cbs)
+    assert same_police_shooting("Man killed by Mansfield police after chase ends in Crowley", "", cbs)
+    for new, lead, posted in (("Man killed by police in Crowley chase identified", "", cbs),
+                              ("Family of man killed by police in Crowley chase speaks out", "", cbs),
+                              ("Woman killed by police after chase in Crowley", "", cbs),
+                              ("Man killed by police in Arlington after chase", "", cbs),
+                              ("Man killed by police after standoff in Keller", "", cbs),
+                              ("Pedestrian killed by police car in Crowley chase", "", cbs),
+                              (wfaa, wfaa_lead, "Police shoot, wound man after chase in Crowley")):
+        assert not same_police_shooting(new, lead, posted), (new, posted)
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    at = datetime(2027, 1, 2, 15, 56, tzinfo=timezone.utc)
+    posted = Story(id="ffdc012195fb16dd", source="CBS News Texas", source_kind="rss", title=cbs, summary=cbs_lead,
+                   url="https://www.cbsnews.com/texas/news/crowley-police-shooting-water-pump-truck-chase/",
+                   published=at - timedelta(minutes=50), extra={"scope": "local"})
+    state.record(PostDraft(story=posted, copy=PostCopy(category="crime", headline="h", caption=cbs_lead, first_comment=""),
+                           writer="template"), PublishResult(ok=True, publisher="dryrun", post_id="499670643"), at, "2027-01-02")
+    waiting = Story(id="41f139dc492eb4a9", source="WFAA", source_kind="rss", title=wfaa, summary=wfaa_lead,
+                    url="https://www.wfaa.com/article/news/crime/tarrant-county-mansfield-police-pursuit-fatl-shooting-crowley/287-1",
+                    published=datetime(2027, 1, 2, 17, 7, 35, tzinfo=timezone.utc))
+    for now in (datetime(2027, 1, 2, 17, 12, tzinfo=timezone.utc),       # the render that found it
+                datetime(2027, 1, 3, 12, 12, tzinfo=timezone.utc)):      # the next morning's first render
+        kept, dropped = filter_stories([waiting], settings, state, now)
+        assert not kept, [s.title for s in kept]
+        assert [r for _, r in dropped][0].startswith(
+            "same story already posted (another outlet or format): Police fatally shoot man in Crowley"), dropped
+
+
 def test_render_1329_a_tv_shows_full_episode_listing_is_not_a_story(settings, tmp_path):
     """Dec 26, render 1329: KXAN's "State of Texas: 'Dysfunctional' Congress leaves defense bill stalled" waited on a picture as
     Texas politics news. The feed files it under the weekly show's "Full Episodes", and its only text is the show's airtime ("New
