@@ -5,7 +5,7 @@ import difflib
 import json
 import logging
 import re
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 from dateutil import parser as dtparse
 
@@ -2254,6 +2254,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             continue                                          # "The ultimate feel-good show ... presented by PNC Bank" (Nov 24)
         if is_boilerplate(part) or part.endswith(("…", "...")) or looks_like_photo_caption(part, after=published):
             continue                                          # photo captions end with a date: "...at the Capitol, on November 16, 2026."
+        if last_years_tally(part, published):
+            continue                                          # "This year, 20 families participated ..." on Jan. 2 (render 1570)
         money = {m.lower().replace(" ", "") for m in _MONEY_RE.findall(part)}
         terms = sentence_terms(part) | race_result_terms(part)
         day_dek = _dek_with_its_day(out, part, raw_first) or _dek_with_its_score(out, part, raw_first)   # the dek again, with
@@ -2403,6 +2405,12 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
         k = _full_name_later(out[0], out[1:], title)
         if k is not None and not _backref(out[k + 1]):
             out.insert(0, out.pop(k + 1))
+    # a period's count ahead of the news goes after it: "This year, 20 families participated ..." follows "Fort Worth Housing
+    # Solutions appointed a new commissioner ..." (render 1570)
+    if title and len(out) > 1 and re.sub(r"\W+", " ", out[0]).strip().lower() == raw_first:
+        k = _count_dek_gives_way(out, title)
+        if k and not (_backref(out[k]) or _PRONOUN_OPENER_RE.match(out[k]) or _LEANING_OPENER_RE.match(out[k])):
+            out = out[k:] + out[:k]
     # background ahead of the news goes after it: "Don Huffines was appointed ... He lost to Sarah Eckhardt ..." follows
     # "Comptroller-elect Sarah Eckhardt ... has criticized ... Don Huffines ..." (render 815)
     if title and len(out) > 1 and re.sub(r"\W+", " ", out[0]).strip().lower() == raw_first:
@@ -4579,6 +4587,72 @@ def drop_reported_today(caption: str, published_local: datetime | None, at_local
             out.append(text[last:m.start()] + text[m.end()].upper())
             last = m.end() + 1
     return "".join(out) + text[last:] if out else text
+
+
+# Jan 2, render 1570: the Fort Worth Report's "Graduate of Fort Worth Housing Solutions program to serve on nonprofit’s
+# board", published the afternoon of Jan. 2, opened its caption on the page's description, "This year, 20 families
+# participated in the Family Self Sufficiency program.": a count of the year just ended, written before it ended, that would
+# have gone out two days into the next one, where "this year" reads as the new year. In the first two weeks of January, a
+# sentence that opens "This year," and counts what already happened ("participated", "has served") is last year's: it goes.
+# "This year's parade", "So far this year" and a plan ("This year, the city will ...") stay
+_COUNTED = r"(?:\d[\d,]*|" + "|".join(_COUNT_WORDS) + r"|dozens|hundreds|thousands|millions)"
+_THIS_YEAR_TALLY_RE = re.compile(
+    rf"^This year,\s+(?=[^.!?]*\b{_COUNTED}\b)"
+    rf"(?=[^.!?]*(?:\b{_PAST_VERB}|\b(?:has|have)\s+(?:\w+\s+)?[a-z]+(?:ed|en|wn)\b))"
+    r"(?![^.!?]*\b(?:will|would|plans?|planned|expects?|expected|aims?|hopes?|(?:is|are) set to)\b)", re.I)
+LAST_YEARS_TALLY_DAYS = 14                            # the first two weeks of January
+_JANUARY_CENTRAL = timezone(timedelta(hours=-6))      # Central Standard Time: January keeps no daylight saving
+
+
+def last_years_tally(sentence: str, published: datetime | None) -> bool:
+    """"This year, 20 families participated in ..." in a story published in the first two weeks of January."""
+    if published is None or not _THIS_YEAR_TALLY_RE.match(sentence or ""):
+        return False
+    local = published.astimezone(_JANUARY_CENTRAL) if published.tzinfo else published
+    return local.month == 1 and local.day <= LAST_YEARS_TALLY_DAYS
+
+
+# Any time of year, the same description ahead of the lede ("Fort Worth Housing Solutions appointed a new commissioner — an
+# individual who went through one of its own programs.") opens the caption on the page's fact line: a dek that opens on a
+# period's count ("This year, 20 families ...", "In the last four years, 144 clients have benefited.") and never names the
+# organization the headline names gives way to the first sentence that does, and the count follows the news
+_PERIOD_COUNT_OPENER_RE = re.compile(
+    r"^(?:(?:This|Last|Each|Every)\s+(?:past\s+)?(?:school\s+|fiscal\s+|calendar\s+)?(?:year|month|week|season|semester|quarter)|"
+    r"(?:In|Over|During)\s+the\s+(?:last|past|previous|first)\s+(?:[\w-]+\s+)?(?:years?|months?|weeks?|decades?)|"
+    r"Since\s+(?:\d{4}|its\s+(?:founding|launch|start|opening)))\s*,\s+"
+    rf"(?=[^.!?]*\b{_COUNTED}\b)", re.I)
+_PLACE_NAME_WORDS = {"Fort", "Worth", "Texas", "North", "Tarrant", "County", "City", "Dallas", "DFW", "Arlington", "The"}
+
+
+def _headline_org_runs(title: str) -> list[str]:
+    """"Fort Worth Housing Solutions" in "Graduate of Fort Worth Housing Solutions program to serve on nonprofit’s board": the
+    runs of two or more capitalized words the headline names that say more than a place ("Tarrant County" names a place)."""
+    words = [re.sub(r"[’']s$", "", w) for w in re.findall(r"[\w’'&.-]+", title or "")]
+    runs: list[list[str]] = []
+    cur: list[str] = []
+    for i, w in enumerate(words):
+        opener_only = i == 0 and not (len(words) > 1 and words[1][:1].isupper())   # "Graduate of ..." capitalized by place
+        if w[:1].isupper() and not opener_only:
+            cur.append(w)
+            continue
+        if cur:
+            runs.append(cur)
+            cur = []
+    if cur:
+        runs.append(cur)
+    return [" ".join(r) for r in runs if len(r) >= 2 and any(x not in _PLACE_NAME_WORDS for x in r)]
+
+
+def _count_dek_gives_way(out: list[str], title: str) -> int | None:
+    """The place of the first sentence that names the headline's organization ("Fort Worth Housing Solutions appointed ..."),
+    when the caption opens on a period's count that names it nowhere ("This year, 20 families participated ...")."""
+    if len(out) < 2 or not title or _title_case(title) or not _PERIOD_COUNT_OPENER_RE.match(out[0]):
+        return None
+    runs = _headline_org_runs(title)
+    own = {w for r in runs for w in r.split() if w not in _PLACE_NAME_WORDS}
+    if not runs or any(re.search(rf"\b{re.escape(w)}\b", out[0]) for w in own):
+        return None
+    return next((k for k, s in enumerate(out) if k and any(r in s for r in runs)), None)
 
 
 # Dec 10, render 741: CBS's "Coldest air of season? North Texas to stay warm ahead of rain, cold front ..." opened "On Thursday,

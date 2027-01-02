@@ -22429,3 +22429,50 @@ def test_render_1568_the_sentence_that_names_the_department_opens_the_caption(se
     assert _agency_named_later("The Keller Police Department said the man ran.", ["The Keller Police Department is investigating."]) is None
     assert _agency_named_later("The department said the man ran.", ["They said the Keller Police Department had a warrant."], {0}) is None
     assert _agency_named_later("The office building was evacuated.", ["The Tarrant County Sheriff's Office said no one was hurt."]) is None
+
+
+def test_a_this_year_count_in_early_january_is_last_years_and_never_opens_the_caption(settings):
+    """Jan 2, render 1570: the Fort Worth Report's "Graduate of Fort Worth Housing Solutions program to serve on nonprofit’s
+    board", published the afternoon of Jan. 2, opened its caption on the page's description, "This year, 20 families
+    participated in the Family Self Sufficiency program.": a count of the year just ended that would have gone out two days
+    into the next one, where "this year" reads as the new year. In the first two weeks of January a "This year," count of what
+    already happened goes; any other time of year the count follows the news, and the sentence that names the headline's
+    organization opens."""
+    from ftworthtv.writer import last_years_tally
+    title = "Graduate of Fort Worth Housing Solutions program to serve on nonprofit’s board"
+    body = ("This year, 20 families participated in the Family Self Sufficiency program. Fort Worth Housing Solutions appointed "
+            "a new commissioner — an individual who went through one of its own programs. Pat Doe was sworn in as a member of "
+            "the board of commissioners in December. Doe was a participant of the Family Self-Sufficiency program.")
+    story = Story(id="fwhs1570", source="Fort Worth Report", source_kind="rss", title=title, summary=body,
+                  url="https://fortworthreport.org/2027/01/02/graduate-of-a-program-to-serve-on-board/",
+                  published=datetime(2027, 1, 2, 20, 0, tzinfo=timezone.utc), extra={"scope": "local"})
+    caption = template_copy(story, settings, datetime(2027, 1, 2, 20, 12, tzinfo=timezone.utc)).caption
+    assert caption.startswith("Fort Worth Housing Solutions appointed a new commissioner"), caption
+    assert "This year" not in caption and "20 families" not in caption, caption
+    assert "Pat Doe was sworn in" in caption, caption
+    # in December the count is this year's: it stays, after the news
+    dec = _sentences(body, title=title, published=datetime(2026, 12, 20, 18, 0, tzinfo=timezone.utc))
+    assert dec[0].startswith("Fort Worth Housing Solutions appointed"), dec
+    assert any(s.startswith("This year, 20 families participated") for s in dec[1:]), dec
+    # what "this year" still means in January: a plan, the new year's own tally, a possessive; and past the first two weeks
+    jan5 = datetime(2027, 1, 5, 18, 0, tzinfo=timezone.utc)
+    assert last_years_tally("This year, the program has served 300 families.", jan5)
+    assert not last_years_tally("This year, the city will open three new libraries and 20 parks.", jan5)
+    assert not last_years_tally("So far this year, 3 people have died on Tarrant County roads.", jan5)
+    assert not last_years_tally("This year's parade drew 40 floats and 700,000 people.", jan5)
+    assert not last_years_tally("This year, the program has served 300 families.", datetime(2027, 1, 20, 18, 0, tzinfo=timezone.utc))
+    assert not last_years_tally("This year, the program has served 300 families.", None)
+
+
+def test_a_period_count_dek_gives_way_to_the_sentence_that_names_the_headlines_organization():
+    """The same description any time of year: a dek that opens on a period's count and never names the organization the
+    headline names gives way to the first sentence that does. A count that names the organization keeps its place, a dek
+    that opens on no period is no fact line, and a headline that names only a place names no organization."""
+    from ftworthtv.writer import _count_dek_gives_way
+    title = "Graduate of Fort Worth Housing Solutions program to serve on nonprofit’s board"
+    lede = "Fort Worth Housing Solutions appointed a new commissioner who went through one of its programs."
+    assert _count_dek_gives_way(["In the last four years, 144 clients have benefited from the program.", lede], title) == 1
+    assert _count_dek_gives_way(["This year, Fort Worth Housing Solutions served 20 families in the program.", lede], title) is None
+    assert _count_dek_gives_way(["The program served 20 families over the last year.", lede], title) is None
+    assert _count_dek_gives_way(["This year, 20 families moved into new homes.", "Tarrant County opened 20 homes for families."],
+                                "Tarrant County opens homes for families") is None
