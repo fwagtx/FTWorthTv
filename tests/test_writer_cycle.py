@@ -22394,3 +22394,38 @@ def test_render_1567_a_holiday_is_no_shared_incident_place(settings):
     why = [r for s, r in report.skipped if s.id == story.id]
     assert not any(r.startswith("same news already posted") for r in why), why
     assert [d.story.id for d in report.drafts] == [story.id], (why, [r for _, r in report.dropped])
+
+
+def test_render_1568_the_sentence_that_names_the_department_opens_the_caption(settings):
+    """Jan 2, render 1568: CBS News Texas's caption of "High-speed crash in Azle kills woman, sends teens to hospital on New
+    Year's Day, police say" opened "The department said an officer saw a tan Chevrolet pickup truck traveling at a high rate
+    of speed around 6:30 p.m. Friday, ..." (the body's fuller account of the dek took the dek's place) ahead of the sentence
+    that says which department ("The Azle Police Department is investigating a deadly crash ..."). "The department said"
+    points back at a name the caption had not given yet, so the sentence that gives it goes first. A department named further
+    down in passing may be another one, and another kind of agency is not the one meant."""
+    from ftworthtv.writer import _agency_named_later
+    dek = "The department said an officer saw a pickup truck traveling at a high rate of speed and tried to conduct a traffic stop."
+    body = (dek + " The Keller Police Department is investigating a deadly crash that happened Friday evening. The department "
+            "said an officer saw a pickup truck traveling at a high rate of speed around 6:30 p.m. Friday, heading west on a state "
+            "highway. The officer attempted to initiate a traffic stop, but the department said they ended the attempt because of "
+            "the driver's reckless driving.")
+    story = Story(id="k1568", source="CBS News Texas", source_kind="rss", title="High-speed crash in Keller kills woman, police say",
+                  summary=body, url="https://www.cbsnews.com/texas/news/keller-crash-high-speed/",
+                  published=datetime(2027, 1, 2, 19, 5, tzinfo=timezone.utc), extra={"scope": "local"})
+    caption = template_copy(story, settings, datetime(2027, 1, 2, 19, 42, tzinfo=timezone.utc)).caption
+    assert caption.startswith("The Keller Police Department is investigating a deadly crash"), caption
+    assert caption.index("The Keller Police Department") < caption.index("The department said an officer saw") \
+        < caption.index("The officer attempted"), caption
+
+    assert _agency_named_later("The department said the man ran.", ["The Keller Police Department is investigating."]) == 0
+    assert _agency_named_later("The sheriff's office said no one was hurt.", ["The Tarrant County Sheriff's Office is looking into it."]) == 0
+    assert _agency_named_later("The district said classes resume Monday.", ["Keller ISD canceled classes after a water main break."]) == 0
+    # a department named in passing further down may be another one; the one that came before in the text is the one meant
+    passing = ["Officers from the Arlington Police Department assisted."]
+    assert _agency_named_later("The department said the man ran.", passing) is None
+    assert _agency_named_later("The department said the man ran.", passing, {0}) == 0
+    # another kind of agency, a caption that names its own, a sentence that leans on another, an office building
+    assert _agency_named_later("The police department said the man ran.", ["The Keller Fire Department put out the fire."]) is None
+    assert _agency_named_later("The Keller Police Department said the man ran.", ["The Keller Police Department is investigating."]) is None
+    assert _agency_named_later("The department said the man ran.", ["They said the Keller Police Department had a warrant."], {0}) is None
+    assert _agency_named_later("The office building was evacuated.", ["The Tarrant County Sheriff's Office said no one was hurt."]) is None

@@ -2387,6 +2387,14 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
         lead = next((k for k, s in enumerate(out) if not _backref(s)), None)
         if lead:                              # a nut graf, "At the meeting, ..." or "losses before that" does not open:
             out.insert(0, out.pop(lead))      # the sentence that names the subject goes first (Nov 22: TCU fires Dykes)
+    # "The department said an officer saw ..." ahead of "The Azle Police Department is investigating ...": the sentence that
+    # says which department goes first (render 1568)
+    if len(out) > 1:
+        at = origin.get(out[0])
+        k = _agency_named_later(out[0], out[1:], {i for i, s in enumerate(out[1:])
+                                                  if at is not None and origin.get(s, at) < at})
+        if k is not None and not _backref(out[k + 1]):
+            out.insert(0, out.pop(k + 1))
     # Dec 3, render 475: the Fort Worth Report's dek "After taking office in 2021, Parker led Fort Worth during its rise to 10th
     # largest U.S. city." opened the caption ahead of the lede that names her and carries the news ("Fort Worth Mayor Mattie
     # Parker won't seek reelection next year, she announced Thursday morning."): a dek that calls the headline's person by
@@ -2542,6 +2550,41 @@ def _full_name_later(first: str, rest: list[str], title: str) -> int | None:
             k = next((k for k, s in enumerate(rest) if full in s), None)
             if k is not None:
                 return k
+    return None
+
+
+# Jan 2, render 1568: CBS News Texas's "High-speed crash in Azle kills woman, sends teens to hospital on New Year's Day, police
+# say" opened its caption "The department said an officer saw a tan Chevrolet pickup truck traveling at a high rate of speed
+# around 6:30 p.m. Friday, ..." (the article's fuller account of the dek took the dek's place) ahead of the sentence the article
+# puts first, the one that says which department: "The Azle Police Department is investigating a deadly crash ...". "The
+# department said" (the office, the district) points back at a name the caption had not given yet
+_AGENCY_REF_RE = re.compile(r"^The (?:(police|fire|sheriff['’]s|school) )?(department|office|district)(?:['’]s\b|\s+(?:said|says|"
+                            r"stated|confirmed|reported|added|noted|told|announced|released|shared|posted|wrote|identified|"
+                            r"responded|received|issued|asked|is|was|has|had|will|would|did|does)\b)")
+
+
+def _agency_named_later(first: str, rest: list[str], earlier: frozenset[int] | set[int] = frozenset()) -> int | None:
+    """Index in `rest` of the sentence that names in full the department (the office, the district) that `first` opens on
+    without naming it: "The Azle Police Department is investigating ..." for "The department said an officer saw ..."
+    (render 1568). The sentence opens on that name, or came before `first` in the text (its index is in `earlier`): a
+    department named further down in passing ("Officers from the Arlington Police Department assisted.") may be another one."""
+    m = _AGENCY_REF_RE.match(first or "")
+    if not m:
+        return None
+    kind, noun = (m.group(1) or "").replace("’", "'").lower(), m.group(2).capitalize()
+    pat = re.compile(rf"\b(?:[A-Z][\w'’.&-]*\s+){{1,6}}{noun}\b"
+                     + (r"|\b(?:[A-Z][\w'’.&-]*\s+){1,6}ISD\b" if noun == "District" else ""))
+
+    def named(s: str) -> re.Match | None:
+        return next((x for x in pat.finditer(s) if kind in x.group(0).replace("’", "'").lower()), None)
+
+    if named(first):
+        return None
+    for k, s in enumerate(rest):
+        x = named(s)
+        if x and (x.start() == 0 or k in earlier) and not (_AGENCY_REF_RE.match(s) or _PRONOUN_OPENER_RE.match(s)
+                                                            or _LEANING_OPENER_RE.match(s)):
+            return k
     return None
 
 
