@@ -1,0 +1,55 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-184234/01-gary-patterson-retires-after-one-season-at-usc-a/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270101-184234/01-gary-patterson-retires-after-one-season-at-usc-a/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Gary Patterson retires after one season at USC, as Lincoln Riley seeks third DC in four years",
+    "caption": "USC coach Lincoln Riley will be searching for a new defensive coordinator for a second straight season after Gary Patterson announced his retirement on Friday. \"Coaching has been my life's work, but there comes a time to step away,\" Patterson said in a statement.",
+    "first_comment": "Source: CBS Sports https://www.cbssports.com/college-football/news/gary-patterson-retires-usc-defensive-coordinator-lincoln-riley/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "c00ea5d4eb4908ec",
+    "source": "CBS Sports",
+    "source_kind": "rss",
+    "title": "Gary Patterson retires after one season at USC, as Lincoln Riley seeks third DC in four years",
+    "summary": "USC coach Lincoln Riley will be searching for a new defensive coordinator for a second straight season after Gary Patterson announced his retirement on Friday. \"Coaching has been my life's work, but there comes a time to step away,\" Patterson said in a statement. \"...Coach Riley and I had been in conversation about this for a few weeks. This was not a quick decision, and it was important to me to finish the season with our players and coach in the bowl game. To be fair to the players and to my family, I decided it was now time to retire.\" The 66-year-old Patterson spent 22 seasons as the coach at TCU , elevating the program to national prominence with a 181-79 career record in Fort Worth. Patterson was twice named the national coach of the year in 2009 and 2014, and was inducted into the College Football Hall of Fame earlier this year. Patterson resigned from TCU during the 2021 season…",
+    "url": "https://www.cbssports.com/college-football/news/gary-patterson-retires-usc-defensive-coordinator-lincoln-riley/",
+    "published": "2027-01-01T23:43:32+00:00",
+    "category_hint": "sports",
+    "image_url": "https://sportshub.cbsistatic.com/i/2027/01/01/1430e7e8-371f-4340-b31f-127cfb6c1e31/patterson.jpg",
+    "image_credit": "Photo: CBS Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "CBS Sports Headlines",
+      "national": true,
+      "feed_tags": [],
+      "scope": "local",
+      "page_published": "2027-01-01T23:43:32+00:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.5857
+  }
+}
