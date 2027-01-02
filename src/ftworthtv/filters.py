@@ -9525,6 +9525,54 @@ def same_holiday_child_shooting(title: str, summary: str, posted_title: str) -> 
     return not (_child_shot_facts(title) - _child_shot_facts(posted_title))
 
 
+# Jan 1, render 1550: three stations told one New Year's shooting in Dallas whose wounded drove to a hospital and crashed through
+# its emergency room entrance: WFAA's "Car crashes into Dallas hospital after 3 injured, 1 killed in shooting, police say", FOX 4's
+# "Victims crash into Dallas hospital after East Oak Cliff shooting" and NBC 5's "Car crashes through emergency room entrance at
+# Methodist Dallas Medical Center". The day's crime cap held all three and deferred them, and the next day's renders could have
+# posted two: the headlines share the city and a car crashing into a hospital, and no repeat check paired them, not even with
+# their summaries. A vehicle crashing into a hospital in one city is one story inside the 48-hour window, unless the newer
+# headline tells what the first did not (an arrest, a charge, a name, a later death, a lawsuit, a second crash, the entrance
+# reopened) or the two name different hospitals. How many were shot or killed is the incident itself, told in either account
+_HOSPITAL_CRASH_RE = re.compile(r"\b(?:crash(?:es|ed|ing)?|slam(?:s|med|ming)?|plow(?:s|ed|ing)?|smash(?:es|ed|ing)?|"
+                                r"barrel(?:s|ed|led|ing|ling)?|ram(?:s|med|ming)?|careen(?:s|ed|ing)?|drives?|drove|driven|driving)"
+                                r"\s+(?:into|through)\s+(?:(?!(?:near|outside|across|behind|beside|next|by|past)\b)[\w'’.&-]+\s+){0,4}?"
+                                r"(?:hospitals?|emergency\s+(?:rooms?|departments?|entrances?)|ER|medical\s+cent(?:er|re)s?|"
+                                r"urgent\s+care)\b", re.I)
+_HOSPITAL_WORD_RE = re.compile(r"\b(?:hospitals?|medical\s+cent(?:er|re)s?|medical\s+city|health|children['’]s)\b", re.I)
+_HOSPITAL_CRASH_FACT_RE = re.compile(r"\b(?:arrest(?:s|ed)?|charged?|charges|indicted|identif(?:y|ies|ied)|named|names|"
+                                     r"surrender(?:s|ed)?|custody|jailed|dies|died|succumb(?:s|ed)?|lawsuits?|sues|sued|second|"
+                                     r"another|again|reopen(?:s|ed|ing)?|cause|caused)\b", re.I)
+_HOSPITAL_CRASH_FACT_ROOTS = {"arrests": "arrest", "arrested": "arrest", "charge": "charged", "charges": "charged",
+                              "identify": "identified", "identifies": "identified", "names": "named", "surrenders": "surrender",
+                              "surrendered": "surrender", "died": "dies", "succumb": "dies", "succumbs": "dies",
+                              "succumbed": "dies", "lawsuit": "lawsuits", "sues": "lawsuits", "sued": "lawsuits",
+                              "reopens": "reopen", "reopened": "reopen", "reopening": "reopen", "caused": "cause"}
+
+
+def _hospital_crash_facts(text: str) -> set[str]:
+    return {_HOSPITAL_CRASH_FACT_ROOTS.get(w, w) for w in (w.lower() for w in _HOSPITAL_CRASH_FACT_RE.findall(text or ""))}
+
+
+def _hospitals_named(text: str) -> set[str]:
+    """The hospitals a headline names ('Methodist Dallas Medical Center', 'Medical City Arlington'); 'Dallas hospital' names none."""
+    return {n.lower() for n in _PROPER_RUN_RE.findall(text or "") if _HOSPITAL_WORD_RE.search(n)}
+
+
+def same_hospital_crash(title: str, summary: str, posted_title: str) -> bool:
+    """'Car crashes into Dallas hospital after 3 injured, 1 killed in shooting, police say' and 'Car crashes through emergency
+    room entrance at Methodist Dallas Medical Center': one city, one vehicle crashing into a hospital, and nothing in the newer
+    headline that the posted one did not have (render 1550)."""
+    city = _incident_city(title)
+    if not city or city != _incident_city(posted_title):
+        return False
+    if not (_HOSPITAL_CRASH_RE.search(title or "") and _HOSPITAL_CRASH_RE.search(posted_title or "")):
+        return False
+    named, posted_named = _hospitals_named(title), _hospitals_named(posted_title)
+    if named and posted_named and not any(a in b or b in a for a in named for b in posted_named):
+        return False                                 # two hospitals in one city: two crashes ("... Arlington ER" is "... Arlington")
+    return not (_hospital_crash_facts(title) - _hospital_crash_facts(posted_title))
+
+
 # Dec 31, render 1477: WFAA's video "North Texas band scheduled to perform in Rose Parade waits after event's first-ever
 # postponement" (the Keller Timber Creek Marching Band) was scheduled for 8:32 am while CBS News Texas's "North Texas high school
 # marching band in limbo as extreme weather postpones Rose Parade" waited for a picture, and NBC 5's "Timber Creek High School

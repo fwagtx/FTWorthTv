@@ -2720,6 +2720,75 @@ def test_render_1542_another_stations_video_of_the_posted_holiday_shooting_is_th
                                            "Mansfield 12-year-old injured by celebratory gunfire on New Year's Day")
 
 
+def test_render_1550_another_stations_account_of_the_posted_hospital_crash_is_that_story(settings, monkeypatch):
+    """Jan 1, render 1550: three stations' accounts of one New Year's shooting in Dallas whose wounded crashed through a
+    hospital's emergency room entrance were all held by the day's crime cap and deferred, and the next day's renders could
+    have posted two: the headlines share the city and a car crashing into a hospital, and no repeat check paired them. How
+    many were shot is the incident itself; an arrest, a charge, a name, a later death, a lawsuit, a second crash, the
+    entrance reopened, another city or another named hospital is news."""
+    import itertools
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import same_hospital_crash
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    wfaa = "Car crashes into Dallas hospital after 3 injured, 1 killed in shooting, police say"
+    fox = "Victims crash into Dallas hospital after East Oak Cliff shooting"
+    nbc = "Car crashes through emergency room entrance at Methodist Dallas Medical Center"
+    for new, posted in itertools.permutations((wfaa, fox, nbc), 2):
+        assert same_hospital_crash(new, "", posted), (new, posted)
+    assert same_hospital_crash("SUV slams into Medical City Arlington emergency room", "",
+                               "Driver plows into Medical City Arlington ER")
+    assert same_hospital_crash("Car barrels through ER doors at Fort Worth hospital", "",
+                               "Vehicle crashes into Fort Worth hospital emergency room entrance")
+    for t in ("Man arrested after car crashes into Dallas hospital following shooting",
+              "Driver charged after car crashes through Methodist Dallas Medical Center ER",
+              "Shooting victim who crashed into Dallas hospital dies",
+              "Victims identified after car crashes into Dallas hospital",
+              "Methodist Dallas emergency room entrance reopens after car crashes through it",
+              "Second car crashes into Dallas hospital in two days",
+              "Family sues after car crashes into Dallas hospital",
+              "Car crashes into Fort Worth hospital after shooting",                  # another city
+              "Car crashes into Parkland Memorial Hospital emergency room in Dallas",  # another hospital
+              "Car crashes into Dallas home after shooting",                          # no hospital
+              "Car crashes into home near Dallas hospital",
+              "Victims of Dallas shooting driven to hospital"):
+        assert not same_hospital_crash(t, "", nbc), t
+
+    now = datetime(2027, 1, 2, 12, 12, tzinfo=timezone.utc)
+    stories = {
+        "wfaa": Story(id="wfaa", source="WFAA", source_kind="rss", title=wfaa,
+                      summary="Dallas police said four people were shot and one died. Two of the wounded drove themselves "
+                              "to the hospital and crashed into it, police said.",
+                      url="https://www.wfaa.com/article/news/crime/car-crashes-into-dallas-hospital-after-shooting/287-example",
+                      published=now - timedelta(hours=12), category_hint="crime"),
+        "fox": Story(id="fox", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=fox,
+                     summary="Dallas police are investigating a shooting that left one person dead and three others hurt on "
+                             "New Year's Day. A car carrying two of the wounded crashed into the hospital.",
+                     url="https://www.fox4news.com/news/victims-crash-into-dallas-hospital-after-shooting",
+                     published=now - timedelta(hours=20), category_hint="crime"),
+    }
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    settings.max_posts = 3
+    # NBC 5's account went out; WFAA's, held overnight by the crime cap, is the morning's candidate
+    state = State(settings.state_path)
+    state.data["posted"] = {"nbc": {"at": (now - timedelta(hours=3)).isoformat(), "category": "crime", "scope": "dfw",
+                                    "title": nbc}}
+    state.save()
+    report = run(settings, now=now, stories=[stories["wfaa"]], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+    assert not report.drafts, why
+    assert why.get("wfaa", "").startswith("same news already posted: Car crashes through emergency room entrance"), why
+    # ... and two accounts new in one run are one draft, whichever comes first (the render allows two DFW stories a run)
+    monkeypatch.setenv("FTWTV_NON_LOCAL_PER_RUN", "2")
+    for order in (("wfaa", "fox"), ("fox", "wfaa")):
+        state = State(settings.state_path)
+        state.data["posted"], state.data["deferred"] = {}, {}
+        state.save()
+        report = run(settings, now=now, stories=[stories[k] for k in order], publisher_name="dryrun")
+        assert len(report.drafts) == 1, (order, [d.story.title for d in report.drafts], report.skipped, report.dropped)
+        assert any(r.startswith("same news already posted: ") for _, r in report.skipped), (order, report.skipped)
+
+
 def test_render_1514_one_years_heat_record_told_by_a_second_outlet_is_that_story(settings):
     """Jan 1, render 1514: FOX 4's "2026 was the hottest year on record for Dallas-Fort Worth" was drafted for the morning
     after CBS News Texas's "2026 is officially the warmest year in Dallas-Fort Worth history, National Weather Service
