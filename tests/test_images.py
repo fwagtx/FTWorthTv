@@ -1740,3 +1740,39 @@ def test_render_1284_a_story_about_plate_cameras_takes_the_librarys_flock_camera
     assert asset is not None and asset.provider == "library", asset
     assert "flock-safety-license-plate-reader" in str(asset.photo_id), asset.photo_id
     assert "Tony Webster" in (asset.credit or ""), asset.credit
+
+
+def test_render_1559_a_swearing_in_searches_only_for_pictures_of_the_day(settings, tmp_path, monkeypatch):
+    """Jan 2, render 1559: The Texas Tribune's "Texas Democrats usher in 2027 with New Year's Day swearing-in ceremonies — and a
+    plunge at Barton Springs" searched "Texas Democrats", then "Barton Springs" with no more than a three-year bar, and drew
+    Commons' aerial of the pool crowded with summer swimmers. An oath taken is a ceremony: the searches ask only for pictures
+    taken in the two weeks around it, and no file photo of the pool, the courthouse or the Capitol stands in for it."""
+    from datetime import datetime, timezone
+
+    import ftworthtv.images as images
+    from ftworthtv.models import PostDraft, Story
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    calls = []
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: calls.append((a[0], k.get("taken_after"))) or None)
+    monkeypatch.setenv("FTWTV_PHOTO_REVIEW", "session")      # as in the session renders: a person looks at every card
+    settings.offline = False
+    settings.brand.setdefault("card", {})["placeholder_when_no_photo"] = False
+    now = datetime(2027, 1, 2, 15, 12, tzinfo=timezone.utc)
+    story = Story(id="tribune", source="The Texas Tribune", source_kind="rss",
+                  title="Texas Democrats usher in 2027 with New Year’s Day swearing-in ceremonies — and a plunge at Barton Springs",
+                  summary="The comptroller took her oath at Barton Springs as Texas Democrats began assuming office on New Year’s "
+                          "Day after their midterm election wins.",
+                  url="https://www.texastribune.org/2027/01/01/texas-democrats-swearing-in/",
+                  published=datetime(2027, 1, 2, 15, 0, tzinfo=timezone.utc), category_hint="politics",
+                  extra={"scope": "texas", "feed_title": "The Texas Tribune"})
+    story.category = "politics"
+    copy, writer = write_copy(story, settings, now)
+    copy = copy.model_copy(update={"category": "politics"})
+    asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert calls, "the search for a picture of the day never ran"
+    searched = [(str(q[0]), bar) for arg, bar in calls for q in (arg if isinstance(arg, list) else [arg])]
+    assert any("Barton Springs" in q for q, _ in searched), searched
+    for q, bar in searched:
+        assert bar and bar >= "2026-12-19", (q, bar)   # only pictures taken in the two weeks around the ceremony
+    assert asset is None or asset.provider not in ("library", "wikimedia", "openverse"), asset

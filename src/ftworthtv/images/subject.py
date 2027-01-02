@@ -1854,6 +1854,34 @@ _LAUNCH_EVENT_RE = re.compile(r"\b(?:countdowns?|scrub(?:s|bed|bing)?|lift(?:s|e
 _STABS_RE = re.compile(r"\bstabs\b(?!\s+at\b)", re.I)     # "stabs Fort Worth employee", never "takes stabs at the budget"
 
 
+# Jan 2, render 1559: The Texas Tribune's "Texas Democrats usher in 2027 with New Year's Day swearing-in ceremonies — and a plunge
+# at Barton Springs" searched "Barton Springs" and drew Commons' aerial of the pool crowded with summer swimmers, for an oath the
+# comptroller took there on New Year's Day: "ceremony" was a happening but its plural was not, and neither was the oath. A
+# swearing-in reported as done (sworn in, swears in, took the oath) is a ceremony, a picture of it or none, never the pool, the
+# courthouse or the Capitol it took place in. One still to come is not ("to be sworn in", "will take the oath", "ahead of the
+# swearing-in": filters._SWORN_PREVIEW_RE), nor an official described by it ("newly sworn-in DA names ..."), whose picture is
+# the official
+_OATH_TAKEN_RE = re.compile(r"(?<!\bnewly )(?<!\brecently )\bsworn[- ]in(?:to)?\b(?![- ](?:DA|judges?|sheriffs?|mayors?|"
+                            r"officials?|members?|commissioners?|clerks?|trustees?|chiefs?|governors?|comptrollers?|senators?|"
+                            r"representatives?|lawmakers?|leaders?)\b)|"
+                            r"\b(?:swears?|swore|swearing)[- ]in(?:to)?\b|"
+                            r"\b(?:takes|took|taking) (?:the |(?:his|her|their) )?oaths?\b", re.I)
+
+
+# Jan 2, render 1559: "ceremony" was a happening but its plural was not ("swearing-in ceremonies"); a master of ceremonies is a
+# person's role at an event, whose picture is that person
+_CEREMONIES_RE = re.compile(r"(?<!\bmaster of )(?<!\bmasters of )\bceremonies\b", re.I)
+
+
+def oath_taken(title: str) -> bool:
+    """A swearing-in reported as done ("Alisa Simmons sworn in as county judge", "Tarrant County swears in its clerks", "took
+    the oath at Barton Springs"): a ceremony, a picture of it or none (render 1559). One to come ("will be sworn in Monday",
+    "to take the oath", "ahead of the swearing-in") and an official it describes ("newly sworn-in DA names ...") are not."""
+    from ..filters import _SWORN_PREVIEW_RE
+    t = (title or "").replace("’", "'")
+    return bool(_OATH_TAKEN_RE.search(t)) and not _SWORN_PREVIEW_RE.search(t)
+
+
 def happened(title: str, kind: str = "rss") -> bool:
     """A story about something that already happened and was seen (a play, a crash, a fire, a ceremony, an arrest):
     its picture must be of that happening, or the outlet's own photo in a link preview; a file photo of the stadium or
@@ -1911,6 +1939,9 @@ def happened(title: str, kind: str = "rss") -> bool:
     if _SENTENCE_GIVEN_RE.search(title or ""):
         return True                       # Dec 19 review, render 999: "gets life in prison" drew the courthouse: a sentence
                                           # handed down is a happening like the verdict, a picture of it or a text card
+    if oath_taken(title) or _CEREMONIES_RE.search(title or ""):
+        return True                       # Jan 2, render 1559: an oath taken on New Year's Day drew a summer aerial of the pool
+                                          # it was taken at: a swearing-in is a ceremony, a picture of it or none
     low = f" {(title or '').lower()} "
     hits = [w for w in HAPPENED_WORDS if w in low]
     if not hits:
@@ -2344,9 +2375,11 @@ EVENT_WORDS = ("game", "concert", "tour", "festival", "parade", "ceremony", "ope
 
 
 def wants_recent_picture(title: str, category: str, kind: str = "") -> bool:
-    """A story about something that happened wants a picture from that happening, not a file photo of the place."""
+    """A story about something that happened wants a picture from that happening, not a file photo of the place: a
+    swearing-in too (render 1559), so the search asks first for a picture taken at the ceremony."""
     low = (title or "").lower()
-    return kind in ("event", "event_roundup", "nws_alert") or category in ("events", "sports", "breaking") or any(w in low for w in EVENT_WORDS)
+    return kind in ("event", "event_roundup", "nws_alert") or category in ("events", "sports", "breaking") or \
+        any(w in low for w in EVENT_WORDS) or bool(_CEREMONIES_RE.search(title or "")) or oath_taken(title)
 
 
 _WEEKDAY_TAIL_RE = re.compile(r"(?:\s+(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Tonight|Today))+$")

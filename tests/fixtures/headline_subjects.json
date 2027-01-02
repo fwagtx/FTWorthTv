@@ -2076,5 +2076,14 @@
    "dallas-skyline"
   ],
   "lesson": "Jan 1 (render 1525): WFAA's year-end ranking of DFW companies' stocks was drafted with the library's Nasdaq tower in Times Square, its screen a TV upfronts billboard naming Disney, Fox, NBCU, Netflix and Warner Bros. Discovery: the headline's \"stock market\" reached the stock-market beat. New York's exchange tower stands for the market itself, never for a region's companies (library.regional_stocks in topics_for, and subject_fits), and each tower photo whose screen shows another's message carries only_when phrases for that message (library.json)"
+ },
+ {
+  "title": "Texas Democrats usher in 2027 with New Year’s Day swearing-in ceremonies — and a plunge at Barton Springs",
+  "body": "The comptroller took her oath at Barton Springs as Texas Democrats began assuming office on New Year’s Day after their midterm election wins.",
+  "category": "politics",
+  "scope": "texas",
+  "mode": "search",
+  "happened": true,
+  "lesson": "Jan 2 (render 1559): the Tribune's New Year's Day swearing-in story was drafted with Commons' summer aerial of a crowded Barton Springs Pool, the place the oath was taken: \"ceremony\" was a happening but its plural was not, nor an oath, so the pool was searched with only a three-year bar. A swearing-in reported as done is a ceremony (subject.oath_taken in happened() and wants_recent_picture(); a preview or a \"newly sworn-in\" official is not) and \"ceremonies\" one too (never a master of ceremonies): a picture taken in the two weeks around it, or none"
  }
 ]

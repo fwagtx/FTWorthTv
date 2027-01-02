@@ -1161,3 +1161,25 @@ def test_render_1525_a_regions_companies_are_not_the_nasdaq_tower_and_its_ads():
         assert pick(root, ["stock-market"], text=f"{title} {body}".lower(), rng=random.Random(seed), month=1) is None
     hit = pick(root, ["stock-market"], text="nbcuniversal and netflix pitch advertisers at the upfronts", month=5)
     assert hit is not None and hit.id == "lib-nasdaq-tower-may-2026-jpg", hit
+
+
+def test_render_1559_a_swearing_in_is_a_ceremony_never_the_pool_it_was_held_at():
+    """Jan 2, render 1559: The Texas Tribune's "Texas Democrats usher in 2027 with New Year's Day swearing-in ceremonies — and a
+    plunge at Barton Springs" searched "Barton Springs" and drew Commons' aerial of the pool crowded with summer swimmers, for an
+    oath taken there on New Year's Day: "ceremony" was a happening but not its plural, nor the oath. A swearing-in reported as
+    done is a ceremony, a picture of it or none; one still to come, and an official it describes, are not."""
+    from ftworthtv.images.subject import happened, oath_taken, wants_recent_picture
+    title = ("Texas Democrats usher in 2027 with New Year’s Day swearing-in ceremonies — and a plunge at Barton Springs")
+    assert happened(title) and wants_recent_picture(title, "politics")
+    for t in ("Pat Doe sworn in as Keller mayor", "Mansfield swears in new council members", "Pat Doe took the oath at Barton Springs",
+              "Hurst police swear in 12 new officers", "Tarrant County judges sworn in overnight",
+              "Keller council member takes oath of office", "Burleson swore in its first woman police chief Friday"):
+        assert oath_taken(t) and happened(t), t
+        assert wants_recent_picture(t, "politics"), t      # the search asks for a picture taken at the ceremony first
+    assert happened("Opening ceremonies draw crowds to Stock Show")
+    for t in ("Pat Doe to be sworn in as Burleson mayor on Monday", "Here's when Pat Doe will be sworn in",
+              "Mayor will take the oath Monday", "Newly sworn-in DA lays out priorities for 2027",
+              "Sworn-in sheriff faces first budget in Keller", "Recently sworn-in Mansfield mayor outlines road plan",
+              "Pat Doe takes office as Keller mayor"):
+        assert not oath_taken(t) and not happened(t), t
+    assert not happened("Pat Doe named master of ceremonies for Stock Show gala")   # an emcee is a person, not a ceremony
