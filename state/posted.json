@@ -45,7 +45,7 @@
     "2026-12-30": 19,
     "2026-12-31": 20,
     "2027-01-01": 20,
-    "2027-01-02": 2
+    "2027-01-02": 3
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -481,7 +481,7 @@
       "weather": 1
     },
     "2027-01-02": {
-      "crime": 1,
+      "crime": 2,
       "weather": 1
     }
   },
@@ -706,6 +706,7 @@
       "wanted": 2
     },
     "2027-01-02": {
+      "rss": 1,
       "video": 1,
       "wanted": 1
     }
@@ -937,7 +938,7 @@
       "texas": 3
     },
     "2027-01-02": {
-      "dfw": 1,
+      "dfw": 2,
       "local": 1
     }
   },
@@ -1079,7 +1080,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2027-01-02T06:52:00-06:00",
+  "last_post_at": "2027-01-02T07:17:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1276,6 +1277,20 @@
       "source": "WFAA Sports",
       "title": "Dallas deal for downtown Mavs arena will include millions in money sent from DART",
       "url": "https://www.wfaa.com/article/news/community/transportation/dallas-deal-for-downtown-mavs-arena-will-include-millions-in-money-sent-from-dart/287-57b3f0b2-6877-45da-a00c-e14e09724c3f"
+    },
+    "06288f8991c4b52e": {
+      "at": "2027-01-02T07:17:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "lead": "A 48-year-old woman died New Year's Eve after being ejected from a rolling ATV in Hunt County.",
+      "mode": "photo",
+      "post_id": "499400390",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2226889637979505119",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Woman killed in Hunt County New Year’s Eve ATV crash; driver charged with intoxication manslaughter",
+      "url": "https://www.fox4news.com/news/woman-killed-hunt-county-new-years-eve-atv-crash-driver-charged-intoxication-manslaughter"
     },
     "06806ce58453729e": {
       "at": "2026-12-14T08:35:00-06:00",
@@ -14413,7 +14428,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 781,
+  "total_posts": 782,
   "tried": {
     "12b72fe169db2f7a": {
       "at": "2027-01-01T19:12:32.001092+00:00",
@@ -14426,7 +14441,7 @@
       "title": "How Texas’ biggest policy battles could change under Democratic leadership in 2027"
     },
     "53021abdef175a8c": {
-      "at": "2027-01-02T02:12:20.664470+00:00",
+      "at": "2027-01-02T12:42:56.768523+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "American Airlines adds extra flight to bring Timber Creek High School band home after Rose Parade delay"
     },
@@ -14444,11 +14459,6 @@
       "at": "2027-01-01T14:12:30.207811+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "American Airlines to waive flight change fees for Timber Creek band after Rose Parade postponement"
-    },
-    "9607ac368a2f55ef": {
-      "at": "2027-01-01T12:42:50.681391+00:00",
-      "reason": "retry: photo shows a fireworks display, not the bill (a Texas bill with no named person takes the Capitol); the caption is only an Austin re",
-      "title": "Texas bill could allow year-round fireworks sales"
     },
     "99e0b24172c1acd8": {
       "at": "2027-01-01T14:12:30.207811+00:00",
