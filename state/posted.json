@@ -45,7 +45,7 @@
     "2026-12-30": 19,
     "2026-12-31": 20,
     "2027-01-01": 20,
-    "2027-01-02": 10
+    "2027-01-02": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -482,7 +482,9 @@
     },
     "2027-01-02": {
       "business": 1,
+      "community": 1,
       "crime": 6,
+      "culture": 1,
       "traffic": 1,
       "weather": 2
     }
@@ -708,7 +710,7 @@
       "wanted": 2
     },
     "2027-01-02": {
-      "rss": 7,
+      "rss": 9,
       "video": 1,
       "wanted": 2
     }
@@ -941,7 +943,7 @@
     },
     "2027-01-02": {
       "dfw": 4,
-      "local": 6
+      "local": 8
     }
   },
   "deferred": {
@@ -1047,7 +1049,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2027-01-02T15:10:00-06:00",
+  "last_post_at": "2027-01-02T16:00:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -5107,6 +5109,20 @@
       "title": "Holiday travel and weather impacts as storms head for North Texas",
       "url": "https://www.youtube.com/watch?v=X5q92XF7Lw4"
     },
+    "6c6e85641bf1167b": {
+      "at": "2027-01-02T16:00:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "lead": "Fort Worth Housing Solutions appointed a new commissioner — an individual who went through one of its own programs.",
+      "mode": "photo",
+      "post_id": "500129342",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8011903333106695035",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Graduate of Fort Worth Housing Solutions program to serve on nonprofit’s board",
+      "url": "https://fortworthreport.org/2027/01/02/graduate-of-fort-worth-housing-solutions-program-to-serve-on-nonprofits-board/"
+    },
     "6d2d58fe4d075786": {
       "at": "2026-11-30T13:50:00-06:00",
       "category": "other",
@@ -5699,6 +5715,19 @@
       "source": "City of Arlington",
       "title": "See What's Inside Arlington's 150th Anniversary Time Capsule",
       "url": "https://www.arlingtontx.gov/News-Articles/2026/December/See-Whats-Inside-Arlingtons-150th-Anniversary-Time-Capsule"
+    },
+    "7ce19b782aaa2a3f": {
+      "at": "2027-01-02T15:35:00-06:00",
+      "category": "culture",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "500129119",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5112168940347018748",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "2 Stockyards buildings set to receive historic site tax exemptions",
+      "url": "https://fortworthreport.org/2027/01/02/2-stockyards-buildings-set-to-receive-historic-site-tax-exemptions/"
     },
     "7d901b8b7815a317": {
       "at": "2026-12-04T15:48:41-06:00",
@@ -14496,8 +14525,13 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 789,
+  "total_posts": 791,
   "tried": {
+    "0c4128326abc0b75": {
+      "at": "2027-01-02T20:26:58.301530+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "VIDEO: New Year's Eve partygoers capture moment Cybercab blocks an ambulance"
+    },
     "53021abdef175a8c": {
       "at": "2027-01-02T12:42:56.768523+00:00",
       "reason": "no picture of the subject that we may use",
