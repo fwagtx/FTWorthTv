@@ -45,7 +45,7 @@
     "2026-12-30": 19,
     "2026-12-31": 20,
     "2027-01-01": 20,
-    "2027-01-02": 8
+    "2027-01-02": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -482,6 +482,7 @@
     },
     "2027-01-02": {
       "crime": 6,
+      "traffic": 1,
       "weather": 2
     }
   },
@@ -706,7 +707,7 @@
       "wanted": 2
     },
     "2027-01-02": {
-      "rss": 5,
+      "rss": 6,
       "video": 1,
       "wanted": 2
     }
@@ -939,7 +940,7 @@
     },
     "2027-01-02": {
       "dfw": 4,
-      "local": 4
+      "local": 5
     }
   },
   "deferred": {
@@ -1045,7 +1046,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2027-01-02T13:55:00-06:00",
+  "last_post_at": "2027-01-02T14:20:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -10183,6 +10184,20 @@
       "title": "UT Arlington may regain much-debated polling site after Democrats take over county government",
       "url": "https://fortworthreport.org/2026/12/10/ut-arlington-may-regain-much-debated-polling-site-after-democrats-take-over-county-government/"
     },
+    "eb03ed3e1b7fc24d": {
+      "at": "2027-01-02T14:20:00-06:00",
+      "category": "traffic",
+      "kind": "rss",
+      "lead": "The Azle Police Department is investigating a deadly crash that unfolded in the evening on New Year's Day.",
+      "mode": "photo",
+      "post_id": "500076654",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6250656474120011885",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS News Texas",
+      "title": "High-speed crash in Azle kills woman, sends teens to hospital on New Year's Day, police say",
+      "url": "https://www.cbsnews.com/texas/news/azle-crash-high-speed-1-2-2027/"
+    },
     "eb3600cedfcc34dd": {
       "at": "2026-12-17T12:43:00-06:00",
       "category": "politics",
@@ -14467,7 +14482,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 787,
+  "total_posts": 788,
   "tried": {
     "53021abdef175a8c": {
       "at": "2027-01-02T12:42:56.768523+00:00",
