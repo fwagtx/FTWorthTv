@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270102-094227/01-police-fatally-shoot-man-in-crowley-who-drove-wa/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270102-094227/01-police-fatally-shoot-man-in-crowley-who-drove-wa/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Police fatally shoot man in Crowley who drove water pump truck in chase, officials say",
+    "caption": "An investigation has been launched after a suspect driving a water pump truck was shot and killed by law enforcement overnight in a chase that started in Mansfield and ended in Crowley. A spokesperson for Texas DPS spoke with CBS News Texas off-camera to share initial details.\n\nThe spokesperson said the chase started in Mansfield, though it's still unclear why. At some point, the truck's tires caught fire, spreading to the grass near the roadway along Rocky Creek and Crowley Plover Road.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/mansfield-police-shooting-investigation-1-2-2027/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Globe Life Field",
+    "location": "Mansfield, TX"
+  },
+  "story": {
+    "id": "ffdc012195fb16dd",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Police fatally shoot man in Crowley who drove water pump truck in chase, officials say",
+    "summary": "An investigation has been launched after a suspect driving a water pump truck was shot and killed by law enforcement overnight in a chase that started in Mansfield and ended in Crowley. A spokesperson for Texas DPS spoke with CBS News Texas off-camera to share initial details. The spokesperson said the chase started in Mansfield, though it's still unclear why. At some point, the truck's tires caught fire, spreading to the grass near the roadway along Rocky Creek and Crowley Plover Road. The suspect, who remains unidentified as of publication, was declared dead at the scene. The Texas Rangers are now investigating because at least one law enforcement officer was engaged in the shooting. A CBS News Texas photojournalist noted several agencies were on scene in addition to Mansfield Police and Texas DPS. The Tarrant County Sheriff's Office, Burleson Police Department, Fort Worth Police…",
+    "url": "https://www.cbsnews.com/texas/news/mansfield-police-shooting-investigation-1-2-2027/",
+    "published": "2027-01-02T15:15:00+00:00",
+    "category_hint": null,
+    "image_url": "https://assets1.cbsnewsstatic.com/hub/i/r/2027/01/02/2ab38aca-d345-4c25-9e63-6190a4ecb5ea/thumbnail/1024x576/cd31e73402f638914eeda15beae765c7/toc-01022027-saturday-fw-ois.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Crime"
+      ],
+      "scope": "local",
+      "page_published": "2027-01-02T09:15:00-06:00"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.83
+  }
+}
