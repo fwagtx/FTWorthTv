@@ -45,7 +45,7 @@
     "2026-12-30": 19,
     "2026-12-31": 20,
     "2027-01-01": 20,
-    "2027-01-02": 7
+    "2027-01-02": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -482,7 +482,7 @@
     },
     "2027-01-02": {
       "crime": 6,
-      "weather": 1
+      "weather": 2
     }
   },
   "daily_by_kind": {
@@ -706,7 +706,7 @@
       "wanted": 2
     },
     "2027-01-02": {
-      "rss": 4,
+      "rss": 5,
       "video": 1,
       "wanted": 2
     }
@@ -938,7 +938,7 @@
       "texas": 3
     },
     "2027-01-02": {
-      "dfw": 3,
+      "dfw": 4,
       "local": 4
     }
   },
@@ -993,6 +993,11 @@
       "reason": "daily cap for politics reached",
       "title": "Tarrant County swears in first Democratic county and district clerks in decades"
     },
+    "3f4853d395a13c72": {
+      "at": "2027-01-02T19:55:45.188568+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "2 dogs kill and injure livestock at McKinney ISD agriculture barn, police say"
+    },
     "427b36ffd4cb54f9": {
       "at": "2027-01-01T00:20:42.270689+00:00",
       "reason": "daily cap for crime reached",
@@ -1040,7 +1045,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2027-01-02T10:21:00-06:00",
+  "last_post_at": "2027-01-02T13:55:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4420,6 +4425,19 @@
       "source": "TCU Athletics",
       "title": "Assistant Coaches Announced for 2027 TCU Football Staff",
       "url": "https://gofrogs.com/news/2026/12/30/assistant-coaches-announced-for-2027-tcu-football-staff"
+    },
+    "5d635386441c4401": {
+      "at": "2027-01-02T13:55:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "500057011",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6774474102464594235",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Dallas weather: Storms possible late tonight into Sunday morning across North Texas",
+      "url": "https://www.fox4news.com/weather/dallas-weather-storms-possible-late-tonight-sunday-morning-across-north-texas"
     },
     "5df797296e5c00c5": {
       "at": "2026-12-20T16:27:00-06:00",
@@ -14449,7 +14467,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 786,
+  "total_posts": 787,
   "tried": {
     "53021abdef175a8c": {
       "at": "2027-01-02T12:42:56.768523+00:00",
@@ -14460,6 +14478,11 @@
       "at": "2027-01-02T19:12:34.467065+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas Democrats usher in 2027 with New Year’s Day swearing-in ceremonies — and a plunge at Barton Springs"
+    },
+    "846615489b5f42b9": {
+      "at": "2027-01-02T19:41:59.112670+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "New Attorney General Nathan Johnson withdraws Texas from lawsuit to overturn DACA"
     },
     "c1033f3c49c616f1": {
       "at": "2027-01-02T17:14:16.651861+00:00",
@@ -14493,7 +14516,6 @@
     }
   },
   "used_photos": [
-    "lib-tarrant-county-courthouse-fort-worth-tx-jpg",
     "lib-bucceedsc05393-05-jpg",
     "commons-183476420",
     "lib-dell-city-isd-school-bus-jpg",
@@ -14572,7 +14594,8 @@
     "lib-amon-carter-museum-view-jpg",
     "commons-186069923",
     "lib-2026-05-26-texas-state-capitol-11-jpg",
-    "lib-fort-worth-convention-center-24823160844-jpg"
+    "lib-fort-worth-convention-center-24823160844-jpg",
+    "lib-supercell-with-bell-bottom-updraft-jpg"
   ],
   "version": 1
 }
