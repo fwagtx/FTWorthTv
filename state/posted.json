@@ -44,7 +44,7 @@
     "2026-12-29": 20,
     "2026-12-30": 19,
     "2026-12-31": 20,
-    "2027-01-01": 19
+    "2027-01-01": 20
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -474,7 +474,7 @@
       "breaking": 1,
       "crime": 6,
       "culture": 1,
-      "politics": 3,
+      "politics": 4,
       "sports": 6,
       "traffic": 1,
       "weather": 1
@@ -696,7 +696,7 @@
     },
     "2027-01-01": {
       "nws_forecast": 1,
-      "rss": 13,
+      "rss": 14,
       "video": 3,
       "wanted": 2
     }
@@ -923,7 +923,7 @@
     },
     "2027-01-01": {
       "dfw": 5,
-      "local": 10,
+      "local": 11,
       "national": 1,
       "texas": 3
     }
@@ -1066,7 +1066,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2027-01-01T18:56:00-06:00",
+  "last_post_at": "2027-01-01T21:48:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2528,6 +2528,21 @@
       "source": "WFAA",
       "title": "1 dead, 3 hospitalized after Christmas Eve crash in Collin County",
       "url": "https://www.wfaa.com/article/news/local/1-dead-3-hospitalized-after-christmas-eve-crash-in-collin-county-blue-ridge/287-02711421-7da4-43bb-b037-27be219ac541"
+    },
+    "2ddf117d6c3a4dda": {
+      "at": "2027-01-01T21:48:00-06:00",
+      "category": "politics",
+      "fill": "cap",
+      "kind": "rss",
+      "lead": "Lydia Bean and Nathan Smith take the oaths to their respective offices, pledging to sidestep partisanship in their new roles.",
+      "mode": "photo",
+      "post_id": "498823518",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5578813428678477246",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Tarrant County swears in first Democratic county and district clerks in decades",
+      "url": "https://fortworthreport.org/2027/01/01/tarrant-county-swears-in-first-democratic-county-and-district-clerks-in-decades/"
     },
     "2dee5d494cd771c1": {
       "at": "2026-12-25T12:38:00-06:00",
@@ -14352,7 +14367,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 778,
+  "total_posts": 779,
   "tried": {
     "12b72fe169db2f7a": {
       "at": "2027-01-01T19:12:32.001092+00:00",
