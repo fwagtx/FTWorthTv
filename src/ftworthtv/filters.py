@@ -5122,6 +5122,23 @@ def other_metro_url(url: str) -> bool:
     return any(st in low for st in OTHER_METRO_STATIONS) and bool(re.search(r"/(?:things-to-do|events|entertainment/events)/", low))
 
 
+# Jan 2, render 1552: KXAN's "Texas to host Rose Bowl watch party at Moody Center ahead of Florida basketball game" (kxan.com/
+# sports-general/horns-report/..., "doors opening at 2 p.m. CT and happy hour concession prices available") was drafted as Texas
+# sports: the things-to-do check above reads only the link's section, and this one sat in the station's sports pages. A watch
+# party is held at a place, so from an out-of-market station it is that city's event listing, whichever team it cheers
+_FAN_EVENT_RE = re.compile(r"\b(?:watch|viewing)[- ]part(?:y|ies)\b|\bfan ?fest\b|\bpep rall(?:y|ies)\b", re.I)
+
+
+def other_metro_fan_event(story) -> bool:
+    """A watch party, fan fest or pep rally announced by an out-of-market station is that station's city's event listing,
+    unless its headline or first line names one of our places; the station's game stories stay Texas sports."""
+    src = f"{story.source or ''} {story.url or ''}".lower()
+    if not any(st in src for st in OTHER_METRO_STATIONS) or not _FAN_EVENT_RE.search(story.title or ""):
+        return False
+    lead = re.split(r"(?<=[.!?])\s+", (story.summary or "").strip(), maxsplit=1)[0]
+    return not any(w in f"{story.title or ''} {lead}".lower() for w in _OUR_TITLE_PLACES)
+
+
 # Dec 21, render 1099: KVUE's "Fire causes closure of Whataburger near SH 130 in Hutto" (kvue.com/article/news/local/<slug>/...)
 # passed as Texas news: the station's links no longer carry the county folder the URL check reads (render 442), but its feed
 # still tags the item with the county ("williamson-county"), and a county outside the Metroplex is another region's local news
@@ -13691,6 +13708,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 continue
             if tier[0] == "texas" and (other_metro_url(story.url) or other_metro_tags(story)) and not statewide(story):
                 dropped.append((story, "another metro's local story"))         # the outlet filed or tagged it under its own area
+                continue
+            if tier[0] == "texas" and other_metro_fan_event(story):
+                dropped.append((story, "another metro's event: a watch party or fan fest held there"))   # render 1552
                 continue
             if tier[0] == "texas" and cat not in ("sports", "politics", "business") and other_metro_title(story.title) \
                     and not statewide(story):

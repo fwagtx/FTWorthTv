@@ -4225,3 +4225,47 @@ def test_render_1544_a_stars_verdict_on_texas_bbq_is_no_news(settings, tmp_path)
               published=datetime(2027, 1, 2, 1, 37, tzinfo=timezone.utc), category_hint="sports")
     kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
     assert not kept and [r for _, r in dropped] == ["a star's verdict on a dish (chatter from his vlog), not news"], dropped
+
+
+def test_render_1552_an_out_of_market_stations_watch_party_is_that_citys_event(settings, tmp_path):
+    """Jan 2, render 1552: KXAN's "Texas to host Rose Bowl watch party at Moody Center ahead of Florida basketball game"
+    ("Longhorns fans can get an early start at Moody Center on Saturday, with doors opening at 2 p.m. CT and happy hour
+    concession prices available") was drafted as Texas sports: the things-to-do check (render 304) reads only the link's
+    section, and this listing sat in the station's sports pages. A watch party is held at a place, so from an out-of-market
+    station it is that city's event listing, whichever team it cheers. One in Fort Worth, one a DFW outlet announces, and the
+    station's game stories stay."""
+    from ftworthtv.filters import other_metro_fan_event
+
+    title = "Texas to host Rose Bowl watch party at Moody Center ahead of Florida basketball game"
+    lead = ("Longhorns fans can get an early start at Moody Center on Saturday, with doors opening at 2 p.m. CT and happy hour "
+            "concession prices available ahead of the men's basketball game.")
+    url = ("https://www.kxan.com/sports-general/horns-report/"
+           "texas-to-host-rose-bowl-watch-party-at-moody-center-ahead-of-florida-basketball-game/")
+
+    def st(t, summary="", source="KXAN Austin", link=url):
+        return Story(id=t, source=source, source_kind="rss", title=t, summary=summary, url=link,
+                     published=datetime(2027, 1, 2, 4, 46, tzinfo=timezone.utc), category_hint="sports",
+                     extra={"feed_tags": ["Horns Report", "Austin", "Local", "Local Sports", "Sports", "Top Stories"]})
+
+    assert other_metro_fan_event(st(title, lead))
+    for t, src, link in (("Texans to host watch party at NRG Stadium for wild-card game", "KHOU 11", "https://www.khou.com/x"),
+                         ("Spurs Fan Fest returns downtown this weekend", "KENS 5 San Antonio", "https://www.kens5.com/x"),
+                         ("Eclipse viewing party planned at Zilker Park", "KVUE", "https://www.kvue.com/x"),
+                         ("Longhorns pep rally set for Saturday before the Rose Bowl", "KXAN Austin", url)):
+        assert other_metro_fan_event(st(t, source=src, link=link)), t
+    for t, summary, src, link in (
+            # a DFW outlet's watch party is ours
+            (title, lead, "WFAA Sports", "https://www.wfaa.com/article/sports/x"),
+            ("Cowboys fans pack downtown Fort Worth watch party", "", "NBC 5 Dallas-Fort Worth", "https://www.nbcdfw.com/x"),
+            # an out-of-market station's watch party in one of our places stays
+            ("Watch party for TCU-Texas game set for Sundance Square in Fort Worth", "", "KXAN Austin", url),
+            ("Texas fans to gather for a watch party", "The watch party will be held in Arlington at Texas Live!.",
+             "KXAN Austin", url),
+            # the station's game stories are Texas sports
+            ("Texas rallies past Florida at Moody Center", "", "KXAN Austin", url),
+            ("Longhorns fans pack Moody Center before the Rose Bowl", "", "KXAN Austin", url)):
+        assert not other_metro_fan_event(st(t, summary, source=src, link=link)), t
+
+    now = datetime(2027, 1, 2, 12, 13, tzinfo=timezone.utc)
+    kept, dropped = filter_stories([st(title, lead)], settings, State(tmp_path / "state.json"), now)
+    assert not kept and [r for _, r in dropped] == ["another metro's event: a watch party or fan fest held there"], dropped
