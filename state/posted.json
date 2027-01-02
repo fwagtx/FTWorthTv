@@ -45,7 +45,7 @@
     "2026-12-30": 19,
     "2026-12-31": 20,
     "2027-01-01": 20,
-    "2027-01-02": 3
+    "2027-01-02": 4
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -481,7 +481,7 @@
       "weather": 1
     },
     "2027-01-02": {
-      "crime": 2,
+      "crime": 3,
       "weather": 1
     }
   },
@@ -706,7 +706,7 @@
       "wanted": 2
     },
     "2027-01-02": {
-      "rss": 1,
+      "rss": 2,
       "video": 1,
       "wanted": 1
     }
@@ -938,7 +938,7 @@
       "texas": 3
     },
     "2027-01-02": {
-      "dfw": 2,
+      "dfw": 3,
       "local": 1
     }
   },
@@ -1080,7 +1080,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2027-01-02T07:17:00-06:00",
+  "last_post_at": "2027-01-02T07:42:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -6322,6 +6322,19 @@
       "source": "WFAA",
       "title": "Fort Worth Science and History Museum membership can get you savings at other museums",
       "url": "https://www.youtube.com/watch?v=ZtuZ-nKRsLg"
+    },
+    "8bc2730b21d19bd4": {
+      "at": "2027-01-02T07:42:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "499425654",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-871789795871078649",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Dallas police officer arrested on felony domestic violence strangulation charge",
+      "url": "https://www.fox4news.com/news/dallas-police-officer-arrested-felony-domestic-violence-strangulation-charge"
     },
     "8c2e80ebfa90ac5b": {
       "at": "2026-11-24T06:47:00-06:00",
@@ -14428,7 +14441,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 782,
+  "total_posts": 783,
   "tried": {
     "12b72fe169db2f7a": {
       "at": "2027-01-01T19:12:32.001092+00:00",
@@ -14444,6 +14457,11 @@
       "at": "2027-01-02T12:42:56.768523+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "American Airlines adds extra flight to bring Timber Creek High School band home after Rose Parade delay"
+    },
+    "5760e77754fd6eb0": {
+      "at": "2027-01-02T13:00:21.877873+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas Democrats usher in 2027 with New Year’s Day swearing-in ceremonies — and a plunge at Barton Springs"
     },
     "5f663286bc80b641": {
       "at": "2027-01-01T15:12:51.675664+00:00",
@@ -14484,6 +14502,11 @@
       "at": "2027-01-01T13:12:16.728578+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "What to know: Upstart No. 4 Wake Forest faces tested No. 5 Texas in Rose Bowl CFP quarters"
+    },
+    "efe35f17d1a6768f": {
+      "at": "2027-01-02T13:00:21.877873+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Dallas County swears-in first Black woman elected Criminal District Attorney of Dallas County"
     },
     "f1262ab4d2dcc015": {
       "at": "2027-01-02T02:42:40.752302+00:00",
