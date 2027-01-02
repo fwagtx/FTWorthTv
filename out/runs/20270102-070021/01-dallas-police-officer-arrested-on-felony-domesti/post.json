@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270102-070021/01-dallas-police-officer-arrested-on-felony-domesti/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270102-070021/01-dallas-police-officer-arrested-on-felony-domesti/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Dallas police officer arrested on felony domestic violence strangulation charge",
+    "caption": "Dallas police officer Caelen Giles was arrested Friday on a third-degree felony charge of assault family violence involving strangulation and placed on administrative leave.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/dallas-police-officer-arrested-felony-domestic-violence-strangulation-charge\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "8bc2730b21d19bd4",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "Dallas police officer arrested on felony domestic violence strangulation charge",
+    "summary": "Dallas police officer Caelen Giles was arrested Friday on a third-degree felony charge of assault family violence involving strangulation and placed on administrative leave.",
+    "url": "https://www.fox4news.com/news/dallas-police-officer-arrested-felony-domestic-violence-strangulation-charge",
+    "published": "2027-01-01T23:44:25+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2023/03/DPD-Dallas-Police-car.jpg",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.1836
+  }
+}
