@@ -929,6 +929,11 @@
     }
   },
   "deferred": {
+    "06288f8991c4b52e": {
+      "at": "2027-01-02T02:44:08.018393+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Woman killed in Hunt County New Year’s Eve ATV crash; driver charged with intoxication manslaughter"
+    },
     "06f95bc45249553a": {
       "at": "2027-01-01T16:57:39.825248+00:00",
       "reason": "daily cap for crime reached",
@@ -958,6 +963,11 @@
       "at": "2027-01-01T15:58:44.580140+00:00",
       "reason": "daily cap for crime reached",
       "title": "Car crashes through emergency room entrance at Methodist Dallas Medical Center"
+    },
+    "22e090bfd7dd2f82": {
+      "at": "2027-01-02T02:44:08.018408+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Woman killed, man arrested after New Year's Eve ATV crash in Hunt County, DPS says"
     },
     "2632ac06ebeab050": {
       "at": "2027-01-01T18:28:37.473370+00:00",
@@ -1018,6 +1028,11 @@
       "at": "2027-01-01T16:57:39.825236+00:00",
       "reason": "daily cap for crime reached",
       "title": "Car crashes into Dallas hospital after 3 injured, 1 killed in shooting, police say"
+    },
+    "8bc2730b21d19bd4": {
+      "at": "2027-01-02T02:44:08.018406+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas police officer arrested on felony domestic violence strangulation charge"
     },
     "92d819a50a719b91": {
       "at": "2027-01-01T16:57:39.825252+00:00",
@@ -14400,7 +14415,7 @@
       "title": "What to know: Upstart No. 4 Wake Forest faces tested No. 5 Texas in Rose Bowl CFP quarters"
     },
     "f1262ab4d2dcc015": {
-      "at": "2027-01-01T23:12:47.518086+00:00",
+      "at": "2027-01-02T02:42:40.752302+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "DFW's best — and worst — stock market performances of 2026 revealed"
     }
