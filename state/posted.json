@@ -44,7 +44,8 @@
     "2026-12-29": 20,
     "2026-12-30": 19,
     "2026-12-31": 20,
-    "2027-01-01": 20
+    "2027-01-01": 20,
+    "2027-01-02": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -478,6 +479,10 @@
       "sports": 6,
       "traffic": 1,
       "weather": 1
+    },
+    "2027-01-02": {
+      "crime": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -699,6 +704,10 @@
       "rss": 14,
       "video": 3,
       "wanted": 2
+    },
+    "2027-01-02": {
+      "video": 1,
+      "wanted": 1
     }
   },
   "daily_by_scope": {
@@ -926,6 +935,10 @@
       "local": 11,
       "national": 1,
       "texas": 3
+    },
+    "2027-01-02": {
+      "dfw": 1,
+      "local": 1
     }
   },
   "deferred": {
@@ -1066,7 +1079,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2027-01-01T21:48:00-06:00",
+  "last_post_at": "2027-01-02T06:52:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -7575,6 +7588,20 @@
       "title": "At AT&T Stadium, a Cowboys game-day job can open doors for people with disabilities",
       "url": "https://www.wfaa.com/article/news/community/at-att-stadium-a-cowboys-game-day-job-can-open-doors-for-people-with-disabilities/287-575c6735-9bec-45f3-bf40-6d495db0469c"
     },
+    "afa8b2f4cb265eb7": {
+      "at": "2027-01-02T06:52:00-06:00",
+      "category": "weather",
+      "kind": "video",
+      "lead": "DFW Weather: Warm temperatures stick around in the New Year.",
+      "mode": "link",
+      "post_id": "499357793",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8306328174253392311",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "DFW Weather: Warm temperatures stick around in the New Year. Here's when we expect rain",
+      "url": "https://www.youtube.com/watch?v=nuZy-xpLnD4"
+    },
     "aff8f3c19ac6747c": {
       "at": "2026-12-19T06:26:00-06:00",
       "category": "sports",
@@ -10135,6 +10162,20 @@
       "source": "KXAN Austin",
       "title": "1 anti-trans bill pre-filed for 2027 Texas legislative session; 200+ anti-LGBTQ bills filed in 2025",
       "url": "https://www.kxan.com/outlaw/1-anti-trans-bill-pre-filed-for-2027-texas-legislative-session-200-anti-lgbtq-bills-filed-in-2025/"
+    },
+    "eb626f5d47a4b112": {
+      "at": "2027-01-02T06:27:00-06:00",
+      "category": "crime",
+      "kind": "wanted",
+      "lead": "Arlington police are looking for Keyari Ashley, wanted for theft.",
+      "mode": "photo",
+      "post_id": "499357718",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4800524385365410377",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Arlington Police Department",
+      "title": "WANTED: Keyari Ashley",
+      "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
     },
     "eb72e1365c1ecbe6": {
       "at": "2026-11-26T12:45:00-06:00",
@@ -13973,6 +14014,11 @@
       "reason": "the photo was a supercell (the library read 'Others hail the mockingbird' as hail); with that fixed the beat falls back to the Capitol, and ",
       "title": "Two state legislators want to change the state bird. Tarrant County birders weigh in"
     },
+    "d9831cc5d443b595": {
+      "at": "2027-01-02T12:18:44.500694+00:00",
+      "reason": "another metro's event: KXAN's Rose Bowl watch party at Austin's Moody Center (doors at 2 p.m., happy-hour concession prices) is an Austin ev",
+      "title": "Texas to host Rose Bowl watch party at Moody Center ahead of Florida basketball game"
+    },
     "d9995e93dc8d4fbc": {
       "at": "2026-12-10T13:52:12.189404+00:00",
       "reason": "not Fort Worth or regional news: Texas State University's graduation and campus plans are San Marcos news (KXAN Austin), and the photo was t",
@@ -14367,7 +14413,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 779,
+  "total_posts": 781,
   "tried": {
     "12b72fe169db2f7a": {
       "at": "2027-01-01T19:12:32.001092+00:00",
