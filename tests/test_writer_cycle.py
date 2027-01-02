@@ -22344,3 +22344,53 @@ def test_render_1553_a_suspense_lede_ends_the_caption():
              "moment in the third quarter that could have turned the game. Iowa returned an interception for a touchdown.")
     assert _sentences(story) == ["Notre Dame beat Iowa 34-21 in the Cotton Bowl on Friday.",
                                  "Carr threw for 311 yards and three touchdowns."]
+
+
+def test_render_1567_a_holiday_is_no_shared_incident_place(settings):
+    """Jan 2, render 1567: CBS News Texas's "High-speed crash in Azle kills woman, sends teens to hospital on New Year's Day,
+    police say" was held as the news of FOX 4's "Woman killed in Hunt County New Year’s Eve ATV crash; driver charged with
+    intoxication manslaughter", posted at 7:17 am: one crash in Azle on New Year's Day, the other in Hunt County on New Year's
+    Eve, and "New Year" was the only multi-word name the two headlines shared. A holiday is a date, not the place of an
+    incident (render 1264), however the headline spells it; one incident at one named place is still one story."""
+    from ftworthtv.filters import _HOLIDAY_RE, same_incident
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    hunt = "Woman killed in Hunt County New Year’s Eve ATV crash; driver charged with intoxication manslaughter"
+    hunt_lead = "A 48-year-old woman died New Year's Eve after being ejected from a rolling ATV in Hunt County."
+    azle = "High-speed crash in Azle kills woman, sends teens to hospital on New Year's Day, police say"
+    azle_lead = ("The department said an officer saw a tan Chevrolet pickup truck traveling at a high rate of speed and tried to "
+                 "conduct a traffic stop.")
+    assert not same_incident(azle, azle_lead, hunt)
+    for new, posted in (("Fort Worth shooting on Christmas Eve leaves man dead", "2 children dead after Christmas Eve house fire near Dallas"),
+                        ("Crash on Christmas Day closes lanes in Burleson", "House fire on Christmas Day in Keller"),
+                        ("Fatal New Years' Day crash in Azle", hunt)):
+        assert not same_incident(new, "", posted), (new, posted)
+    # one incident at one named place told twice is still one story, holiday or not
+    assert same_incident("Crash on Camp Bowie Boulevard closes lanes on New Year's Day", "",
+                         "Crash on Camp Bowie Boulevard snarls New Year's Eve traffic")
+    assert same_incident("Fire at Sundance Square on Christmas Eve", "", "Sundance Square fire draws crowd on Christmas Eve")
+    for s in ("fatal New Years' Day crash in Azle", "ring in the New Year", "New Year’s Eve", "new year's day", "Christmas Eve"):
+        assert _HOLIDAY_RE.search(s), s
+    assert not _HOLIDAY_RE.search("New York crash") and not _HOLIDAY_RE.search("New Yearwood Road")
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    at = datetime(2027, 1, 2, 13, 17, tzinfo=timezone.utc)
+    posted = Story(id="06288f8991c4b52e", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=hunt, summary=hunt_lead,
+                   url="https://www.fox4news.com/news/woman-killed-hunt-county-new-years-eve-atv-crash-driver-charged",
+                   published=at - timedelta(hours=14), extra={"scope": "dfw"})
+    state.record(PostDraft(story=posted, copy=PostCopy(category="crime", headline="h", caption=hunt_lead, first_comment=""),
+                           writer="template"), PublishResult(ok=True, publisher="dryrun", post_id="499400390"), at, "2027-01-02")
+    state.save()
+    body = (azle_lead + " The Azle Police Department is investigating a deadly crash that happened on the evening of New Year's "
+            "Day. The officer ended the attempted stop because of the truck's reckless driving, and the truck later collided with "
+            "another pickup. The other pickup's 64-year-old driver died at a hospital, police said, and the truck's 19-year-old "
+            "driver and a 16-year-old passenger were taken to hospitals.")
+    story = Story(id="eb03ed3e1b7fc24d", source="CBS News Texas", source_kind="rss", title=azle, summary=body,
+                  url="https://www.cbsnews.com/texas/news/azle-crash-high-speed-1-2-2027/",
+                  published=datetime(2027, 1, 2, 19, 5, 31, tzinfo=timezone.utc))
+    report = run(settings, now=datetime(2027, 1, 2, 19, 12, tzinfo=timezone.utc), stories=[story], publisher_name="dryrun")
+    why = [r for s, r in report.skipped if s.id == story.id]
+    assert not any(r.startswith("same news already posted") for r in why), why
+    assert [d.story.id for d in report.drafts] == [story.id], (why, [r for _, r in report.dropped])

@@ -7577,9 +7577,10 @@ _BROAD_PLACES = {"texas", "north texas", "dfw", "dallas-fort worth", "metroplex"
 # Dec 25, render 1264: FOX 4's "Fort Worth shooting on Christmas Eve leaves man dead" was dropped as the story of "Irving police
 # fatally shoot man with a knife during mental health call on Christmas Eve, department says", posted at 7:16: the two-cities
 # check read "Eve" as a name both headlines carry, so Fort Worth and Irving were one place's news. A holiday is a date: no
-# business and no proper word two headlines share ("New Year's Eve" gave "year" and "eve", "Memorial Day" "memorial" and "day")
+# business and no proper word two headlines share ("New Year's Eve" gave "year" and "eve", "Memorial Day" "memorial" and "day").
+# Jan 2, render 1567: and however a headline spells it: WFAA's "fatal New Years' Day crash in Azle", "ring in the New Year"
 _HOLIDAY_RE = re.compile(
-    r"\b(?:Christmas(?:\s+(?:Eve|Day))?|New\s+Year['’]?s(?:\s+(?:Eve|Day))?|Thanksgiving(?:\s+Day)?|Easter(?:\s+Sunday)?|"
+    r"\b(?:Christmas(?:\s+(?:Eve|Day))?|New\s+Year(?:['’]?s|s['’])?(?:\s+(?:Eve|Day))?|Thanksgiving(?:\s+Day)?|Easter(?:\s+Sunday)?|"
     r"Fourth\s+of\s+July|Independence\s+Day|Memorial\s+Day|Labor\s+Day|Veterans['’]?\s+Day|Juneteenth|Halloween|"
     r"Valentine['’]?s\s+Day|Mother['’]?s\s+Day|Father['’]?s\s+Day|Black\s+Friday|Cyber\s+Monday|Small\s+Business\s+Saturday|"
     r"Giving\s+Tuesday|(?:Martin\s+Luther\s+King(?:\s+Jr\.?)?|MLK)\s+Day|Presidents['’]?\s+Day|Columbus\s+Day|"
@@ -8852,7 +8853,12 @@ def same_incident(title: str, summary: str, posted_title: str) -> bool:
     new_facts = {w.lower() for w in _FOLLOW_UP_RE.findall(title or "")} - {w.lower() for w in _FOLLOW_UP_RE.findall(posted_title or "")}
     if new_facts:
         return False
-    names = [n.lower() for n in _PROPER_RUN_RE.findall(title or "") if n.split()[0].lower() not in ("a", "an", "the", "what", "who")]
+    # Jan 2, render 1567: CBS News Texas's "High-speed crash in Azle kills woman, sends teens to hospital on New Year's Day, police
+    # say" was held as the news of FOX 4's "Woman killed in Hunt County New Year’s Eve ATV crash; driver charged with intoxication
+    # manslaughter", posted at 7:17 am: "New Year" was the one multi-word name the two crashes' headlines shared. A holiday is a
+    # date, not the place of an incident (render 1264)
+    names = [n.lower() for n in _PROPER_RUN_RE.findall(_HOLIDAY_RE.sub(" ", title or ""))
+             if n.split()[0].lower() not in ("a", "an", "the", "what", "who")]
     # Nov 28, render 345: "Chris Bosh's Texas home burns in massive fire" ran "Chris Bosh's Texas" together, so it missed
     # "Fire burns at mansion linked to NBA star Chris Bosh" (posted 10:18 am): a possessive ends a name
     names = [part.strip() for n in names for part in re.split(r"['’]s\b", n)]
