@@ -9330,6 +9330,90 @@ def same_bb_gun_incident(title: str, summary: str, posted_title: str) -> bool:
     return not (_bb_facts(title) - _bb_facts(posted_title))
 
 
+# Jan 1, render 1542: NBC 5's YouTube "Boy critically injured minutes into new year in Arlington shooting | NBCDFW" and WFAA's
+# "Child shot during New Year's Eve celebrations in Arlington" were held that evening by the day's crime cap, hours after FOX 4's
+# "Arlington boy injured by possible celebratory gunfire on New Year's Day" went out (11:11 am), and the next morning's first
+# render would have taken NBC 5's as new: one child hit by a bullet in one city as the year turned, the headlines sharing the
+# city, the boy and "injured" and nothing else. A child shot in one city on one holiday (or by celebratory gunfire) is one story
+# inside the 48-hour window, unless the newer headline tells what the first did not (a death, an arrest, a name, a second child,
+# the family's words, the recovery), or the two give the child different ages, or one a boy and the other a girl
+_CHILD_WORD_RE = re.compile(r"\b(boys?|girls?|child(?:ren)?|kids?|toddlers?|infants?|bab(?:y|ies)|sons?|daughters?|teens?|"
+                            r"teenagers?)\b", re.I)
+_CHILD_AGE_RE = re.compile(r"\b(\d{1,2})[- ]years?[- ]olds?\b|\b(?:boy|girl|child|kid|toddler|teen|son|daughter)s?,\s*(\d{1,2})\b",
+                           re.I)
+_CHILD_SHOT_RE = re.compile(r"\b(?:shot|shoot(?:s|ing|ings)?|gunfire|gun ?shots?|gunshot wounds?|bullets?)\b", re.I)
+_CELEBRATORY_FIRE_RE = re.compile(r"\bcelebratory\s+(?:gunfire|gun ?shots?|shots?|shooting|bullets?)\b", re.I)
+_YEAR_TURN_RE = re.compile(r"\b(?:into|ring(?:s|ing)?\s+in|welcom(?:e|es|ed|ing)|start\s+of|first\s+(?:minutes|hours)\s+of)\s+"
+                           r"(?:the\s+)?20\d\d\b", re.I)
+_CHILD_SHOT_FACT_RE = re.compile(r"\b(?:dies|died|dead|death|killed|kills|fatal(?:ly)?|arrest(?:s|ed)?|charged?|charges|indicted|"
+                                 r"identif(?:y|ies|ied)|named|names|surrender(?:s|ed)?|custody|jailed|sentenced|pleads?|guilty|"
+                                 r"second|another|third|two|three|both|more|other|multiple|several|reward|vigil|funeral|memorial|"
+                                 r"gofundme|famil(?:y|ies)|mother|father|mom|dad|parents?|grandm\w+|grandf\w+|recover\w*|"
+                                 r"improv\w*|upgraded|released|discharged|(?:goes|went|heads?|back|returns?|returned|comes?|came)\s+home|"
+                                 r"out\s+of\s+(?:the\s+)?hospital|surgery)\b", re.I)
+_CHILD_SHOT_FACT_ROOTS = {"died": "dies", "dead": "dies", "death": "dies", "kills": "killed", "fatally": "fatal", "arrests": "arrest",
+                          "arrested": "arrest", "charge": "charged", "charges": "charged", "identify": "identified",
+                          "identifies": "identified", "names": "named", "surrenders": "surrender", "surrendered": "surrender",
+                          "plead": "pleads", "families": "family", "mom": "mother", "dad": "father", "parent": "parents"}
+
+
+def _child_shot_facts(text: str) -> set[str]:
+    facts = set()
+    for w in (re.sub(r"\s+", " ", w.lower()) for w in _CHILD_SHOT_FACT_RE.findall(text or "")):
+        facts.add("home" if w.endswith(" home") or w.startswith("out of") else _CHILD_SHOT_FACT_ROOTS.get(w, w))
+    if any(w.lower() in ("boys", "girls", "children", "kids", "toddlers", "infants", "babies", "sons", "daughters", "teens",
+                         "teenagers") for w in _CHILD_WORD_RE.findall(text or "")):
+        facts.add("more children")                   # "Two children shot ...": another child than the one posted
+    return facts
+
+
+def _child_victim(text: str) -> tuple[set[str], set[str], set[int]]:
+    """The child a headline tells of: its age bands ({"young"}, {"teen"}), sexes and ages."""
+    bands, sexes, ages = set(), set(), set()
+    for w in (w.lower() for w in _CHILD_WORD_RE.findall(text or "")):
+        bands.add("teen" if w.startswith("teen") else "young")
+        if w.startswith(("boy", "son")):
+            sexes.add("male")
+        elif w.startswith(("girl", "daughter")):
+            sexes.add("female")
+    for m in _CHILD_AGE_RE.finditer(text or ""):
+        age = int(m.group(1) or m.group(2))
+        if age <= 19:
+            ages.add(age)
+            bands.add("young" if age <= 12 else "teen")
+    return bands, sexes, ages
+
+
+def _shooting_moments(text: str) -> set[str]:
+    moments = holidays_named(text)
+    if _YEAR_TURN_RE.search(text or ""):
+        moments.add("new year")                      # "minutes into 2027"
+    return moments
+
+
+def same_holiday_child_shooting(title: str, summary: str, posted_title: str) -> bool:
+    """'Boy critically injured minutes into new year in Arlington shooting' and 'Arlington boy injured by possible celebratory
+    gunfire on New Year's Day': one city, one child shot on one holiday, and nothing in the newer headline that the posted one
+    did not have (render 1542)."""
+    city = _incident_city(title)
+    if not city or city != _incident_city(posted_title):
+        return False
+    if not (_CHILD_SHOT_RE.search(title or "") and _CHILD_SHOT_RE.search(posted_title or "")):
+        return False
+    if not (_shooting_moments(title) & _shooting_moments(posted_title)
+            or (_CELEBRATORY_FIRE_RE.search(title or "") and _CELEBRATORY_FIRE_RE.search(posted_title or ""))):
+        return False
+    bands, sexes, ages = _child_victim(title)
+    p_bands, p_sexes, p_ages = _child_victim(posted_title)
+    if not bands & p_bands:
+        return False                                 # a child and a man, or a 9-year-old and a teenager
+    if sexes and p_sexes and not sexes & p_sexes:
+        return False                                 # a boy and a girl
+    if ages and p_ages and not ages & p_ages:
+        return False                                 # a 9-year-old and a 12-year-old
+    return not (_child_shot_facts(title) - _child_shot_facts(posted_title))
+
+
 # Dec 31, render 1477: WFAA's video "North Texas band scheduled to perform in Rose Parade waits after event's first-ever
 # postponement" (the Keller Timber Creek Marching Band) was scheduled for 8:32 am while CBS News Texas's "North Texas high school
 # marching band in limbo as extreme weather postpones Rose Parade" waited for a picture, and NBC 5's "Timber Creek High School

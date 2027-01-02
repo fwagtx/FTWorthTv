@@ -2666,6 +2666,60 @@ def test_render_1477_a_second_outlets_bb_gun_arrest_is_the_posted_arrest(setting
         assert not same_bb_gun_incident(t, "", fox), t
 
 
+def test_render_1542_another_stations_video_of_the_posted_holiday_shooting_is_that_story(settings):
+    """Jan 1, render 1542: NBC 5's YouTube "Boy critically injured minutes into new year in Arlington shooting | NBCDFW" and
+    WFAA's "Child shot during New Year's Eve celebrations in Arlington" were held that evening by the crime cap, hours after
+    FOX 4's "Arlington boy injured by possible celebratory gunfire on New Year's Day" went out, and the next morning's first
+    render would have taken NBC 5's as new: one child shot in one city as the year turned, the headlines sharing the city, the
+    boy and "injured". A death, an arrest, a name, a second child, the family's words, another city, another holiday, a girl
+    for a boy, a teenager or a man for a child, or other ages are news."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import same_holiday_child_shooting
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    now = datetime(2027, 1, 2, 12, 12, tzinfo=timezone.utc)
+    fox = "Arlington boy injured by possible celebratory gunfire on New Year's Day"
+    nbc = "Boy critically injured minutes into new year in Arlington shooting | NBCDFW"
+    wfaa = "Child shot during New Year's Eve celebrations in Arlington"
+    story = Story(id="nbc", source="NBC 5 DFW", source_kind="video", title=nbc,
+                  summary="Police believe a 9-year-old boy may have been struck by celebratory gunfire.",
+                  url="https://www.youtube.com/watch?v=example0001", published=now - timedelta(hours=3),
+                  category_hint="crime", image_credit="Video: NBC 5 DFW", image_policy="none",
+                  extra={"scope": "local", "video_id": "example0001", "channel": "NBC 5 DFW"})
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"] = {"fox": {"at": (now - timedelta(hours=19)).isoformat(), "category": "crime", "scope": "local",
+                                    "title": fox}}
+    state.save()
+    settings.max_posts = 3
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+    assert not report.drafts, why
+    assert why.get("nbc", "").startswith(("same news already posted: Arlington boy injured by possible celebratory gunfire",
+                                          "already posted from another outlet: Arlington boy injured by possible celebratory")), why
+    assert same_holiday_child_shooting(nbc, "", fox) and same_holiday_child_shooting(fox, "", nbc)
+    assert same_holiday_child_shooting(wfaa, "", fox) and same_holiday_child_shooting(nbc, "", wfaa)
+    assert same_holiday_child_shooting("Keller 9-year-old hurt by stray bullet on New Year's Eve", "",
+                                       "Child wounded by celebratory gunfire in Keller as the new year began")
+    assert same_holiday_child_shooting("Boy shot minutes into 2027 in Mansfield", "",
+                                       "Mansfield boy injured by celebratory gunfire on New Year's Day")
+    for t in ("Arlington boy hit by celebratory gunfire on New Year's dies",
+              "Man arrested in New Year's gunfire that hurt Arlington boy",
+              "Arlington boy shot on New Year's Eve named as police search for shooter",
+              "Two children shot during New Year's Eve celebrations in Arlington",
+              "Mother of Arlington boy shot on New Year's asks shooter to come forward",
+              "Arlington boy hit by celebratory gunfire on New Year's back home from hospital",
+              "Girl shot during New Year's Eve celebrations in Arlington",
+              "Teen shot during New Year's Eve celebrations in Arlington",
+              "Arlington man injured by celebratory gunfire on New Year's Day",
+              "Boy injured by celebratory gunfire on New Year's Day in Mansfield",
+              "Arlington boy injured in shooting on Fourth of July",
+              "Arlington boy hurt in New Year's Day crash"):
+        assert not same_holiday_child_shooting(t, "", fox), t
+    assert not same_holiday_child_shooting("Mansfield boy, 9, shot on New Year's Eve", "",
+                                           "Mansfield 12-year-old injured by celebratory gunfire on New Year's Day")
+
+
 def test_render_1514_one_years_heat_record_told_by_a_second_outlet_is_that_story(settings):
     """Jan 1, render 1514: FOX 4's "2026 was the hottest year on record for Dallas-Fort Worth" was drafted for the morning
     after CBS News Texas's "2026 is officially the warmest year in Dallas-Fort Worth history, National Weather Service
