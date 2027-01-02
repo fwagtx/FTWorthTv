@@ -22235,3 +22235,27 @@ def test_render_1548_an_official_sworn_into_office_is_politics_never_other_or_cr
     assert not swearing_in_politics("Fort Worth firefighters sworn in at graduation ceremony")
     assert not swearing_in_politics("New year, news leaders: Two women make history in Tarrant County")
     assert not swearing_in_politics("Tarrant County sheriff's deputies investigating deadly shooting in Haslet")
+
+
+def test_render_1551_a_countys_elected_officials_sworn_in_are_politics_never_culture():
+    """Jan 1, render 1551: WFAA's "A historic group of Tarrant County elected officials gets sworn in at a midnight
+    swearing-in" waited as "culture" for "historic": it names no office, so the render 1548 rule missed it. A county's or a
+    city's elected officials sworn in together are offices changing hands. Recruits, new citizens and a headline with an
+    arrest are not."""
+    from ftworthtv.filters import infer_category, swearing_in_politics
+
+    def cat(title):
+        return infer_category(Story(id="s", source="WFAA", source_kind="video", title=title,
+                                    summary="A barrier-breaking judge was the one to swear them in.",
+                                    url="https://www.youtube.com/watch?v=s"))
+
+    for t in ("A historic group of Tarrant County elected officials gets sworn in at a midnight swearing-in",
+              "Newly elected Tarrant County leaders take the oath of office",
+              "Fort Worth city leaders sworn in after runoff",
+              "Tarrant County officials-elect sworn in at midnight"):
+        assert swearing_in_politics(t), t
+        assert cat(t) == "politics", t
+    for t in ("New citizens sworn in at naturalization ceremony in Fort Worth",
+              "Fort Worth police recruits sworn in as officers",
+              "Tarrant County elected officials sworn in after man arrested at ceremony"):
+        assert not swearing_in_politics(t), t

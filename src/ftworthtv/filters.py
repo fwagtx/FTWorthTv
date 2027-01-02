@@ -9707,6 +9707,14 @@ _SWORN_OFFICES = (("judge", r"judges?"), ("sheriff", r"sheriffs?"), ("commission
                   ("tax assessor", r"tax assessor(?:-collector)?s?"), ("justice of the peace", r"justices? of the peace"),
                   ("mayor", r"mayors?"), ("council", r"(?:city )?council ?(?:members?|m[ae]n|wom[ae]n)|councilm[ae]n|councilwom[ae]n"),
                   ("trustee", r"trustees?|school board"), ("police chief", r"police chiefs?"), ("fire chief", r"fire chiefs?"))
+# Jan 1, render 1551: WFAA's YouTube "A historic group of Tarrant County elected officials gets sworn in at a midnight
+# swearing-in" ("A barrier-breaking judge was the one to swear them in") waited as "culture" behind the day's spent video shares,
+# and the next morning's second video share would have posted it: the midnight ceremony whose county judge (9:31 am) and clerks
+# (9:48 pm) had both gone out that day. It names no office and no person, so neither the office rule nor the repeat check saw
+# it. A county's or a city's elected officials sworn in as a group are an office changing hands, and one ceremony: the same news
+# as a posted swearing-in in that county, either way round
+_SWORN_GROUP_RE = re.compile(r"\b(?:(?:newly[- ])?elected (?:officials?|leaders?|office ?holders?)|officials?[- ]elect|"
+                             r"office ?holders?|(?:county|city) (?:officials|leaders))\b", re.I)
 
 
 def _sworn(title: str) -> bool:
@@ -9727,7 +9735,8 @@ def same_swearing_in(title: str, summary: str, posted_title: str) -> bool:
     """'Tarrant County judges sworn in overnight' (its lead naming Judge Alisa Simmons) after 'Alisa Simmons sworn in as
     Tarrant County's first female and Black county judge': one swearing-in, two stations (render 1520). Both headlines report
     the swearing-in as done; the new one's headline or lead names the person the posted headline named, or both headlines name
-    the same county and office; the new headline has no news the posted one did not."""
+    the same county and office, or the same county with one of them telling its elected officials sworn in together (render
+    1551); the new headline has no news the posted one did not."""
     if not (_sworn(title) and _sworn(posted_title)):
         return False
     news = {w.lower() for w in _SWORN_NEWS_RE.findall(title or "")} - {w.lower() for w in _SWORN_NEWS_RE.findall(posted_title or "")}
@@ -9739,7 +9748,11 @@ def same_swearing_in(title: str, summary: str, posted_title: str) -> bool:
     names = [n for n in _FULL_NAME_RE.findall(posted) if looks_like_person(n) and not _is_place(n)]
     if any(n in text for n in names):
         return True
-    return bool(_sworn_counties(title) & _sworn_counties(posted) and _sworn_offices(title) & _sworn_offices(posted))
+    if not _sworn_counties(title) & _sworn_counties(posted):
+        return False
+    if _SWORN_GROUP_RE.search(title or "") or _SWORN_GROUP_RE.search(posted):
+        return True                                  # a county's officials sworn in together: that ceremony (render 1551)
+    return bool(_sworn_offices(title) & _sworn_offices(posted))
 
 
 # Dec 12, render 793: WFAA's "Two people shot Friday in White Settlement, officials say" waited behind the crime cap, the
@@ -11535,9 +11548,11 @@ def officials_politics(title: str | None) -> bool:
 # and names the office is politics. An arrest, a charge, a shooting or an investigation in the headline keeps it crime
 def swearing_in_politics(title: str | None) -> bool:
     """'Dallas, Tarrant counties make history as new district attorneys sworn in', 'New Tarrant County sheriff sworn in': an
-    office changing hands, never "other" or a crime (render 1548)."""
+    office changing hands, never "other" or a crime (render 1548). 'A historic group of Tarrant County elected officials gets
+    sworn in at a midnight swearing-in' is offices changing hands too, never "culture" (render 1551)."""
     t = (title or "").replace("’", "'")
-    return bool(_SWORN_RE.search(t) and _sworn_offices(t)) and not _OFFICIALS_CRIME_RE.search(t)
+    return (bool(_SWORN_RE.search(t) and (_sworn_offices(t) or _SWORN_GROUP_RE.search(t)))
+            and not _OFFICIALS_CRIME_RE.search(t))
 
 
 # Dec 7, render 628: the City of Arlington's "Arlington Ranked #1 in 2026 National Night Out Awards" was filed as crime for the

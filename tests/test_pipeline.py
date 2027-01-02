@@ -671,6 +671,58 @@ def test_a_second_stations_swearing_in_video_is_held_as_the_same_news(settings, 
     assert any(why.startswith("same news already posted: Alisa Simmons sworn in") for _, why in report.skipped), report.skipped
 
 
+def test_render_1551_a_countys_officials_sworn_in_together_are_that_swearing_in():
+    """Jan 1, render 1551: WFAA's YouTube "A historic group of Tarrant County elected officials gets sworn in at a midnight
+    swearing-in" waited behind the day's spent video shares, and the next morning's video share would have posted it: the
+    midnight ceremony whose county judge and clerks had both gone out that day. It names no office and no person. A county's
+    elected officials sworn in together are that county's swearing-in, either way round; another county, no county, a
+    preview or news of its own is not."""
+    from ftworthtv.filters import same_swearing_in
+    group = "A historic group of Tarrant County elected officials gets sworn in at a midnight swearing-in"
+    lead = ("A historic group of Tarrant County elected officials gets sworn in at a midnight swearing-in. A barrier-breaking "
+            "judge was the one to swear them in.")
+    judge = "Alisa Simmons sworn in as Tarrant County’s first female and Black county judge"
+    clerks = "Tarrant County swears in first Democratic county and district clerks in decades"
+    assert same_swearing_in(group, lead, judge) and same_swearing_in(group, lead, clerks)
+    assert same_swearing_in(group, "", judge)
+    assert same_swearing_in(judge, "", group) and same_swearing_in("New Tarrant County sheriff sworn in", "", group)
+    assert same_swearing_in("Newly elected Tarrant County leaders take the oath of office", "", clerks)
+    assert same_swearing_in("Tarrant County officials-elect sworn in at midnight", "", judge)
+    assert not same_swearing_in("Dallas County elected officials sworn in at midnight ceremony", "", judge)
+    assert not same_swearing_in("Elected officials sworn in at midnight ceremony", "", judge)
+    assert not same_swearing_in("Tarrant County elected officials to be sworn in at midnight", "", judge)
+    assert not same_swearing_in("Tarrant County elected officials sworn in; new judge names chief of staff", "", judge)
+    assert not same_swearing_in(group, lead, "Tarrant County commissioners approve budget")
+    assert not same_swearing_in("Tarrant County elected officials sworn in", "",
+                                "Dallas County elected officials sworn in at midnight")
+
+
+def test_render_1551_the_group_swearing_in_video_is_held_at_the_next_mornings_render(settings):
+    """Render 1551 end to end, at the next morning's first render: with the county judge's and the clerks' swearing-in posts
+    out, WFAA's video of the county's officials sworn in together is held as news already posted."""
+    from datetime import datetime, timezone
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    now = datetime(2027, 1, 2, 12, 12, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["cbs"] = {"at": "2027-01-01T09:31:00-06:00", "category": "politics", "scope": "local",
+                                   "title": "Alisa Simmons sworn in as Tarrant County’s first female and Black county judge"}
+    state.data["posted"]["fwr"] = {"at": "2027-01-01T21:48:00-06:00", "category": "politics", "scope": "local",
+                                   "title": "Tarrant County swears in first Democratic county and district clerks in decades"}
+    state.save()
+    settings.max_posts = 3
+    video = Story(id="wfaa", source="WFAA", source_kind="video",
+                  title="A historic group of Tarrant County elected officials gets sworn in at a midnight swearing-in",
+                  summary=("A historic group of Tarrant County elected officials gets sworn in at a midnight swearing-in. A "
+                           "barrier-breaking judge was the one to swear them in."),
+                  url="https://www.youtube.com/watch?v=g1551swear0", published=datetime(2027, 1, 2, 4, 33, tzinfo=timezone.utc),
+                  extra={"video_id": "g1551swear0", "channel": "WFAA", "feed_title": "WFAA"})
+    report = run(settings, now=now, stories=[video], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(why.startswith("same news already posted: ") for _, why in report.skipped), report.skipped
+
+
 def test_one_crash_death_charged_as_murder_is_one_story():
     """Jan 1, render 1520: a station's "<city> man charged with murder after deadly crash, police say" went out while another
     station's account of the same chase, naming the police who gave chase instead of the man's home town, waited on the crime
