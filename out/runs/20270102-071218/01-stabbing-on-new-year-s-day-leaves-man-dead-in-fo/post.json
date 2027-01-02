@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270102-071218/01-stabbing-on-new-year-s-day-leaves-man-dead-in-fo/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270102-071218/01-stabbing-on-new-year-s-day-leaves-man-dead-in-fo/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Stabbing on New Year's Day leaves man dead in Fort Worth, police say",
+    "caption": "Fort Worth Police said a stabbing that unfolded on New Year's Day left a man dead and resulted in a suspect being taken into custody. In a news release shared early Saturday morning, the department said they were summoned to the 1500 block of Sandy Lane and found the victim suffering from at least one stab wound.\n\nHe was rushed to a nearby hospital, where he later died. Officers said the suspect ran away from the scene but was later detained in the area.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/deadly-fort-worth-stabbing-1-2-2027/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "bb55d4f16a4300d8",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Stabbing on New Year's Day leaves man dead in Fort Worth, police say",
+    "summary": "Fort Worth Police said a stabbing that unfolded on New Year's Day left a man dead and resulted in a suspect being taken into custody. In a news release shared early Saturday morning, the department said they were summoned to the 1500 block of Sandy Lane and found the victim suffering from at least one stab wound. He was rushed to a nearby hospital, where he later died. Officers said the suspect ran away from the scene but was later detained in the area. As of publication, neither the suspect nor the victim has been publicly identified. Fort Worth Police said homicide detectives are now investigating what preceded the stabbing and said no arrests were made. This appeared to be an isolated incident, the department noted. © 2027 CBS Broadcasting Inc. All Rights Reserved.",
+    "url": "https://www.cbsnews.com/texas/news/deadly-fort-worth-stabbing-1-2-2027/",
+    "published": "2027-01-02T13:00:01+00:00",
+    "category_hint": null,
+    "image_url": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/09/18/1e6ae70f-612d-41a1-b745-833461941637/thumbnail/1024x576/e7ead86922f653dc5c4cdb9faa481b5e/police-lights-night.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Crime"
+      ],
+      "scope": "local",
+      "page_published": "2027-01-02T07:00:01-06:00"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.9827
+  }
+}
