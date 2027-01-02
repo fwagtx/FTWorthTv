@@ -202,8 +202,12 @@ def _marks(text: str) -> set[str]:
 
 # Dec 25, render 1261: "Police said a man was fatally shot Thursday afternoon ..." tells the "fatal shooting" of its headline, but
 # the stems the check compares are cut by suffix, so "shot" and "fatally" were other words to it. A word's irregular forms and its
-# adverb are the same word here
-_LEMMAS = {"shot": "shoot", "fatally": "fatal", "stole": "steal", "stolen": "steal", "fled": "flee"}
+# adverb are the same word here.
+# Jan 1, render 1547: the Fort Worth Report's "Tarrant County swears in first Democratic county and district clerks in decades",
+# captioned with its own dek (the two new clerks "take the oaths to their respective offices"), was held as off its subject:
+# taking the oath is being sworn in, but the check had no word of the headline's in it. An oath is the swearing-in
+_LEMMAS = {"shot": "shoot", "fatally": "fatal", "stole": "steal", "stolen": "steal", "fled": "flee",
+           "oath": "swear", "sworn": "swear", "swore": "swear"}
 
 
 def _lemma(w: str) -> str:

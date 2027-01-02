@@ -179,6 +179,28 @@ def test_render_1310_a_caption_naming_the_headlines_three_letter_person_is_on_su
     assert caption_problems(copy, story, writer="template") == []
 
 
+def test_render_1547_taking_the_oath_names_a_swearing_in():
+    """Jan 1, render 1547: the Fort Worth Report's "Tarrant County swears in first Democratic county and district clerks in
+    decades", captioned with its own dek (the new clerks "take the oaths to their respective offices"), was held as a caption
+    that never names what the headline is about: taking the oath is being sworn in. An oath, or "sworn", is the headline's
+    swearing-in; a caption about the courtroom alone is still off it."""
+    from ftworthtv.checks import caption_problems, off_subject
+    from ftworthtv.models import PostCopy, Story
+    title = "Tarrant County swears in first Democratic county and district clerks in decades"
+    dek = "The new clerks take the oaths to their respective offices, pledging to sidestep partisanship in their new roles."
+    assert off_subject(dek, title) == ""
+    assert off_subject("Pat Doe took the oath of office Friday.", "Mansfield swears in new council member") == ""
+    assert off_subject("Pat Doe was sworn in Friday.", "Keller council member takes oath of office") == ""
+    assert off_subject("Family and friends packed the courtroom Friday.", title)        # never says who took office
+    assert off_subject("Brandon Montour and Jordan Eberle scored for Seattle (12-11-2).",
+                       "Wyatt Johnston has a hat trick to lead the Stars to a 4-2 win over the Kraken")   # render 465 still held
+    story = Story(id="2ddf117d6c3a4dda", source="Fort Worth Report", source_kind="rss", title=title, summary=dek,
+                  url="https://fortworthreport.org/2027/01/01/tarrant-county-swears-in-first-democratic-county-and-district-"
+                      "clerks-in-decades/")
+    copy = PostCopy(category="politics", headline=title, caption=dek, first_comment="")
+    assert caption_problems(copy, story, writer="template") == []
+
+
 def test_render_1440_a_thing_the_headline_names_by_its_year_is_its_subject():
     """Dec 29, render 1440: the Fort Worth Report's "Will amendments to a 2025 law close concerning loopholes to gas well
     closures?", captioned with its own dek and lead, was held as a caption that never names what the headline is about: "law"

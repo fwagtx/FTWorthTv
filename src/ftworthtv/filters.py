@@ -7289,10 +7289,48 @@ def _crowd_counts(text: str) -> set[int]:
     return out
 
 
+# Jan 1, render 1547: FOX 4's video "Large Fort Worth NYE party throws fireworks at officers" ("Hundreds of youths at a Fort
+# Worth New Year's Eve gathering ... allegedly throwing fireworks at police officers") was kept for the next morning, when the
+# video shares come back, as news of its own: FOX 4's own "Fort Worth police deploy pepper balls, SWAT to break up unruly New
+# Year's Eve crowd of 500" had gone out at 2:26 pm, but "hundreds" is no head count to the rule. A crowd of "hundreds" (or
+# "dozens", "thousands") is a count in that range, and it is the same crowd as an exact count in the range when both accounts
+# put the police there on the same holiday night; a show's fireworks with no police at it is another crowd
+_CROWD_VAGUE_RE = re.compile(r"\b(dozens|hundreds|thousands)\s+of\s+(?:[a-z]+\s+)?(?:people|persons|teens|teenagers|youths?|"
+                             r"juveniles|kids|children|partygoers|party-goers|revelers|revellers|attendees|spectators|students|"
+                             r"adults|individuals|guests|fans|residents)\b|"
+                             r"\b(dozens|hundreds|thousands)\s+(?:gathered|showed up|turned out|attended|descended|converged|"
+                             r"packed|flooded|swarmed|took over)\b|"
+                             r"\b(?:crowds?|part(?:y|ies)|gatherings?)\s+of\s+(dozens|hundreds|thousands)\b", re.I)
+_CROWD_RANGES = {"dozens": (24, 99), "hundreds": (100, 999), "thousands": (1000, 99999)}
+_CROWD_FORCE_RE = re.compile(r"\b(?:police|officers?|swat|deput(?:y|ies)|troopers?|pepper balls?|tear gas|riot(?:s|ing)?|"
+                             r"melee)\b", re.I)
+_CROWD_OCCASIONS = (
+    ("new year", re.compile(r"\bnew year(?:'|’)?s(?: eve| day)?\b|\bnye\b", re.I)),
+    ("july 4", re.compile(r"\bfourth of july\b|\bjuly (?:4|fourth)(?:th)?\b|\bindependence day\b", re.I)),
+    ("halloween", re.compile(r"\bhalloween\b", re.I)),
+    ("christmas", re.compile(r"\bchristmas\b", re.I)),
+    ("thanksgiving", re.compile(r"\bthanksgiving\b", re.I)),
+    ("juneteenth", re.compile(r"\bjuneteenth\b", re.I)),
+    ("cinco de mayo", re.compile(r"\bcinco de mayo\b", re.I)),
+    ("spring break", re.compile(r"\bspring break\b", re.I)),
+)
+
+
+def _crowd_ranges(text: str) -> set[tuple[int, int]]:
+    """The head counts a text gives a crowd in words: 'Hundreds of youths' -> (100, 999)."""
+    return {_CROWD_RANGES[(m.group(1) or m.group(2) or m.group(3)).lower()] for m in _CROWD_VAGUE_RE.finditer(text or "")}
+
+
+def _crowd_occasions(text: str) -> set[str]:
+    """The holiday nights a text names: 'NYE', "New Year's Eve" -> {'new year'}."""
+    return {key for key, rx in _CROWD_OCCASIONS if rx.search(text or "")}
+
+
 def same_crowd_incident(title: str, summary: str, posted_title: str, posted_lead: str = "") -> bool:
     """One crowd police broke up, told twice (render 1533): a crowd and the police in each account (its headline and first
     three sentences), the same head count within a tenth, and no two cities in the headlines; a death, an arrest, a charge
-    or a name in the newer headline only is news of its own."""
+    or a name in the newer headline only is news of its own. A crowd of "hundreds" is the same crowd as one of 500 when both
+    accounts put the police there on the same holiday night (render 1547)."""
     t, p = title or "", posted_title or ""
     text = " ".join([t, *re.split(r"(?<=[.!?])\s+(?=[\"“A-Z])", (summary or "").strip())[:3]])
     posted = " ".join([p, *re.split(r"(?<=[.!?])\s+(?=[\"“A-Z])", (posted_lead or "").strip())[:3]])
@@ -7303,7 +7341,34 @@ def same_crowd_incident(title: str, summary: str, posted_title: str, posted_lead
         return False
     if _CROWD_NEWS_RE.search(t) and not _CROWD_NEWS_RE.search(p):
         return False
-    return any(abs(a - b) <= max(a, b) / 10 for a in _crowd_counts(text) for b in _crowd_counts(posted))
+    counts_t, counts_p = _crowd_counts(text), _crowd_counts(posted)
+    if any(abs(a - b) <= max(a, b) / 10 for a in counts_t for b in counts_p):
+        return True
+    if not (_crowd_occasions(text) & _crowd_occasions(posted)
+            and _CROWD_FORCE_RE.search(text) and _CROWD_FORCE_RE.search(posted)):
+        return False
+    return (any(lo <= b <= hi for lo, hi in _crowd_ranges(text) for b in counts_p)
+            or any(lo <= a <= hi for lo, hi in _crowd_ranges(posted) for a in counts_t))
+
+
+# Jan 1, render 1547: the same FOX 4 video was filed as events for its "party", and CBS News Texas's "Gunshots, fireworks
+# disrupt New Year's Eve gathering in Fort Worth" too: a crowd that throws fireworks at officers, or that gunfire breaks up, is
+# the crime desk's, whatever night it was
+_CROWD_CLASH_RE = re.compile(
+    r"\b(?:thr(?:ow|ows|ew|own|owing)|hurl(?:s|ed|ing)?|launch(?:es|ed|ing)?|toss(?:es|ed|ing)?|shoot(?:s|ing)?|shot|"
+    r"fir(?:e|es|ed|ing))\s+fireworks\s+(?:at|toward|towards|on)\s+(?:[\w.'’-]+\s+){0,3}?"
+    r"(?:officers?|police|cops|deputies|troopers|firefighters)\b|"
+    r"\bfireworks\s+(?:were\s+|are\s+|being\s+)?(?:thrown|hurled|launched|tossed|shot|fired)\s+(?:at|toward|towards)\s+"
+    r"(?:[\w.'’-]+\s+){0,3}?(?:officers?|police|cops|deputies|troopers|firefighters)\b|"
+    r"\b(?:gunshots|gunfire|shots fired|shots)\b[^.;:]{0,40}?\b(?:disrupt(?:s|ed)?|erupt(?:s|ed)?|breaks? out|broke out|"
+    r"rang out|rings? out|scatter(?:s|ed)?)\b", re.I)
+
+
+def crowd_clash(title: str | None) -> bool:
+    """'Large Fort Worth NYE party throws fireworks at officers', 'Gunshots, fireworks disrupt New Year's Eve gathering in
+    Fort Worth': a crowd that turns on the police, or that gunfire breaks up, is crime (render 1547)."""
+    t = title or ""
+    return bool(_CROWD_WORD_RE.search(t) and _CROWD_CLASH_RE.search(t))
 
 
 _PERSONNEL_RE = re.compile(r"\b(?:fires|fired|firing|relieved of|dismiss(?:es|ed|al)?|part(?:s|ed)? ways|parting ways|"
@@ -12382,6 +12447,8 @@ def infer_category(story: Story) -> str:
         return "crime"                      # parents "killed days apart" whose lead says they were shot (render 1077)
     if police_violence(story.title) and story.category_hint != "sports":
         return "crime"                      # a night's violence the police investigate, crashes or not (render 1531)
+    if crowd_clash(story.title) and story.category_hint != "sports":
+        return "crime"                      # a party that throws fireworks at officers, never an events listing (render 1547)
     if re.search(r"\bmenus?\b", story.title or "", re.I):
         return "food"                       # Nov 25: NBC 5's "Annual Dallas Cowboys Thanksgiving Day game menu revealed" is food, not
                                             # sports: a menu takes a picture of the food, never a text card

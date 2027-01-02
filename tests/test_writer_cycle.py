@@ -22142,3 +22142,63 @@ def test_render_1538_a_drowning_is_a_death_that_happened(settings):
     why = {s.id: r for s, r in dropped}
     assert "b1538" not in why, dropped
     assert [s.category for s in kept if s.id == "b1538"] == ["breaking"]
+
+
+def test_render_1547_a_crowd_of_hundreds_on_the_same_holiday_night_is_the_posted_crowd_of_500(settings):
+    """Jan 1, render 1547: FOX 4's video "Large Fort Worth NYE party throws fireworks at officers" ("Hundreds of youths at a
+    Fort Worth New Year's Eve gathering ... allegedly throwing fireworks at police officers") was kept for the next morning,
+    when the video shares come back, though FOX 4's own "Fort Worth police deploy pepper balls, SWAT to break up unruly New
+    Year's Eve crowd of 500" had gone out at 2:26 pm: "hundreds" was no head count to the same-crowd rule. And it was filed as
+    events for its "party". A crowd of hundreds is the crowd of 500 when both accounts put the police there on the same
+    holiday night; another city, another night, a show with no police at it, or an arrest of its own is not. A crowd that
+    throws fireworks at officers, or that gunfire breaks up, is crime."""
+    from ftworthtv.filters import crowd_clash, filter_stories, infer_category, same_crowd_incident
+    from ftworthtv.state import State
+    fox = "Fort Worth police deploy pepper balls, SWAT to break up unruly New Year’s Eve crowd of 500"
+    video = "Large Fort Worth NYE party throws fireworks at officers"
+    desc = ("Hundreds of youths at a Fort Worth New Year's Eve gathering were seen taking over a parking lot before setting off "
+            "fireworks near a gas station and allegedly throwing fireworks at police officers.")
+    assert same_crowd_incident(video, desc, fox)                    # the posted side: its headline alone
+    assert same_crowd_incident(fox, "", video, desc)                # either way round (one run's two drafts)
+    assert same_crowd_incident("Police break up Keller Halloween party of hundreds", "",
+                               "Keller officers disperse Halloween crowd of about 300 partygoers")
+    for new, lead in (
+            ("Large Arlington NYE party throws fireworks at officers",
+             "Hundreds of youths at an Arlington New Year's Eve gathering threw fireworks at police officers."),   # another city
+            ("Fort Worth Fourth of July party throws fireworks at officers",
+             "Hundreds of teens at a Fort Worth party threw fireworks at police officers."),    # another holiday night
+            ("Police break up Fort Worth party of hundreds", ""),                              # no night to tie them
+            ("Fort Worth New Year's Eve party draws hundreds for fireworks show",
+             "Hundreds of revelers watched the fireworks downtown."),                           # no police at it
+            ("Thousands of revelers ring in New Year's with Fort Worth police on hand", ""),   # thousands are not 500
+            ("Teen arrested after hundreds gathered for Fort Worth NYE party, police say", "")):    # an arrest of its own
+        assert not same_crowd_incident(new, lead, fox), new
+
+    now = datetime(2027, 1, 2, 3, 13, tzinfo=timezone.utc)
+    for title in (video, "NYE gathering sees fireworks thrown at FW officers",
+                  "Gunshots, fireworks disrupt New Year's Eve gathering in Fort Worth",
+                  "Shots ring out as police break up Mansfield party"):
+        assert crowd_clash(title), title
+        st = Story(id="c1547", source="FOX 4 Dallas-Fort Worth", source_kind="youtube", title=title, summary="",
+                   url="https://www.youtube.com/watch?v=c1547", published=now)
+        assert infer_category(st) == "crime", title
+    for title in ("Fort Worth New Year's Eve party ends with fireworks over the Trinity",
+                  "Hurst officers throw holiday party for kids",
+                  "Fireworks shows at Keller parties draw crowds",
+                  "Mansfield police warn against shooting fireworks at parties"):
+        assert not crowd_clash(title), title
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    st = Story(id="8ede75b0535a3c8f", source="FOX 4 Dallas-Fort Worth", source_kind="youtube", title=video, summary=desc,
+               url="https://www.youtube.com/watch?v=AODE15vIeH4", published=datetime(2027, 1, 2, 3, 8, 12, tzinfo=timezone.utc),
+               extra={"video_id": "AODE15vIeH4", "channel": "FOX 4 Dallas-Fort Worth", "feed_title": "FOX 4 Dallas-Fort Worth"})
+    kept, dropped = filter_stories([st], settings, State(settings.state_path), now)
+    assert len(kept) == 1 and kept[0].category == "crime", (dropped, kept and kept[0].category)    # alone, it is news
+    state = State(settings.state_path)
+    state.data["posted"]["f8fb4c66aeaed18c"] = {"at": "2027-01-01T14:26:00-06:00", "category": "crime", "scope": "local",
+                                                "kind": "rss", "source": "FOX 4 Dallas-Fort Worth", "title": fox}
+    state.save()
+    for at in (now, datetime(2027, 1, 2, 12, 11, tzinfo=timezone.utc)):     # tonight, and at the next morning's first render
+        kept, dropped = filter_stories([st], settings, State(settings.state_path), at)
+        assert not kept and dropped[0][1].startswith("same story already posted (another outlet or format): Fort Worth "
+                                                     "police deploy"), (at, dropped)
