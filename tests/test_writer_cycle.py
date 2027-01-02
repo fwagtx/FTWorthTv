@@ -22202,3 +22202,36 @@ def test_render_1547_a_crowd_of_hundreds_on_the_same_holiday_night_is_the_posted
         kept, dropped = filter_stories([st], settings, State(settings.state_path), at)
         assert not kept and dropped[0][1].startswith("same story already posted (another outlet or format): Fort Worth "
                                                      "police deploy"), (at, dropped)
+
+
+def test_render_1548_an_official_sworn_into_office_is_politics_never_other_or_crime():
+    """Jan 1, render 1548: CBS Texas's "Dallas, Tarrant counties make history as new district attorneys sworn in" waited as
+    "other" (no desk's word names a district attorney), and "New Tarrant County sheriff sworn in" was filed as crime for the
+    sheriff alone, where it could go out as a crime text card. An official sworn into office is government news, as the same
+    night's county judge and clerks were filed. A headline with an arrest, a charge or a trial stays crime."""
+    from ftworthtv.filters import infer_category, swearing_in_politics
+
+    def cat(title):
+        return infer_category(Story(id="s", source="CBS Texas", source_kind="video", title=title, summary="",
+                                    url="https://www.youtube.com/watch?v=s"))
+
+    for t in ("Dallas, Tarrant counties make history as new district attorneys sworn in",
+              "New Tarrant County sheriff sworn in",
+              "Tarrant County's new district attorney sworn in",
+              "New Dallas County district attorney takes oath of office",
+              "Mansfield's new mayor to be sworn in Monday",
+              "Keller council members sworn in after runoff",
+              "Burleson ISD trustees take oath of office",
+              "Tarrant County swears in first Democratic county and district clerks in decades",
+              "Alisa Simmons sworn in as Tarrant County’s first female and Black county judge"):
+        assert swearing_in_politics(t), t
+        assert cat(t) == "politics", t
+    for t in ("Sheriff's deputy sworn in last year arrested on DWI charge",
+              "Judge swears in jury for capital murder trial",
+              "Jurors sworn in for Tarrant County murder trial"):
+        assert not swearing_in_politics(t), t
+        assert cat(t) == "crime", t
+    # no office named: the desks' words decide
+    assert not swearing_in_politics("Fort Worth firefighters sworn in at graduation ceremony")
+    assert not swearing_in_politics("New year, news leaders: Two women make history in Tarrant County")
+    assert not swearing_in_politics("Tarrant County sheriff's deputies investigating deadly shooting in Haslet")

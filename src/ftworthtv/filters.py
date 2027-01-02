@@ -11479,6 +11479,19 @@ def officials_politics(title: str | None) -> bool:
     return bool(_OFFICIALS_RE.search(t)) and not _OFFICIALS_CRIME_RE.search(t)
 
 
+# Jan 1, render 1548: CBS Texas's "Dallas, Tarrant counties make history as new district attorneys sworn in" waited as "other"
+# all evening behind the day's spent video shares: no desk's word names a district attorney. "New Tarrant County sheriff sworn
+# in" was filed as crime for the sheriff alone, and a crime story may go out as a text card and take one of the day's crime
+# posts. The same night's county judge and clerks were filed as politics when they were sworn in. An official sworn into office
+# is the county's or the city's government news: a headline that reports a swearing-in or an oath of office (done or to come)
+# and names the office is politics. An arrest, a charge, a shooting or an investigation in the headline keeps it crime
+def swearing_in_politics(title: str | None) -> bool:
+    """'Dallas, Tarrant counties make history as new district attorneys sworn in', 'New Tarrant County sheriff sworn in': an
+    office changing hands, never "other" or a crime (render 1548)."""
+    t = (title or "").replace("’", "'")
+    return bool(_SWORN_RE.search(t) and _sworn_offices(t)) and not _OFFICIALS_CRIME_RE.search(t)
+
+
 # Dec 7, render 628: the City of Arlington's "Arlington Ranked #1 in 2026 National Night Out Awards" was filed as crime for the
 # police department its summary named and waited behind the day's crime cap; with room under it, it would have gone out on a
 # crime text card. National Night Out, Shop with a Cop and the like are neighborhoods meeting their officers: community news,
@@ -12480,6 +12493,8 @@ def infer_category(story: Story) -> str:
         return "politics"                   # a city's new police chief is its personnel news (render 625)
     if officials_politics(story.title) and story.category_hint != "sports":
         return "politics"                   # the sheriff and the county judge-elect are county politics (render 973)
+    if swearing_in_politics(story.title) and story.category_hint != "sports":
+        return "politics"                   # a district attorney or a sheriff sworn into office (render 1548)
     if police_community_event(story.title) and story.category_hint != "sports":
         return "community"                  # National Night Out is the neighborhoods' night with their officers (render 628)
     if faith_gathering(story.title) and story.category_hint != "sports":
