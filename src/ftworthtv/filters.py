@@ -1060,6 +1060,52 @@ def collaboration_talk(title: str) -> bool:
     return bool(_COLLAB_TALK_RE.search(title or ""))
 
 
+# Jan 1, render 1544: WFAA Sports' "Soccer superstar Erling Haaland says Texas BBQ reigns supreme" ("The Norwegian striker
+# reflected fondly on his time in Texas during the World Cup in a vlog on his YouTube page.") waited as Texas sports news
+# under the day's spent DFW/Texas share, where the next morning's fresh share would have drafted it as a text card. A star's
+# verdict on a dish from his own vlog or social post is his travel diary, as a greeting on someone else's broadcast is no
+# moment of his (render 1513): chatter, and a plug for the pitmaster. A restaurant he opens or buys, and anything he announces
+# there (a transfer, a retirement, a commitment), stays news. The feed's teaser shares no word with the headline and is dropped
+# as another story's (sources/rss.about_headline), so the headline alone must tell: a star, a dish and a verdict as strong as
+# "reigns supreme". Across the 591 saved render reports five headlines give a dish a verdict, and only this one names a star
+_OWN_SOCIAL_RE = re.compile(
+    r"\bv-?logs?\b|"
+    r"\b(?:youtube|tiktok|instagram|snapchat|twitch)\s+(?:page|channel|account|video|story|stories|post|reel|live|livestream|"
+    r"stream)s?\b|"
+    r"\b(?:posted|shared|uploaded)\s+(?:to|on)\s+(?:his|her|their)\s+(?:youtube|tiktok|instagram|socials|social media)\b|"
+    r"\bsocial[- ]media (?:post|video)s?\b", re.I)
+_TASTE_DISH_RE = re.compile(r"\b(?:bbq|barbe(?:c|q)ue|brisket|burnt ends|tacos?|tex-mex|queso|kolaches?|whataburger|"
+                            r"buc-ee['’]?s|fajitas|enchiladas|fried chicken|steaks?|burgers?|pizza|donuts?)\b", re.I)
+_TASTE_VERDICT_RE = re.compile(
+    r"\b(?:says?|said|raves?|raving|gush(?:es|ed|ing)?|prais(?:es|ed|ing)|loves?|loved|reigns?\s+supreme|favou?rites?|best|"
+    r"greatest|can['’]t get enough|obsessed|fell in love|tries|tried|tastes?|tasted|reviews?|reviewed|ranks?|ranked|rates?|"
+    r"rated|verdict|reacts?|reacted|hooked)\b", re.I)
+_TASTE_NEWS_RE = re.compile(r"\b(?:opens?|opening|opened|launch(?:es|ed|ing)?|invests?|invested|buys?|bought|acquires?|"
+                            r"partners?|partnership|sues?|sued|lawsuit|closes?|closed|closing|announce[sd]?|signs?|signed|"
+                            r"commits?|retires?|transfer\w*|injur\w*|arrest\w*|charged|dies|died)\b", re.I)
+
+
+_STAR_NOUN_RE = re.compile(r"\b(?:super|mega|pop |rock |movie |tv |reality |country |soccer |football |nfl |nba |mlb |all-)?"
+                           r"(?:stars?|legends?|icons?|celebrit(?:y|ies)|celebs?|rappers?|singers?|actors?|actress(?:es)?|"
+                           r"comedians?|influencers?|youtubers?|tiktokers?|strikers?|quarterbacks?|goalkeepers?|midfielders?)\b",
+                           re.I)
+_STRONG_VERDICT_RE = re.compile(r"\b(?:reigns?\s+supreme|(?:is|are|was)\s+(?:the\s+)?(?:best|greatest)|best\s+(?:he|she|they)\s+"
+                                r"(?:has|have|had|['’]s|['’]ve)|can['’]t get enough|raves?|raving|gush(?:es|ed|ing)?|obsessed|"
+                                r"fell in love|loves?|loved|prais(?:es|ed|ing))\b", re.I)
+
+
+def star_vlog_verdict(title: str, summary: str = "") -> bool:
+    """'Soccer superstar Erling Haaland says Texas BBQ reigns supreme' ("... in a vlog on his YouTube page"): a star's verdict
+    on a dish, from his own vlog or social post, not news (render 1544)."""
+    t = title or ""
+    if not _TASTE_DISH_RE.search(t) or _TASTE_NEWS_RE.search(t):
+        return False
+    lead = re.split(r"(?<=[.!?])\s+", (summary or "").strip(), maxsplit=1)[0]
+    if _OWN_SOCIAL_RE.search(f"{t} {lead}") and _TASTE_VERDICT_RE.search(t):
+        return True
+    return bool(_STAR_NOUN_RE.search(t) and _STRONG_VERDICT_RE.search(t))
+
+
 # teams that share our teams' nicknames: Nov 25, CBS Sports' "Oklahoma State rewards Eric Morris with contract extension after
 # Cowboys' dramatic turnaround" counted as local news (and drew a Dallas Cowboys photo)
 _OTHER_NICKNAME_TEAMS = {"cowboys": ("oklahoma state", "okla. state", "stillwater", "pokes", "wyoming cowboys", "mcneese"),
@@ -12997,6 +13043,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and entertainment_interview(story.title, story.summary or "", story.url or ""):
             dropped.append((story, "a celebrity's interview with the AP (an entertainment feature), not news"))   # render 733
+            continue
+        if story.source_kind in ("rss", "video") and star_vlog_verdict(story.title, story.summary or ""):
+            dropped.append((story, "a star's verdict on a dish (chatter from his vlog), not news"))     # render 1544
             continue
         if story.source_kind in ("rss", "video") and events_listing(story.title, story.summary or ""):
             dropped.append((story, "a week's list of events (a listings page), not news" if events_listing(story.title)

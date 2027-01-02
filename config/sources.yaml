@@ -634,11 +634,15 @@ relevance:
   # national news with no local term: the headline names the quarterback and the owner by one name each and the Cowboys by their
   # head coach, Brian Schottenheimer, who is a keyword here and in the local list, as the Cowboys are; his late father Marty and
   # uncle Kurt, coaches elsewhere, are read away)
+  # (Jan 1, render 1544: FOX 4's "Woman killed in Hunt County New Year's Eve ATV crash; driver charged with intoxication
+  # manslaughter" and CBS News Texas' telling of the same crash scored "not local enough": Hunt County, east of Rockwall and
+  # Collin counties, is in the Dallas metro division, as Kaufman and Rockwall are. Only the county's name counts: its seat,
+  # Greenville, is also Dallas' Lower Greenville and a Carolinas city, and Commerce is a word)
   dfw_keywords: [dallas, dfw, "north texas", "north texans", plano, frisco, denton, irving, grapevine, southlake, keller, mansfield, "grand prairie", burleson, weatherford,
                  coppell, carrollton, lewisville, "flower mound", rowlett, rockwall, "little elm", sachse, "farmers branch", "balch springs",
                  duncanville, waxahachie, garland, mesquite, mckinney, richardson,
                  forney, "kaufman county", "collin county", "ellis county", lancaster, desoto, "cedar hill", "glenn heights", seagoville,
-                 midlothian, wylie, "royse city", allen, addison, celina, decatur, "wise county", cleburne, "johnson county", aubrey,
+                 midlothian, wylie, "royse city", allen, addison, celina, decatur, "wise county", cleburne, "johnson county", aubrey, "hunt county",
                  cowboys, "dak prescott", "jerry jones", schottenheimer, rangers, "texas rangers", mavericks, mavs, "dallas stars", "fc dallas", "dallas wings", smu, mustangs, "unt", "mean green",
                  "at&t stadium", "globe life", "american airlines center", "dfw airport", "texas motor speedway"]
   # statewide: teams, the capitol, the brands and places every Texan follows (two keyword hits keep a story at a lower weight)

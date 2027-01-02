@@ -4158,3 +4158,70 @@ def test_render_1531_violence_the_police_investigate_is_crime_whatever_crashes_s
         assert infer_category(_story(title)) == "traffic", title
     # the feed's sports desk keeps a game's story its own
     assert infer_category(_story("Police investigate violence after Mansfield playoff game", category_hint="sports")) == "sports"
+
+
+def test_render_1544_hunt_county_is_in_the_dallas_metro_division(settings, tmp_path):
+    """Jan 1, render 1544: FOX 4's "Woman killed in Hunt County New Year's Eve ATV crash; driver charged with intoxication
+    manslaughter" and CBS News Texas' "Woman killed, man arrested after New Year's Eve ATV crash in Hunt County, DPS says" were
+    dropped as "not local enough (relevance 0 < 2)": the DFW tier knew Kaufman, Rockwall and Collin counties and not Hunt
+    County, east of them in the Dallas metro division. Only the county's name counts: its seat, Greenville, is also Dallas'
+    Lower Greenville and a Carolinas city, and Commerce is a word."""
+    dfw = settings.relevance["dfw_keywords"]
+    fox_title = "Woman killed in Hunt County New Year’s Eve ATV crash; driver charged with intoxication manslaughter"
+    cbs_title = "Woman killed, man arrested after New Year's Eve ATV crash in Hunt County, DPS says"
+    for title in (fox_title, cbs_title, "Hunt County deputies investigate deadly crash near Quinlan",
+                  "Hunt County commissioners approve new jail contract"):
+        assert relevance_score(_story(title), dfw) >= 2, title
+    for title in ("Deputies end manhunt, county officials say", "Duck hunt, county fair and more this weekend",
+                  "Greenville, S.C. police arrest suspect in downtown shooting", "East Carolina beats Marshall in Greenville",
+                  "Commerce Department reports retail sales rose in December"):
+        assert relevance_score(_story(title), dfw) < 2, title
+    # the Fort Worth keywords are untouched: Hunt County is not local news
+    assert relevance_score(_story(fox_title), settings.relevance["keywords"]) == 0
+
+    now = datetime(2027, 1, 2, 1, 45, tzinfo=timezone.utc)
+    fox = Story(id="e1a4c2b7d9f03a65", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=fox_title,
+                summary="A 48-year-old woman died New Year's Eve after being ejected from a rolling ATV in Hunt County. The "
+                        "driver was arrested on intoxication manslaughter and weapon charges.",
+                url="https://www.fox4news.com/news/woman-killed-hunt-county-new-years-eve-atv-crash-driver-charged-intoxication-"
+                    "manslaughter",
+                published=datetime(2027, 1, 2, 1, 7, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([fox], settings, State(tmp_path / "state.json"), now)
+    # a drunk-driving death with a charge is crime (render 1453), and DFW news now
+    assert len(kept) == 1 and kept[0].extra.get("scope") == "dfw" and kept[0].category == "crime", dropped
+
+
+def test_render_1544_a_stars_verdict_on_texas_bbq_is_no_news(settings, tmp_path):
+    """Jan 1, render 1544: WFAA Sports' "Soccer superstar Erling Haaland says Texas BBQ reigns supreme" ("The Norwegian
+    striker reflected fondly on his time in Texas during the World Cup in a vlog on his YouTube page.") waited as Texas sports
+    news under the day's spent DFW/Texas share, and the next morning's fresh share would have drafted it. A star's verdict on a
+    dish, from his own vlog, is his travel diary: chatter, and a plug for the pitmaster. The feed's teaser shares no word with
+    the headline and is dropped, so the headline alone tells; a restaurant a star opens, and what he announces, stay news."""
+    from ftworthtv.filters import star_vlog_verdict
+
+    title = "Soccer superstar Erling Haaland says Texas BBQ reigns supreme"
+    teaser = ("The Norwegian striker reflected fondly on his time in Texas during the World Cup in a vlog on his YouTube "
+              "page.")
+    assert star_vlog_verdict(title) and star_vlog_verdict(title, teaser)
+    for t, s in (("Rapper says Texas tacos are the best he's had", ""),
+                 ("Taylor Swift raves about Kansas City BBQ in TikTok video", ""),
+                 # a milder verdict counts when the star's own vlog or post is the source
+                 ("Haaland tries Texas brisket for the first time", "The striker shared the visit in a vlog on his YouTube "
+                                                                    "channel.")):
+        assert star_vlog_verdict(t, s), t
+    for t, s in (("Haaland announces transfer in a YouTube video", ""),
+                 ("Cowboys star CeeDee Lamb opens BBQ restaurant in Frisco", ""),
+                 ("TCU commit announces decision on Instagram", ""),
+                 ("Haaland tries Texas brisket for the first time", "He ate at a Dallas restaurant."),
+                 ("4 Dallas-Fort Worth dishes make Texas Monthly's best taco and BBQ lists", ""),
+                 ("Whataburger brings back fan-favorite A.1. Thick & Hearty Burger after nearly a decade", ""),
+                 ("Pitmaster says brisket prices are rising", ""),
+                 ("Stars' Robertson loves playing in Dallas", "")):
+        assert not star_vlog_verdict(t, s), t
+
+    now = datetime(2027, 1, 2, 1, 45, tzinfo=timezone.utc)
+    s = Story(id="d4cc2802cfe1ea91", source="WFAA Sports", source_kind="rss", title=title, summary="",
+              url="https://www.wfaa.com/article/sports/soccer/erling-haaland-texas-bbq-terry-blacks/287-0f3c2b1a",
+              published=datetime(2027, 1, 2, 1, 37, tzinfo=timezone.utc), category_hint="sports")
+    kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
+    assert not kept and [r for _, r in dropped] == ["a star's verdict on a dish (chatter from his vlog), not news"], dropped
