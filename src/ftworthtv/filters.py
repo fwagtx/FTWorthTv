@@ -7028,6 +7028,21 @@ def _shot_city_roles(text: str) -> tuple[set[str], set[str]]:
     return scene, home
 
 
+# Jan 2, render 1573: NBC 5's "Officers shoot and kill tanker truck driver after chase that ended in Crowley, police say"
+# ("Mansfield Police said a man accused of driving a tanker truck erratically is dead after leading police on a chase.") waited
+# on the day's crime cap, to be deferred to the next morning, beside the 9:56 am post of the same chase and shooting ("Police
+# fatally shoot man in Crowley who drove water pump truck in chase"). The pair rule wants both headlines to name the same kind
+# of person, and NBC 5's names a role, a driver. When the new headline names no kind of person (a driver, a suspect, a
+# motorist), the first sentence of its lead may: a man, a woman, a teen. Both must still be the same, with the same outcome,
+# in no two cities, and share a city, a weapon or the scene
+def _lead_shot_person(summary: str) -> set[str]:
+    """The kind of person the first sentence of a lead names ("Mansfield Police said a man accused of driving a tanker truck
+    erratically is dead"), for a police-shooting headline that names only a role: "tanker truck driver" (render 1573)."""
+    from .writer import _split_sentences
+    sentences = _split_sentences(re.sub(r"\s+", " ", (summary or "")[:600]).strip())
+    return _shot_words(_SHOT_PERSON_RE, sentences[0]) if sentences else set()
+
+
 def same_police_shooting(title: str, summary: str, posted_title: str) -> bool:
     """One police shooting, two outlets (render 1326): both headlines tell the police shooting the same kind of person with
     the same outcome and no follow-up, they put it in no two different cities, and they share where it happened, a home town,
@@ -7038,7 +7053,7 @@ def same_police_shooting(title: str, summary: str, posted_title: str) -> bool:
         return False
     if _SHOT_FOLLOWUP_RE.search(t) or _SHOT_FOLLOWUP_RE.search(p):
         return False
-    who = _shot_words(_SHOT_PERSON_RE, t)
+    who = _shot_words(_SHOT_PERSON_RE, t) or _lead_shot_person(summary)      # "tanker truck driver": a role (render 1573)
     if not who or who != _shot_words(_SHOT_PERSON_RE, p):
         return False
     if bool(_SHOT_FATAL_RE.search(t)) != bool(_SHOT_FATAL_RE.search(p)):
@@ -12401,11 +12416,37 @@ def animal_attack(title: str | None) -> bool:
     return bool(_ANIMAL_ATTACK_RE.search(title or ""))
 
 
+# Jan 2, render 1573: the rule never fired on the live story. WFAA's feed tags it "schools, news, education, crime,
+# collin-county, local" and files it under /news/education/schools/, and the crime tag alone counted as the crime desk, so the
+# story stayed crime and the cap carried it into tomorrow. A tag is a topic; the link's folder is the desk the outlet filed it
+# on. The link decides when it names a desk (crime, or schools, education, community, animals); the feed's tags decide only
+# when it names none (FOX 4's /news/<slug>, NBC 5's /news/local/)
+_LINK_DESKS = _ANIMAL_SECTIONS | {"education", "schools", "school", "community", "life", "lifestyle", "agriculture", "features"}
+
+
+def crime_desk(story: Story) -> bool:
+    """The outlet filed the story on its crime desk: a crime folder in its link ("/news/crime/"), or a crime tag in its feed
+    when its link files it on no other desk. WFAA tags its McKinney ISD barn story "crime" beside "schools" and "education" and
+    files it under /news/education/schools/: the schools desk's (render 1573)."""
+    try:
+        path = urlsplit(story.url or "").path
+    except ValueError:
+        path = ""
+    folders = {seg.lower() for seg in path.strip("/").split("/")[:-1] if seg}
+    if folders & _CRIME_SECTIONS:
+        return True
+    if folders & _LINK_DESKS:
+        return False
+    tags = {str(t).strip().lower() for t in (story.extra or {}).get("feed_tags") or [] if str(t).strip()}
+    return bool(tags & _CRIME_SECTIONS)
+
+
 def animals_attacking_animals(story: Story, text: str) -> bool:
     """A headline about animals attacking animals ('2 dogs kill and injure livestock at ... barn, police say'), on a desk
     that is not the crime desk, whose only crime words name the police and whose headline and lead name no person hurt and
-    no charge, arrest, cruelty or gun (render 1568)."""
-    if outlet_sections(story) & _CRIME_SECTIONS:
+    no charge, arrest, cruelty or gun (render 1568). A crime tag beside a schools folder is a topic, not the desk (render
+    1573)."""
+    if crime_desk(story):
         return False
     title = story.title or ""
     m = _ANIMAL_ATTACK_RE.search(title)

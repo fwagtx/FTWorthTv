@@ -12293,6 +12293,39 @@ def test_render_1568_dogs_that_kill_a_barns_livestock_are_an_animal_attack_not_c
     assert animal_attack("Tip from family member leads to arrest in Dallas dog attack")
 
 
+def test_render_1573_a_crime_tag_beside_the_schools_desk_is_a_topic_not_the_desk():
+    """Jan 2, render 1573: the animal-attack rule of render 1568 never fired on the live story. WFAA's feed tags its McKinney
+    ISD barn story "schools, news, education, crime, collin-county, local" and files it under /news/education/schools/, and
+    the crime tag alone counted as the crime desk, so the story stayed crime and the day's cap carried it into tomorrow. The
+    link's folder is the desk the outlet filed it on; the feed's tags decide only when the link names no desk."""
+    from ftworthtv.filters import crime_desk, infer_category
+    title = "2 dogs kill and injure livestock at McKinney ISD agriculture barn, police say"
+    summary = ("McKinney police say the dogs left the location before officers arrived and no charges have been filed at "
+               "this time.")
+    tags = ["schools", "news", "education", "crime", "collin-county", "local"]
+    url = ("https://www.wfaa.com/article/news/education/schools/mckinney-isd-agriculture-dog-attack-livestock-killed/"
+           "287-fee6e1e5-5238-411c-ac71-7e7cdce488df")
+
+    def story(url=url, tags=tags, t=title, s=summary):
+        return Story(id="3f4853d395a13c72", source="WFAA", source_kind="rss", title=t, summary=s, url=url,
+                     published=datetime(2027, 1, 2, 19, 28, 34, tzinfo=timezone.utc),
+                     extra={"feed_title": "WFAA RSS Feed: local", "feed_tags": list(tags), "scope": "dfw", "national": False})
+    assert not crime_desk(story())
+    assert infer_category(story()) == "community"
+    # the link's crime folder is the crime desk, whatever the tags say
+    crime_url = "https://www.wfaa.com/article/news/crime/mckinney-dogs-livestock/287-1"
+    assert crime_desk(story(url=crime_url, tags=["news", "local"]))
+    assert infer_category(story(url=crime_url)) == "crime"
+    # a link that names no desk leaves it to the tags (FOX 4's /news/<slug>, NBC 5's /news/local/)
+    fox = "https://www.fox4news.com/news/mckinney-dogs-livestock"
+    assert crime_desk(story(url=fox, tags=["crime", "news"]))
+    assert infer_category(story(url=fox, tags=["crime", "news"])) == "crime"
+    assert not crime_desk(story(url="https://www.nbcdfw.com/news/local/mckinney-dogs/4123950/", tags=["post"]))
+    # on the schools desk, a person hurt or a charge still keeps it crime
+    assert infer_category(story(t="Dogs maul student at McKinney ISD agriculture barn, police say", s="")) == "crime"
+    assert infer_category(story(s="The dogs' owner was charged with a misdemeanor.")) == "crime"
+
+
 def test_render_951_officers_helping_an_animal_on_the_animals_desk_are_not_crime():
     """Dec 17, render 951: WFAA's "'I don't know how to talk to horses.' Bodycam video shows Plano police safely corralling
     horse at busy intersection" (filed under life/animals) was filed as crime for "police" alone and drafted as a crime text
@@ -17828,6 +17861,51 @@ def test_render_1563_killed_by_police_is_a_police_shooting(settings):
                     url="https://www.wfaa.com/article/news/crime/tarrant-county-mansfield-police-pursuit-fatl-shooting-crowley/287-1",
                     published=datetime(2027, 1, 2, 17, 7, 35, tzinfo=timezone.utc))
     for now in (datetime(2027, 1, 2, 17, 12, tzinfo=timezone.utc),       # the render that found it
+                datetime(2027, 1, 3, 12, 12, tzinfo=timezone.utc)):      # the next morning's first render
+        kept, dropped = filter_stories([waiting], settings, state, now)
+        assert not kept, [s.title for s in kept]
+        assert [r for _, r in dropped][0].startswith(
+            "same story already posted (another outlet or format): Police fatally shoot man in Crowley"), dropped
+
+
+def test_render_1573_a_driver_the_headline_names_by_role_is_the_man_its_lead_names(settings):
+    """Jan 2, render 1573: NBC 5's "Officers shoot and kill tanker truck driver after chase that ended in Crowley, police say"
+    waited on the day's crime cap, to be deferred to the next morning, beside the 9:56 am post of the same chase and shooting
+    ("Police fatally shoot man in Crowley who drove water pump truck in chase"). The pair rule wants the same kind of person on
+    both sides, and NBC 5's headline names a role, a driver; the first sentence of its lead names the man. Another kind of
+    person, another city, another outcome or a follow-up is still another story, and a role with no lead names no one."""
+    from ftworthtv.filters import filter_stories, same_police_shooting
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    from ftworthtv.state import State
+    cbs = "Police fatally shoot man in Crowley who drove water pump truck in chase, officials say"
+    cbs_lead = "A man who led officers on a chase in a water pump truck was shot and killed by police in Crowley, officials said."
+    nbc = "Officers shoot and kill tanker truck driver after chase that ended in Crowley, police say"
+    nbc_lead = ("Mansfield Police said a man accused of driving a tanker truck erratically is dead after leading police on a "
+                "chase. Police said he allegedly also pointed a handgun at them.")
+    assert same_police_shooting(nbc, nbc_lead, cbs)
+    assert not same_police_shooting(nbc, "", cbs)              # a role alone names no kind of person
+    for new, lead in ((nbc, "Police said a woman accused of driving a tanker truck erratically is dead after a chase."),
+                      ("Officers shoot and kill driver after chase that ended in Arlington, police say",
+                       "Police said a man accused of driving erratically is dead after leading officers on a chase."),
+                      ("Officers shoot, wound tanker truck driver after chase that ended in Crowley, police say",
+                       "Police said a man accused of driving a tanker truck erratically was hurt after a chase."),
+                      ("Tanker truck driver shot and killed by officers in Crowley identified, police say",
+                       "Police said a man accused of driving a tanker truck erratically died after a chase.")):
+        assert not same_police_shooting(new, lead, cbs), new
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    at = datetime(2027, 1, 2, 15, 56, tzinfo=timezone.utc)
+    posted = Story(id="ffdc012195fb16dd", source="CBS News Texas", source_kind="rss", title=cbs, summary=cbs_lead,
+                   url="https://www.cbsnews.com/texas/news/crowley-police-shooting-water-pump-truck-chase/",
+                   published=at - timedelta(minutes=50), extra={"scope": "local"})
+    state.record(PostDraft(story=posted, copy=PostCopy(category="crime", headline="h", caption=cbs_lead, first_comment=""),
+                           writer="template"), PublishResult(ok=True, publisher="dryrun", post_id="499670643"), at, "2027-01-02")
+    waiting = Story(id="eae08a267c9f9be3", source="NBC 5 DFW", source_kind="rss", title=nbc, summary=nbc_lead,
+                    url="https://www.nbcdfw.com/news/local/officers-shoot-and-kill-tanker-truck-driver-after-chase-that-ended-"
+                        "in-crowley-police-say/4123950/",
+                    published=datetime(2027, 1, 2, 20, 45, 58, tzinfo=timezone.utc), extra={"feed_tags": ["post"]})
+    for now in (datetime(2027, 1, 2, 21, 12, tzinfo=timezone.utc),       # the render that found it
                 datetime(2027, 1, 3, 12, 12, tzinfo=timezone.utc)):      # the next morning's first render
         kept, dropped = filter_stories([waiting], settings, state, now)
         assert not kept, [s.title for s in kept]
