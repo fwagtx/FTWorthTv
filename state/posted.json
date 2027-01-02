@@ -45,7 +45,7 @@
     "2026-12-30": 19,
     "2026-12-31": 20,
     "2027-01-01": 20,
-    "2027-01-02": 4
+    "2027-01-02": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -481,7 +481,7 @@
       "weather": 1
     },
     "2027-01-02": {
-      "crime": 3,
+      "crime": 4,
       "weather": 1
     }
   },
@@ -706,7 +706,7 @@
       "wanted": 2
     },
     "2027-01-02": {
-      "rss": 2,
+      "rss": 3,
       "video": 1,
       "wanted": 1
     }
@@ -939,7 +939,7 @@
     },
     "2027-01-02": {
       "dfw": 3,
-      "local": 1
+      "local": 2
     }
   },
   "deferred": {
@@ -1080,7 +1080,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2027-01-02T07:42:00-06:00",
+  "last_post_at": "2027-01-02T08:07:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -8102,6 +8102,19 @@
       "title": "Fort Worth firefighters contain Sunday house fire despite gusty winds, active wind advisory",
       "url": "https://www.fox4news.com/news/fort-worth-firefighters-contain-sunday-house-fire-despite-gusty-winds-active-wind-advisory"
     },
+    "bb55d4f16a4300d8": {
+      "at": "2027-01-02T08:07:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "499440370",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5152895995655506857",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS News Texas",
+      "title": "Stabbing on New Year's Day leaves man dead in Fort Worth, police say",
+      "url": "https://www.cbsnews.com/texas/news/deadly-fort-worth-stabbing-1-2-2027/"
+    },
     "bbaff0c7c50db9c1": {
       "at": "2026-12-24T21:06:00-06:00",
       "category": "breaking",
@@ -14441,7 +14454,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 783,
+  "total_posts": 784,
   "tried": {
     "12b72fe169db2f7a": {
       "at": "2027-01-01T19:12:32.001092+00:00",
@@ -14483,11 +14496,6 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Cowboys receiver George Pickens breaks silence with cryptic remark about Brian Schottenheimer"
     },
-    "b53b8d3c17af3dcc": {
-      "at": "2027-01-01T13:12:16.728578+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "New Congress brings big changes, new faces to Texas Congressional delegation"
-    },
     "c8b82b47d25da961": {
       "at": "2027-01-01T17:42:43.336623+00:00",
       "reason": "no picture of the subject that we may use",
@@ -14497,11 +14505,6 @@
       "at": "2027-01-01T18:27:02.952919+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Baylor University orders Phi Kappa Chi fraternity to halt operations over hazing allegations"
-    },
-    "e65d88015cd81dae": {
-      "at": "2027-01-01T13:12:16.728578+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "What to know: Upstart No. 4 Wake Forest faces tested No. 5 Texas in Rose Bowl CFP quarters"
     },
     "efe35f17d1a6768f": {
       "at": "2027-01-02T13:00:21.877873+00:00",
