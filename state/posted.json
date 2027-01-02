@@ -45,7 +45,7 @@
     "2026-12-30": 19,
     "2026-12-31": 20,
     "2027-01-01": 20,
-    "2027-01-02": 5
+    "2027-01-02": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -481,7 +481,7 @@
       "weather": 1
     },
     "2027-01-02": {
-      "crime": 4,
+      "crime": 6,
       "weather": 1
     }
   },
@@ -706,9 +706,9 @@
       "wanted": 2
     },
     "2027-01-02": {
-      "rss": 3,
+      "rss": 4,
       "video": 1,
-      "wanted": 1
+      "wanted": 2
     }
   },
   "daily_by_scope": {
@@ -939,7 +939,7 @@
     },
     "2027-01-02": {
       "dfw": 3,
-      "local": 2
+      "local": 4
     }
   },
   "deferred": {
@@ -1050,7 +1050,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2027-01-02T08:07:00-06:00",
+  "last_post_at": "2027-01-02T10:21:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3441,6 +3441,20 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Spectator watching street race killed in North Fort Worth hit-and-run crash",
       "url": "https://www.fox4news.com/news/spectator-watching-street-race-killed-north-fort-worth-hit-and-run-crash"
+    },
+    "41f1a5296e3ce911": {
+      "at": "2027-01-02T10:21:00-06:00",
+      "category": "crime",
+      "kind": "wanted",
+      "lead": "Arlington police are looking for Sedrick Story, wanted for evading.",
+      "mode": "photo",
+      "post_id": "499670719",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7547002243788129209",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Arlington Police Department",
+      "title": "WANTED: Sedrick Story",
+      "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
     },
     "4213b84f001cc739": {
       "at": "2027-01-01T12:41:00-06:00",
@@ -11068,6 +11082,19 @@
       "title": "MLB owners may lock out their players starting tonight. Here’s what you should know",
       "url": "https://fortworthreport.org/2026/12/01/mlb-owners-may-lock-out-their-players-starting-tonight-heres-what-you-should-know/"
     },
+    "ffdc012195fb16dd": {
+      "at": "2027-01-02T09:56:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "499670643",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3937738249940976452",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS News Texas",
+      "title": "Police fatally shoot man in Crowley who drove water pump truck in chase, officials say",
+      "url": "https://www.cbsnews.com/texas/news/mansfield-police-shooting-investigation-1-2-2027/"
+    },
     "forecast-2026-11-20": {
       "at": "2026-11-20T11:54:00-06:00",
       "category": "weather",
@@ -14424,7 +14451,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 784,
+  "total_posts": 786,
   "tried": {
     "12b72fe169db2f7a": {
       "at": "2027-01-01T19:12:32.001092+00:00",
