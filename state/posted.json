@@ -1003,11 +1003,6 @@
       "reason": "daily cap for politics reached",
       "title": "Texas Democrats usher in 2027 with New Year’s Day swearing-in ceremonies — and a plunge at Barton Springs"
     },
-    "5942ab5a90a7db8a": {
-      "at": "2026-12-31T18:45:31.466970+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "19-year-old arrested in fatal Christmas Eve crash in Collin County"
-    },
     "68e5357da2959879": {
       "at": "2027-01-01T00:20:42.270684+00:00",
       "reason": "daily cap for crime reached",
@@ -14456,25 +14451,15 @@
   },
   "total_posts": 786,
   "tried": {
-    "12b72fe169db2f7a": {
-      "at": "2027-01-01T19:12:32.001092+00:00",
-      "reason": "retry: filed as traffic, but the Dallas police report behind it is a night of shootings, a stabbing and crashes, so it is the crime desk's, ",
-      "title": "Dallas police investigate busy night of New Year’s violence and crashes that left at least 2 dead"
-    },
     "53021abdef175a8c": {
       "at": "2027-01-02T12:42:56.768523+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "American Airlines adds extra flight to bring Timber Creek High School band home after Rose Parade delay"
     },
     "5760e77754fd6eb0": {
-      "at": "2027-01-02T17:14:16.651861+00:00",
+      "at": "2027-01-02T19:12:34.467065+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas Democrats usher in 2027 with New Year’s Day swearing-in ceremonies — and a plunge at Barton Springs"
-    },
-    "7a483508fe535336": {
-      "at": "2027-01-01T19:12:32.001092+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Will Cowboys' CeeDee Lamb play vs. Giants? An update on WR's status in concussion protocol"
     },
     "c1033f3c49c616f1": {
       "at": "2027-01-02T17:14:16.651861+00:00",
