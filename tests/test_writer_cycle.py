@@ -22259,3 +22259,37 @@ def test_render_1551_a_countys_elected_officials_sworn_in_are_politics_never_cul
               "Fort Worth police recruits sworn in as officers",
               "Tarrant County elected officials sworn in after man arrested at ceremony"):
         assert not swearing_in_politics(t), t
+
+
+def test_render_1553_a_suspense_lede_ends_the_caption():
+    """Jan 2, render 1553: CBS Sports's "CJ Carr shakes off adversity to lead Notre Dame past Iowa in College Football Playoff"
+    was captioned with its dek, then the article's narrative lede ("There was a moment at the beginning of the second half that
+    could have broken Notre Dame.") and the scene it set up in the writer's voice ("an ill-advised decision"), ending on the
+    other team's touchdown. A sentence that announces a moment that could have turned the story is the writer's suspense: the
+    caption ends before it, and the person the headline names is not fetched from the scene."""
+    from ftworthtv.writer import headline_person_sentence, suspense_lede
+    title = "CJ Carr shakes off adversity to lead Notre Dame past Iowa in College Football Playoff"
+    dek = ("The junior quarterback overcame a pick-six and multiple miscues to throw for 311 yards and three touchdowns, "
+           "setting up a Sugar Bowl clash with Utah for a spot in the national championship.")
+    summary = (dek + " ARLINGTON, Texas -- There was a moment at the beginning of the second half that could have broken Notre "
+               "Dame . Quarterback CJ Carr dropped back to throw and was pressured. He tried to get a pass off, an ill-advised "
+               "decision as an Iowa linebacker nabbed the ball and returned it for a touchdown. When he returned to the "
+               "sideline, Carr didn't even have a moment to think.")
+    assert _sentences(summary, title=title) == [dek]
+    assert headline_person_sentence([dek], summary, title) == ""
+    for s in ("There was a moment at the beginning of the second half that could have broken Notre Dame.",
+              "There came a point in the third quarter when the game might have slipped away.",
+              "And there was one stretch that could easily have ended the season.",
+              "ARLINGTON, Texas -- There was a moment that could have changed everything."):
+        assert suspense_lede(s), s
+    for s in ("There was a moment of silence for the victims before the game.",
+              "There was a time limit on the vote.",
+              "There was a point of order, and the council could have tabled it.",
+              "The team said there was a moment when it could have called a timeout.",
+              "There were 311 passing yards and three touchdowns."):
+        assert not suspense_lede(s), s
+    # the news before the scene stays: a game story with its score keeps its sentences
+    story = ("Notre Dame beat Iowa 34-21 in the Cotton Bowl on Friday. Carr threw for 311 yards and three touchdowns. There was a "
+             "moment in the third quarter that could have turned the game. Iowa returned an interception for a touchdown.")
+    assert _sentences(story) == ["Notre Dame beat Iowa 34-21 in the Cotton Bowl on Friday.",
+                                 "Carr threw for 311 yards and three touchdowns."]

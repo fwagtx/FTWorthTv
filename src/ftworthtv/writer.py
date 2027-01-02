@@ -1907,6 +1907,26 @@ def flashback_opener(sentence: str, year_now: int | None = None) -> bool:
     return not re.search(r"\b(?:will|would|is|are|plans?|set to)\b", sentence)
 
 
+
+# Jan 2, render 1553: CBS Sports's "CJ Carr shakes off adversity to lead Notre Dame past Iowa in College Football Playoff" was
+# captioned with its dek and then the article's narrative lede, "There was a moment at the beginning of the second half that
+# could have broken Notre Dame.", and the scene it set up (the pass, "an ill-advised decision", the interception returned for a
+# touchdown): the caption ended on the other team's score, in the writer's voice. A sentence that announces a moment that could
+# have turned the story ("There was a moment ... that could have ...", "There came a point when it might have ...") is the
+# writer's suspense: the story turns into a scene there, and the caption ends before it (a person the headline names is not
+# fetched from the scene either, `headline_person_sentence`)
+_SUSPENSE_LEDE_RE = re.compile(
+    r"^(?:(?:And|Then|But) )?there (?:was|were|came) (?:a|an|one|that|this) (?:[\w'’-]+ ){0,2}?"
+    r"(?:moment|point|stretch|instant|minute|second|sequence|play|time|juncture|span|snap)s?\b[^.!?]*?\b(?:that|when|where|in which)\b"
+    r"[^.!?]*?\b(?:could|might|would|should) (?:easily |well )?(?:have|'ve|’ve)\b", re.I)
+
+
+def suspense_lede(sentence: str) -> bool:
+    """'There was a moment at the beginning of the second half that could have broken Notre Dame.': the writer's suspense,
+    where a feature's scene begins (render 1553). 'There was a moment of silence for the victims.', 'There was a time
+    limit on the vote.' and 'There was a point of order, and the council could have tabled it.' are not."""
+    return bool(_SUSPENSE_LEDE_RE.match(_DATELINE_RE.sub("", (sentence or "").strip()).lstrip(" -–—")))
+
 # Dec 21, render 1134: the Fort Worth Report's "Could bill put high-speed rail back on track? One proposal excludes Fort Worth,
 # Arlington" was captioned "A proposed law filed for the 90th Texas Legislature could use state money to advance high-speed rail
 # projects. High-speed rail projects in Texas may speed up under a new bill intended to help revitalize the push for fast
@@ -2156,6 +2176,10 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             part = head.group(1)
         if out and flashback_opener(part):
             break                                             # "In Super Bowl XXVII, Troy Aikman connected ...": the feature's flashback (render 1133)
+        if suspense_lede(part):
+            if out:
+                break                                         # "There was a moment ... that could have broken Notre Dame": the scene starts (render 1553)
+            continue
         if _SCENE_IMPERATIVE_RE.match(part):
             continue                                          # "Follow the aromas into the bakery, and sunlight pours over ...": a feature's scene-setting
         if not out and _UNIDENTIFIED_NOTE_RE.match(part):
@@ -2781,6 +2805,8 @@ def headline_person_sentence(kept: list[str], text: str, title: str) -> str:
     if any(re.search(rf"\b{re.escape(w)}\b", s) for s in kept for w in surnames):
         return ""                                     # the caption already names one of them
     for raw in _split_sentences(collapse_ws(text)):
+        if suspense_lede(raw):
+            return ""                                 # the story turns into a scene here; its sentences are not the caption's (render 1553)
         if not any(name in raw for name in people):
             continue
         got = _sentences(raw, max_n=1, limit=PERSON_SENTENCE_MAX)
