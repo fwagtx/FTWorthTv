@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2027-01-02T20:06:59.112670+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270102-134159/02-high-speed-crash-in-azle-kills-woman-sends-teens/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270102-134159/02-high-speed-crash-in-azle-kills-woman-sends-teens/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "High-speed crash in Azle kills woman, sends teens to hospital on New Year's Day, police say",
+    "caption": "The department said an officer saw a tan Chevrolet pickup truck traveling at a high rate of speed around 6:30 p.m. Friday, heading west on State Highway 199. The Azle Police Department is investigating a deadly crash that unfolded in the evening on New Year's Day.\n\nThe officer attempted to initiate a traffic stop, but the department said they terminated the attempt due to the driver's reported reckless driving.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/azle-crash-high-speed-1-2-2027/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Texas highway traffic night",
+    "location": "Azle, TX"
+  },
+  "story": {
+    "id": "eb03ed3e1b7fc24d",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "High-speed crash in Azle kills woman, sends teens to hospital on New Year's Day, police say",
+    "summary": "The department said an officer saw a tan Chevrolet pickup truck traveling at a high rate of speed and tried to conduct a traffic stop. The Azle Police Department is investigating a deadly crash that unfolded in the evening on New Year's Day. The department said an officer saw a tan Chevrolet pickup truck traveling at a high rate of speed around 6:30 p.m. Friday, heading west on State Highway 199. The officer attempted to initiate a traffic stop, but the department said they terminated the attempt due to the driver's reported reckless driving. Azle Police said the driver of the Chevrolet truck passed other vehicles by driving on the shoulder of the roadway, exiting the highway at Stewart Street. However, Azle Police said that as the Chevrolet entered the intersection at Northwest Parkway and North Stewart Street, it collided with a green Toyota pickup truck traveling north on North…",
+    "url": "https://www.cbsnews.com/texas/news/azle-crash-high-speed-1-2-2027/",
+    "published": "2027-01-02T19:05:31+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/27/7e6398d2-f0fd-4f1a-aa56-28a4802b35ed/thumbnail/1024x576/8c0ff7d62cb88b31788e359bbeadeb73/gettyimages-2241042127.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Crime"
+      ],
+      "scope": "local",
+      "page_published": "2027-01-02T13:05:31-06:00"
+    },
+    "category": "traffic",
+    "relevance": 2,
+    "score": 1.0787
+  }
+}
