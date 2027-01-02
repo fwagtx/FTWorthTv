@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270102-064256/01-woman-killed-in-hunt-county-new-year-s-eve-atv-c/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270102-064256/01-woman-killed-in-hunt-county-new-year-s-eve-atv-c/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Woman killed in Hunt County New Year’s Eve ATV crash; driver charged with intoxication manslaughter",
+    "caption": "A 48-year-old woman died New Year's Eve after being ejected from a rolling ATV in Hunt County. The driver, Julio Cesar Vasquez, was arrested on intoxication manslaughter and weapon charges.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/woman-killed-hunt-county-new-years-eve-atv-crash-driver-charged-intoxication-manslaughter\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police lights street night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "06288f8991c4b52e",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "Woman killed in Hunt County New Year’s Eve ATV crash; driver charged with intoxication manslaughter",
+    "summary": "A 48-year-old woman died New Year's Eve after being ejected from a rolling ATV in Hunt County. The driver, Julio Cesar Vasquez, was arrested on intoxication manslaughter and weapon charges.",
+    "url": "https://www.fox4news.com/news/woman-killed-hunt-county-new-years-eve-atv-crash-driver-charged-intoxication-manslaughter",
+    "published": "2027-01-02T01:07:51+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2027/01/image-147.png",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.2564
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2027-01-02T13:07:56.768523+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270102-064256/02-cj-carr-shakes-off-adversity-to-lead-notre-dame/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20270102-064256/02-cj-carr-shakes-off-adversity-to-lead-notre-dame/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "CJ Carr shakes off adversity to lead Notre Dame past Iowa in College Football Playoff",
+    "caption": "The junior quarterback overcame a pick-six and multiple miscues to throw for 311 yards and three touchdowns, setting up a Sugar Bowl clash with Utah for a spot in the national championship. There was a moment at the beginning of the second half that could have broken Notre Dame.\n\nQuarterback CJ Carr dropped back to throw and was pressured. He tried to get a pass off, an ill-advised decision as Iowa linebacker Cam Buffington nabbed the ball and returned it for a touchdown.",
+    "first_comment": "Source: CBS Sports https://www.cbssports.com/college-football/news/cj-carr-adversity-notre-dame-iowa-college-football-playoff/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "7aeb520d71ad2f69",
+    "source": "CBS Sports",
+    "source_kind": "rss",
+    "title": "CJ Carr shakes off adversity to lead Notre Dame past Iowa in College Football Playoff",
+    "summary": "The junior quarterback overcame a pick-six and multiple miscues to throw for 311 yards and three touchdowns, setting up a Sugar Bowl clash with Utah for a spot in the national championship. ARLINGTON, Texas -- There was a moment at the beginning of the second half that could have broken Notre Dame . Quarterback CJ Carr dropped back to throw and was pressured. He tried to get a pass off, an ill-advised decision as Iowa linebacker Cam Buffington nabbed the ball and returned it for a touchdown. When he returned to the sideline, Carr didn't even have a moment to think. Teammate after teammate came to him, a captain and one of the best players in the nation. We've got your back, they said. Next play mentality. We've been here before. \"I was grateful… those guys picked me up,\" Carr said. \"It wasn't as much of me talking to myself. It was listening to them.\" It was a rare moment of adversity…",
+    "url": "https://www.cbssports.com/college-football/news/cj-carr-adversity-notre-dame-iowa-college-football-playoff/",
+    "published": "2027-01-01T23:10:58+00:00",
+    "category_hint": "sports",
+    "image_url": "https://sportshub.cbsistatic.com/i/2027/01/01/912e7a64-5209-4196-9318-da8d9bceb114/cj-carr-cfp-1.jpg",
+    "image_credit": "Photo: CBS Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.39,
+    "extra": {
+      "feed_title": "CBS Sports Headlines",
+      "national": true,
+      "feed_tags": [],
+      "scope": "national",
+      "national_term": "college football playoff",
+      "page_published": "2027-01-01T23:10:58+00:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.1233
+  }
+}
