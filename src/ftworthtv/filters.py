@@ -12356,6 +12356,68 @@ def police_named_with_animals(story: Story, text: str) -> bool:
         not _ANIMAL_HARM_RE.search(words)
 
 
+# Jan 2, render 1568: WFAA's "2 dogs kill and injure livestock at McKinney ISD agriculture barn, police say" ("McKinney police
+# say the dogs left the location before officers arrived and no charges have been filed at this time"; filed under
+# education/schools) was filed as crime for the "police" its headline quotes, the only crime word it names, held by the day's
+# crime cap and carried into tomorrow as a crime text card. Dogs that kill a barn's animals are an animal attack, and no one
+# is accused of anything: the animals' story, the community's, with a picture of it or none. A headline that tells of
+# animals attacking animals (dogs, coyotes or hogs that kill, maul or injure livestock, goats, chickens or a pet), on a desk
+# that is not the crime desk, whose only crime words name the police and whose headline and lead name no person hurt and no
+# charge, arrest, citation, cruelty or gun ("no charges have been filed" is none), is not the crime desk's. A person bitten
+# ("loose dogs attack runner"), an owner charged or a crime desk keeps it crime
+_ATTACKING_ANIMAL = (r"(?:dogs?|pit ?bulls?|coyotes?|wolf|wolves|(?:feral\s+)?hogs?|bobcats?|mountain\s+lions?|cougars?|"
+                     r"alligators?|gators?|bears?|fox|foxes)")
+_ANIMAL_ATTACK_RE = re.compile(
+    rf"\b{_ATTACKING_ANIMAL}\s+(?:(?:allegedly|reportedly|that|which|who)\s+)?(?:(?:kill|attack|maul|bite|injure|slaughter)s?|"
+    rf"(?:killed|attacked|mauled|bit|injured|slaughtered)(?!\s+(?:by|in|with|after|during|at|on|near|while|when|outside|inside|"
+    rf"following|overnight|early|late|last)\b))\b|"
+    rf"\b(?:dog|coyote|animal|pit ?bull)\s+attacks?\b|"
+    rf"\b(?:killed|mauled|attacked|bitten|injured)\s+by\s+(?:(?:a|an|the|two|three|four|\d+|stray|loose|roaming|wild|"
+    rf"neighbor(?:'s|s'|’s)?|pack\s+of)\s+)*{_ATTACKING_ANIMAL}\b", re.I)
+_ANIMAL_PREY_RE = re.compile(r"\b(?:livestock|goats?|sheep|lambs?|chickens?|hens?|roosters?|ducks?|geese|turkeys?|rabbits?|calf|"
+                             r"calves|cattle|cows?|steers?|heifers?|pigs?|piglets?|hogs?|horses?|ponies|pony|foals?|donkeys?|"
+                             r"alpacas?|llamas?|animals?|pets?|cats?|kittens?|dogs?|pupp(?:y|ies)|birds?|poultry|deer|fawns?)\b",
+                             re.I)
+_PERSON = (r"(?:child|children|kids?|boys?|girls?|toddlers?|bab(?:y|ies)|infants?|teens?|teenagers?|students?|man|men|woman|"
+           r"women|person|people|residents?|neighbors?|owners?|officers?|deput(?:y|ies)|workers?|employees?|teachers?|joggers?|"
+           r"runners?|walkers?|hikers?|cyclists?|carriers?|victims?|grand(?:mother|father|ma|pa)|mother|father|mom|dad)")
+_PERSON_HURT_RE = re.compile(
+    rf"\b{_PERSON}\s+(?:(?:is|was|were|are|has been|have been|gets?|got)\s+)?(?:bitten|mauled|attacked|injured|hurt|"
+    rf"hospitali[sz]ed|killed)\b|"
+    rf"\b(?:bites?|bit|bitten|mauls?|mauled|attacks?|attacked|injur(?:e|es|ed|ing)|hurts?|kills?|killed|leaves?|left)\s+"
+    rf"(?:(?:a|an|the|two|three|\d+|\d+-year-old|young|elderly|local|[a-z]+'s)\s+)*{_PERSON}\b", re.I)
+_NO_CHARGE_RE = re.compile(r"\bno\s+(?:charges?|arrests?|citations?)(?:\s+(?:have|has|had)\s+been|\s+were|\s+was)?"
+                           r"(?:\s+(?:filed|made|issued))?\b|\b(?:has|have|had|was|were)\s+not\s+been\s+(?:charged|arrested|"
+                           r"cited)\b|\bnot\s+(?:be\s+)?(?:charged|arrested|cited)\b", re.I)
+_ANIMAL_CRIME_RE = re.compile(r"\b(?:arrest\w*|charg(?:ed|es?)|cited|citations?|suspects?|cruelty|abus(?:e|ed|ing)|neglect\w*|"
+                              r"shot|shoot\w*|guns?|gunfire|stolen|stole|theft|steal\w*|warrants?|poison\w*|intentional(?:ly)?|"
+                              r"deliberate(?:ly)?|sicc?(?:ed|ing))\b", re.I)
+
+
+def animal_attack(title: str | None) -> bool:
+    """'2 dogs kill and injure livestock at McKinney ISD agriculture barn', 'Coyote attack leaves cat hurt', 'Goats killed by
+    stray dogs': an animal's attack, a happening, a picture of it or none (render 1568). 'Dog killed in house fire' and 'dog
+    attacked with machete' name the animal the harm was done to, not an attacker."""
+    return bool(_ANIMAL_ATTACK_RE.search(title or ""))
+
+
+def animals_attacking_animals(story: Story, text: str) -> bool:
+    """A headline about animals attacking animals ('2 dogs kill and injure livestock at ... barn, police say'), on a desk
+    that is not the crime desk, whose only crime words name the police and whose headline and lead name no person hurt and
+    no charge, arrest, cruelty or gun (render 1568)."""
+    if outlet_sections(story) & _CRIME_SECTIONS:
+        return False
+    title = story.title or ""
+    m = _ANIMAL_ATTACK_RE.search(title)
+    if not m or not _ANIMAL_PREY_RE.search(title[:m.start()] + " " + title[m.end():]):
+        return False
+    hits = [w for w in CATEGORY_KEYWORDS["crime"] if _has_word(w, text)]
+    if hits and not all(w in _POLICE_NAMES for w in hits):
+        return False
+    words = _NO_CHARGE_RE.sub(" ", f"{title}. {story.summary or ''}")
+    return not _PERSON_HURT_RE.search(words) and not _ANIMAL_CRIME_RE.search(words)
+
+
 # Dec 17, morning check-in: the Fort Worth Report's "'It wrote itself': How a Fort Worth dog and a child found a home in each
 # other" (Jake, the dog of Fort Worth Fire Station 8, and the 3-year-old son of the fire department's communications
 # specialist; filed under Arts & Culture) was filed as breaking news in every render from 944 to 953 for the "firefighters" of
@@ -12722,6 +12784,8 @@ def infer_category(story: Story) -> str:
         best = "traffic"                    # someone a car hit, with no crime named: a crash's victim (render 1453)
     elif best == "crime" and police_named_with_animals(story, text):
         best = "community"                  # officers corralling a loose horse, filed under the animals desk (render 951)
+    elif best == "crime" and animals_attacking_animals(story, text):
+        best = "community"                  # dogs that killed a school barn's livestock, "police say" its only crime word (render 1568)
     elif best == "breaking" and responders_named_on_feature_desk(story, text):
         # a fire station's dog in an arts and culture feature (morning check-in, Dec 17): the next desk its words name, never
         # the crime desk's, or the community's (or the feed's own, which wins over a desk no word names)

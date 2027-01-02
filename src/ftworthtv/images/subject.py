@@ -1889,8 +1889,8 @@ def happened(title: str, kind: str = "rss") -> bool:
     events, the calendar, viewer clips) bring their own pictures and are not affected."""
     if kind not in ("rss", "video"):
         return False
-    from ..filters import (PUSHED_PAST_RE, _RESULT_RE, _final_scores, _named_teams, break_in, charged, fire_incident,
-                           handed_loss, space_launch_title, vehicle_hit, vehicle_strike, wedding)
+    from ..filters import (PUSHED_PAST_RE, _RESULT_RE, _final_scores, _named_teams, animal_attack, break_in, charged,
+                           fire_incident, handed_loss, space_launch_title, vehicle_hit, vehicle_strike, wedding)
     if vehicle_strike(title):
         return True                       # Dec 30, render 1455: "18-wheeler hauling Pepsi strikes bridge on I-30" drew Commons'
                                           # Pepsi-Cola sign in New York: a vehicle that strikes or slams into something is a
@@ -1923,6 +1923,10 @@ def happened(title: str, kind: str = "rss") -> bool:
                                           # picture of the wedding or none, never a file photo of him on a tennis court
     if fire_incident(title):
         return True                       # Nov 27, render 301: a "Thanksgiving Day fire" drew the courthouse: a fire is a happening
+    if animal_attack(title):
+        return True                       # Jan 2, render 1568: "2 dogs kill and injure livestock at McKinney ISD agriculture barn"
+                                          # was planned with the library's school bus for the district it names: an animal's
+                                          # attack is a happening, a picture of it or none, never the school district's bus
     if charged(title):
         return True                       # Dec 11, render 758: men "charged over" a kill list drew Tucson's Hotel Congress
     if break_in(title):

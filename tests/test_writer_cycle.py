@@ -12251,6 +12251,48 @@ def test_render_949_an_animal_in_the_headline_takes_no_city_view():
         assert _ANIMAL_SUBJECT_RE.search(t), t
 
 
+def test_render_1568_dogs_that_kill_a_barns_livestock_are_an_animal_attack_not_crime():
+    """Jan 2, render 1568: WFAA's "2 dogs kill and injure livestock at McKinney ISD agriculture barn, police say" (filed under
+    education/schools; "no charges have been filed") was filed as crime for the "police" its headline quotes, held by the
+    day's crime cap and carried into tomorrow as a crime text card. Animals attacking animals, on a desk that is not the crime
+    desk, with the police the only crime word and no person hurt and no charge, are the community's, with a picture of the
+    attack or none (never the district's school bus). A person bitten, an owner charged, a gun or a crime desk keeps it crime."""
+    from ftworthtv.filters import animal_attack, animals_attacking_animals, infer_category
+    from ftworthtv.images.subject import happened
+    title = "2 dogs kill and injure livestock at McKinney ISD agriculture barn, police say"
+    summary = ("McKinney police say the dogs left the location before officers arrived and no charges have been filed at "
+               "this time.")
+    story = Story(id="3f4853d395a13c72", source="WFAA", source_kind="rss", title=title, summary=summary,
+                  url="https://www.wfaa.com/article/news/education/schools/mckinney-isd-agriculture-dog-attack-livestock-"
+                      "killed/287-fee6e1e5-5238-411c-ac71-7e7cdce488df",
+                  published=datetime(2027, 1, 2, 19, 28, 34, tzinfo=timezone.utc),
+                  extra={"feed_title": "WFAA RSS Feed: local", "scope": "dfw", "national": False})
+    assert animals_attacking_animals(story, story.text().lower())
+    assert infer_category(story) == "community"
+    assert happened(title)                  # a picture of the attack or none, never the school district's bus
+
+    def cat(t, summary="", url="https://www.wfaa.com/article/news/local/x/287-1", tags=()):
+        return infer_category(Story(id="c1568", source="WFAA", source_kind="rss", title=t, summary=summary, url=url,
+                                    extra={"feed_tags": list(tags)}))
+    # animals attacking animals, the police only the source
+    assert cat("Coyote kills pet cat in Keller backyard, police say") == "community"
+    assert cat("Goats killed by stray dogs at Mansfield farm, police say") == "community"
+    assert cat("Pit bull kills small dog at Burleson park, police say", "No one was hurt.") == "community"
+    # a person hurt, a charge, an arrest, a gun or a crime desk keeps it crime
+    assert cat("Police called after loose dogs attack runner in east Fort Worth") == "crime"
+    assert cat("Dog attack leaves child hurt in Burleson, police say") == "crime"
+    assert cat("Dogs maul woman walking in Hurst neighborhood, police say") == "crime"
+    assert cat("Dogs kill goats at Hurst farm; owner arrested, police say") == "crime"
+    assert cat("2 dogs kill livestock at Keller barn, police say", "The dogs' owner was charged with a misdemeanor.") == "crime"
+    assert cat("Police shoot dogs that killed goats in Keller") == "crime"
+    assert cat("2 dogs kill livestock at Keller barn, police say", url="https://www.wfaa.com/article/news/crime/x/287-1") == \
+        "crime"
+    # the animal harm was done to is no attacker: a dog killed in a fire, a dog attacked with a machete
+    assert not animal_attack("Dog killed in South Austin house fire")
+    assert not animal_attack("Dallas family demands answers after dog attacked with machete")
+    assert animal_attack("Tip from family member leads to arrest in Dallas dog attack")
+
+
 def test_render_951_officers_helping_an_animal_on_the_animals_desk_are_not_crime():
     """Dec 17, render 951: WFAA's "'I don't know how to talk to horses.' Bodycam video shows Plano police safely corralling
     horse at busy intersection" (filed under life/animals) was filed as crime for "police" alone and drafted as a crime text

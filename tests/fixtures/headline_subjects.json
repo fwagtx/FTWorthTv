@@ -2085,5 +2085,13 @@
   "mode": "search",
   "happened": true,
   "lesson": "Jan 2 (render 1559): the Tribune's New Year's Day swearing-in story was drafted with Commons' summer aerial of a crowded Barton Springs Pool, the place the oath was taken: \"ceremony\" was a happening but its plural was not, nor an oath, so the pool was searched with only a three-year bar. A swearing-in reported as done is a ceremony (subject.oath_taken in happened() and wants_recent_picture(); a preview or a \"newly sworn-in\" official is not) and \"ceremonies\" one too (never a master of ceremonies): a picture taken in the two weeks around it, or none"
+ },
+ {
+  "title": "2 dogs kill and injure livestock at McKinney ISD agriculture barn, police say",
+  "body": "McKinney police say the dogs left the location before officers arrived and no charges have been filed at this time.",
+  "category": "community",
+  "mode": "institution",
+  "happened": true,
+  "lesson": "Jan 2 (render 1568): WFAA's McKinney ISD barn story (dogs that killed and injured the barn's livestock) was filed as crime for the police it quotes, and as the community's it was planned with the library's school bus for the district it names: an animal's attack is a happening (filters.animal_attack in happened()), a picture of the attack or none, never the school district's bus"
  }
 ]
